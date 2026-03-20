@@ -11,5 +11,8 @@
   },
   "scripts": {
     "start": "ts-node --ignoreDiagnostics 2345 src/index.ts"
+  },
+  "dependencies": {
+    "winston": "^3.19.0"
   }
 }
