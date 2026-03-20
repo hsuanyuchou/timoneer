@@ -8,5 +8,8 @@
     "dotenv": "^17.3.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "start": "ts-node --ignoreDiagnostics 2345 src/index.ts"
   }
 }
