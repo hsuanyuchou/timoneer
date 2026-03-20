@@ -1,7 +1,7 @@
 import { Client } from '@atproto/lex'
 import { PasswordSession } from '@atproto/lex-password-session'
 import * as dotenv from 'dotenv'
-// import { CronJob } from 'cron'
+import { CronJob } from 'cron'
 import * as process from 'process'
 import * as app from './lexicons/app'
 import * as winston from 'winston'
@@ -47,19 +47,20 @@ async function getFeed(client: Client) {
 }
 
 async function main() {
-  const client_public = new Client('https://public.api.bsky.app')
-  const feed_public = await getFeed(client_public)
+  const scheduleExpression = '*/30 * * * *' // Every 30 minutes
+  const job = new CronJob(scheduleExpression, async () => {
+    const client_public = new Client('https://public.api.bsky.app')
+    const feed_public = await getFeed(client_public)
 
-  logger_public.info(feed_public)
+    logger_public.info(feed_public)
 
-  const client_authenticated = await login()
-  const feed_authenticated = await getFeed(client_authenticated)
+    const client_authenticated = await login()
+    const feed_authenticated = await getFeed(client_authenticated)
 
-  logger_authenticated.info(feed_authenticated)
+    logger_authenticated.info(feed_authenticated)
+  })
 
-  // const scheduleExpression = '0 */3 * * *'
-  // const job = new CronJob(scheduleExpression, () => makePost(session))
-  // job.start()
+  job.start()
 }
 
 main().catch(console.error)
