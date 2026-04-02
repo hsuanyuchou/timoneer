@@ -1,20 +1,20 @@
 {
   "packageManager": "pnpm@10.32.1",
   "devDependencies": {
-    "@atproto/lex": "^0.0.20",
-    "@atproto/lex-password-session": "^0.0.8",
     "@types/node": "^25.5.0",
-    "cron": "^4.4.0",
-    "dotenv": "^17.3.1",
     "prettier": "3.8.1",
     "prettier-plugin-tailwindcss": "0.7.2",
-    "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   },
   "scripts": {
     "start": "ts-node --ignoreDiagnostics 2345 src/index.ts"
   },
   "dependencies": {
+    "@atproto/lex": "^0.0.23",
+    "@atproto/lex-password-session": "^0.0.11",
+    "cron": "^4.4.0",
+    "dotenv": "^17.4.0",
+    "ts-node": "^10.9.2",
     "winston": "^3.19.0"
   }
 }
