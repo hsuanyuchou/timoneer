@@ -5,4 +5,5 @@
 export * as defs from './feed/defs'
 export * as getFeed from './feed/getFeed'
 export * as postgate from './feed/postgate'
+export * as sendInteractions from './feed/sendInteractions'
 export * as threadgate from './feed/threadgate'
