@@ -9,6 +9,21 @@ import * as winston from 'winston'
 
 import * as app from './lexicons/app'
 
+const KNOWN_SIGNALS = [
+  'app.bsky.feed.defs#requestLess',
+  'app.bsky.feed.defs#requestMore',
+  'app.bsky.feed.defs#clickthroughItem',
+  'app.bsky.feed.defs#clickthroughAuthor',
+  'app.bsky.feed.defs#clickthroughReposter',
+  'app.bsky.feed.defs#clickthroughEmbed',
+  'app.bsky.feed.defs#interactionSeen',
+  'app.bsky.feed.defs#interactionLike',
+  'app.bsky.feed.defs#interactionRepost',
+  'app.bsky.feed.defs#interactionReply',
+  'app.bsky.feed.defs#interactionQuote',
+  'app.bsky.feed.defs#interactionShare',
+]
+
 function createLogger(filename: string) {
   return winston.createLogger({
     level: 'info',
@@ -157,7 +172,7 @@ async function fetchAllFeeds(accounts: AccountConfig[]) {
       })
       console.log(`✅ Feed logged for ${account.handle}`)
 
-      if (account.signal === 'app.bsky.feed.defs#requestMore') {
+      if (account.signal && KNOWN_SIGNALS.includes(account.signal)) {
         console.log(
           `🔍 Looking for post with feedContext containing 't-pets-blip2' for ${account.handle}...`,
         )
@@ -202,6 +217,8 @@ async function fetchAllFeeds(accounts: AccountConfig[]) {
             `⚠️  No post with 't-pets-blip2' feedContext found for ${account.handle}`,
           )
         }
+      } else {
+        console.log('⚠️ No known signal found.')
       }
     } catch (error) {
       console.error(`❌ Error fetching feed for ${account.handle}:`, error)
