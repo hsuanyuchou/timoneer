@@ -1,6 +1,5 @@
 import { AtUriString, Client } from '@atproto/lex'
 import { PasswordSession } from '@atproto/lex-password-session'
-import { CronJob } from 'cron'
 import * as dotenv from 'dotenv'
 import * as fs from 'fs'
 import * as path from 'path'
@@ -229,26 +228,11 @@ async function fetchAllFeeds(accounts: AccountConfig[]) {
 async function main() {
   const accounts = loadAccountConfigs()
 
-  if (accounts.length === 0) {
-    console.error(
-      '❌ No account configurations found. Create .env.account* files.',
-    )
-    process.exit(1)
-  }
-
   console.log(
     `🎯 Found ${accounts.length} account(s): ${accounts.map((a) => a.handle).join(', ')}`,
   )
 
-  const scheduleExpression = '*/30 * * * *' // Every 30 minutes
-
-  const job = new CronJob(scheduleExpression, async () => {
-    await fetchAllFeeds(accounts)
-  })
-
-  job.start()
-  console.log('⏰ Cron job started. Running every 30 minutes.')
-  console.log('Press Ctrl+C to stop.')
+  await fetchAllFeeds(accounts)
 }
 
 main().catch(console.error)
