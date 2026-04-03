@@ -1,0 +1,481 @@
+
+> @ start /home/hychou/agent-eno
+> ts-node --ignoreDiagnostics 2345 src/index.ts
+
+🎯 Found 6 account(s): eno.taipei.hsuanyuchou.net, bot0.taipei.hsuanyuchou.net, bot1.taipei.hsuanyuchou.net, bot2.taipei.hsuanyuchou.net, bot3.taipei.hsuanyuchou.net, bot4.taipei.hsuanyuchou.net
+⏰ Cron job started. Running every 30 minutes.
+Press Ctrl+C to stop.
+📊 Fetching feeds for 6 account(s)...
+Fetching from public API (unauthenticated)...
+✅ Public feed logged
+🔐 Logging in as eno.taipei.hsuanyuchou.net...
+✅ Feed logged for eno.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot0.taipei.hsuanyuchou.net...
+✅ Feed logged for bot0.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot1.taipei.hsuanyuchou.net...
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot1.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#requestMore',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s',
+      reqId: '165385293661212672'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot1.taipei.hsuanyuchou.net
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔐 Logging in as bot2.taipei.hsuanyuchou.net...
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot2.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#clickthroughItem',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s',
+      reqId: '165385297352200192'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot2.taipei.hsuanyuchou.net
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔐 Logging in as bot3.taipei.hsuanyuchou.net...
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot3.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionSeen',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s',
+      reqId: '165385300250464256'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot3.taipei.hsuanyuchou.net
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔐 Logging in as bot4.taipei.hsuanyuchou.net...
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot4.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionLike',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s',
+      reqId: '165385303106785280'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot4.taipei.hsuanyuchou.net
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+📊 Fetching feeds for 6 account(s)...
+Fetching from public API (unauthenticated)...
+✅ Public feed logged
+🔐 Logging in as eno.taipei.hsuanyuchou.net...
+✅ Feed logged for eno.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot0.taipei.hsuanyuchou.net...
+✅ Feed logged for bot0.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot1.taipei.hsuanyuchou.net...
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot1.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:og2ozyxc7gh2zsnu3gp225go/app.bsky.feed.post/3miits4chtc2c, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#requestMore',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:og2ozyxc7gh2zsnu3gp225go/app.bsky.feed.post/3miits4chtc2c',
+      reqId: '165392323633483776'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot1.taipei.hsuanyuchou.net
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔐 Logging in as bot2.taipei.hsuanyuchou.net...
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot2.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:og2ozyxc7gh2zsnu3gp225go/app.bsky.feed.post/3miits4chtc2c, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#clickthroughItem',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:og2ozyxc7gh2zsnu3gp225go/app.bsky.feed.post/3miits4chtc2c',
+      reqId: '165392327295111169'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot2.taipei.hsuanyuchou.net
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔐 Logging in as bot3.taipei.hsuanyuchou.net...
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot3.taipei.hsuanyuchou.net...
+⚠️ No post with 't-pets-blip2' feedContext found for bot3.taipei.hsuanyuchou.net
+🔐 Logging in as bot4.taipei.hsuanyuchou.net...
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot4.taipei.hsuanyuchou.net...
+⚠️ No post with 't-pets-blip2' feedContext found for bot4.taipei.hsuanyuchou.net
+📊 Fetching feeds for 6 account(s)...
+Fetching from public API (unauthenticated)...
+✅ Public feed logged
+🔐 Logging in as eno.taipei.hsuanyuchou.net...
+✅ Feed logged for eno.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot0.taipei.hsuanyuchou.net...
+✅ Feed logged for bot0.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot1.taipei.hsuanyuchou.net...
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot1.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:og2ozyxc7gh2zsnu3gp225go/app.bsky.feed.post/3miits4chtc2c, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#requestMore',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:og2ozyxc7gh2zsnu3gp225go/app.bsky.feed.post/3miits4chtc2c',
+      reqId: '165399873435209728'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot1.taipei.hsuanyuchou.net
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔐 Logging in as bot2.taipei.hsuanyuchou.net...
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot2.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:a7fxfby3o3z52dgiajxnpz7u/app.bsky.feed.post/3mihyqdpd2226, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#clickthroughItem',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:a7fxfby3o3z52dgiajxnpz7u/app.bsky.feed.post/3mihyqdpd2226',
+      reqId: '165399877151363072'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot2.taipei.hsuanyuchou.net
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔐 Logging in as bot3.taipei.hsuanyuchou.net...
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot3.taipei.hsuanyuchou.net...
+⚠️ No post with 't-pets-blip2' feedContext found for bot3.taipei.hsuanyuchou.net
+🔐 Logging in as bot4.taipei.hsuanyuchou.net...
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot4.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:og2ozyxc7gh2zsnu3gp225go/app.bsky.feed.post/3miits4chtc2c, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionLike',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:og2ozyxc7gh2zsnu3gp225go/app.bsky.feed.post/3miits4chtc2c',
+      reqId: '165399882411020289'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot4.taipei.hsuanyuchou.net
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+📊 Fetching feeds for 6 account(s)...
+Fetching from public API (unauthenticated)...
+✅ Public feed logged
+🔐 Logging in as eno.taipei.hsuanyuchou.net...
+✅ Feed logged for eno.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot0.taipei.hsuanyuchou.net...
+✅ Feed logged for bot0.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot1.taipei.hsuanyuchou.net...
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot1.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:a7fxfby3o3z52dgiajxnpz7u/app.bsky.feed.post/3mihyqdpd2226, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#requestMore',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:a7fxfby3o3z52dgiajxnpz7u/app.bsky.feed.post/3mihyqdpd2226',
+      reqId: '165407422645538816'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot1.taipei.hsuanyuchou.net
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔐 Logging in as bot2.taipei.hsuanyuchou.net...
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot2.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:xass22c6wrbtriqgysatmkj6/app.bsky.feed.post/3miiwa6us2j2q, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#clickthroughItem',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:xass22c6wrbtriqgysatmkj6/app.bsky.feed.post/3miiwa6us2j2q',
+      reqId: '165407426403635200'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot2.taipei.hsuanyuchou.net
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔐 Logging in as bot3.taipei.hsuanyuchou.net...
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot3.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:a7fxfby3o3z52dgiajxnpz7u/app.bsky.feed.post/3mihyqdpd2226, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionSeen',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:a7fxfby3o3z52dgiajxnpz7u/app.bsky.feed.post/3mihyqdpd2226',
+      reqId: '165407429318676480'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot3.taipei.hsuanyuchou.net
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔐 Logging in as bot4.taipei.hsuanyuchou.net...
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot4.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:a7fxfby3o3z52dgiajxnpz7u/app.bsky.feed.post/3mihyqdpd2226, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionLike',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:a7fxfby3o3z52dgiajxnpz7u/app.bsky.feed.post/3mihyqdpd2226',
+      reqId: '165407432141443072'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot4.taipei.hsuanyuchou.net
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+📊 Fetching feeds for 6 account(s)...
+Fetching from public API (unauthenticated)...
+✅ Public feed logged
+🔐 Logging in as eno.taipei.hsuanyuchou.net...
+✅ Feed logged for eno.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot0.taipei.hsuanyuchou.net...
+✅ Feed logged for bot0.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot1.taipei.hsuanyuchou.net...
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot1.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:k4a7d65fcyevbrnntjxh57go/app.bsky.feed.post/3miiwcwfhyc24, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#requestMore',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:k4a7d65fcyevbrnntjxh57go/app.bsky.feed.post/3miiwcwfhyc24',
+      reqId: '165414972531150849'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot1.taipei.hsuanyuchou.net
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔐 Logging in as bot2.taipei.hsuanyuchou.net...
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot2.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:k4a7d65fcyevbrnntjxh57go/app.bsky.feed.post/3miiwcwfhyc24, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#clickthroughItem',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:k4a7d65fcyevbrnntjxh57go/app.bsky.feed.post/3miiwcwfhyc24',
+      reqId: '165414976343773185'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot2.taipei.hsuanyuchou.net
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔐 Logging in as bot3.taipei.hsuanyuchou.net...
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot3.taipei.hsuanyuchou.net...
+⚠️ No post with 't-pets-blip2' feedContext found for bot3.taipei.hsuanyuchou.net
+🔐 Logging in as bot4.taipei.hsuanyuchou.net...
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot4.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:k4a7d65fcyevbrnntjxh57go/app.bsky.feed.post/3miiwcwfhyc24, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionLike',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:k4a7d65fcyevbrnntjxh57go/app.bsky.feed.post/3miiwcwfhyc24',
+      reqId: '165414981657956352'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot4.taipei.hsuanyuchou.net
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+📊 Fetching feeds for 6 account(s)...
+Fetching from public API (unauthenticated)...
+✅ Public feed logged
+🔐 Logging in as eno.taipei.hsuanyuchou.net...
+✅ Feed logged for eno.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot0.taipei.hsuanyuchou.net...
+✅ Feed logged for bot0.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot1.taipei.hsuanyuchou.net...
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot1.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:zrwpozkma2oz6cmznv3gk72o/app.bsky.feed.post/3mii3zu3yq22d, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#requestMore',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:zrwpozkma2oz6cmznv3gk72o/app.bsky.feed.post/3mii3zu3yq22d',
+      reqId: '165422523427590145'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot1.taipei.hsuanyuchou.net
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔐 Logging in as bot2.taipei.hsuanyuchou.net...
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot2.taipei.hsuanyuchou.net...
+⚠️ No post with 't-pets-blip2' feedContext found for bot2.taipei.hsuanyuchou.net
+🔐 Logging in as bot3.taipei.hsuanyuchou.net...
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot3.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:k4a7d65fcyevbrnntjxh57go/app.bsky.feed.post/3miiwcwfhyc24, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionSeen',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:k4a7d65fcyevbrnntjxh57go/app.bsky.feed.post/3miiwcwfhyc24',
+      reqId: '165422529723240448'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot3.taipei.hsuanyuchou.net
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔐 Logging in as bot4.taipei.hsuanyuchou.net...
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot4.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:fqdpwzapk2gk73x3kqaal2po/app.bsky.feed.post/3miiyl5un7c22, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionLike',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:fqdpwzapk2gk73x3kqaal2po/app.bsky.feed.post/3miiyl5un7c22',
+      reqId: '165422532613115904'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot4.taipei.hsuanyuchou.net
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+📊 Fetching feeds for 6 account(s)...
+Fetching from public API (unauthenticated)...
+✅ Public feed logged
+🔐 Logging in as eno.taipei.hsuanyuchou.net...
+✅ Feed logged for eno.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot0.taipei.hsuanyuchou.net...
+✅ Feed logged for bot0.taipei.hsuanyuchou.net
+⚠️ No known signal found.
+🔐 Logging in as bot1.taipei.hsuanyuchou.net...
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot1.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#requestMore',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:izxzl34nvikl3l2tg6jdwqff/app.bsky.feed.post/3mii2gwcphc2s',
+      reqId: '165430071836807168'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot1.taipei.hsuanyuchou.net
+✅ Feed logged for bot1.taipei.hsuanyuchou.net
+🔐 Logging in as bot2.taipei.hsuanyuchou.net...
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot2.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:fqdpwzapk2gk73x3kqaal2po/app.bsky.feed.post/3miiyl5un7c22, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#clickthroughItem',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:fqdpwzapk2gk73x3kqaal2po/app.bsky.feed.post/3miiyl5un7c22',
+      reqId: '165430075716538368'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot2.taipei.hsuanyuchou.net
+✅ Feed logged for bot2.taipei.hsuanyuchou.net
+🔐 Logging in as bot3.taipei.hsuanyuchou.net...
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot3.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:fqdpwzapk2gk73x3kqaal2po/app.bsky.feed.post/3miiyl5un7c22, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionSeen',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:fqdpwzapk2gk73x3kqaal2po/app.bsky.feed.post/3miiyl5un7c22',
+      reqId: '165430078501556224'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot3.taipei.hsuanyuchou.net
+✅ Feed logged for bot3.taipei.hsuanyuchou.net
+🔐 Logging in as bot4.taipei.hsuanyuchou.net...
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
+🔍 Looking for post with feedContext containing 't-pets-blip2' for bot4.taipei.hsuanyuchou.net...
+📤 Found target post at://did:plc:zrwpozkma2oz6cmznv3gk72o/app.bsky.feed.post/3mii3zu3yq22d, sending requestMore signal...
+{
+  feed: 'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot',
+  interactions: [
+    {
+      event: 'app.bsky.feed.defs#interactionLike',
+      feedContext: 't-pets-blip2',
+      item: 'at://did:plc:zrwpozkma2oz6cmznv3gk72o/app.bsky.feed.post/3mii3zu3yq22d',
+      reqId: '165430081269796864'
+    }
+  ]
+}
+✅ Successfully sent requestMore signal for bot4.taipei.hsuanyuchou.net
+✅ Feed logged for bot4.taipei.hsuanyuchou.net
