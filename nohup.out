@@ -1,0 +1,5 @@
+
+> @ start /home/hc407/agent-eno
+> ts-node --ignoreDiagnostics 2345 src/index.ts
+
+[dotenv@17.3.1] injecting env (3) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
