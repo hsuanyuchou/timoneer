@@ -44,7 +44,7 @@ def extract_feed_data(file_path):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python script_name.py <path_to_jsonl_file>")
+        print("Usage: python script_name.py ./path/to/feed-account.nickname.jsonl")
         sys.exit(1)
 
     extract_feed_data(sys.argv[1])
