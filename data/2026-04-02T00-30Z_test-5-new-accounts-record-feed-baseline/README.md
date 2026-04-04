@@ -1,4 +1,4 @@
-# 2026-04-02T00-30Z_test-5-new-accounts-record-feed-basedline
+# 2026-04-02T00-30Z_test-5-new-accounts-record-feed-baseline
 
 Created 5 new accounts hosted on Duke VM using bsky.app. Requested feed from Discover every 30 minutes.
 
