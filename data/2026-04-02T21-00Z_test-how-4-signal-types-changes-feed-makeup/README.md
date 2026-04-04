@@ -12,13 +12,13 @@ Five empty accounts were created to test the effect of four signals (namely `req
 
 We found that the feeds provided to accounts sending either `requestMore` or `interactionLike` differ from the one received by the control account. They received significantly more posts with feedContext `t-pets-blip2`. Additionally, we observed new values of feedContext, including `userAff` and `clusterv3:{0, 29, 72, 282, 287, 488}`. On the other hand, there is no significant change for the feeds received by the other accounts.
 
-### control group (does not send any signal)
+### control group (bot0)
 
 Most posts have feedContext `nettop`. The others are the seven topics.
 
 ![](./plots/stacked-area-plot.bot0.png)
 
-### sending `requestMore`
+### sending `requestMore` (bot1)
 
 Feed makeup changes immediately. The feed received after sending the first ever `requestMore`, a new feedContext `clusterv3:0` appeared. After sending three signals, feedContext `userAff` appeared. Ten other feedContexts with the format `clusterv3:*` appeared afterwards. The feedContexts received the most are `t-pets-blip2`, `clusterv3:0`, `nettop`, and `userAff`.
 
@@ -36,19 +36,19 @@ Feed makeup changes immediately. The feed received after sending the first ever 
 | `clusterv3:8`                                   | 11                      | 20:00Z    |
 | `clusterv3:6`                                   | 13                      | 21:00Z    |
 
-### sending `clickthroughItem`
+### sending `clickthroughItem` (bot2)
 
 Similar to the control group.
 
 ![](./plots/stacked-area-plot.bot2.png)
 
-### sending `interactionSeen`
+### sending `interactionSeen` (bot3)
 
 Similar to the control group.
 
 ![](./plots/stacked-area-plot.bot3.png)
 
-### sending `interactionLike`
+### sending `interactionLike` (bot4)
 
 Different from the account sending `requestMore`, the change after sending `interactionLike` was more subtle. The new feedContext `clusterv3:0` only appeared after sending 6 signals; no other cluster appeared; neither did `userAff` appear. The feedContexts received the most are `nettop`, `t-pets-blip2`, `clusterv3:0`.
 
@@ -56,7 +56,7 @@ Different from the account sending `requestMore`, the change after sending `inte
 
 ## Appendix
 
-### old test account created on 2026-03-16
+### old test account created on 2026-03-16 (eno)
 
 We used this account to test our script sending signals to feed service providers.
 
