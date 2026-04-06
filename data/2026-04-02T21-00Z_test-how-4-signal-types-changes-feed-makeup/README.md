@@ -46,7 +46,7 @@ The feed makeup was similar to the control group.
 
 ![](./plots/stacked-area-plot.bot2.png)
 
-The interaction history shows that all posts were interacted with for no more than once. Posts stopped appearing once a `interactionSeen` was sent. This could mean that `interactionSeen` might act as a read signal.
+The interaction history shows that all posts were interacted with for no more than once. Posts stopped appearing once a `clickthroughItem` was sent. This could mean that `clickthroughItem` might act as a read signal.
 
 ### sending `interactionSeen` (bot3)
 
@@ -62,7 +62,7 @@ Different from the account sending `requestMore`, the change after sending `inte
 
 ![](./plots/stacked-area-plot.bot4.png)
 
-The interaction history shows that all posts were interacted with for no more than once. Posts stopped appearing once a `interactionSeen` was sent. This could mean that `interactionSeen` might act as a read signal.
+The interaction history shows that all posts were interacted with for no more than once. Posts stopped appearing once a `interactionLike` was sent. This could mean that `interactionLike` might act as a read signal.
 
 ## Appendix
 
