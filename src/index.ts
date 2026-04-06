@@ -35,7 +35,7 @@ function createLogger(filename: string) {
 }
 
 interface AccountConfig {
-  name: string
+  nickname: string
   pds: string
   handle: string
   password: string
@@ -56,7 +56,7 @@ function loadAccountConfigs(pattern: string = '.env.account'): AccountConfig[] {
 
       if (envConfig.BOT_PDS && envConfig.BOT_HANDLE && envConfig.BOT_PASSWORD) {
         accounts.push({
-          name: file.replace(/^\.env\./, ''),
+          nickname: file.replace(/^\.env\./, ''),
           pds: envConfig.BOT_PDS,
           handle: envConfig.BOT_HANDLE,
           password: envConfig.BOT_PASSWORD,
@@ -75,13 +75,12 @@ function loadAccountConfigs(pattern: string = '.env.account'): AccountConfig[] {
   return accounts
 }
 
-async function login(config: AccountConfig): Promise<Client> {
-  const session = await PasswordSession.login({
+async function login(config: AccountConfig): Promise<PasswordSession> {
+  return PasswordSession.login({
     service: config.pds,
     identifier: config.handle,
     password: config.password,
   })
-  return new Client(session)
 }
 
 async function getFeed(client: Client) {
@@ -93,22 +92,26 @@ async function getFeed(client: Client) {
   return feed
 }
 
-function findPostByFeedContext(
+function findTargetPost(
   hydratedFeed: {
     feed: app.bsky.feed.defs.$defs.FeedViewPost[]
     cursor?: string | undefined
   },
   contextMatch: string,
-): app.bsky.feed.defs.$defs.FeedViewPost | null {
-  if (!hydratedFeed.feed || hydratedFeed.feed.length === 0) {
-    return null
-  }
+): app.bsky.feed.defs.$defs.FeedViewPost {
+  console.log(`🔍 Finding target post...`)
 
-  return (
-    hydratedFeed.feed.find((item) =>
-      item.feedContext?.includes(contextMatch),
-    ) || null
+  if (!hydratedFeed.feed || hydratedFeed.feed.length === 0)
+    throw new Error('The hydrated feed is empty or undefined.')
+
+  const targetPost = hydratedFeed.feed.find((item) =>
+    item.feedContext?.includes(contextMatch),
   )
+
+  if (!targetPost)
+    throw new Error(`No post found matching context: ${contextMatch}`)
+
+  return targetPost
 }
 
 async function sendInteraction(
@@ -136,9 +139,60 @@ async function sendInteraction(
 
     return result
   } catch (error) {
-    console.error(`Error sending interaction for post ${postUri}:`, error)
+    console.error(`❌ Error sending interaction for post ${postUri}:`, error)
 
     throw error
+  }
+}
+
+async function fetchPrivateFeed(account: AccountConfig) {
+  console.log(`🔐 Logging in as ${account.handle}...`)
+
+  try {
+    const session = await login(account)
+    const client = new Client(session)
+    const hydratedFeed = await getFeed(client)
+    const feedLogger = createLogger(`feed-${account.handle}.jsonl`)
+
+    feedLogger.info({ hydratedFeed: hydratedFeed })
+    console.log(`✅ Feed logged`)
+
+    if (!account.signal) {
+      console.log('⚠️ Signal not configured.')
+      return
+    }
+    if (!(account.signal && KNOWN_SIGNALS.includes(account.signal))) {
+      console.log(`⚠️ Signal ${account.signal} unknown.`)
+      return
+    }
+
+    const targetPost = findTargetPost(hydratedFeed, 't-pets-blip2')
+
+    console.log(`✅ Target post found`)
+    console.log(`📤 Sending ${account.signal}...`)
+
+    await sendInteraction(
+      client,
+      account.signal,
+      targetPost.feedContext,
+      targetPost.post.uri,
+      targetPost.reqId,
+    )
+    console.log(`✅ Signal sent`)
+
+    const interaction_logger = createLogger(
+      `interaction-${account.handle}.jsonl`,
+    )
+
+    interaction_logger.info({
+      event: account.signal,
+      feedContext: targetPost.feedContext,
+      item: targetPost.post.uri,
+      reqId: targetPost.reqId,
+    })
+    console.log(`✅ Interaction logged`)
+  } catch (error) {
+    console.error(`❌ Error fetching feed for ${account.handle}:`, error)
   }
 }
 
@@ -151,86 +205,21 @@ async function fetchAllFeeds(accounts: AccountConfig[]) {
     const hydratedFeed_public = await getFeed(client_public)
     const feedLogger_public = createLogger('feed-public.jsonl')
 
-    feedLogger_public.info({
-      hydratedFeed: hydratedFeed_public,
-    })
+    feedLogger_public.info({ hydratedFeed: hydratedFeed_public })
     console.log('✅ Public feed logged')
   } catch (error) {
     console.error('❌ Error fetching public feed:', error)
   }
 
   for (const account of accounts) {
-    console.log(`🔐 Logging in as ${account.handle}...`)
-    try {
-      const client = await login(account)
-      const hydratedFeed = await getFeed(client)
-      const feedLogger = createLogger(`feed-${account.name}.jsonl`)
-
-      feedLogger.info({
-        hydratedFeed: hydratedFeed,
-      })
-      console.log(`✅ Feed logged for ${account.handle}`)
-
-      if (account.signal && KNOWN_SIGNALS.includes(account.signal)) {
-        console.log(
-          `🔍 Looking for post with feedContext containing 't-pets-blip2' for ${account.handle}...`,
-        )
-
-        const targetPost = findPostByFeedContext(hydratedFeed, 't-pets-blip2')
-
-        if (targetPost) {
-          console.log(
-            `📤 Found target post ${targetPost.post.uri}, sending requestMore signal...`,
-          )
-          try {
-            await sendInteraction(
-              client,
-              account.signal,
-              targetPost.feedContext,
-              targetPost.post.uri,
-              targetPost.reqId,
-            )
-            console.log(
-              `✅ Successfully sent requestMore signal for ${account.handle}`,
-            )
-
-            const interaction_logger = createLogger(
-              `interaction-${account.name}.jsonl`,
-            )
-
-            interaction_logger.info({
-              event: account.signal,
-              feedContext: targetPost.feedContext,
-              item: targetPost.post.uri,
-              reqId: targetPost.reqId,
-            })
-            console.log(`✅ Feed logged for ${account.handle}`)
-          } catch (error) {
-            console.error(
-              `❌ Failed to send signal for ${account.handle}:`,
-              error,
-            )
-          }
-        } else {
-          console.log(
-            `⚠️  No post with 't-pets-blip2' feedContext found for ${account.handle}`,
-          )
-        }
-      } else {
-        console.log('⚠️ No known signal found.')
-      }
-    } catch (error) {
-      console.error(`❌ Error fetching feed for ${account.handle}:`, error)
-    }
+    await fetchPrivateFeed(account)
   }
 }
 
 async function main() {
   const accounts = loadAccountConfigs()
 
-  console.log(
-    `🎯 Found ${accounts.length} account(s): ${accounts.map((a) => a.handle).join(', ')}`,
-  )
+  console.log(`✅ Found ${accounts.length} account(s)`)
 
   await fetchAllFeeds(accounts)
 }
