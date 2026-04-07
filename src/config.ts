@@ -21,6 +21,7 @@ export interface AccountConfig {
   handle: string
   password: string
   signal?: string | undefined
+  preference?: string | undefined
 }
 
 export function loadAccountConfigs(
@@ -44,6 +45,7 @@ export function loadAccountConfigs(
           handle: envConfig.BOT_HANDLE,
           password: envConfig.BOT_PASSWORD,
           signal: envConfig.BOT_SIGNAL,
+          preference: envConfig.BOT_PREFERENCE,
         })
       } else {
         console.warn(
@@ -56,4 +58,38 @@ export function loadAccountConfigs(
   }
 
   return accounts
+}
+
+export function loadAwsCredentials(): void {
+  const envPath = path.join(process.cwd(), '.env.aws.anthropic')
+
+  if (fs.existsSync(envPath)) {
+    const envConfig = dotenv.parse(fs.readFileSync(envPath, 'utf-8'))
+
+    if (envConfig.AWS_BEARER_TOKEN_BEDROCK) {
+      process.env.AWS_BEARER_TOKEN_BEDROCK = envConfig.AWS_BEARER_TOKEN_BEDROCK
+    }
+    if (envConfig.CLAUDE_CODE_USE_BEDROCK) {
+      process.env.CLAUDE_CODE_USE_BEDROCK = envConfig.CLAUDE_CODE_USE_BEDROCK
+    }
+    if (envConfig.AWS_REGION) {
+      process.env.AWS_REGION = envConfig.AWS_REGION
+    }
+    if (envConfig.ANTHROPIC_DEFAULT_OPUS_MODEL) {
+      process.env.ANTHROPIC_DEFAULT_OPUS_MODEL =
+        envConfig.ANTHROPIC_DEFAULT_OPUS_MODEL
+    }
+    if (envConfig.ANTHROPIC_DEFAULT_SONNET_MODEL) {
+      process.env.ANTHROPIC_DEFAULT_SONNET_MODEL =
+        envConfig.ANTHROPIC_DEFAULT_SONNET_MODEL
+    }
+    if (envConfig.ANTHROPIC_DEFAULT_HAIKU_MODEL) {
+      process.env.ANTHROPIC_DEFAULT_HAIKU_MODEL =
+        envConfig.ANTHROPIC_DEFAULT_HAIKU_MODEL
+    }
+  } else {
+    console.warn(
+      '⚠️ .env.aws.anthropic not found - AWS Bedrock features will be unavailable',
+    )
+  }
 }
