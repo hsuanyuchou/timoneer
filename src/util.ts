@@ -1,23 +1,40 @@
 import * as app from './lexicons/app'
+import { findMostRelevantPost } from './llm'
 
 export function findTargetPost(
-  hydratedFeed: {
-    feed: app.bsky.feed.defs.$defs.FeedViewPost[]
-    cursor?: string | undefined
-  },
+  feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
   contextMatch: string,
 ): app.bsky.feed.defs.$defs.FeedViewPost {
-  console.log(`🔍 Finding target post...`)
+  console.log(`🔍 Finding target post by feedContext match...`)
 
-  if (!hydratedFeed.feed || hydratedFeed.feed.length === 0)
-    throw new Error('The hydrated feed is empty or undefined.')
-
-  const targetPost = hydratedFeed.feed.find((item) =>
+  const targetPost = feedViewPosts.find((item) =>
     item.feedContext?.includes(contextMatch),
   )
 
   if (!targetPost)
     throw new Error(`No post found matching context: ${contextMatch}`)
+
+  console.log(`✅ Found target post`)
+
+  return targetPost
+}
+
+export async function findTargetPostByPreference(
+  feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
+  preference: string,
+): Promise<app.bsky.feed.defs.$defs.FeedViewPost> {
+  console.log(`🤖 Using LLM to find post most relevant to preference...`)
+
+  const postIndex = await findMostRelevantPost(feedViewPosts, preference)
+  const targetPost = feedViewPosts[postIndex]
+
+  if (!targetPost) {
+    throw new Error(`No post found at index ${postIndex}`)
+  }
+
+  console.log(
+    `✅ Selected post ${postIndex} by @${targetPost.post.author.handle}`,
+  )
 
   return targetPost
 }

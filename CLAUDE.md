@@ -1,0 +1,104 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+Agent Eno is a Bluesky feed research bot that collects feed data from the ATProtocol network and sends interaction signals to study how feeds behave. It supports multi-account testing and logs all feed data and interactions for analysis.
+
+## Development Commands
+
+**Install dependencies:**
+
+```bash
+pnpm install --prod
+```
+
+**Run the bot:**
+
+```bash
+pnpm start
+```
+
+This executes `ts-node --ignoreDiagnostics 2345 src/index.ts`, which ignores TypeScript diagnostic code 2345 during execution.
+
+**Format code:**
+
+```bash
+pnpm exec prettier --write .
+```
+
+## Configuration
+
+Account credentials are stored in `.env.account.*` files (e.g., `.env.account.alice`, `.env.account.bot0`). Each file must contain:
+
+- `BOT_PDS` - PDS server URL (e.g., `https://bsky.social`)
+- `BOT_HANDLE` - Account handle (e.g., `alice.bsky.social`)
+- `BOT_PASSWORD` - Account password
+- `BOT_SIGNAL` - (Optional) Interaction signal to send (e.g., `app.bsky.feed.defs#requestMore`)
+- `BOT_PREFERENCE` - (Optional) User preference for LLM-based post selection (e.g., `pets`). If set, the bot uses Claude to find the most relevant post to this preference instead of matching by feedContext.
+
+The bot automatically discovers and loads all `.env.account.*` files at runtime via `loadAccountConfigs()`.
+
+## Architecture
+
+**Core flow:**
+
+1. Load all account configs from `.env.account.*` files
+2. Fetch public "What's Hot" feed (unauthenticated)
+3. For each account:
+   - Login via password session
+   - Fetch personalized "What's Hot" feed
+   - Log feed data to `feed-{handle}.jsonl`
+   - Find target post using one of two methods:
+     - **LLM-based** (if `BOT_PREFERENCE` is set): Uses Claude Haiku via Bedrock SDK to analyze all posts and select the one most relevant to the specified preference
+     - **Pattern matching** (fallback): Finds first post matching hardcoded `feedContext` pattern
+   - Send configured interaction signal
+   - Log interaction to `interaction-{handle}.jsonl`
+
+**Key modules:**
+
+- `src/api.ts` - ATProto operations: `login()`, `getFeed()`, `sendInteraction()`
+- `src/config.ts` - Account loading and Winston logger creation
+- `src/constants.ts` - Known interaction signals and feed URIs
+- `src/util.ts` - Post selection functions:
+  - `findTargetPost()` - Locate posts by feedContext pattern matching
+  - `findTargetPostByPreference()` - Use LLM to find most relevant post for a preference
+- `src/llm.ts` - Claude LLM integration via Bedrock SDK for intelligent post selection
+- `src/lexicons/` - ATProto lexicon type definitions
+
+**Interaction signals:**
+All known signals are defined in `KNOWN_SIGNALS` constant. These include:
+
+- Feed preference signals: `requestLess`, `requestMore`
+- Clickthrough signals: `clickthroughItem`, `clickthroughAuthor`, `clickthroughReposter`, `clickthroughEmbed`
+- Interaction signals: `interactionSeen`, `interactionLike`, `interactionRepost`, `interactionReply`, `interactionQuote`, `interactionShare`
+
+**Feed URI:**
+The bot fetches from `WHATS_HOT_URI` (Bluesky's "What's Hot" feed). To test with different feeds, modify this constant.
+
+**Logging:**
+
+- All feed and interaction data is logged as JSONL (JSON Lines)
+- Logs use Winston with timestamps and are appended to files
+- Feed logs: `feed-{handle}.jsonl` or `feed-public.jsonl`
+- Interaction logs: `interaction-{handle}.jsonl`
+
+## Data Directory
+
+The `data/` directory contains experimental results in timestamped subdirectories (format: `YYYY-MM-DDTHH-MMZ_description`). Each experiment directory typically includes:
+
+- Feed and interaction JSONL logs
+- README.md describing the experiment
+- Plots visualizing feed composition over time
+
+## Scheduled Execution
+
+The bot is designed to run via cron. Example crontab entry:
+
+```crontab
+PATH=/your/path/here
+*/30 * * * * cd /path/to/agent-eno && pnpm start >> "./cron.log" 2>&1
+```
+
+Ensure the cron service is running (e.g., `systemctl status cronie` on systemd systems).

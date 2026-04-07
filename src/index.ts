@@ -3,7 +3,7 @@ import { Client } from '@atproto/lex'
 import { getFeed, login, sendInteraction } from './api'
 import { AccountConfig, createLogger, loadAccountConfigs } from './config'
 import { KNOWN_SIGNALS } from './constants'
-import { findTargetPost } from './util'
+import { findTargetPost, findTargetPostByPreference } from './util'
 
 async function fetchPrivateFeed(account: AccountConfig) {
   console.log(`🔐 Logging in as ${account.handle}...`)
@@ -26,7 +26,15 @@ async function fetchPrivateFeed(account: AccountConfig) {
       return
     }
 
-    const targetPost = findTargetPost(hydratedFeed, 't-pets-blip2')
+    let targetPost
+    if (account.preference) {
+      targetPost = await findTargetPostByPreference(
+        hydratedFeed.feed,
+        account.preference,
+      )
+    } else {
+      targetPost = findTargetPost(hydratedFeed.feed, 't-pets-blip2')
+    }
 
     console.log(`✅ Target post found`)
     console.log(`📤 Sending ${account.signal}...`)

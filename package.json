@@ -10,6 +10,7 @@
     "start": "ts-node --ignoreDiagnostics 2345 src/index.ts"
   },
   "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^0.28.0",
     "@atproto/lex": "^0.0.23",
     "@atproto/lex-password-session": "^0.0.11",
     "cron": "^4.4.0",
