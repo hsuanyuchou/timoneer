@@ -1,0 +1,6 @@
+❌ Error fetching feed for bot14.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/ae-phase1-take2/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:29:38)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3)
