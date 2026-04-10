@@ -10,6 +10,27 @@
 
 ## Results
 
+**Baseline (control group)**: The initial feedContext set consists of `nettop` (~40% of the feed) and seven topics (~60%). This was observed in bot10, which did not send any signal.
+
+**Feed personalization effects**
+
+- **Strong personalization**: `requestMore`, `interactionLike`, `interactionRepost`, `interactionReply`, `interactionQuote`, `interactionShare` introduce 4--36 clusters that dominate 53--54% of the feed, with `userAff` at 3.5-11% and `nettop*` reduced from ~40% to 7.5--10%. Topics drop from ~60% to 28--33%. The target feedContext `t-pets-blip2` becomes the most frequent. All six signals consistently produce the same top three clusters: `clusterv3:{0, 488, 21}` (likely pets-related given the target feedContext). A single `requestMore` immediately introduces `userAff` and the clusters, while it takes the other interaction signals 2--3 times to introduce `clusterv3:0` and 5--27 for `userAff`.
+- **Moderate personalization**: `clickthroughAuthor` and `clickthroughEmbed` introduce `userAff` (~14%) and 15--18 clusters (~35%) after 25--26 signals. Topics drop from ~60% to ~30%, and `nettop*` from ~40% to ~21%.
+- **Weak personalization**: `clickthroughItem` only introduces `userAff` with no clusters. The feed remains dominated by the initial set.
+- **Negative personalization**: `requestLess` removes the target feedContext (`t-pets-blip2`) after a single signal.
+- **No effect observed**: `interactionSeen` and `clickthroughReposter` produce feeds identical to the control group.
+
+**Post reappearance behavior**
+
+- Signals that **prevent** posts from reappearing: `requestLess`, `clickthroughItem`, `interactionSeen`, `interactionLike`
+- Signals that **allow** posts to reappear: `requestMore`, `clickthroughAuthor`, `clickthroughReposter`, `clickthroughEmbed`, `interactionRepost`, `interactionReply`, `interactionQuote`, `interactionShare`
+
+**Other observations**
+
+- `nettopv2-en` appeared in many accounts (bot12, bot15, bot16, bot18, bot19, bot1a, bot1c) whenever `nettop` did not. This suggests Discover may be running A/B tests with different versions of the nettop feed algorithm.
+
+## Appendix
+
 ### bot10 sends nothing
 
 We see the usual initial feedContext set, i.e., `nettop` and seven topics, where `nettop` taking up 40% of the feed and each of the seven topics has roughly the same number of appearance.
