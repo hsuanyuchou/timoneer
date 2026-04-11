@@ -1,4 +1,4 @@
-# Agent Eno
+# Timoneer
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ Edit the crontab by running `crontab -e`. An example crontab is as follows:
 ```crontab
 PATH=/put/your/$PATH/here
 
-*/30 * * * * cd /path/to/agent-eno && pnpm start >> "./cron.log" 2>&1
+*/30 * * * * cd /path/to/timoneer && pnpm start >> "./cron.log" 2>&1
 ```
 
 ## Development Guides

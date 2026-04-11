@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Agent Eno is a Bluesky feed research bot that collects feed data from the ATProtocol network and sends interaction signals to study how feeds behave. It supports multi-account testing and logs all feed data and interactions for analysis.
+Timoneer is a Bluesky feed research toolkit that orchestrates bot accounts to (1) collect feed data from the ATProtocol network and (2) send interaction signals to study how feeds behave. It supports multi-account testing and logs all feed data and interactions for analysis.
 
 ## Prerequisites
 
@@ -166,7 +166,7 @@ The bot is designed to run via cron. Example crontab entry:
 
 ```crontab
 PATH=/your/path/here
-*/30 * * * * cd /path/to/agent-eno && pnpm start >> "./cron.log" 2>&1
+*/30 * * * * cd /path/to/timoneer && pnpm start >> "./cron.log" 2>&1
 ```
 
 Ensure the cron service is running (e.g., `systemctl status cronie` on systemd systems).
