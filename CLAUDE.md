@@ -6,6 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Agent Eno is a Bluesky feed research bot that collects feed data from the ATProtocol network and sends interaction signals to study how feeds behave. It supports multi-account testing and logs all feed data and interactions for analysis.
 
+## Prerequisites
+
+- Node.js v24.14.1 or later
+- pnpm v10.32.1 or later
+- `@atproto/lex` v2.6.4: CLI tool for managing Lexicon schemas: `pnpm install -g @atproto/lex`
+
 ## Development Commands
 
 **Install dependencies:**
@@ -28,6 +34,22 @@ This executes `ts-node --ignoreDiagnostics 2345 src/index.ts`, which ignores Typ
 pnpm exec prettier --write .
 ```
 
+**Manage Lexicon schemas:**
+
+The project uses `@atproto/lex` CLI to fetch ATProto Lexicon schemas and generate TypeScript validators. To add or update lexicons:
+
+```bash
+# Install a specific lexicon schema
+lex install app.bsky.feed.getFeed
+
+# Generate TypeScript files from lexicons
+lex build --importExt ""
+```
+
+The `--importExt ""` option generates extension-less import statements (required for ts-node compatibility).
+
+**Note on TypeScript diagnostics:** The generated lexicon files trigger TypeScript diagnostic code 2345 errors during execution. This is suppressed in the `pnpm start` command using `--ignoreDiagnostics 2345`. This appears to be an active bug with the generated validators.
+
 ## Configuration
 
 Account credentials are stored in `.env.account.*` files (e.g., `.env.account.alice`, `.env.account.bot0`). Each file must contain:
@@ -39,6 +61,16 @@ Account credentials are stored in `.env.account.*` files (e.g., `.env.account.al
 - `BOT_PREFERENCE` - (Optional) User preference for LLM-based post selection (e.g., `pets`). If set, the bot uses Claude to find the most relevant post to this preference instead of matching by feedContext.
 
 The bot automatically discovers and loads all `.env.account.*` files at runtime via `loadAccountConfigs()`.
+
+**AWS/LLM Configuration:**
+
+For LLM-based post selection (when `BOT_PREFERENCE` is set), create `.env.aws.anthropic` with AWS Bedrock credentials:
+
+- `AWS_BEARER_TOKEN_BEDROCK` - AWS Bedrock authentication token
+- `AWS_REGION` - AWS region (e.g., `us-east-1`)
+- `ANTHROPIC_DEFAULT_HAIKU_MODEL` - Claude Haiku model ID (used for post selection)
+
+The bot uses Claude Haiku via the Bedrock SDK to analyze posts and select the one most relevant to the user's preference.
 
 ## Architecture
 
@@ -65,7 +97,7 @@ The bot automatically discovers and loads all `.env.account.*` files at runtime 
   - `findTargetPost()` - Locate posts by feedContext pattern matching
   - `findTargetPostByPreference()` - Use LLM to find most relevant post for a preference
 - `src/llm.ts` - Claude LLM integration via Bedrock SDK for intelligent post selection
-- `src/lexicons/` - ATProto lexicon type definitions
+- `src/lexicons/` - ATProto lexicon TypeScript type definitions (auto-generated from `lexicons.json`)
 
 **Interaction signals:**
 All known signals are defined in `KNOWN_SIGNALS` constant. These include:
@@ -91,6 +123,42 @@ The `data/` directory contains experimental results in timestamped subdirectorie
 - Feed and interaction JSONL logs
 - README.md describing the experiment
 - Plots visualizing feed composition over time
+
+## Data Analysis Workflow
+
+Experiment data is analyzed using Python scripts (requires Python 3.12+). These scripts use inline dependency declarations via PEP 723 script metadata. Typical analysis workflow:
+
+1. **Extract structured data from JSONL logs:**
+
+   ```bash
+   uv run get-timestamp-uri-feedContext-from-jsonl.py feed-{handle}.jsonl > output.tsv
+   ```
+
+   Produces TSV with columns: `timestamp`, `postUri`, `feedContext`
+
+2. **Analyze feedContext occurrences:**
+
+   ```bash
+   uv run get-first-feedContext-occurence.py output.tsv
+   ```
+
+   Identifies when each feedContext first appeared in the feed
+
+3. **Visualize feed composition over time:**
+
+   ```bash
+   uv run plot-stackplot-from-tsv.py output.tsv
+   ```
+
+   Generates stacked area plots showing how feedContext distributions change
+
+4. **Check post reappearance behavior:**
+   ```bash
+   uv run check-if-posts-interacted-before-ever-reappeared.py feed-{handle}.jsonl interaction-{handle}.jsonl
+   ```
+   Determines whether interacted posts reappear in subsequent feeds
+
+Scripts use `matplotlib` and `pandas` for visualization. `uv run` automatically handles dependencies declared in PEP 723 script metadata.
 
 ## Scheduled Execution
 
