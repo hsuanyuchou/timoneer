@@ -1,5 +1,10 @@
 import * as app from './lexicons/app'
-import { findMostRelevantPost } from './llm'
+import { SignalStrategy } from './config'
+import {
+  findMostRelevantPost,
+  findPostsByStrategy,
+  LLMRecommendation,
+} from './llm'
 
 export function findTargetPost(
   feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
@@ -37,4 +42,32 @@ export async function findTargetPostByPreference(
   )
 
   return targetPost
+}
+
+export async function findTargetPostsByPreferenceAndStrategy(
+  feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
+  preference: string,
+  strategy: SignalStrategy,
+): Promise<LLMRecommendation[]> {
+  console.log(
+    `🤖 Using LLM to find posts by strategy: ${strategy}, preference: "${preference}"...`,
+  )
+
+  const recommendations = await findPostsByStrategy(
+    feedViewPosts,
+    preference,
+    strategy,
+  )
+
+  if (recommendations.length === 0) {
+    console.log('⚠️ No recommendations returned')
+    return []
+  }
+
+  recommendations.forEach((rec) => {
+    console.log(`✅ Recommendation: post ${rec.postIndex} -> ${rec.signal}`)
+    console.log(`   Reasoning: ${rec.reasoning}`)
+  })
+
+  return recommendations
 }

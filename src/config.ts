@@ -15,12 +15,15 @@ export function createLogger(filename: string) {
   })
 }
 
+export type SignalStrategy = 'requestLess' | 'requestMore' | 'both'
+
 export interface AccountConfig {
   nickname: string
   pds: string
   handle: string
   password: string
   signal?: string | undefined
+  signalStrategy?: SignalStrategy
   preference?: string | undefined
 }
 
@@ -46,6 +49,7 @@ export function loadAccountConfigs(
           password: envConfig.BOT_PASSWORD,
           signal: envConfig.BOT_SIGNAL,
           preference: envConfig.BOT_PREFERENCE,
+          signalStrategy: envConfig.BOT_SIGNAL_STRATEGY as SignalStrategy,
         })
       } else {
         console.warn(
