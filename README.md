@@ -1,5 +1,7 @@
 # Timoneer
 
+Timoneer is a research toolkit for studying personalization of algorithmic feeds on Bluesky. It runs controlled experiments by orchestrating bot accounts to project specific user preferences to feed generators through interaction signals, then logs feed responses for systematic analysis.
+
 ## Prerequisites
 
 - `node` (v24.14.1)
@@ -7,7 +9,34 @@
 
 ## Configurations
 
-Copy `.env.example` to `.env.account.nickname`, and then replace the example PDS, username, and password with yours.
+Store account credentials in `.env.account.*` files (e.g., `.env.account.alice`, `.env.account.bot0`). Each file must contain the following fields:
+
+```bash
+BOT_PDS="https://bsky.social" # or the URL of your PDS
+BOT_HANDLE="alice.bsky.social"
+BOT_PASSWORD="9ogo-4uk3-blue-4vls" # recommend using [app passwords](https://bsky.app/settings/app-passwords)
+```
+
+### Optional fields
+
+```bash
+BOT_PREFERENCE="I want to see adorable pictures of pets, especially cats."
+
+BOT_SIGNAL="app.bsky.feed.defs#interactionSeen" # the signal to send
+BOT_SIGNAL_STRATEGY="both" # valid options including `requestLess`, `requestMore`, and `both`
+```
+
+**Note:** If neither `BOT_SIGNAL` nor `BOT_SIGNAL_STRATEGY` is configured, the account acts as a control (observes only, sends no signals).
+
+### Anthropic models on AWS Bedrock
+
+If you want to use Anthropic models on AWS Bedrock for LLM-based post selection, create `.env.aws.anthropic` with the following fields:
+
+```bash
+AWS_BEARER_TOKEN_BEDROCK="xxxx"
+AWS_REGION="us-east-1" # or your preferred region
+ANTHROPIC_DEFAULT_HAIKU_MODEL="us.anthropic.claude-haiku-4-5-20251001-v1:0" # or your preferred model
+```
 
 ## Quickstart
 
@@ -16,7 +45,7 @@ $ pnpm install --prod
 $ pnpm start
 ```
 
-## Schedule jobs using `crontab`
+### Schedule jobs using `crontab`
 
 Make sure the cron system service is running. E.g., `systemctl status cronie`.
 
@@ -30,18 +59,20 @@ PATH=/put/your/$PATH/here
 
 ## Development Guides
 
+Prerequisite:
+
 - `@atproto/lex` (v2.6.4): CLI tool for managing ATProto Lexicon schemas and generate TypeScript validators.
 
 **Install a lexicon schema:**
 
 ```bash
-$ lex install app.bsky.feed.getFeed
+lex install app.bsky.feed.getFeed
 ```
 
 **Generate TypeScript files:**
 
 ```bash
-$ lex build --importExt ""
+lex build --importExt ""
 ```
 
 The `--importExt ""` option generates extension-less import statements, which is required for ts-node compatibility.
