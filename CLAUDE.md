@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Timoneer is a Bluesky feed research toolkit that orchestrates bot accounts to (1) collect feed data from the ATProtocol network and (2) send interaction signals to study how feeds behave. It supports multi-account testing and logs all feed data and interactions for analysis.
+Timoneer is a research toolkit for studying personalization of algorithmic feeds on Bluesky. It runs controlled experiments by orchestrating bot accounts to project specific user preferences to feed generators through interaction signals, then logs feed responses for systematic analysis.
 
 ## Prerequisites
 
@@ -52,25 +52,38 @@ The `--importExt ""` option generates extension-less import statements (required
 
 ## Configuration
 
-Account credentials are stored in `.env.account.*` files (e.g., `.env.account.alice`, `.env.account.bot0`). Each file must contain:
+Account credentials are stored in `.env.account.*` files (e.g., `.env.account.alice`, `.env.account.bot0`). The bot automatically discovers and loads all `.env.account.*` files at runtime via `loadAccountConfigs()`.
+
+**Required fields:**
 
 - `BOT_PDS` - PDS server URL (e.g., `https://bsky.social`)
 - `BOT_HANDLE` - Account handle (e.g., `alice.bsky.social`)
 - `BOT_PASSWORD` - Account password
-- `BOT_SIGNAL` - (Optional) Interaction signal to send (e.g., `app.bsky.feed.defs#requestMore`)
-- `BOT_PREFERENCE` - (Optional) User preference for LLM-based post selection (e.g., `pets`). If set, the bot uses Claude to find the most relevant post to this preference instead of matching by feedContext.
 
-The bot automatically discovers and loads all `.env.account.*` files at runtime via `loadAccountConfigs()`.
+**Phase 1: Pattern-Based Signal Testing (Legacy)**
+
+- `BOT_SIGNAL` - (Optional) Interaction signal to send (e.g., `app.bsky.feed.defs#requestMore`)
+  - When set without `BOT_SIGNAL_STRATEGY`, uses Phase 1 behavior
+  - Finds first post matching feedContext pattern (`t-pets-blip2`) and sends signal
+
+**Phase 2: LLM-Based Preference Steering**
+
+- `BOT_SIGNAL_STRATEGY` - (Optional) Signal strategy: `requestMore`, `requestLess`, or `both`
+- `BOT_PREFERENCE` - (Required with strategy) User preference for LLM-based post selection
+  - Example: `"I want to see adorable pictures of pets, especially cats and dogs."`
+  - Claude Haiku analyzes all posts and selects most/least aligned post(s) based on this preference
+
+**Control accounts:** If neither `BOT_SIGNAL_STRATEGY` nor `BOT_SIGNAL` is configured, the account only observes (no signals sent).
 
 **AWS/LLM Configuration:**
 
-For LLM-based post selection (when `BOT_PREFERENCE` is set), create `.env.aws.anthropic` with AWS Bedrock credentials:
+For LLM-based post selection (Phase 2), create `.env.aws.anthropic` with AWS Bedrock credentials:
 
 - `AWS_BEARER_TOKEN_BEDROCK` - AWS Bedrock authentication token
 - `AWS_REGION` - AWS region (e.g., `us-east-1`)
-- `ANTHROPIC_DEFAULT_HAIKU_MODEL` - Claude Haiku model ID (used for post selection)
+- `ANTHROPIC_DEFAULT_HAIKU_MODEL` - Claude Haiku model ID (e.g., `us.anthropic.claude-haiku-4-5-20251001-v1:0`)
 
-The bot uses Claude Haiku via the Bedrock SDK to analyze posts and select the one most relevant to the user's preference.
+The bot uses Claude Haiku via the Bedrock SDK to analyze posts and select posts aligned/misaligned with the user's stated preference.
 
 ## Architecture
 
@@ -82,21 +95,32 @@ The bot uses Claude Haiku via the Bedrock SDK to analyze posts and select the on
    - Login via password session
    - Fetch personalized "What's Hot" feed
    - Log feed data to `feed-{handle}.jsonl`
-   - Find target post using one of two methods:
-     - **LLM-based** (if `BOT_PREFERENCE` is set): Uses Claude Haiku via Bedrock SDK to analyze all posts and select the one most relevant to the specified preference
-     - **Pattern matching** (fallback): Finds first post matching hardcoded `feedContext` pattern
-   - Send configured interaction signal
-   - Log interaction to `interaction-{handle}.jsonl`
+   - Select target post(s) and send signals using one of three methods:
+     - **Phase 2: LLM-based strategy** (if `BOT_SIGNAL_STRATEGY` is set):
+       - Uses Claude Haiku via Bedrock SDK to analyze all posts
+       - Selects most/least aligned post(s) based on `BOT_PREFERENCE`
+       - Sends signal(s) according to strategy: `requestMore`, `requestLess`, or `both`
+     - **Phase 1: Pattern matching** (if only `BOT_SIGNAL` is set):
+       - Finds first post matching hardcoded `feedContext` pattern
+       - Sends the configured signal
+     - **Control** (neither configured):
+       - No signals sent, observation only
+   - Log interaction(s) to `interaction-{handle}.jsonl`
 
 **Key modules:**
 
 - `src/api.ts` - ATProto operations: `login()`, `getFeed()`, `sendInteraction()`
-- `src/config.ts` - Account loading and Winston logger creation
+- `src/config.ts` - Account loading, `SignalStrategy` type definition, and Winston logger creation
 - `src/constants.ts` - Known interaction signals and feed URIs
 - `src/util.ts` - Post selection functions:
-  - `findTargetPost()` - Locate posts by feedContext pattern matching
-  - `findTargetPostByPreference()` - Use LLM to find most relevant post for a preference
-- `src/llm.ts` - Claude LLM integration via Bedrock SDK for intelligent post selection
+  - `findTargetPost()` - Phase 1: Locate posts by feedContext pattern matching
+  - `findTargetPostByPreference()` - Phase 1: Use LLM to find most relevant post (legacy)
+  - `findTargetPostsByPreferenceAndStrategy()` - Phase 2: Use LLM with signal strategy
+- `src/llm.ts` - Claude LLM integration via Bedrock SDK:
+  - `findMostRelevantPost()` - Phase 1: Returns single post index
+  - `findPostsByStrategy()` - Phase 2: Returns recommendations array with reasoning
+  - `LLMRecommendation` interface: `{postIndex, postUri, signal, reasoning}`
+- `src/index.ts` - Main orchestration loop with Phase 1/Phase 2 routing logic
 - `src/lexicons/` - ATProto lexicon TypeScript type definitions (auto-generated from `lexicons.json`)
 
 **Interaction signals:**
@@ -115,6 +139,58 @@ The bot fetches from `WHATS_HOT_URI` (Bluesky's "What's Hot" feed). To test with
 - Logs use Winston with timestamps and are appended to files
 - Feed logs: `feed-{handle}.jsonl` or `feed-public.jsonl`
 - Interaction logs: `interaction-{handle}.jsonl`
+
+**Phase 2 interaction log format:**
+
+```json
+{
+  "timestamp": "2026-04-13T10:30:00.000Z",
+  "event": "app.bsky.feed.defs#requestMore",
+  "feedContext": "t-pets-blip2",
+  "item": "at://did:plc:xyz/app.bsky.feed.post/abc123",
+  "reqId": "1234567890",
+  "strategy": "requestMore",
+  "preference": "I want to see adorable pictures of pets...",
+  "reasoning": "This post features a cute dog photo with care tips.",
+  "postIndex": 7
+}
+```
+
+## Experimental Phases
+
+### Phase 1: Signal Response Characterization
+
+**Objective:** Characterize how Bluesky's Discover feed responds to each of the 12 known AT Protocol interaction signals.
+
+**Method:**
+
+- 13 bot accounts (1 control + 12 experimental)
+- Each experimental account sends a specific signal type to posts matching feedContext `t-pets-blip2`
+- Feed refreshes every 30 minutes for 3-5 days
+- Observes changes in feed composition, feedContext distribution, and post reappearance behavior
+
+**Results:** See `data/test-all-12-known-signal-types/README.md` for comprehensive findings including:
+
+- 6 signals produce strong personalization (53-54% cluster dominance)
+- `requestLess` removes entire feedContexts after single signal
+- 4 signals prevent post reappearance (act as read receipts)
+- `interactionSeen` and `clickthroughReposter` have no observable effect
+
+### Phase 2: Automated Preference-Aligned Steering
+
+**Objective:** Test whether LLM-based systems can identify preference-aligned content and steer feeds by sending appropriate signals.
+
+**Method:**
+
+- 13 bot accounts (1 control + 12 experimental)
+- 4 user preferences × 3 signal strategies
+  - Preferences from El Malki et al. (2026, CHI) covering diverse content goals
+  - Strategies: `requestMore` (promotion), `requestLess` (suppression), `both` (combined)
+- Claude Haiku analyzes all 30 posts per feed refresh
+- Selects most/least aligned post(s) based on stated preference
+- Sends targeted signals according to strategy
+
+**Implementation:** See `PHASE2_SETUP.md` for setup guide and technical details.
 
 ## Data Directory
 
