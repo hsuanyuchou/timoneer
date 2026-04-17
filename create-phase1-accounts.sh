@@ -12,7 +12,7 @@ fi
 
 PDS_HOSTNAME="$1"
 PDS_ADMIN_PASSWORD="$2"
-LOG_FILE="account-creation-$(date -u +%Y%m%d-%H%M%S).log"
+LOG_FILE="account-creation-$(date -u +%Y-%m-%dT%H-%M-%SZ).log"
 CREDENTIALS_FILE="phase1-credentials.tsv"
 
 # Signal code mapping: short codes (1-2 chars) to full lexicon identifiers
