@@ -49,14 +49,15 @@ while IFS=$'\t' read -r BOT_ID HANDLE _EMAIL PASSWORD SIGNAL; do
   PDS_URL="https://${PDS_HOSTNAME}"
 
   # Create .env file
+  # All values are double-quoted for safety (especially BOT_SIGNAL which contains #)
   {
-    echo "BOT_PDS=${PDS_URL}"
-    echo "BOT_HANDLE=${HANDLE}"
-    echo "BOT_PASSWORD=${PASSWORD}"
+    echo "BOT_PDS=\"${PDS_URL}\""
+    echo "BOT_HANDLE=\"${HANDLE}\""
+    echo "BOT_PASSWORD=\"${PASSWORD}\""
 
     # Only add BOT_SIGNAL if it's not empty
     if [[ -n "${SIGNAL}" ]]; then
-      echo "BOT_SIGNAL=${SIGNAL}"
+      echo "BOT_SIGNAL=\"${SIGNAL}\""
     else
       echo "# No BOT_SIGNAL configured - control account"
     fi
