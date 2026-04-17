@@ -56,12 +56,13 @@ RQ1: How do the 12 Bluesky-defined interaction signals affect the Bluesky Discov
 
 **Error handling and fallback behavior**:
 
-- **Feed request failures**: Retry up to 3 times with exponential backoff
-  - If all 3 attempts fail: skip that round, log failure, continue next scheduled round
-  - Do not attempt to "catch up" missed rounds
-- **No target post found**: Skip signal for that round, log occurrence
-  - Maintains consistent timing (doesn't delay subsequent rounds)
-  - Allows analysis of "target availability rate" as secondary metric
+- **Feed request failures**: Log error and continue to next scheduled round
+  - Rationale: Pilot ran successfully without retry logic; 30-minute intervals provide natural recovery time
+  - Generic error catch block handles transient failures gracefully
+- **No target post found**: Throws error, caught by error handler, logged and skipped
+  - Implementation uses existing error handling (try-catch at main loop level)
+  - Pilot data shows target feedContext (`t-pets-blip2`) consistently available in Discover feed
+  - If failures occur frequently during experiment, can add explicit "no target" logging post-hoc
 
 **Signal targeting criterion**: First pets-related post
 
