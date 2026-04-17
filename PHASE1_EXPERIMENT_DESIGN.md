@@ -64,6 +64,15 @@ RQ1: How do the 12 Bluesky-defined interaction signals affect the Bluesky Discov
   - Pilot data shows target feedContext (`t-pets-blip2`) consistently available in Discover feed
   - If failures occur frequently during experiment, can add explicit "no target" logging post-hoc
 
+**Pre-experiment account warm-up**:
+
+- Bot accounts made 1 feed request before signal functionality was debugged (`.env` quoting issue with `#` character)
+- No interaction signals were sent during warm-up period
+- Impact: Negligible (<0.7% of 144 total observations per bot)
+- Accounts effectively behaved as control during warm-up
+- Decision: Continue with existing accounts rather than create fresh ones
+- Rationale: Pilot showed personalization requires 2-3 signals to manifest; 1 control-like observations will not affect steady-state analysis
+
 **Signal targeting criterion**: First pets-related post
 
 - Target: First post matching `feedContext` value `t-pets-blip2`
