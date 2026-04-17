@@ -1,0 +1,539 @@
+❌ Error fetching feed for bot10.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 503 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'NotEnoughResources',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '85',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:06 GMT',
+      etag: 'W/"55-5+oXA+E5zNZjcKvm4XuuGYLieFU"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'NotEnoughResources',
+      message: 'Upstream server responded with a 503 error'
+    }
+  }
+}
+❌ Error fetching feed for bot11.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 503 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'NotEnoughResources',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '85',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:07 GMT',
+      etag: 'W/"55-5+oXA+E5zNZjcKvm4XuuGYLieFU"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'NotEnoughResources',
+      message: 'Upstream server responded with a 503 error'
+    }
+  }
+}
+❌ Error fetching feed for bot12.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 503 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'NotEnoughResources',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '85',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:09 GMT',
+      etag: 'W/"55-5+oXA+E5zNZjcKvm4XuuGYLieFU"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'NotEnoughResources',
+      message: 'Upstream server responded with a 503 error'
+    }
+  }
+}
+❌ Error fetching feed for bot13.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 503 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'NotEnoughResources',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '85',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:11 GMT',
+      etag: 'W/"55-5+oXA+E5zNZjcKvm4XuuGYLieFU"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'NotEnoughResources',
+      message: 'Upstream server responded with a 503 error'
+    }
+  }
+}
+❌ Error fetching feed for bot14.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 503 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'NotEnoughResources',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '85',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:12 GMT',
+      etag: 'W/"55-5+oXA+E5zNZjcKvm4XuuGYLieFU"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'NotEnoughResources',
+      message: 'Upstream server responded with a 503 error'
+    }
+  }
+}
+❌ Error fetching feed for bot15.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 503 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'NotEnoughResources',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '85',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:14 GMT',
+      etag: 'W/"55-5+oXA+E5zNZjcKvm4XuuGYLieFU"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'NotEnoughResources',
+      message: 'Upstream server responded with a 503 error'
+    }
+  }
+}
+❌ Error fetching feed for bot16.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 503 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'NotEnoughResources',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '85',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:16 GMT',
+      etag: 'W/"55-5+oXA+E5zNZjcKvm4XuuGYLieFU"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'NotEnoughResources',
+      message: 'Upstream server responded with a 503 error'
+    }
+  }
+}
+❌ Error fetching feed for bot17.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 503 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'NotEnoughResources',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '85',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:17 GMT',
+      etag: 'W/"55-5+oXA+E5zNZjcKvm4XuuGYLieFU"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'NotEnoughResources',
+      message: 'Upstream server responded with a 503 error'
+    }
+  }
+}
+❌ Error fetching feed for bot18.taipei.hsuanyuchou.net: XrpcResponseError: Upstream service unreachable
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'UpstreamFailure',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '68',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:28 GMT',
+      etag: 'W/"44-AJX0etNgxpDCFPcvTwgVOxfw5aw"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'UpstreamFailure',
+      message: 'Upstream service unreachable'
+    }
+  }
+}
+❌ Error fetching feed for bot19.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 503 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'NotEnoughResources',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '85',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:30 GMT',
+      etag: 'W/"55-5+oXA+E5zNZjcKvm4XuuGYLieFU"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'NotEnoughResources',
+      message: 'Upstream server responded with a 503 error'
+    }
+  }
+}
+❌ Error fetching feed for bot1c.taipei.hsuanyuchou.net: XrpcResponseError: Upstream service unreachable
+    at XrpcResponse.fromFetchResponse (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/ae-phase1-take2/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/ae-phase1-take2/src/api.ts:17:16)
+    at async fetchPrivateFeed (/home/hychou/ae-phase1-take2/src/index.ts:14:26)
+    at async fetchAllFeeds (/home/hychou/ae-phase1-take2/src/index.ts:75:5)
+    at async main (/home/hychou/ae-phase1-take2/src/index.ts:84:3) {
+  error: 'UpstreamFailure',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '68',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 16 Apr 2026 18:43:47 GMT',
+      etag: 'W/"44-AJX0etNgxpDCFPcvTwgVOxfw5aw"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'UpstreamFailure',
+      message: 'Upstream service unreachable'
+    }
+  }
+}
