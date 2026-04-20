@@ -36,17 +36,18 @@ users retain algorithmic choice while the platform provides infrastructure for p
 we use \emph{feed service provider} to refer to services implementing recommendation algorithms,
 and \emph{feed} to refer to the personalized content stream they produce.)
 Unlike centralized platforms where all users are only served algorithms operated by the platforms,
-and unlike traditional decentralized networks that abandon algorithms entirely,
+or traditional decentralized networks that abandon algorithms entirely,
 Bluesky users can subscribe to feeds operated by independent feed service providers
 or just implement their own algorithms if not satisfied with any in the open feed marketplace.
 This architecture introduces a novel element for studying feed personalization:
-\textbf{standardized API calls} which users can send to indicate their preference
+standardized API calls which users can send to indicate their preference
 and which feed service providers can leverage to improve recommendations.
 This design raises an empirical question that remains unexplored:
-\textit{Using standardized interaction signals from subscribers,
+\emph{Using standardized interaction signals from subscribers,
     can feeds in the decentralized marketplace match the personalization effectiveness of centralized platform feeds?}
 
-We investigate this question through a two-phase experimental study using Timoneer,
+We investigate this question through a two-phase experimental study using Timoneer%
+\footnote{\url{https://gitlab.oit.duke.edu/hychou/timoneer}},
 a system that orchestrates bot accounts to systematically audit Bluesky's Discover feed.
 In Phase 1,
 we characterize how Bluesky's Discover feed responds to each of the 12 interaction signals defined in the AT Protocol,
