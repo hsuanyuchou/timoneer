@@ -1,6 +1,7 @@
 \documentclass[10pt,sigconf,anonymous,nonacm]{acmart}
 
-\usepackage{graphicx} % Required for inserting images
+\usepackage{graphicx}
+\usepackage{enumitem} % \begin{itemize}[leftmargin=*]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -12,9 +13,8 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\begin{abstract}
-    A cite so this compiles~\cite{el_malki_bonsai_2026}.
-\end{abstract}
+% \begin{abstract}
+% \end{abstract}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -22,7 +22,13 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\input{sec_introduction}
+\input{sec_background}
 \input{sec_methods}
+\input{sec_results}
+\input{sec_discussion}
+\input{sec_ethics}
+\input{sec_conclusion}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

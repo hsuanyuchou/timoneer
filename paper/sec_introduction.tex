@@ -1,0 +1,72 @@
+\section{Introduction}
+
+Algorithmic content recommendation has become the dominant paradigm for social media platforms~\cite{narayanan_understanding_2023}.
+Prior research has extensively studied how centralized platforms
+(such as
+% Facebook,
+YouTube~\cite{liu_how_2024,tomlein_audit_2021},
+TikTok~\cite{vombatkere_tiktok_2024},
+and
+X (formerly Twitter)~\cite{ye_auditing_2025})
+personalize content feeds based on user interactions.
+These studies reveal that
+centralized platforms achieve moderate personalization effectiveness:
+YouTube delivers 58--65\% congenial recommendations for users with strong ideological preferences~\cite{haroon_auditing_2023};
+TikTok reaches 30--50\% exploitation rates (content aligned with user interests) and stabilizes after approximately 100 videos~\cite{vombatkere_tiktok_2024}.
+However,
+these platforms share common characteristics that limit user agency:
+recommendation mechanisms remain opaque,
+single entities control the algorithms,
+and users have limited, coarse-grained controls
+that do not support nuanced expressions of preferences.
+
+Some decentralized social networks
+(e.g., Mastodon)
+offer an alternative by rejecting algorithmic curation entirely.
+These platforms present content in reverse chronological order,
+framing the absence of algorithmic curation as a feature
+that protects users from manipulation and filter bubbles.
+% [ ] Needs a citation for this claim.
+While this approach preserves user autonomy,
+it sacrifices personalization and content discovery capabilities that many users value.
+
+Bluesky~\cite{kleppmann_bluesky_2024} offers a third path through its AT Protocol design:
+users retain algorithmic choice while the platform provides infrastructure for personalization.
+(In this paper,
+we use \emph{feed service provider} to refer to services implementing recommendation algorithms,
+and \emph{feed} to refer to the personalized content stream they produce.)
+Unlike centralized platforms where all users are only served algorithms operated by the platforms,
+and unlike traditional decentralized networks that abandon algorithms entirely,
+Bluesky users can subscribe to feeds operated by independent feed service providers
+or just implement their own algorithms if not satisfied with any in the open feed marketplace.
+This architecture introduces a novel element for studying feed personalization:
+\textbf{standardized API calls} which users can send to indicate their preference
+and which feed service providers can leverage to improve recommendations.
+This design raises an empirical question that remains unexplored:
+\textit{Using standardized interaction signals from subscribers,
+    can feeds in the decentralized marketplace match the personalization effectiveness of centralized platform feeds?}
+
+We investigate this question through a two-phase experimental study using Timoneer,
+a system that orchestrates bot accounts to systematically audit Bluesky's Discover feed.
+In Phase 1,
+we characterize how Bluesky's Discover feed responds to each of the 12 interaction signals defined in the AT Protocol,
+establishing causal relationships between signals and feed composition changes.
+In Phase 2,
+we test whether automated systems can identify preference-aligned content and steer feeds by sending appropriate signals,
+comparing multiple signal strategies across diverse user preferences.
+
+Our work makes the following contributions:
+\begin{itemize}[leftmargin=*]
+    \item We provide the first systematic audit of feed personalization in a decentralized social network with explicit signal architecture.
+    \item We characterize the effectiveness of 12 AT Protocol interaction signals in steering algorithmically-curated feeds.
+    \item We demonstrate and evaluate automated preference steering using large language models to select signals based on natural language preferences.
+    \item We establish empirical comparison points for understanding the effectiveness of different recommendation system architectures.
+\end{itemize}
+
+The remainder of this paper is organized as follows.
+Section~2 reviews related work on algorithm auditing and user-controlled content curation.
+Section~3 describes our experimental methodology and the Timoneer infrastructure.
+Sections~4 and~5 present results from Phase 1 and Phase 2 experiments, respectively.
+Section~6 discusses implications for decentralized social media and compares our findings to centralized platform baselines.
+Section~7 addresses ethical considerations,
+and Section~8 concludes.
