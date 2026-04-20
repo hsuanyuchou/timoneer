@@ -1,0 +1,41 @@
+Loading interactions from: interaction-bot-cE-4.taipei.hsuanyuchou.net.jsonl
+  Loaded 128 interactions
+
+Loading feeds from: feed-bot-cE-4.taipei.hsuanyuchou.net.jsonl
+  Loaded 178 feed requests
+
+Analyzing post reappearance patterns...
+
+================================================================================
+POST REAPPEARANCE ANALYSIS
+================================================================================
+
+This analysis checks whether posts that received interaction signals
+reappear in subsequent feed requests.
+
+For each event type:
+  - REAPPEARED: interacted posts that showed up in later feeds
+  - DISAPPEARED: interacted posts that never showed up again
+
+================================================================================
+
+Event: clickthroughEmbed
+  Total interactions:     128
+  Posts that REAPPEARED:  114 (89.1%)
+  Posts that DISAPPEARED: 14 (10.9%)
+
+  ✗ Weak or no suppression effect (<50% disappeared)
+
+  Sample reappearances (showing up to 3):
+    - Post: ...d.post/3mjnsq64o7c2e
+      Time until reappearance: 3:00:05.177000
+      Total times reappeared: 2
+    - Post: ...d.post/3mjnhgxslec2v
+      Time until reappearance: 0:29:59.216000
+      Total times reappeared: 4
+    - Post: ...d.post/3mjo4hqskoc2q
+      Time until reappearance: 0:30:00.748000
+      Total times reappeared: 9
+
+--------------------------------------------------------------------------------
+
