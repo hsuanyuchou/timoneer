@@ -1,61 +1,35 @@
 \section{Methodology}
 
-In this section,
-we first describe the design of our infrastructure
-and then lay out our experimental phases.
+We investigate feed personalization on Bluesky through a two-phase experimental study.
+Phase 1 characterizes how Bluesky's Discover feed responds to the individual interaction signals defined in the AT Protocol.
+Phase 2 evaluates whether automated systems can steer feeds toward user preferences by strategically selecting and sending signals.
+We developed Timoneer%
+\footnote{\url{https://gitlab.oit.duke.edu/hychou/timoneer}},
+a system to orchestrate bot accounts for systematic feed auditing.
 
-\subsection{Infrastructure Design}
+% \subsection{Infrastructure: Timoneer}
 
-We develop Timoneer,
-a system that orchestrates bot accounts
-to observe and interact with the Discover feed on Bluesky.
-The system has two core functions:
-(1) collecting personalized feed data from the Discover feed
-and (2) transmitting interaction signals specified in the AT Protocol lexicon of Bluesky.
-The interaction signals include:
-requestLess,
-requestMore,
-clickthroughItem,
-clickthroughAuthor,
-clickthroughReposter,
-clickthroughEmbed,
-interactionSeen,
-interactionLike,
-interactionRepost,
-interactionReply,
-interactionQuote,
-and interactionShare.
-The system supports multi-account experimentation
-and maintains comprehensive logs of all feed data and interactions for downstream analysis.
+% Timoneer orchestrates multiple bot accounts to observe and interact with Bluesky feeds.
+% The system performs two core functions:
+% (1) fetching personalized feed data from authenticated accounts and
+% (2) transmitting AT Protocol interaction signals to feed service providers.
+% The 12 interaction signals supported by the AT Protocol include:
+% requestLess,
+% requestMore,
+% clickthroughItem,
+% clickthroughAuthor,
+% clickthroughReposter,
+% clickthroughEmbed,
+% interactionSeen,
+% interactionLike,
+% interactionRepost,
+% interactionReply,
+% interactionQuote,
+% and interactionShare.
+% Each bot account operates on a scheduled interval (configurable per experiment),
+% logging all feed snapshots and interactions as JSONL for downstream analysis.
+% The system is available as open-source software%
+% \footnote{\url{https://gitlab.oit.duke.edu/hychou/timoneer}}.
 
-\subsection{Phase 1: Signal Response Characterization}
-
-In the first phase,
-we conduct observational experiments
-to characterize how Bluesky's feed algorithm responds to different interaction signals.
-We configure multiple research accounts
-and systematically vary the types and rates of interaction signals sent to the algorithm while holding all other variables constant.
-For each signal type,
-we observe changes in feed composition.
-Specifically,
-whether subsequent feed refreshes include more, less, same, or different content aligned with the signaled preference.
-This phase establishes a causal map between specific signals and algorithmic responses,
-forming the basis for Phase 2 interventions.
-
-\subsection{Phase 2: Automated Preference-Aligned Steering}
-
-In the second phase,
-we test whether automated systems can identify preference-aligned content and steer the feed by sending appropriate interaction signals.
-We develop and deploy two architectures:
-
-\subsubsection{Agent 1: Deterministic Multi-Classifier System}
-
-We train or adapt pre-trained classifiers to score posts along multiple dimensions: sentiment (positive/negative/neutral), topic (educational/entertainment/social/commercial), and visual recognition (object and scene detection from post images). Each classifier outputs a scalar score. We aggregate these scores into a composite preference-alignment metric using a weighting scheme specified by the user. For posts scoring above a user-defined threshold, the agent sends interaction signals (e.g., interactionLike or requestMore) corresponding to high alignment, or signals like requestLess for low-alignment posts.
-
-\subsubsection{Agent 2: Large Language Model Classifier}
-
-We design an LLM-based classification pipeline where a large language model ingests the current feed as context and outputs a structured set of (post, interaction signal) tuples. The LLM is prompted with the user's stated preferences and instructed to evaluate each post's alignment with those preferences, then recommend specific AT Protocol interaction signals. This approach allows for more nuanced reasoning and contextual understanding compared to deterministic classifiers, though at higher computational cost and latency.
-
-\subsection{Phase 3: Signal Attenuation Measurement}
-
-In the third phase, we test whether the feed can identify changes in preference through interaction signals.
+\input{sec_methods_phase1}
+% \input{sec_methods_phase2}

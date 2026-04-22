@@ -1,0 +1,130 @@
+\subsection{Phase 1: Signal Response Characterization}
+
+Designed to be open and decentralized,
+Bluesky separates the typical functions of a Twitter-style microblogging app into interoperable components.
+In addition to front-end clients,
+everyone can develope part or all of the back-end services such as user identity, data storage, indexing engine, moderation, and recommendation algorithms.
+Since a user can view content on the front-end client operated by one party and at the same time subscribe to the feed service provided by another,
+Bluesky designed a mechanism for feed service providers to receive user feedback signals.
+Twelve types of user--feed interaction signals implemented by the official client implementation include
+% [ ] TODO: group and explain the triggers of individual signals
+requestLess,
+requestMore,
+clickthroughItem,
+clickthroughAuthor,
+clickthroughReposter,
+clickthroughEmbed,
+interactionSeen,
+interactionLike,
+interactionRepost,
+interactionReply,
+interactionQuote,
+and interactionShare.
+
+We can infer how each signal type is triggered from the source code of Bluesky's front-end client,
+but we do not know how the signals affect Bluesky's Discover feed.
+% [ ] TODO: Introduce Bluesky's Discover feed.
+Phase 1 establishes causal relationships between individual AT Protocol interaction signals and changes in feed composition.
+We answer the question:
+\textbf{%
+      (RQ1)
+      How do the 12 Bluesky-defined interaction signals affect the Bluesky Discover feed?}
+\label{rq:1}
+% [ ] TODO: Mention the pilot phase 1 experiment.
+Specifically,
+we address the following research questions:
+
+% [ ] TODO: Use \begin{enumerate} instead
+\begin{itemize}[leftmargin=*]
+      \item \textbf{RQ1a}:
+            Which interaction signals cause statistically significant changes in feed composition compared to control?
+      \item \textbf{RQ1b}:
+            What is the magnitude of personalization for each signal type?
+      \item \textbf{RQ1c}:
+            Can signals be grouped into families based on similar effects on feed composition?
+      \item \textbf{RQ1d}:
+            Do certain signals prevent post reappearance (act as implicit read receipts)?
+\end{itemize}
+
+\subsubsection{Experimental Design}
+
+We employ a between-subjects completely randomized design with 13 conditions:
+one control (no signals sent)
+and 12 experimental conditions (one per signal type).
+We deploy five bot accounts per condition
+% plus one unauthenticated public observer
+to provide adequate statistical power for permutation-based tests
+while maintaining negligible impact on the Bluesky ecosystem
+(\(<0.001\%\) of the userbase).
+% [ ] TODO: Add a citation for this estimation.
+
+\textbf{Protocol.}
+% [ ] TODO: Update the length of the experiment if it turns out to be longer than 3 days.
+% The experiment runs for 3 days with feed requests every 30 minutes,
+% yielding 144 feed snapshots per account.
+Each bot account requests a feed with 30 posts every 30 minutes.
+This interval aligns with prior work on Bluesky feed dynamics~\cite{el_malki_bonsai_2026}
+% [ ] TODO: Double check how Bonsai justify updating feeds every 30 minutes.
+and provides sufficient temporal resolution to observe feed evolution.
+After each feed fetch,
+experimental accounts immediately send their assigned interaction signal to one target post.
+Control accounts fetch feeds but send no signals,
+providing a baseline to distinguish personalization from temporal content drift.
+Additionally,
+we fetch the feed without logging in as an unauthenticated public observer on the same schedule,
+allowing comparison between authenticated-no-signal (control group) and unauthenticated (public).
+We verified in the exploration stage that unauthenticated requests are deterministic:
+simultaneous requests from three IP addresses returned identical post sequences.
+
+\textbf{Signal targeting.}
+% [ ] TODO: Introduce the findings in the 4 signal test to put feedContex into context
+Each experimental account targets the first post in its feed matching the feedContext value \texttt{t-pets-blip2}
+(a pets-related content cluster).
+If no matching post appears in a given feed refresh,
+the account skips signaling for that round.
+This targeting strategy serves multiple purposes:
+(1) it simulates a consistent user preference rather than contradictory random signals,
+(2) it aligns with our broader research goal of preference steering,
+and (3) it enables validation by observing whether pets-related content increases in subsequent feeds.
+Pilot experiments confirmed that this feedContext appears consistently in the Discover feed
+and that targeted signaling produces convergence within approximately 25 signals (12 hours).
+
+\textbf{Account initialization.}
+All 65 bot accounts were created within a 24-hour window to control for account age effects.
+One feed request occurred before signal functionality was debugged
+(an environment variable quoting issue),
+meaning accounts effectively behaved as control during this single observation
+(\(<0.7\%\) of total observations).
+We proceeded with these accounts rather than creating fresh ones,
+as pilot data showed personalization requires 2-3 signals to manifest
+and a single control-like observation has negligible impact on steady-state behavior.
+
+\subsubsection{Dependent Variables and Statistical Analysis}
+
+We measure two primary dependent variables:
+
+\textbf{DV1: Feed composition.}
+For each feed snapshot,
+we compute the proportion of posts belonging to each feedContext value
+% [ ] TODO: Explain feedContext and reqId fields for the app.bsky.feed.sendInteractions endpoint
+(a Discover-provided metadata field identifying content clusters or recommendation reasons).
+This produces compositional data points each sums up to 1.0 across all feedContexts in a feed.
+To test whether signal types produce significantly different feed compositions than control,
+we use ANOSIM (Analysis of Similarities) with Bray-Curtis dissimilarity,
+a permutation-based multivariate test appropriate for compositional data~\cite{souza_analysis_2025}.
+% [ ] TODO: Add an ANOSIM formula.
+ANOSIM produces an R statistic ranging from \(-1\) to \(1\),
+where \(R \approx 0\) indicates no difference between groups and \(R \approx 1\) indicates strong dissimilarity.
+We compute \(R(t)\) at each time step \(t \in \{1, 2, \ldots, 144\}\)
+to observe temporal dynamics:
+when personalization emerges, when it converges, and the magnitude of steady-state effects.
+
+\textbf{DV2: Post reappearance.}
+For each interacted post,
+we record whether it reappears in any subsequent feed snapshot.
+This binary outcome (reappeared vs. not reappeared) aggregates to a reappearance proportion per signal type.
+We use Fisher's exact test on the \(13 \times 2\) contingency table
+(signal type \(\times\) reappearance)
+to determine whether reappearance rates differ significantly across signals.
+This test is preferred over chi-square due to potential sparse cells
+(pilot data showed some signals yield 0\% reappearance while others exceed 90\%).
