@@ -5,7 +5,6 @@
 #   "numpy>=1.24",
 #   "pandas>=2.0",
 #   "scikit-bio>=0.6",
-#   "matplotlib>=3.7",
 # ]
 # ///
 """
@@ -25,10 +24,10 @@ Options:
 """
 
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import pandas as pd
 
 # Import local utilities
@@ -93,34 +92,16 @@ def compute_temporal_snapshot_anosim(
     return pd.DataFrame(results)
 
 
-def plot_temporal_snapshot(temporal_results, output_path):
-    """Plot R(t) over time for each signal type."""
-    fig, ax = plt.subplots(figsize=(12, 6))
-
-    for signal in EXPERIMENTAL_SIGNALS:
-        signal_data = temporal_results[temporal_results["signal"] == signal]
-        if len(signal_data) > 0:
-            ax.plot(
-                signal_data["timepoint"],
-                signal_data["R"],
-                label=SIGNAL_MAP[signal],
-                marker="o",
-                markersize=3,
-                alpha=0.7,
-            )
-
-    ax.axhline(y=0, color="gray", linestyle="--", alpha=0.5, label="No effect (R=0)")
-    ax.axhline(
-        y=0.75, color="red", linestyle="--", alpha=0.3, label="Strong effect (R=0.75)"
-    )
-    ax.set_xlabel("Time Point (feed refresh index)")
-    ax.set_ylabel("ANOSIM R Statistic")
-    ax.set_title("Temporal Snapshot: R(t) at Each Timepoint")
-    ax.legend(bbox_to_anchor=(1.05, 1), loc="upper left", fontsize=8)
-    ax.grid(True, alpha=0.3)
-    plt.tight_layout()
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
-    print(f"\nSaved temporal snapshot plot to {output_path}")
+def generate_plot(input_tsv, output_png):
+    """Call standalone plotting script to generate visualization."""
+    plot_script = Path(__file__).parent / "plot-anosim-r-snapshot.py"
+    try:
+        subprocess.run(
+            ["uv", "run", str(plot_script), str(input_tsv), str(output_png)],
+            check=True
+        )
+    except subprocess.CalledProcessError as e:
+        print(f"\nWarning: Plot generation failed: {e}", file=sys.stderr)
 
 
 def main():
@@ -172,9 +153,10 @@ def main():
         results.to_csv(output_tsv, sep="\t", index=False)
         print(f"\nSaved results to {output_tsv}")
 
-        # Plot dynamics
+        # Generate plot using standalone script
         output_png = output_dir / "anosim-temporal-snapshot.png"
-        plot_temporal_snapshot(results, output_png)
+        print(f"\nGenerating plot...")
+        generate_plot(output_tsv, output_png)
 
     print("\n" + "=" * 70)
     print("Analysis complete!")
