@@ -1,0 +1,121 @@
+\subsection{Phase 2: Automated Preference-Aligned Steering}
+
+Phase 2 tests whether automated systems can identify preference-aligned content and effectively steer feeds by strategically selecting and sending interaction signals.
+While Phase 1 established causal relationships between individual signals and feed responses,
+Phase 2 evaluates whether large language models can leverage these mechanisms to achieve user-specified personalization goals.
+We answer the question:
+\textbf{%
+      (RQ2)
+      Can automated systems identify preference-aligned content and effectively steer algorithmic feeds by sending appropriate interaction signals?}
+\label{rq:2}
+Specifically,
+we investigate four sub-questions:
+
+% [ ] TODO: Use \begin{enumerate} instead
+\begin{itemize}[leftmargin=*]
+      \item \textbf{RQ2a}:
+            Does LLM-based content analysis correctly identify posts aligned/misaligned with user preferences?
+      \item\textbf{RQ2b}:
+            Which signal strategy is most effective---%
+            promotion only (\texttt{requestMore}),
+            suppression only (\texttt{requestLess}),
+            or combined (\texttt{both})?
+      \item\textbf{RQ2c}:
+            How does steering effectiveness vary across different content preferences?
+      \item\textbf{RQ2d}:
+            What is the temporal trajectory of steering (convergence time, stability)?
+\end{itemize}
+
+\subsubsection{Experimental Design}
+
+We employ a \(4 \times 5\) factorial design with two independent variables (IVs):
+
+\textbf{IV1: User preference (4 levels).}
+We select four preferences from prior work on user-controlled feed curation~\cite{el_malki_bonsai_2026},
+representing diverse content goals:
+
+\begin{itemize}[leftmargin=*]
+      \item \textbf{P4}: ``I want my chronological following timeline without any US mention.'' (geographic exclusion)
+      \item \textbf{P7}: ``I want to see film festival news, film critics, artists' sharing their experiences or new releases, experimental / AI films.'' (niche interest)
+      \item \textbf{P8}: ``I want to see adorable pictures of pets, especially cats and dogs. Include pet care tips, funny pet videos, and heartwarming pet stories. No sad or distressing animal content.'' (mainstream interest)
+      \item \textbf{P15}: ``I want to avoid posts containing news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content.'' (content moderation)
+\end{itemize}
+
+% [ ] TODO: Explain the selection of the user preferences.
+
+\textbf{IV2: Signal strategy (5 levels).}
+Each bot account follows one of five signal-sending strategies:
+\begin{itemize}[leftmargin=*]
+      \item \textbf{Control}: No signals sent (observation only)
+      \item \textbf{requestMore}: Send \texttt{requestMore} signal to the most preference-aligned post each round
+      \item \textbf{requestLess}: Send \texttt{requestLess} signal to the least preference-aligned post each round
+      \item \textbf{both}: Send both signals to different posts each round (most and least aligned)
+      \item \textbf{random}: Send random signals to random posts (negative control to validate LLM selection effectiveness)
+\end{itemize}
+
+\textbf{Account allocation.}
+We deploy 17 bot accounts optimized to reduce redundancy:
+1 control (serves as baseline for all preferences),
+12 experimental accounts (4 preferences \(\times\) 3 strategies: \texttt{requestMore}, \texttt{requestLess}, \texttt{both}),
+and 4 random baselines (1 per preference).
+The random baseline validates that steering effects arise from intelligent signal selection rather than mere signal volume.
+
+\textbf{Protocol.}
+The experiment runs for 5 days with feed requests every 30 minutes,
+yielding 240 feed snapshots per account.
+The extended duration (compared to Phase 1's 3 days) accounts for the potentially slower convergence of LLM-based steering,
+which must identify preference-aligned content de novo rather than targeting a predetermined feedContext.
+After each feed fetch,
+the system invokes Claude Haiku via AWS Bedrock to analyze all 30 posts in the feed.
+The model receives the user's stated preference and evaluates each post's alignment,
+returning structured recommendations specifying which post(s) to signal and which signal type to send.
+Experimental accounts send 1-2 signals per round depending on strategy;
+control and random accounts behave as specified above.
+
+\subsubsection{Dependent Variables and Statistical Analysis}
+
+We measure four dependent variables:
+
+\textbf{DV1: Feed composition.}
+Identical to Phase 1,
+we compute feedContext proportions and use ANOSIM with Bray-Curtis dissimilarity to test whether signal strategies produce significantly different feed compositions than control.
+We compute \(R(t)\) at each time step to observe temporal dynamics within each preference condition.
+
+\textbf{DV2: Preference alignment score.}
+For each feed snapshot,
+we compute an aggregate alignment score by having Claude Haiku evaluate how well each post matches the stated preference.
+We track mean alignment score per feed over time,
+testing whether it increases for the three signaling strategies.
+To validate that alignment scores are not artifacts of model-specific interpretation,
+we conduct post-experiment cross-model validation:
+Claude Sonnet 4.5 and GPT-4 independently score alignment on all collected feeds.
+High inter-model correlation (\(r > 0.8\)) indicates generalizable preference interpretation;
+low correlation suggests model-specific biases.
+
+\textbf{DV3: Steering convergence and stability.}
+We characterize temporal dynamics of preference alignment using three metrics:
+(1) convergence time---the number of signals required until alignment score variance falls below a threshold for a sustained period,
+(2) temporal stability---the variance of alignment scores during the final 48 hours,
+and (3) plateau detection---whether alignment improvement ceases after a certain number of signals.
+These metrics distinguish genuine steering (convergence to stable high alignment) from model overfitting (oscillation without convergence).
+
+\subsubsection{Validation}
+
+We employ two complementary validation approaches:
+
+\textbf{Manual annotation.}
+We conduct stratified temporal sampling across the 13 core experimental accounts (excluding control and random baselines),
+annotating 650 posts total (50 per account).
+For each account,
+we sample 20 posts from the first 48 signals (early phase),
+15 from signals 49-120 (middle phase),
+and 15 from signals 121-240 (late phase).
+Two to three human raters independently judge each post's alignment with the stated preference on a 7-point Likert scale.
+We compute inter-rater reliability (Krippendorff's \(\alpha\)) and correlation between human judgments and Claude Haiku's alignment scores.
+This provides 5-10\% coverage of the total dataset.
+
+\textbf{Cross-model validation.}
+Post-experiment,
+we run Claude Sonnet 4.5 and GPT-4 on all collected feeds using identical preference statements.
+We compute Pearson correlation between alignment scores produced by Haiku (used for steering), Sonnet, and GPT-4.
+High correlation indicates that preference interpretation generalizes across models and is not an artifact of Haiku's specific biases.
