@@ -28,11 +28,16 @@ pnpm start
 
 This executes `ts-node --ignoreDiagnostics 2345 src/index.ts`, which ignores TypeScript diagnostic code 2345 during execution.
 
-**Format code:**
+**Scheduled executions:**
 
-```bash
-pnpm exec prettier --write .
+The bot is designed to run via cron. Example crontab entry:
+
+```crontab
+PATH=/your/path/here
+*/30 * * * * cd /path/to/timoneer && pnpm start >> "./cron.log" 2>&1
 ```
+
+Ensure the cron service is running (e.g., `systemctl status cronie` on systemd systems).
 
 **Manage Lexicon schemas:**
 
@@ -56,51 +61,23 @@ Account credentials are stored in `.env.account.*` files (e.g., `.env.account.al
 
 **Required fields:**
 
-- `BOT_PDS` - PDS server URL (e.g., `https://bsky.social`)
-- `BOT_HANDLE` - Account handle (e.g., `alice.bsky.social`)
-- `BOT_PASSWORD` - Account password
-
-**Phase 1: Pattern-Based Signal Testing (Legacy)**
-
-- `BOT_SIGNAL` - (Optional) Interaction signal to send (e.g., `app.bsky.feed.defs#requestMore`)
-  - When set without `BOT_SIGNAL_STRATEGY`, uses Phase 1 behavior
-  - Finds first post matching feedContext pattern (`t-pets-blip2`) and sends signal
-
-**Phase 2: LLM-Based Preference Steering**
-
-- `BOT_SIGNAL_STRATEGY` - (Optional) Signal strategy: `requestMore`, `requestLess`, or `both`
-- `BOT_PREFERENCE` - (Required with strategy) User preference for LLM-based post selection
-  - Example: `"I want to see adorable pictures of pets, especially cats and dogs."`
-  - Claude Haiku analyzes all posts and selects most/least aligned post(s) based on this preference
-
-**Control accounts:** If neither `BOT_SIGNAL_STRATEGY` nor `BOT_SIGNAL` is configured, the account only observes (no signals sent).
-
-**AWS/LLM Configuration:**
-
-For LLM-based post selection (Phase 2), create `.env.aws.anthropic` with AWS Bedrock credentials:
-
-- `AWS_BEARER_TOKEN_BEDROCK` - AWS Bedrock authentication token
-- `AWS_REGION` - AWS region (e.g., `us-east-1`)
-- `ANTHROPIC_DEFAULT_HAIKU_MODEL` - Claude Haiku model ID (e.g., `us.anthropic.claude-haiku-4-5-20251001-v1:0`)
-
-The bot uses Claude Haiku via the Bedrock SDK to analyze posts and select posts aligned/misaligned with the user's stated preference.
+- `BOT_PDS`: PDS server URL (e.g., `https://bsky.social`)
+- `BOT_HANDLE`: Account handle (e.g., `alice.bsky.social`)
+- `BOT_PASSWORD`: Account password
+- `BOT_SIGNAL`: (Optional) Interaction signal to send (e.g., `app.bsky.feed.defs#requestMore`). If no `BOT_SIGNAL` is configured, it is the control group and no signal is sent.
 
 ## Architecture
 
 **Core flow:**
 
 1. Load all account configs from `.env.account.*` files
-2. Fetch public "What's Hot" feed (unauthenticated)
+2. Fetch public Discover feed (unauthenticated)
 3. For each account:
    - Login via password session
-   - Fetch personalized "What's Hot" feed
+   - Fetch personalized Discover feed
    - Log feed data to `feed-{handle}.jsonl`
    - Select target post(s) and send signals using one of three methods:
-     - **Phase 2: LLM-based strategy** (if `BOT_SIGNAL_STRATEGY` is set):
-       - Uses Claude Haiku via Bedrock SDK to analyze all posts
-       - Selects most/least aligned post(s) based on `BOT_PREFERENCE`
-       - Sends signal(s) according to strategy: `requestMore`, `requestLess`, or `both`
-     - **Phase 1: Pattern matching** (if only `BOT_SIGNAL` is set):
+     - **Phase 1** (if only `BOT_SIGNAL` is set):
        - Finds first post matching hardcoded `feedContext` pattern
        - Sends the configured signal
      - **Control** (neither configured):
@@ -109,19 +86,19 @@ The bot uses Claude Haiku via the Bedrock SDK to analyze posts and select posts 
 
 **Key modules:**
 
-- `src/api.ts` - ATProto operations: `login()`, `getFeed()`, `sendInteraction()`
-- `src/config.ts` - Account loading, `SignalStrategy` type definition, and Winston logger creation
-- `src/constants.ts` - Known interaction signals and feed URIs
-- `src/util.ts` - Post selection functions:
-  - `findTargetPost()` - Phase 1: Locate posts by feedContext pattern matching
-  - `findTargetPostByPreference()` - Phase 1: Use LLM to find most relevant post (legacy)
-  - `findTargetPostsByPreferenceAndStrategy()` - Phase 2: Use LLM with signal strategy
-- `src/llm.ts` - Claude LLM integration via Bedrock SDK:
-  - `findMostRelevantPost()` - Phase 1: Returns single post index
-  - `findPostsByStrategy()` - Phase 2: Returns recommendations array with reasoning
+- `src/api.ts`: ATProto operations: `login()`, `getFeed()`, `sendInteraction()`
+- `src/config.ts`: Account loading, `SignalStrategy` type definition, and Winston logger creation
+- `src/constants.ts`: Known interaction signals and feed URIs
+- `src/util.ts`: Post selection functions:
+  - `findTargetPost()`: Phase 1: Locate posts by feedContext pattern matching
+  - `findTargetPostByPreference()`: Phase 1: Use LLM to find most relevant post (legacy)
+  - `findTargetPostsByPreferenceAndStrategy()`: Phase 2: Use LLM with signal strategy
+- `src/llm.ts`: Claude LLM integration via Bedrock SDK:
+  - `findMostRelevantPost()`: Phase 1: Returns single post index
+  - `findPostsByStrategy()`: Phase 2: Returns recommendations array with reasoning
   - `LLMRecommendation` interface: `{postIndex, postUri, signal, reasoning}`
-- `src/index.ts` - Main orchestration loop with Phase 1/Phase 2 routing logic
-- `src/lexicons/` - ATProto lexicon TypeScript type definitions (auto-generated from `lexicons.json`)
+- `src/index.ts`: Main orchestration loop with Phase 1/Phase 2 routing logic
+- `src/lexicons/`: ATProto lexicon TypeScript type definitions (auto-generated from `lexicons.json`)
 
 **Interaction signals:**
 All known signals are defined in `KNOWN_SIGNALS` constant. These include:
@@ -131,7 +108,7 @@ All known signals are defined in `KNOWN_SIGNALS` constant. These include:
 - Interaction signals: `interactionSeen`, `interactionLike`, `interactionRepost`, `interactionReply`, `interactionQuote`, `interactionShare`
 
 **Feed URI:**
-The bot fetches from `WHATS_HOT_URI` (Bluesky's "What's Hot" feed). To test with different feeds, modify this constant.
+The bot fetches from `WHATS_HOT_URI` (Bluesky's Discover feed). To test with different feeds, modify this constant.
 
 **Logging:**
 
@@ -162,14 +139,87 @@ The bot fetches from `WHATS_HOT_URI` (Bluesky's "What's Hot" feed). To test with
 
 **Objective:** Characterize how Bluesky's Discover feed responds to each of the 12 known AT Protocol interaction signals.
 
-**Method:**
+**Research Questions:**
 
-- 13 bot accounts (1 control + 12 experimental)
-- Each experimental account sends a specific signal type to posts matching feedContext `t-pets-blip2`
-- Feed refreshes every 30 minutes for 3-5 days
-- Observes changes in feed composition, feedContext distribution, and post reappearance behavior
+- RQ1: How do the 12 Bluesky-defined interaction signals affect the Bluesky Discover feed?
+  - RQ1a: Which signals cause statistically significant changes in feed composition?
+  - RQ1b: What is the magnitude/strength of personalization for each signal type?
+  - RQ1c: Can signals be grouped into families based on similar effects?
+  - RQ1d: Do certain signals prevent post reappearance (act as implicit "read receipts")?
 
-**Results:** See `data/test-all-12-known-signal-types/README.md` for comprehensive findings including:
+**Experimental Design:**
+
+- **Type:** Between-subjects, completely randomized design (CRD)
+- **Sample:** 65 bot accounts (13 signal types × 5 replicates per signal type) + 1 public observer
+- **Duration:** 3 days (144 feed snapshots per bot)
+- **Feed frequency:** Every 30 minutes (48 requests per day)
+- **Signal frequency:** 1 signal per feed request (1:1 ratio, 48 signals per day)
+- **Signal targeting:** First pets-related post (`feedContext` = `t-pets-blip2`)
+- **Randomization:** Block randomization ensuring exactly 5 bots per signal type
+- **Public baseline:** 1 unauthenticated observer fetches "What's Hot" on same schedule (verified deterministic)
+
+**Rationale for 5 replicates:**
+
+- Exceeds technical minimum for ANOSIM (n≥3) for adequate statistical power
+- Meets minimum for Kruskal-Wallis Test
+- Provides buffer against account failures (if 1-2 fail, still have n=3-4)
+- Enables precise p-values via permutation testing
+- Negligible ecosystem impact (<0.001% of Bluesky userbase)
+
+**Signal types (13 total):**
+
+- Control (no signal)
+- `requestLess`, `requestMore`
+- `clickthroughItem`, `clickthroughAuthor`, `clickthroughReposter`, `clickthroughEmbed`
+- `interactionSeen`, `interactionLike`, `interactionRepost`, `interactionReply`, `interactionQuote`, `interactionShare`
+
+**Dependent Variables:**
+
+- **DV1:** Proportion of each `feedContext` in a feed (compositional/ratio scale)
+  - Type: Compositional data (proportions sum to 1.0)
+  - Distribution: NOT normally distributed (bounded, zero-inflated, right-skewed)
+  - **Statistical test:** ANOSIM with Bray-Curtis dissimilarity
+  - **Temporal analysis:** Compute R(t) at each time step t = 1, 2, ..., 144
+    - Shows personalization emergence (when does R(t) first increase?)
+    - Shows convergence (when does R(t) plateau?)
+    - Full temporal trajectory analyzed (no arbitrary warm-up exclusion)
+
+- **DV2:** Post Reappearance (binary/proportion)
+  - For each interacted post, did it reappear in subsequent feeds?
+  - Type: Binary categorical (per post), aggregated as proportion (per signal type)
+  - Distribution: Binomial
+  - **Statistical test:** Fisher's exact test on 13×2 contingency table
+
+**Secondary DVs (optional, not necessary for RQ1):**
+
+- DV3: Author diversity (Shannon diversity index)
+- DV4: Unique post count (feed novelty vs. repetition)
+- DV5: Content category distribution (requires manual coding/LLM classification)
+
+**Hypotheses (based on pilot data):**
+
+- H1: Strong signals (`requestMore`, `interactionLike`, `interactionRepost`, `interactionReply`, `interactionQuote`, `interactionShare`) produce feeds with significantly different feedContext distributions, higher cluster-based feedContext proportion, and presence of userAff feedContext
+- H2: No-effect signals (`interactionSeen`, `clickthroughReposter`) produce feeds indistinguishable from control
+- H3: Negative signal (`requestLess`) eliminates target feedContext from feeds
+
+**Error handling:**
+
+- Feed request failures: Log error and continue to next scheduled round (30-minute intervals provide natural recovery time)
+- No target post found: Throws error, caught by handler, logged and skipped
+
+**Design rationale:**
+
+- **Targeted signaling:** Always signals first pets-related post (not random)
+  - Aligns with project goal (preference steering)
+  - Pilot validation: Target feedContext became dominant
+  - Ecological validity: Mimics consistent user preference
+  - Ensures steady-state convergence (pilot showed 12 hrs / 25 signals)
+  - Phase continuity: Phase 2 uses pets as one preference
+- Alternative rejected: Random post selection (may never reach steady state due to contradictory signals)
+
+**Complete design details:** See `PHASE1_DESIGN.md`
+
+**Results:** See `data/2026-04-17T03-43Z_test-all-12-known-signal-types/README.md` for pilot findings and `data/phase-1/README.md` for full analysis pipeline:
 
 - 6 signals produce strong personalization (53-54% cluster dominance)
 - `requestLess` removes entire feedContexts after single signal
@@ -180,69 +230,103 @@ The bot fetches from `WHATS_HOT_URI` (Bluesky's "What's Hot" feed). To test with
 
 **Objective:** Test whether LLM-based systems can identify preference-aligned content and steer feeds by sending appropriate signals.
 
+**Research Question:** Can automated systems identify preference-aligned content and effectively steer algorithmic feeds by sending appropriate interaction signals?
+
 **Method:**
 
-- 13 bot accounts (1 control + 12 experimental)
-- 4 user preferences × 3 signal strategies
-  - Preferences from El Malki et al. (2026, CHI) covering diverse content goals
-  - Strategies: `requestMore` (promotion), `requestLess` (suppression), `both` (combined)
+- 17 bot accounts: 1 control + 12 experimental (4 preferences × 3 strategies) + 4 random baselines
+- 4 user preferences × 5 signal strategies
+  - Preferences from El Malki et al. (2026, CHI) covering diverse content goals:
+    - P4: Geographic exclusion (no US content)
+    - P7: Niche interest (film festivals, critics)
+    - P8: Mainstream interest (adorable pets)
+    - P15: Content moderation (avoid controversial content)
+  - Strategies: `control` (no signals), `requestMore` (promotion), `requestLess` (suppression), `both` (combined), `random` (negative control)
+- Feed refreshes every 30 minutes for 5 days (240 snapshots per bot)
 - Claude Haiku analyzes all 30 posts per feed refresh
 - Selects most/least aligned post(s) based on stated preference
 - Sends targeted signals according to strategy
+
+**Dependent Variables:**
+
+- DV1: Feed composition (ANOSIM with Bray-Curtis dissimilarity)
+- DV2: Preference alignment score (tracked over time)
+- DV3: Steering convergence and stability (convergence time, temporal variance)
+
+**Validation:**
+
+- Manual annotation: 650 posts stratified across temporal phases
+- Cross-model validation: Claude Sonnet 4.5 and GPT-4 scoring for generalizability
 
 **Implementation:** See `PHASE2_SETUP.md` for setup guide and technical details.
 
 ## Data Directory
 
-The `data/` directory contains experimental results in timestamped subdirectories (format: `YYYY-MM-DDTHH-MMZ_description`). Each experiment directory typically includes:
+The `data/` directory contains experimental results:
 
-- Feed and interaction JSONL logs
-- README.md describing the experiment
+**Timestamped pilot experiments:** `data/YYYY-MM-DDTHH-MMZ_description/`
+
+- Each experiment directory includes feed and interaction JSONL logs
+- README.md describing methods and results
 - Plots visualizing feed composition over time
+- Notable experiments:
+  - `2026-04-02T21-00Z_test-how-4-signal-types-changes-feed-makeup/`: Early 4-signal test
+  - `2026-04-07T22-29Z_add-llm-classifier-in-place-of-feedContext-matching/`: LLM integration test
+  - `2026-04-17T03-43Z_test-all-12-known-signal-types/`: Pilot study with 13 bots (1 per signal type)
 
-## Data Analysis Workflow
+**Phase 1 Analysis:** `data/phase-1/`
 
-Experiment data is analyzed using Python scripts (requires Python 3.12+). These scripts use inline dependency declarations via PEP 723 script metadata. Typical analysis workflow:
+- Complete analysis pipeline for Phase 1 experiments (65 bots + 1 public observer)
+- Run `./analyze.sh` for automated analysis from raw JSONL to publication-ready results
+- See `README.md` for documentation
 
-1. **Extract structured data from JSONL logs:**
+## Development Best Practices
 
-   ```bash
-   uv run get-timestamp-uri-feedContext-from-jsonl.py feed-{handle}.jsonl > output.tsv
-   ```
+**Python scripts:**
 
-   Produces TSV with columns: `timestamp`, `postUri`, `feedContext`
+All Python scripts for data analysis must use the following shebang and PEP 723 metadata block:
 
-2. **Analyze feedContext occurrences:**
-
-   ```bash
-   uv run get-first-feedContext-occurence.py output.tsv
-   ```
-
-   Identifies when each feedContext first appeared in the feed
-
-3. **Visualize feed composition over time:**
-
-   ```bash
-   uv run plot-stackplot-from-tsv.py output.tsv
-   ```
-
-   Generates stacked area plots showing how feedContext distributions change
-
-4. **Check post reappearance behavior:**
-   ```bash
-   uv run check-if-posts-interacted-before-ever-reappeared.py feed-{handle}.jsonl interaction-{handle}.jsonl
-   ```
-   Determines whether interacted posts reappear in subsequent feeds
-
-Scripts use `matplotlib` and `pandas` for visualization. `uv run` automatically handles dependencies declared in PEP 723 script metadata.
-
-## Scheduled Execution
-
-The bot is designed to run via cron. Example crontab entry:
-
-```crontab
-PATH=/your/path/here
-*/30 * * * * cd /path/to/timoneer && pnpm start >> "./cron.log" 2>&1
+```python
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = []
+# ///
 ```
 
-Ensure the cron service is running (e.g., `systemctl status cronie` on systemd systems).
+Add required dependencies to the `dependencies` array (e.g., `dependencies = ["pandas", "matplotlib"]`). The `uv run` shebang makes scripts directly executable and automatically handles dependency installation.
+
+**Shell scripts:**
+After writing or modifying bash scripts, always run `shellcheck` to catch common issues:
+
+```bash
+shellcheck script.sh
+```
+
+Fix all warnings and errors before committing. Use `|| true` to suppress SC2312 warnings for safe command substitutions.
+
+**LaTeX/paper editing:**
+
+The `paper/` directory contains the research paper manuscript titled "Steering Algorithms With User Intent". After editing TeX files, rebuild the PDF to check for errors:
+
+```bash
+cd paper
+make clean
+make all
+# Or just: make
+```
+
+Check the build output for warnings and undefined citations. The Makefile runs `pdflatex` + `bibtex` + `pdflatex` + `pdflatex` to ensure all references are resolved.
+
+**Paper structure:**
+
+- `main.tex`: Main document (ACM format, anonymous submission)
+- `sec_introduction.tex`: Introduction with motivation and contributions
+- `sec_background.tex`: Related work
+- `sec_methods.tex`: Methodology for Phase 1 and Phase 2
+- `sec_results.tex`: Experimental results
+- `sec_discussion.tex`: Discussion and implications
+- `sec_ethics.tex`: Ethical considerations
+- `sec_conclusion.tex`: Conclusion
+- `zotero.bib`: Bibliography (managed with Zotero)
+- `references/`: Reference materials
