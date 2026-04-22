@@ -307,6 +307,8 @@ Fix all warnings and errors before committing. Use `|| true` to suppress SC2312 
 
 **LaTeX/paper editing:**
 
+**IMPORTANT:** When the user asks to write, edit, or review paper content, ALWAYS remind them to run `/paper-context` first if they haven't already used it in the current conversation. This skill loads all Phase documentation and current paper sections to ensure terminology consistency and full context awareness.
+
 The `paper/` directory contains the research paper manuscript titled "Steering Algorithms With User Intent". After editing TeX files, rebuild the PDF to check for errors:
 
 ```bash
