@@ -3,6 +3,15 @@
 # requires-python = ">=3.12"
 # dependencies = []
 # ///
+"""
+Find First feedContext Occurrence
+
+Reads a TSV file (timestamp, uri, feedContext) and prints the first occurrence
+of each unique feedContext with its timestamp.
+
+Usage:
+    extract-first-occurrences.py <filename.tsv>
+"""
 
 import csv
 import sys
@@ -11,8 +20,8 @@ import sys
 def main():
     # Ensure a filename is provided
     if len(sys.argv) < 2:
-        print("Usage: python script.py <filename.tsv>")
-        return
+        print("Usage: extract-first-occurrences.py <filename.tsv>", file=sys.stderr)
+        sys.exit(1)
 
     filename = sys.argv[1]
     seen_contexts = set()
@@ -35,9 +44,11 @@ def main():
                     seen_contexts.add(feed_context)
 
     except FileNotFoundError:
-        print(f"Error: File '{filename}' not found.")
-    except Exception as e:
-        print(f"An error occurred: {e}")
+        print(f"Error: File '{filename}' not found.", file=sys.stderr)
+        sys.exit(1)
+    except csv.Error as e:
+        print(f"CSV parsing error: {e}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

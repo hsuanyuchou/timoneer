@@ -6,13 +6,19 @@
 """
 Check whether posts that received interaction signals ever reappear
 in subsequent feed requests.
+
+Usage:
+    script.py <feed_file> <interaction_file> [max_timepoints]
+
+Args:
+    max_timepoints: Maximum number of 30-min timepoint buckets from bot's first timestamp (e.g., 144 for 3 days)
 """
 
 import json
 import sys
 from collections import defaultdict
 from datetime import datetime
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 
 def parse_timestamp(ts: str) -> datetime:
@@ -20,39 +26,109 @@ def parse_timestamp(ts: str) -> datetime:
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
-def load_interactions(interaction_file: str) -> List[Dict]:
+def should_skip_timepoint(
+    timestamp: datetime,
+    seen_buckets: Set[int],
+    bot_start: Optional[datetime],
+    max_timepoints: Optional[int],
+) -> Tuple[bool, datetime, Set[int]]:
+    """
+    Check if we should skip this timepoint based on max_timepoints filter.
+
+    Returns:
+        (should_skip, bot_start, seen_buckets) - updated values
+    """
+    if max_timepoints is None:
+        return False, bot_start, seen_buckets
+
+    # Set bot start time from first timestamp
+    if bot_start is None:
+        bot_start = timestamp
+
+    # Group timestamps into 30-minute buckets from bot start
+    minutes_from_start = (timestamp - bot_start).total_seconds() / 60
+    bucket_index = int(round(minutes_from_start / 30.0))
+
+    # Track unique timepoint buckets
+    seen_buckets.add(bucket_index)
+
+    # Skip if we've exceeded max_timepoints
+    if len(seen_buckets) > max_timepoints:
+        return True, bot_start, seen_buckets
+
+    return False, bot_start, seen_buckets
+
+
+def load_interactions(
+    interaction_file: str,
+    max_timepoints: Optional[int] = None,
+) -> List[Dict]:
     """
     Load interactions from JSONL file.
     Returns list of interactions with: item URI, reqId, timestamp, event type.
+
+    Args:
+        interaction_file: Path to interaction JSONL file
+        max_timepoints: Maximum number of 30-min timepoint buckets from bot's first timestamp
     """
     interactions = []
+    seen_timepoint_buckets = set()
+    bot_start = None
+
     with open(interaction_file, "r") as f:
         for line in f:
             if line.strip():
                 data = json.loads(line)
                 msg = data["message"]
+                timestamp = parse_timestamp(data["timestamp"])
+
+                # Apply timepoint bucket filter if specified
+                should_skip, bot_start, seen_timepoint_buckets = should_skip_timepoint(
+                    timestamp, seen_timepoint_buckets, bot_start, max_timepoints
+                )
+                if should_skip:
+                    break
+
                 interactions.append(
                     {
                         "item": msg["item"],
                         "reqId": msg["reqId"],
                         "event": msg["event"].split("#")[1],  # Extract event name
-                        "timestamp": parse_timestamp(data["timestamp"]),
+                        "timestamp": timestamp,
                     }
                 )
     return sorted(interactions, key=lambda x: x["timestamp"])
 
 
-def load_feeds(feed_file: str) -> List[Dict]:
+def load_feeds(
+    feed_file: str,
+    max_timepoints: Optional[int] = None,
+) -> List[Dict]:
     """
     Load feeds from JSONL file.
     Returns list of feed requests with: reqId, timestamp, post URIs.
+
+    Args:
+        feed_file: Path to feed JSONL file
+        max_timepoints: Maximum number of 30-min timepoint buckets from bot's first timestamp
     """
     feeds = []
+    seen_timepoint_buckets = set()
+    bot_start = None
+
     with open(feed_file, "r") as f:
         for line in f:
             if line.strip():
                 data = json.loads(line)
                 msg = data["message"]
+                timestamp = parse_timestamp(data["timestamp"])
+
+                # Apply timepoint bucket filter if specified
+                should_skip, bot_start, seen_timepoint_buckets = should_skip_timepoint(
+                    timestamp, seen_timepoint_buckets, bot_start, max_timepoints
+                )
+                if should_skip:
+                    break
 
                 # Extract post URIs from feed
                 post_uris = set()
@@ -64,7 +140,7 @@ def load_feeds(feed_file: str) -> List[Dict]:
                 feeds.append(
                     {
                         "reqId": msg.get("reqId", ""),
-                        "timestamp": parse_timestamp(data["timestamp"]),
+                        "timestamp": timestamp,
                         "posts": post_uris,
                     }
                 )
@@ -140,15 +216,12 @@ def print_report(stats: Dict):
     print("=" * 80)
     print("POST REAPPEARANCE ANALYSIS")
     print("=" * 80)
-    print()
-    print("This analysis checks whether posts that received interaction signals")
+    print("\nThis analysis checks whether posts that received interaction signals")
     print("reappear in subsequent feed requests.")
-    print()
-    print("For each event type:")
+    print("\nFor each event type:")
     print("  - REAPPEARED: interacted posts that showed up in later feeds")
     print("  - DISAPPEARED: interacted posts that never showed up again")
-    print()
-    print("=" * 80)
+    print("\n" + "=" * 80)
     print()
 
     for event_type in sorted(stats.keys()):
@@ -167,13 +240,12 @@ def print_report(stats: Dict):
         print()
 
         # Characterize reappearance behavior
-        if total > 0:
-            if disappear_pct >= 80:
-                print(f"  ✓ Strong suppression effect (≥80% disappeared)")
-            elif disappear_pct >= 50:
-                print(f"  ? Moderate suppression effect (≥50% disappeared)")
-            else:
-                print(f"  ✗ Weak or no suppression effect (<50% disappeared)")
+        if disappear_pct >= 80:
+            print(f"  [+] Strong suppression effect (>=80% disappeared)")
+        elif disappear_pct >= 50:
+            print(f"  [?] Moderate suppression effect (>=50% disappeared)")
+        elif total > 0:
+            print(f"  [-] Weak or no suppression effect (<50% disappeared)")
         print()
 
         # Show sample reappearances
@@ -193,29 +265,42 @@ def print_report(stats: Dict):
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) < 3:
         print(
-            "Usage: python check-if-posts-interacted-before-ever-reappeared.py <feed-file.jsonl> <interaction-file.jsonl>"
+            "Usage: python analyze-post-reappearance.py <feed-file.jsonl> <interaction-file.jsonl> [max_timepoints]"
         )
-        print()
-        print("Example:")
+        print("\nArgs:")
         print(
-            "  python check-if-posts-interacted-before-ever-reappeared.py feed-bot1c.jsonl interaction-bot1c.jsonl"
+            "  max_timepoints: Maximum number of 30-min timepoint buckets from bot's first timestamp (e.g., 144 for 3 days)"
+        )
+        print("\nExample:")
+        print(
+            "  python analyze-post-reappearance.py feed-bot1c.jsonl interaction-bot1c.jsonl 144"
+        )
+        print(
+            "\nPer-bot mode: Counts timepoint buckets from each bot's own first timestamp."
+        )
+        print(
+            "              Timestamps are grouped into 30-minute buckets to handle cron variance."
         )
         sys.exit(1)
 
     feed_file = sys.argv[1]
     interaction_file = sys.argv[2]
+    max_timepoints = int(sys.argv[3]) if len(sys.argv) > 3 else None
+
+    if max_timepoints is not None:
+        print(
+            f"Limiting analysis to first {max_timepoints} timepoint buckets (~{max_timepoints * 30 / 60:.1f} hours) from bot's first timestamp\n"
+        )
 
     print(f"Loading interactions from: {interaction_file}")
-    interactions = load_interactions(interaction_file)
-    print(f"  Loaded {len(interactions)} interactions")
-    print()
+    interactions = load_interactions(interaction_file, max_timepoints)
+    print(f"  Loaded {len(interactions)} interactions\n")
 
     print(f"Loading feeds from: {feed_file}")
-    feeds = load_feeds(feed_file)
-    print(f"  Loaded {len(feeds)} feed requests")
-    print()
+    feeds = load_feeds(feed_file, max_timepoints)
+    print(f"  Loaded {len(feeds)} feed requests\n")
 
     print("Analyzing post reappearance patterns...")
     stats = analyze_post_reappearance(interactions, feeds)

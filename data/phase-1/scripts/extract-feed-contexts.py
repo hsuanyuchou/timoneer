@@ -1,0 +1,112 @@
+#!/usr/bin/env -S uv run --script
+#
+# /// script
+# requires-python = ">=3.12"
+# dependencies = []
+# ///
+
+import json
+import sys
+from datetime import datetime, timedelta
+
+
+def extract_feed_data(file_path, max_timepoints=None):
+    """
+    Reads a JSONL file and prints (.timestamp, postUri, feedContext)
+    tuples for each object in the .message.data.feed array.
+
+    Args:
+        file_path: Path to JSONL file
+        max_timepoints: Maximum number of unique timepoint buckets from bot's first timestamp (default: None = all)
+                       Timestamps are grouped into 30-minute buckets to handle cron variance.
+    """
+    seen_timepoint_buckets = set()  # Track unique timepoint buckets
+    bot_start_dt = None  # Will be set to first timestamp in file
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            for line_number, line in enumerate(f, 1):
+                line = line.strip()
+                if not line:
+                    continue
+
+                try:
+                    data = json.loads(line)
+
+                    assert "timestamp" in data
+                    timestamp_str = data.get("timestamp")
+                    timestamp_dt = datetime.fromisoformat(
+                        timestamp_str.replace("Z", "+00:00")
+                    )
+
+                    # Set bot start time from first timestamp
+                    if bot_start_dt is None:
+                        bot_start_dt = timestamp_dt
+
+                    # Apply timepoint bucket filter if specified
+                    if max_timepoints is not None:
+                        # Group timestamps into 30-minute buckets from bot start
+                        minutes_from_start = (
+                            timestamp_dt - bot_start_dt
+                        ).total_seconds() / 60
+                        bucket_index = int(
+                            round(minutes_from_start / 30.0)
+                        )  # Which 30-min bucket
+
+                        # Track unique timepoint buckets
+                        seen_timepoint_buckets.add(bucket_index)
+
+                        # Stop if we've seen more than max_timepoints unique buckets
+                        if len(seen_timepoint_buckets) > max_timepoints:
+                            return
+
+                    assert "message" in data
+                    feed_list = []
+                    if "data" in data["message"]:
+                        feed_list = data["message"]["data"].get("feed", [])
+                    elif "hydratedFeed" in data["message"]:
+                        feed_list = data["message"]["hydratedFeed"].get("feed", [])
+
+                    if isinstance(feed_list, list):
+                        for item in feed_list:
+                            post_uri = item.get("post", {}).get("uri")
+                            feed_context = item.get("feedContext")
+                            print(timestamp_str, post_uri, feed_context, sep="\t")
+
+                except json.JSONDecodeError:
+                    print(
+                        f"Skipping invalid JSON on line {line_number}", file=sys.stderr
+                    )
+                except Exception as e:
+                    print(f"Error on line {line_number}: {e}", file=sys.stderr)
+
+    except FileNotFoundError:
+        print(f"Error: The file '{file_path}' was not found.", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print(
+            "Usage: python script_name.py ./path/to/feed-account.nickname.jsonl [max_timepoints]"
+        )
+        print("\nArgs:")
+        print(
+            "  max_timepoints: Maximum number of 30-min timepoint buckets from bot's first timestamp (e.g., 144 for 3 days)"
+        )
+        print(
+            "\nPer-bot mode: Counts timepoint buckets from each bot's own first timestamp."
+        )
+        print(
+            "              Timestamps are grouped into 30-minute buckets using rounding."
+        )
+        print(
+            "              E.g., T00:29, T00:30, T00:31 all map to the same timepoint bucket."
+        )
+        print(
+            "\nNote: Assumes all bots started within a 3-minute window (verified separately)."
+        )
+        sys.exit(1)
+
+    file_path = sys.argv[1]
+    max_timepoints = int(sys.argv[2]) if len(sys.argv) > 2 else None
+
+    extract_feed_data(file_path, max_timepoints)

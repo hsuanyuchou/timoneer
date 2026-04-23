@@ -125,7 +125,7 @@ def load_all_bot_data(interim_dir):
     Load all bot TSV files from interim data directory.
 
     Args:
-        interim_dir: Path to directory containing feed-bot-*.tsv files
+        interim_dir: Path to directory containing timestamp-uri-feedContext_bot-*.tsv files
 
     Returns:
         dict: {signal_code: {replica_id: DataFrame}}
@@ -137,7 +137,7 @@ def load_all_bot_data(interim_dir):
 
     for signal in ["0"] + EXPERIMENTAL_SIGNALS:
         for replica in range(5):
-            pattern = f"feed-bot-{signal}-{replica}.taipei.hsuanyuchou.net.tsv"
+            pattern = f"timestamp-uri-feedContext_bot-{signal}-{replica}.taipei.hsuanyuchou.net.tsv"
             filepath = interim_path / pattern
 
             if filepath.exists():

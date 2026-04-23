@@ -8,16 +8,20 @@
 # ]
 # ///
 """
-Phase 1 ANOSIM Analysis: Temporal Cumulative (R from T=0 to T)
+Phase 1 Composition Tests: Temporal Snapshot (ANOSIM + PERMANOVA)
 
-Computes ANOSIM by aggregating data from T=0 to T at each timepoint.
-Shows how R evolves as more data accumulates over time.
+Computes ANOSIM and PERMANOVA at each individual time point t to show
+personalization onset and dynamics.
+
+- ANOSIM R(t): Rank-based test, sensitive to group separation
+- PERMANOVA F(t): Distance-based test, sensitive to location and dispersion
 
 Usage:
-    uv run analyze-anosim-temporal-cumulative.py [--max-timepoints N]
+    uv run analyze-composition-snapshot.py [--max-timepoints N] [--permutations N]
 
 Options:
     --max-timepoints N   Maximum time points to analyze (default: 144)
+    --permutations N     Number of permutations for tests (default: 999)
     --interim-dir        Interim data directory (default: 1-interim)
     --output-dir         Output directory (default: 2-processed)
 """
@@ -31,22 +35,23 @@ import pandas as pd
 
 # Import local utilities
 sys.path.insert(0, str(Path(__file__).parent))
-from anosim_composition import build_composition_matrix, compute_anosim_for_composition
-from anosim_lib import (
+from data_utils import (
     CONTROL_SIGNALS,
     EXPERIMENTAL_SIGNALS,
     SIGNAL_MAP,
     load_all_bot_data,
 )
+from statistical_tests import build_composition_matrix, compute_composition_tests
 
 
-def compute_temporal_cumulative_anosim(
-    bot_data, control_signals, experimental_signals, max_timepoints=144
+def compute_temporal_snapshot_tests(
+    bot_data,
+    control_signals,
+    experimental_signals,
+    max_timepoints=144,
+    permutations=999,
 ):
-    """
-    Compute ANOSIM R(T) where each point aggregates from T=0 to T.
-    This shows how R evolves as more data accumulates.
-    """
+    """Compute ANOSIM and PERMANOVA at each time point t."""
     results = []
 
     # Get number of available time points (use minimum across all bots)
@@ -57,41 +62,43 @@ def compute_temporal_cumulative_anosim(
             min_timepoints = min(min_timepoints, n_times)
 
     print(
-        f"\nComputing cumulative ANOSIM (T=0 to T) for {min_timepoints} time points..."
+        f"\nComputing temporal snapshot tests (ANOSIM + PERMANOVA) for {min_timepoints} time points..."
     )
 
     for t in range(min_timepoints):
-        print(f"  Cumulative to time point {t+1}/{min_timepoints}...", end="\r")
+        print(f"  Time point {t+1}/{min_timepoints}...", end="\r")
 
         for exp_signal in experimental_signals:
-            # Build composition matrix aggregating from T=0 to T
+            # Build composition matrix for this time point
             comp_df, grouping, sample_ids = build_composition_matrix(
-                bot_data,
-                control_signals,
-                exp_signal,
-                mode="cumulative",
-                time_window=(0, t),
+                bot_data, control_signals, exp_signal, mode="snapshot", time_index=t
             )
 
             if comp_df is None:
                 continue
 
-            # Compute ANOSIM
+            # Compute both ANOSIM and PERMANOVA efficiently
             try:
-                anosim_result = compute_anosim_for_composition(comp_df, grouping)
+                test_results = compute_composition_tests(
+                    comp_df, grouping, permutations=permutations
+                )
                 results.append(
                     {
                         "timepoint": t,
                         "signal": exp_signal,
                         "signal_name": SIGNAL_MAP[exp_signal],
-                        "R": anosim_result["test statistic"],
-                        "p_value": anosim_result["p-value"],
+                        "anosim_R": test_results["anosim_R"],
+                        "anosim_p": test_results["anosim_p"],
+                        "permanova_F": test_results["permanova_F"],
+                        "permanova_p": test_results["permanova_p"],
+                        "n_permutations": test_results["n_permutations"],
+                        "random_seed": test_results["random_seed"],
                         "n_samples": len(sample_ids),
                     }
                 )
             except Exception as e:
                 print(
-                    f"\nWarning: ANOSIM failed at cumulative t={t} for {exp_signal}: {e}",
+                    f"\nWarning: Tests failed at t={t} for {exp_signal}: {e}",
                     file=sys.stderr,
                 )
                 continue
@@ -102,25 +109,28 @@ def compute_temporal_cumulative_anosim(
 
 def generate_plot(input_tsv, output_png):
     """Call standalone plotting script to generate visualization."""
-    plot_script = Path(__file__).parent / "plot-anosim-r-cumulative.py"
+    plot_script = Path(__file__).parent / "plot-composition-snapshot.py"
     try:
         subprocess.run(
-            ["uv", "run", str(plot_script), str(input_tsv), str(output_png)],
-            check=True
+            ["uv", "run", str(plot_script), str(input_tsv), str(output_png)], check=True
         )
     except subprocess.CalledProcessError as e:
         print(f"\nWarning: Plot generation failed: {e}", file=sys.stderr)
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Temporal cumulative ANOSIM analysis"
-    )
+    parser = argparse.ArgumentParser(description="Temporal snapshot ANOSIM analysis")
     parser.add_argument(
         "--max-timepoints",
         type=int,
         default=144,
         help="Maximum time points to analyze",
+    )
+    parser.add_argument(
+        "--permutations",
+        type=int,
+        default=999,
+        help="Number of permutations for statistical tests",
     )
     parser.add_argument(
         "--interim-dir",
@@ -140,35 +150,36 @@ def main():
     output_dir.mkdir(exist_ok=True)
 
     print("=" * 70)
-    print("Phase 1 ANOSIM Analysis: Temporal Cumulative (T=0 to T)")
+    print("Phase 1 Composition Tests: Temporal Snapshot (ANOSIM + PERMANOVA)")
     print("=" * 70)
 
     # Load data
     print("\nLoading interim TSV files...")
     bot_data = load_all_bot_data(interim_dir)
 
-    # Compute temporal cumulative ANOSIM
-    results = compute_temporal_cumulative_anosim(
+    # Compute temporal snapshot tests
+    results = compute_temporal_snapshot_tests(
         bot_data,
         CONTROL_SIGNALS,
         EXPERIMENTAL_SIGNALS,
         max_timepoints=args.max_timepoints,
+        permutations=args.permutations,
     )
 
     if len(results) > 0:
         print("\n" + "=" * 70)
-        print("TEMPORAL CUMULATIVE RESULTS (First 5 timepoints, all signals)")
+        print("TEMPORAL SNAPSHOT RESULTS (First 5 timepoints, all signals)")
         print("=" * 70)
         print(results.head(60).to_string(index=False))
 
         # Save results
-        output_tsv = output_dir / "anosim-temporal-cumulative.tsv"
+        output_tsv = output_dir / "composition-temporal-snapshot.tsv"
         results.to_csv(output_tsv, sep="\t", index=False)
         print(f"\nSaved results to {output_tsv}")
 
         # Generate plot using standalone script
-        output_png = output_dir / "anosim-temporal-cumulative.png"
-        print(f"\nGenerating plot...")
+        output_png = output_dir / "anosim-temporal-snapshot.png"
+        print(f"\nGenerating ANOSIM R(t) plot...")
         generate_plot(output_tsv, output_png)
 
     print("\n" + "=" * 70)

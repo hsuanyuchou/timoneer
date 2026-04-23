@@ -13,7 +13,7 @@ Reads anosim-temporal-snapshot.tsv and generates R(t) plot showing
 personalization dynamics at each individual timepoint.
 
 Usage:
-    uv run plot-anosim-r-snapshot.py [INPUT_TSV] [OUTPUT_PNG]
+    uv run plot-composition-snapshot.py [INPUT_TSV] [OUTPUT_PNG]
 
 Arguments:
     INPUT_TSV    Path to temporal snapshot TSV (default: 2-processed/anosim-temporal-snapshot.tsv)
@@ -54,7 +54,7 @@ def plot_temporal_snapshot(temporal_results, output_path):
         if len(signal_data) > 0:
             ax.plot(
                 signal_data["timepoint"],
-                signal_data["R"],
+                signal_data["anosim_R"],
                 label=SIGNAL_MAP[signal],
                 marker="o",
                 markersize=3,
