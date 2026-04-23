@@ -1,9 +1,9 @@
 #!/bin/bash
 # Phase 1 Data Processing Pipeline
-# Complete pipeline: Raw JSONL → Interim TSV → ANOSIM Analysis
+# Complete pipeline: Raw JSONL -> Interim TSV -> ANOSIM Analysis
 #
 # Steps:
-#   1. Extract feedContext distributions (0-raw/ → 1-interim/)
+#   1. Extract feedContext distributions (0-raw/ -> 1-interim/)
 #   2. Analyze post reappearance (DV2)
 #   3. Find first feedContext occurrences
 #   4. Run composition tests (ANOSIM + PERMANOVA) (DV1)
@@ -16,7 +16,7 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 ################################################################################
 
 # Configuration
-MAX_TIMEPOINTS=144  # 3 days × 48 measurements/day
+MAX_TIMEPOINTS=144  # 3 days x 48 measurements/day
 PERMUTATIONS=9999   # Use 9999 for publication quality (slower)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
