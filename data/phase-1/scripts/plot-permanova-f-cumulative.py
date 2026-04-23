@@ -62,9 +62,6 @@ def plot_temporal_cumulative(temporal_results, output_path):
             )
 
     ax.axhline(y=0, color="gray", linestyle="--", alpha=0.5, label="No effect (F=0)")
-    ax.axhline(
-        y=10, color="red", linestyle="--", alpha=0.3, label="Strong effect (F~10)"
-    )
     ax.set_xlabel("Time Point (cumulative window: T=0 to T)")
     ax.set_ylabel("PERMANOVA F Statistic (pseudo-F)")
     ax.set_title("Temporal Cumulative: PERMANOVA F Aggregated from T=0 to T")
