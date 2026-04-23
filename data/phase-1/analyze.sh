@@ -148,6 +148,7 @@ final_reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearan
 final_occurrence_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "first-occurrence-*.txt" -type f | wc -l || true)
 final_composition_tsv=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "composition-*.tsv" -type f | wc -l || true)
 final_anosim_png=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "anosim-*.png" -type f | wc -l || true)
+final_permanova_png=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "permanova-*.png" -type f | wc -l || true)
 
 cat <<SUMMARY
 ---------------------------------------
@@ -163,7 +164,8 @@ Processed data (${PROCESSED_DIR}):
   - ${final_composition_tsv} composition test files (DV1, ANOSIM + PERMANOVA):
       * composition-temporal-snapshot.tsv (tests at each timepoint)
       * composition-temporal-cumulative.tsv (tests from T=0 to T)
-  - ${final_anosim_png} ANOSIM R(t) plots (legacy format)
+  - ${final_anosim_png} ANOSIM R(t) plots
+  - ${final_permanova_png} PERMANOVA F(t) plots
 
 Statistical test configuration:
   - Tests: ANOSIM (rank-based) + PERMANOVA (distance-based)

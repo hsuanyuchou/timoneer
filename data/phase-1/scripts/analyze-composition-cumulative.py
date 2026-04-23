@@ -115,14 +115,25 @@ def compute_temporal_cumulative_tests(
 
 
 def generate_plot(input_tsv, output_png):
-    """Call standalone plotting script to generate visualization."""
+    """Call standalone plotting script to generate ANOSIM R visualization."""
     plot_script = Path(__file__).parent / "plot-composition-cumulative.py"
     try:
         subprocess.run(
             ["uv", "run", str(plot_script), str(input_tsv), str(output_png)], check=True
         )
     except subprocess.CalledProcessError as e:
-        print(f"\nWarning: Plot generation failed: {e}", file=sys.stderr)
+        print(f"\nWarning: ANOSIM plot generation failed: {e}", file=sys.stderr)
+
+
+def generate_permanova_plot(input_tsv, output_png):
+    """Call standalone plotting script to generate PERMANOVA F visualization."""
+    plot_script = Path(__file__).parent / "plot-permanova-f-cumulative.py"
+    try:
+        subprocess.run(
+            ["uv", "run", str(plot_script), str(input_tsv), str(output_png)], check=True
+        )
+    except subprocess.CalledProcessError as e:
+        print(f"\nWarning: PERMANOVA plot generation failed: {e}", file=sys.stderr)
 
 
 def main():
@@ -184,10 +195,15 @@ def main():
         results.to_csv(output_tsv, sep="\t", index=False)
         print(f"\nSaved results to {output_tsv}")
 
-        # Generate plot using standalone script
+        # Generate ANOSIM R plot using standalone script
         output_png = output_dir / "anosim-temporal-cumulative.png"
         print(f"\nGenerating ANOSIM R(T) plot...")
         generate_plot(output_tsv, output_png)
+
+        # Generate PERMANOVA F plot using standalone script
+        output_png_permanova = output_dir / "permanova-temporal-cumulative.png"
+        print(f"\nGenerating PERMANOVA F(T) plot...")
+        generate_permanova_plot(output_tsv, output_png_permanova)
 
     print("\n" + "=" * 70)
     print("Analysis complete!")
