@@ -6,11 +6,18 @@
 #   1. Extract feedContext distributions (0-raw/ → 1-interim/)
 #   2. Analyze post reappearance (DV2)
 #   3. Find first feedContext occurrences
-#   4. Run ANOSIM statistical analysis (DV1)
+#   4. Run composition tests (ANOSIM + PERMANOVA) (DV1)
 #
 # Usage: ./analyze.sh
 
 set -e  # Exit on error
+shopt -s inherit_errexit  # Inherit set -e in command substitutions
+
+################################################################################
+
+# Configuration
+MAX_TIMEPOINTS=144  # 3 days × 48 measurements/day
+PERMUTATIONS=9999   # Use 9999 for publication quality (slower)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
@@ -21,100 +28,150 @@ PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
 mkdir -p "${INTERIM_DIR}"
 mkdir -p "${PROCESSED_DIR}"
 
-cd "${RAW_DIR}"
+# Verify synchronized start using Python script
+if ! "${SCRIPT_DIR}/scripts/verify-synchronized-start.py" "${RAW_DIR}"; then
+  echo "ERROR: Cannot proceed with unsynchronized bots"
+  exit 1
+fi
 
-echo "=== Phase 1 Data Processing ==="
-echo "Raw data:       ${RAW_DIR}"
-echo "Interim data:   ${INTERIM_DIR}"
-echo "Processed data: ${PROCESSED_DIR}"
-echo ""
+cat <<HEADER
+---------------------------------------
+    Phase 1 Data Processing
+---------------------------------------
+Raw data:       ${RAW_DIR}
+Interim data:   ${INTERIM_DIR}
+Processed data: ${PROCESSED_DIR}
+Analysis period: First ${MAX_TIMEPOINTS} timepoint buckets (~3 days at 30-min intervals per bot)
+Filtering mode:  Per-bot (each bot counts ${MAX_TIMEPOINTS} buckets from its own first timestamp)
+
+HEADER
+
+################################################################################
 
 # Step 1: Extract feedContext distributions from all feed files
-echo "Step 1: Extracting feedContext distributions..."
-echo "Processing 66 feed files (65 bots + 1 public)..."
+echo "* Step 1: Extracting feedContext distributions..."
 
-for f in feed-*.jsonl; do
-  echo "  Processing ${f}..."
-  "${SCRIPT_DIR}/scripts/get-timestamp-uri-feedContext-from-jsonl.py" "${f}" > "${INTERIM_DIR}/${f%.jsonl}.tsv"
+for f in "${RAW_DIR}"/feed-*.jsonl; do
+  filename="$(basename "${f}")"
+  echo "  Processing ${filename}..."
+  identifier="${filename#feed-}"
+  identifier="${identifier%.jsonl}"
+  output_name="timestamp-uri-feedContext_${identifier}.tsv"
+  "${SCRIPT_DIR}/scripts/get-timestamp-uri-feedContext-from-jsonl.py" "${f}" "${MAX_TIMEPOINTS}" > "${INTERIM_DIR}/${output_name}"
 done
 
-tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "feed-*.tsv" -type f | wc -l || true)
-echo "✓ Generated ${tsv_count} TSV files"
+tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "timestamp-uri-feedContext_*.tsv" -type f | wc -l || true)
+echo "* Generated ${tsv_count} TSV files"
 echo ""
 
-# Step 2: Analyze post reappearance for experimental accounts
-echo "Step 2: Analyzing post reappearance (DV2)..."
-echo "Processing 60 experimental accounts (excluding 5 control bots)..."
+################################################################################
 
-# Array of signal codes (excluding control '0')
-SIGNALS=(rL rM cI cA cR cE iS iL iR iC iQ iX)
+# Step 2: Analyze post reappearance for all accounts
+echo "* Step 2: Analyzing post reappearance (DV2)..."
+
+# Array of all signal codes (including control '0')
+SIGNALS=(0 rL rM cI cA cR cE iS iL iR iC iQ iX)
 
 for signal in "${SIGNALS[@]}"; do
   for replica in {0..4}; do
-    feed_file="feed-bot-${signal}-${replica}.taipei.hsuanyuchou.net.jsonl"
-    interaction_file="interaction-bot-${signal}-${replica}.taipei.hsuanyuchou.net.jsonl"
+    feed_file="${RAW_DIR}/feed-bot-${signal}-${replica}.taipei.hsuanyuchou.net.jsonl"
+    interaction_file="${RAW_DIR}/interaction-bot-${signal}-${replica}.taipei.hsuanyuchou.net.jsonl"
 
     if [[ -f "${feed_file}" && -f "${interaction_file}" ]]; then
       echo "  Checking bot-${signal}-${replica}..."
       "${SCRIPT_DIR}/scripts/check-if-posts-interacted-before-ever-reappeared.py" \
         "${feed_file}" \
         "${interaction_file}" \
+        "${MAX_TIMEPOINTS}" \
         > "${PROCESSED_DIR}/reappearance-bot-${signal}-${replica}.txt"
-    else
-      echo "  WARNING: Missing files for bot-${signal}-${replica}"
     fi
   done
 done
 
-reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-bot-*.txt" -type f | wc -l || true)
-echo "✓ Generated ${reappearance_count} reappearance reports"
+reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-*.txt" -type f | wc -l || true)
+echo "* Generated ${reappearance_count} reappearance reports"
 echo ""
 
-# Step 3: Get first feedContext occurrence for representative bots
-echo "Step 3: Analyzing feedContext first occurrences (temporal analysis)..."
-echo "Processing representative bots (one per signal type)..."
+################################################################################
 
-for signal in 0 "${SIGNALS[@]}"; do
-  tsv_file="${INTERIM_DIR}/feed-bot-${signal}-0.taipei.hsuanyuchou.net.tsv"
+# Step 3: Get first feedContext occurrence for all bots
+echo "* Step 3: Analyzing feedContext first occurrences (temporal analysis)..."
 
-  if [[ -f "${tsv_file}" ]]; then
-    echo "  Analyzing bot-${signal}-0..."
-    "${SCRIPT_DIR}/scripts/get-first-feedContext-occurence.py" "${tsv_file}" \
-      > "${PROCESSED_DIR}/first-occurrence-bot-${signal}-0.txt"
-  fi
+for signal in "${SIGNALS[@]}"; do
+  for replica in {0..4}; do
+    tsv_file="${INTERIM_DIR}/timestamp-uri-feedContext_bot-${signal}-${replica}.taipei.hsuanyuchou.net.tsv"
+
+    if [[ -f "${tsv_file}" ]]; then
+      echo "  Analyzing bot-${signal}-${replica}..."
+      "${SCRIPT_DIR}/scripts/get-first-feedContext-occurence.py" "${tsv_file}" \
+        > "${PROCESSED_DIR}/first-occurrence-bot-${signal}-${replica}.txt"
+    fi
+  done
 done
 
-occurrence_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "first-occurrence-bot-*.txt" -type f | wc -l || true)
-echo "✓ Generated ${occurrence_count} first-occurrence reports"
+public_tsv="${INTERIM_DIR}/timestamp-uri-feedContext_public.tsv"
+if [[ -f "${public_tsv}" ]]; then
+  echo "  Analyzing public feed..."
+  "${SCRIPT_DIR}/scripts/get-first-feedContext-occurence.py" "${public_tsv}" \
+    > "${PROCESSED_DIR}/first-occurrence-public.txt"
+fi
+
+occurrence_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "first-occurrence-*.txt" -type f | wc -l || true)
+echo "* Generated ${occurrence_count} first-occurrence reports"
 echo ""
 
-# Step 4: Run ANOSIM analysis
-echo "Step 4: Running ANOSIM analysis (DV1: feed composition)..."
+################################################################################
+
+# Step 4: Run composition tests (ANOSIM + PERMANOVA)
+echo "* Step 4: Running composition tests (DV1: feed composition)..."
 echo ""
 
-echo "  Running full ANOSIM analysis (aggregated + temporal snapshots + cumulative)..."
-"${SCRIPT_DIR}/scripts/analyze-phase1-anosim.py"
+echo "* Step 4a: Running temporal snapshot tests (ANOSIM + PERMANOVA at each timepoint)..."
+"${SCRIPT_DIR}/scripts/analyze-composition-temporal-snapshot.py" \
+  --permutations "${PERMUTATIONS}"
+echo ""
 
-anosim_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "anosim-*.tsv" -type f | wc -l || true)
+echo "* Step 4b: Running temporal cumulative tests (ANOSIM + PERMANOVA from T=0 to T)..."
+"${SCRIPT_DIR}/scripts/analyze-composition-temporal-cumulative.py" \
+  --permutations "${PERMUTATIONS}"
 echo ""
-echo "✓ Generated ${anosim_count} ANOSIM result files"
+
+composition_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "composition-*.tsv" -type f | wc -l || true)
+echo "* Generated ${composition_count} composition test result files (ANOSIM + PERMANOVA)"
 echo ""
+
+################################################################################
 
 # Summary
-echo "=== Processing Complete ==="
-echo ""
-echo "Interim data (${INTERIM_DIR}):"
-final_tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "feed-*.tsv" -type f | wc -l || true)
-echo "  - ${final_tsv_count} feedContext TSV files"
-echo ""
-echo "Processed data (${PROCESSED_DIR}):"
-final_reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-bot-*.txt" -type f | wc -l || true)
-final_occurrence_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "first-occurrence-bot-*.txt" -type f | wc -l || true)
-final_anosim_tsv=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "anosim-*.tsv" -type f | wc -l || true)
+final_tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "timestamp-uri-feedContext_*.tsv" -type f | wc -l || true)
+final_reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-*.txt" -type f | wc -l || true)
+final_occurrence_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "first-occurrence-*.txt" -type f | wc -l || true)
+final_composition_tsv=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "composition-*.tsv" -type f | wc -l || true)
 final_anosim_png=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "anosim-*.png" -type f | wc -l || true)
-echo "  - ${final_reappearance_count} reappearance reports (DV2)"
-echo "  - ${final_occurrence_count} first-occurrence reports"
-echo "  - ${final_anosim_tsv} ANOSIM result files (DV1)"
-echo "  - ${final_anosim_png} ANOSIM plots"
-echo ""
-echo "All analysis complete! Results ready for publication."
+
+cat <<SUMMARY
+---------------------------------------
+       Processing Complete
+---------------------------------------
+
+Interim data (${INTERIM_DIR}):
+  - ${final_tsv_count} TSV files (format: timestamp-uri-feedContext) (66 total: 65 bots + 1 public)
+
+Processed data (${PROCESSED_DIR}):
+  - ${final_reappearance_count} reappearance reports (DV2, experimental bots only)
+  - ${final_occurrence_count} first-occurrence reports (66 total: all bots + public)
+  - ${final_composition_tsv} composition test files (DV1, ANOSIM + PERMANOVA):
+      * composition-temporal-snapshot.tsv (tests at each timepoint)
+      * composition-temporal-cumulative.tsv (tests from T=0 to T)
+  - ${final_anosim_png} ANOSIM R(t) plots (legacy format)
+
+Statistical test configuration:
+  - Tests: ANOSIM (rank-based) + PERMANOVA (distance-based)
+  - Permutations: ${PERMUTATIONS} per test
+  - Random seed: 42 (deterministic, reproducible)
+  - Distance metric: Bray-Curtis dissimilarity
+
+Note: Steady-state results = last row (T=143) in cumulative files
+
+All analysis complete! Results ready for publication.
+SUMMARY
