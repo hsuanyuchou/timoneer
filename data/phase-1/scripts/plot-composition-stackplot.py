@@ -13,11 +13,12 @@ Reads timestamp-uri-feedContext_{id}.tsv and generates a stack plot showing
 the count of four feedContext value types over time.
 
 Usage:
-    uv run plot-composition-stackplot.py INPUT_TSV [OUTPUT_PNG]
+    uv run plot-composition-stackplot.py INPUT_TSV [OUTPUT_PNG] [--last-timepoint N]
 
 Arguments:
-    INPUT_TSV    Path to feedContext TSV (e.g., 1-interim/timestamp-uri-feedContext_bot-0-0.taipei.hsuanyuchou.net.tsv)
-    OUTPUT_PNG   Output plot path (default: 2-processed/composition-stackplot-{bot_id}.png)
+    INPUT_TSV           Path to feedContext TSV (e.g., 1-interim/timestamp-uri-feedContext_bot-0-0.taipei.hsuanyuchou.net.tsv)
+    OUTPUT_PNG          Output plot path (default: 2-processed/composition-stackplot-{bot_id}.png)
+    --last-timepoint N  Only consider data from T=0 to T=N (optional)
 """
 
 import sys
@@ -43,13 +44,22 @@ def categorize_feedcontext(feedcontext):
         return "other"
 
 
-def create_stack_plot(df, output_path, bot_id):
+def create_stack_plot(df, output_path, bot_id, last_timepoint=None):
     """Generate stack plot of feedContext categories over time."""
     # Categorize feedContext values
     df["category"] = df["feedContext"].apply(categorize_feedcontext)
 
     # Convert timestamp to datetime
     df["timestamp"] = pd.to_datetime(df["timestamp"])
+
+    # Get unique timestamps and create timepoint mapping
+    timestamps = sorted(df["timestamp"].unique())
+    time_mapping = {ts: i for i, ts in enumerate(timestamps)}
+    df["timepoint"] = df["timestamp"].map(time_mapping)
+
+    # Filter by last_timepoint if specified
+    if last_timepoint is not None:
+        df = df[df["timepoint"] <= last_timepoint]
 
     # Pivot the data: Rows = timestamps, Columns = category, Values = count
     pivot_df = df.groupby(["timestamp", "category"]).size().unstack(fill_value=0)
@@ -75,7 +85,10 @@ def create_stack_plot(df, output_path, bot_id):
     )
 
     # Styling
-    ax.set_title(f"feedContext Composition Over Time: {bot_id}")
+    title = f"feedContext Composition Over Time: {bot_id}"
+    if last_timepoint is not None:
+        title += f" (T=0 to T={last_timepoint})"
+    ax.set_title(title)
     ax.set_xlabel("Timestamp")
     ax.set_ylabel("Count")
     ax.tick_params(axis="x", rotation=45)
@@ -102,28 +115,50 @@ def main():
     processed_dir = project_dir / "2-processed"
 
     # Parse arguments
-    if len(sys.argv) < 2:
+    args = sys.argv[1:]
+    last_timepoint = None
+
+    # Check for --last-timepoint flag
+    if "--last-timepoint" in args:
+        idx = args.index("--last-timepoint")
+        if idx + 1 < len(args):
+            try:
+                last_timepoint = int(args[idx + 1])
+                # Remove flag and value from args
+                args = args[:idx] + args[idx + 2 :]
+            except ValueError:
+                print("Error: --last-timepoint must be followed by an integer", file=sys.stderr)
+                sys.exit(1)
+        else:
+            print("Error: --last-timepoint requires a value", file=sys.stderr)
+            sys.exit(1)
+
+    if len(args) < 1:
         print("Error: INPUT_TSV required", file=sys.stderr)
         print(__doc__, file=sys.stderr)
         sys.exit(1)
 
-    input_path = Path(sys.argv[1])
+    input_path = Path(args[0])
 
     # Extract bot ID from filename
     bot_id = input_path.stem.replace("timestamp-uri-feedContext_", "")
 
-    if len(sys.argv) > 2:
-        output_path = Path(sys.argv[2])
+    if len(args) > 1:
+        output_path = Path(args[1])
     else:
-        output_path = processed_dir / f"composition-stackplot-{bot_id}.png"
+        suffix = f"-T{last_timepoint}" if last_timepoint is not None else ""
+        output_path = processed_dir / f"composition-stackplot-{bot_id}{suffix}.png"
 
     # Load data
     print(f"Loading data from {input_path}...")
     df = pd.read_csv(input_path, sep="\t", names=["timestamp", "uri", "feedContext"])
 
     # Generate plot
-    print("Generating stack plot...")
-    create_stack_plot(df, output_path, bot_id)
+    if last_timepoint is not None:
+        print(f"Generating stack plot (T=0 to T={last_timepoint})...")
+    else:
+        print("Generating stack plot...")
+    create_stack_plot(df, output_path, bot_id, last_timepoint)
     print("Done!")
 
 

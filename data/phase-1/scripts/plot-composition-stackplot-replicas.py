@@ -13,15 +13,16 @@ Reads all timestamp-uri-feedContext_bot-{signal}-*.tsv files for a given signal 
 and generates a multi-panel stack plot showing all replicas.
 
 Usage:
-    uv run plot-composition-stackplot-replicas.py SIGNAL_TYPE [OUTPUT_PNG]
+    uv run plot-composition-stackplot-replicas.py SIGNAL_TYPE [OUTPUT_PNG] [--last-timepoint N]
 
 Arguments:
-    SIGNAL_TYPE  Signal type code (e.g., "rM" for requestMore, "0" for control, "iL" for interactionLike)
-    OUTPUT_PNG   Output plot path (default: 2-processed/composition-stackplot-replicas-{signal}.png)
+    SIGNAL_TYPE         Signal type code (e.g., "rM" for requestMore, "0" for control, "iL" for interactionLike)
+    OUTPUT_PNG          Output plot path (default: 2-processed/composition-stackplot-replicas-{signal}.png)
+    --last-timepoint N  Only consider data from T=0 to T=N (optional)
 
 Examples:
     uv run plot-composition-stackplot-replicas.py rM
-    uv run plot-composition-stackplot-replicas.py 0
+    uv run plot-composition-stackplot-replicas.py 0 --last-timepoint 100
     uv run plot-composition-stackplot-replicas.py iL
 """
 
@@ -49,13 +50,22 @@ def categorize_feedcontext(feedcontext):
         return "other"
 
 
-def prepare_stackplot_data(df):
+def prepare_stackplot_data(df, last_timepoint=None):
     """Prepare data for stack plot."""
     # Categorize feedContext values
     df["category"] = df["feedContext"].apply(categorize_feedcontext)
 
     # Convert timestamp to datetime
     df["timestamp"] = pd.to_datetime(df["timestamp"])
+
+    # Get unique timestamps and create timepoint mapping
+    timestamps = sorted(df["timestamp"].unique())
+    time_mapping = {ts: i for i, ts in enumerate(timestamps)}
+    df["timepoint"] = df["timestamp"].map(time_mapping)
+
+    # Filter by last_timepoint if specified
+    if last_timepoint is not None:
+        df = df[df["timepoint"] <= last_timepoint]
 
     # Pivot the data: Rows = timestamps, Columns = category, Values = count
     pivot_df = df.groupby(["timestamp", "category"]).size().unstack(fill_value=0)
@@ -72,7 +82,7 @@ def prepare_stackplot_data(df):
     return pivot_df
 
 
-def create_replica_stackplots(signal_files, output_path, signal_type):
+def create_replica_stackplots(signal_files, output_path, signal_type, last_timepoint=None):
     """Generate multi-panel stack plot for all replicas."""
     n_replicas = len(signal_files)
 
@@ -108,7 +118,7 @@ def create_replica_stackplots(signal_files, output_path, signal_type):
         df = pd.read_csv(file_path, sep="\t", names=["timestamp", "uri", "feedContext"])
 
         # Prepare data
-        pivot_df = prepare_stackplot_data(df)
+        pivot_df = prepare_stackplot_data(df, last_timepoint)
 
         # Create stack plot
         ax.stackplot(
@@ -141,7 +151,10 @@ def create_replica_stackplots(signal_files, output_path, signal_type):
         axes[idx].set_visible(False)
 
     # Overall title
-    fig.suptitle(f"feedContext Composition: Signal Type '{signal_type}' (n={n_replicas})", fontsize=14, fontweight="bold")
+    title = f"feedContext Composition: Signal Type '{signal_type}' (n={n_replicas})"
+    if last_timepoint is not None:
+        title += f" [T=0 to T={last_timepoint}]"
+    fig.suptitle(title, fontsize=14, fontweight="bold")
 
     plt.tight_layout(rect=[0, 0, 1, 0.97])
     plt.savefig(output_path, dpi=300, bbox_inches="tight")
@@ -156,17 +169,36 @@ def main():
     processed_dir = project_dir / "2-processed"
 
     # Parse arguments
-    if len(sys.argv) < 2:
+    args = sys.argv[1:]
+    last_timepoint = None
+
+    # Check for --last-timepoint flag
+    if "--last-timepoint" in args:
+        idx = args.index("--last-timepoint")
+        if idx + 1 < len(args):
+            try:
+                last_timepoint = int(args[idx + 1])
+                # Remove flag and value from args
+                args = args[:idx] + args[idx + 2 :]
+            except ValueError:
+                print("Error: --last-timepoint must be followed by an integer", file=sys.stderr)
+                sys.exit(1)
+        else:
+            print("Error: --last-timepoint requires a value", file=sys.stderr)
+            sys.exit(1)
+
+    if len(args) < 1:
         print("Error: SIGNAL_TYPE required", file=sys.stderr)
         print(__doc__, file=sys.stderr)
         sys.exit(1)
 
-    signal_type = sys.argv[1]
+    signal_type = args[0]
 
-    if len(sys.argv) > 2:
-        output_path = Path(sys.argv[2])
+    if len(args) > 1:
+        output_path = Path(args[1])
     else:
-        output_path = processed_dir / f"composition-stackplot-replicas-{signal_type}.png"
+        suffix = f"-T{last_timepoint}" if last_timepoint is not None else ""
+        output_path = processed_dir / f"composition-stackplot-replicas-{signal_type}{suffix}.png"
 
     # Find all matching TSV files
     pattern = str(interim_dir / f"timestamp-uri-feedContext_bot-{signal_type}-*.taipei.hsuanyuchou.net.tsv")
@@ -179,8 +211,11 @@ def main():
     print(f"Found {len(signal_files)} replica(s) for signal type '{signal_type}'")
 
     # Generate plot
-    print("Generating replica stack plots...")
-    create_replica_stackplots(signal_files, output_path, signal_type)
+    if last_timepoint is not None:
+        print(f"Generating replica stack plots (T=0 to T={last_timepoint})...")
+    else:
+        print("Generating replica stack plots...")
+    create_replica_stackplots(signal_files, output_path, signal_type, last_timepoint)
     print("Done!")
 
 
