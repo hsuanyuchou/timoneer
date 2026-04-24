@@ -48,25 +48,31 @@ def compute_temporal_snapshot_tests(
     bot_data,
     control_signals,
     experimental_signals,
-    max_timepoints=144,
+    last_timepoint=None,
     permutations=999,
 ):
     """Compute ANOSIM and PERMANOVA at each time point t."""
     results = []
 
-    # Get number of available time points (use minimum across all bots)
-    min_timepoints = max_timepoints
-    for signal in [control_signals[0]] + experimental_signals:
-        for replica, df in bot_data.get(signal, {}).items():
-            n_times = df["timestamp"].nunique()
-            min_timepoints = min(min_timepoints, n_times)
+    # Determine the last timepoint available across all bots
+    if last_timepoint is None:
+        last_timepoint = 0
+        for signal in [control_signals[0]] + experimental_signals:
+            for replica, df in bot_data.get(signal, {}).items():
+                n_times = df["timestamp"].nunique()
+                # n_times is the count, so last index is n_times - 1
+                last_timepoint = max(last_timepoint, n_times - 1)
+        print(
+            f"\nAuto-detected last timepoint: T={last_timepoint}"
+        )
 
     print(
-        f"\nComputing temporal snapshot tests (ANOSIM + PERMANOVA) for {min_timepoints} time points..."
+        f"\nComputing temporal snapshot tests (ANOSIM + PERMANOVA) from T=0 to T={last_timepoint}..."
     )
+    print("  (Skipping any signal/timepoint combinations with insufficient data)")
 
-    for t in range(min_timepoints):
-        print(f"  Time point {t+1}/{min_timepoints}...", end="\r")
+    for t in range(last_timepoint + 1):
+        print(f"  Time point T={t} (progress: {t+1}/{last_timepoint+1})...", end="\r")
 
         for exp_signal in experimental_signals:
             # Build composition matrix for this time point
@@ -132,10 +138,10 @@ def generate_permanova_plot(input_tsv, output_png):
 def main():
     parser = argparse.ArgumentParser(description="Temporal snapshot ANOSIM analysis")
     parser.add_argument(
-        "--max-timepoints",
+        "--last-timepoint",
         type=int,
-        default=144,
-        help="Maximum time points to analyze",
+        default=None,
+        help="Last timepoint to analyze, e.g., 144 means analyze T=0 through T=144 (default: None = auto-detect from data)",
     )
     parser.add_argument(
         "--permutations",
@@ -173,7 +179,7 @@ def main():
         bot_data,
         CONTROL_SIGNALS,
         EXPERIMENTAL_SIGNALS,
-        max_timepoints=args.max_timepoints,
+        last_timepoint=args.last_timepoint,
         permutations=args.permutations,
     )
 
