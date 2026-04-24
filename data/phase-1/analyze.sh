@@ -16,8 +16,8 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 ################################################################################
 
 # Configuration
-MAX_TIMEPOINTS=144  # 3 days x 48 measurements/day
-PERMUTATIONS=99   # Use 9999 for publication quality (slower)
+LAST_TIMEPOINT=144  # T=0 to 144 (3 days x 48 measurements/day)
+PERMUTATIONS=9999   # Use 9999 for publication quality (slower)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
@@ -41,8 +41,7 @@ cat <<HEADER
 Raw data:       ${RAW_DIR}
 Interim data:   ${INTERIM_DIR}
 Processed data: ${PROCESSED_DIR}
-Analysis period: First ${MAX_TIMEPOINTS} timepoint buckets (~3 days at 30-min intervals per bot)
-Filtering mode:  Per-bot (each bot counts ${MAX_TIMEPOINTS} buckets from its own first timestamp)
+Analysis period: T=0 to ${LAST_TIMEPOINT}
 
 HEADER
 
@@ -57,7 +56,7 @@ for f in "${RAW_DIR}"/feed-*.jsonl; do
   identifier="${filename#feed-}"
   identifier="${identifier%.jsonl}"
   output_name="timestamp-uri-feedContext_${identifier}.tsv"
-  "${SCRIPT_DIR}/scripts/extract-feed-contexts.py" "${f}" "${MAX_TIMEPOINTS}" > "${INTERIM_DIR}/${output_name}"
+  "${SCRIPT_DIR}/scripts/extract-feed-contexts.py" "${f}" "${LAST_TIMEPOINT}" > "${INTERIM_DIR}/${output_name}"
 done
 
 tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "timestamp-uri-feedContext_*.tsv" -type f | wc -l || true)
@@ -82,7 +81,7 @@ for signal in "${SIGNALS[@]}"; do
       "${SCRIPT_DIR}/scripts/analyze-post-reappearance.py" \
         "${feed_file}" \
         "${interaction_file}" \
-        "${MAX_TIMEPOINTS}" \
+        "${LAST_TIMEPOINT}" \
         > "${PROCESSED_DIR}/reappearance-bot-${signal}-${replica}.txt"
     fi
   done
@@ -163,7 +162,7 @@ Processed data (${PROCESSED_DIR}):
   - ${final_occurrence_count} first-occurrence reports (66 total: all bots + public)
   - ${final_composition_tsv} composition test files (DV1, ANOSIM + PERMANOVA):
       * composition-temporal-snapshot.tsv (tests at each timepoint)
-      * composition-temporal-cumulative.tsv (tests from T=0 to T)
+      * composition-temporal-cumulative.tsv (tests from T=0 to ${LAST_TIMEPOINT})
   - ${final_anosim_png} ANOSIM R(t) plots
   - ${final_permanova_png} PERMANOVA F(t) plots
 
@@ -172,8 +171,6 @@ Statistical test configuration:
   - Permutations: ${PERMUTATIONS} per test
   - Random seed: 42 (deterministic, reproducible)
   - Distance metric: Bray-Curtis dissimilarity
-
-Note: Steady-state results = last row (T=143) in cumulative files
 
 All analysis complete! Results ready for publication.
 SUMMARY
