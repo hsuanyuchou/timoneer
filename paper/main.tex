@@ -3,6 +3,15 @@
 \usepackage{graphicx}
 \usepackage{enumitem} % \begin{itemize}[leftmargin=*]
 
+% Custom texttt command with hyphenation enabled
+% E.g., \texttth{requestLess}
+\makeatletter
+\DeclareRobustCommand\ttfamily
+        {\not@math@alphabet\ttfamily\mathtt
+         \fontfamily\ttdefault\selectfont\hyphenchar\font=-1\relax}
+\makeatother
+\DeclareTextFontCommand{\texttth}{\ttfamily\hyphenchar\font=45\relax}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
