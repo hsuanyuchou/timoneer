@@ -8,6 +8,7 @@ RQ1: How do the 12 Bluesky-defined interaction signals affect the Bluesky Discov
 - RQ1b: What is the magnitude/strength of personalization for each signal type?
 - RQ1c: Can signals be grouped into families based on similar effects on feed composition?
 - RQ1d: Do certain signals prevent post reappearance (act as implicit "read receipts")?
+- RQ1e: Do signals within the same family (e.g., strong personalization signals) produce significantly different distributions of feedContext types (clusters, topics, userAff, nettop)?
 
 ## Hypotheses (Based on Pilot Data)
 
@@ -145,6 +146,14 @@ RQ1: How do the 12 Bluesky-defined interaction signals affect the Bluesky Discov
   - Creates time series showing personalization emergence and convergence
   - Can identify time-to-effect for each signal type
   - Example metrics: T_onset (when R > 0.3), T_convergence (when R plateaus), R_max
+
+**Additional test for RQ1e (within-family distribution differences)**:
+
+- Aggregate feedContext into 4 coarse categories: clusters (`clusterv3:*`), topics (`t-*`), `userAff`, nettop (`nettop*`)
+- For each bot, compute proportion of each category (4D compositional vector)
+- Compare distributions within signal families using pairwise ANOSIM or PERMANOVA
+  - Example: Do `requestMore` vs `interactionLike` produce significantly different cluster/topic/userAff/nettop ratios?
+- Multiple comparison correction: Bonferroni or FDR (False Discovery Rate)
 
 Example measurement:
 Feed snapshot at time t:
