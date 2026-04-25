@@ -13,17 +13,17 @@ Reads all timestamp-uri-feedContext_bot-{signal}-*.tsv files for a given signal 
 and generates a multi-panel stack plot showing all replicas.
 
 Usage:
-    uv run plot-composition-stackplot-replicas.py SIGNAL_TYPE [OUTPUT_PNG] [--last-timepoint N]
+    uv run plot-stackplot-per-signal.py SIGNAL_TYPE [OUTPUT_PNG] [--last-timepoint N]
 
 Arguments:
     SIGNAL_TYPE         Signal type code (e.g., "rM" for requestMore, "0" for control, "iL" for interactionLike)
-    OUTPUT_PNG          Output plot path (default: figures/composition-stackplot-{signal}.png)
+    OUTPUT_PNG          Output plot path (default: figures/stackplot-{signal}.png)
     --last-timepoint N  Only consider data from T=0 to T=N (optional)
 
 Examples:
-    uv run plot-composition-stackplot-replicas.py rM
-    uv run plot-composition-stackplot-replicas.py 0 --last-timepoint 100
-    uv run plot-composition-stackplot-replicas.py iL
+    uv run plot-stackplot-per-signal.py rM
+    uv run plot-stackplot-per-signal.py 0 --last-timepoint 100
+    uv run plot-stackplot-per-signal.py iL
 """
 
 import sys
@@ -202,7 +202,7 @@ def main():
         output_path = Path(args[1])
     else:
         suffix = f"-T{last_timepoint}" if last_timepoint is not None else ""
-        output_path = processed_dir / f"composition-stackplot-{signal_type}{suffix}.png"
+        output_path = processed_dir / f"stackplot-{signal_type}{suffix}.png"
 
     # Find all matching TSV files
     pattern = str(interim_dir / f"timestamp-uri-feedContext_bot-{signal_type}-*.taipei.hsuanyuchou.net.tsv")

@@ -13,11 +13,11 @@ Reads timestamp-uri-feedContext_{id}.tsv and generates a stack plot showing
 the count of four feedContext value types over time.
 
 Usage:
-    uv run plot-composition-stackplot.py INPUT_TSV [OUTPUT_PNG] [--last-timepoint N]
+    uv run plot-stackplot-per-bot.py INPUT_TSV [OUTPUT_PNG] [--last-timepoint N]
 
 Arguments:
     INPUT_TSV           Path to feedContext TSV (e.g., 1-interim/timestamp-uri-feedContext_bot-0-0.taipei.hsuanyuchou.net.tsv)
-    OUTPUT_PNG          Output plot path (default: figures/composition-stackplot-{bot_id}.png)
+    OUTPUT_PNG          Output plot path (default: figures/stackplot-{bot_id}.png)
     --last-timepoint N  Only consider data from T=0 to T=N (optional)
 """
 
@@ -151,7 +151,7 @@ def main():
         output_path = Path(args[1])
     else:
         suffix = f"-T{last_timepoint}" if last_timepoint is not None else ""
-        output_path = processed_dir / f"composition-stackplot-{bot_id}{suffix}.png"
+        output_path = processed_dir / f"stackplot-{bot_id}{suffix}.png"
 
     # Load data
     print(f"Loading data from {input_path}...")

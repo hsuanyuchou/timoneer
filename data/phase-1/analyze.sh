@@ -16,7 +16,7 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 ################################################################################
 
 # Configuration
-LAST_TIMEPOINT=144  # T=0 to 144 (3 days x 48 measurements/day)
+LAST_TIMEPOINT=336  # T=0 to 336 (7 days x 48 measurements/day)
 PERMUTATIONS=9999   # Use 9999 for publication quality (slower)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -144,6 +144,29 @@ echo ""
 
 ################################################################################
 
+# Step 5: Generate composition stack plots
+echo "* Step 5: Generating composition stack plots..."
+echo ""
+
+echo "* Step 5a: Generating per-signal stack plots (all 13 signal types)..."
+for signal in 0 rL rM cI cA cR cE iS iL iR iC iQ iX; do
+  echo "  Plotting signal: ${signal}..."
+  "${SCRIPT_DIR}/scripts/plot-composition-stackplot-per-signal.py" "${signal}"
+done
+
+echo ""
+echo "* Step 5b: Generating public feed stack plot..."
+public_tsv="${INTERIM_DIR}/timestamp-uri-feedContext_public.tsv"
+if [[ -f "${public_tsv}" ]]; then
+  "${SCRIPT_DIR}/scripts/plot-composition-stackplot-per-bot.py" "${public_tsv}"
+fi
+
+stackplot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "stackplot-*.png" -type f | wc -l || true)
+echo "* Generated ${stackplot_count} stack plots"
+echo ""
+
+################################################################################
+
 # Summary
 final_tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "timestamp-uri-feedContext_*.tsv" -type f | wc -l || true)
 final_reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-*.txt" -type f | wc -l || true)
@@ -151,7 +174,7 @@ final_occurrence_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "first-occurr
 final_composition_tsv=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "composition-*.tsv" -type f | wc -l || true)
 final_anosim_png=$(find "${FIGURES_DIR}" -maxdepth 1 -name "anosim-*.png" -type f | wc -l || true)
 final_permanova_png=$(find "${FIGURES_DIR}" -maxdepth 1 -name "permanova-*.png" -type f | wc -l || true)
-final_composition_stackplot=$(find "${FIGURES_DIR}" -maxdepth 1 -name "composition-stackplot-*.png" -type f | wc -l || true)
+final_composition_stackplot=$(find "${FIGURES_DIR}" -maxdepth 1 -name "stackplot-*.png" -type f | wc -l || true)
 
 cat <<SUMMARY
 ---------------------------------------

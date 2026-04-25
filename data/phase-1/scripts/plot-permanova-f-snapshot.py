@@ -24,6 +24,7 @@ import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 # Signal mapping (12 experimental signals)
@@ -64,9 +65,20 @@ def plot_temporal_snapshot(temporal_results, output_path):
     ax.axhline(y=0, color="gray", linestyle="--", alpha=0.5, label="No effect (F=0)")
     ax.set_xlabel("Time Point (feed refresh index)")
     ax.set_ylabel("PERMANOVA F Statistic (pseudo-F)")
+
+    # Use symlog scale: linear for |y| <= linthresh, log for |y| > linthresh
+    # linthresh=10: linear region from -10 to 10
+    # linscale controls the steepness in the transition region
+    ax.set_yscale("symlog", linthresh=10, linscale=0.5)
+
+    # Set custom y-axis ticks: 0-10 linear (every 2), then 10^2
+    yticks = [0, 2, 4, 6, 8, 10, 100]
+    ax.set_yticks(yticks)
+    ax.set_yticklabels([str(y) if y <= 10 else f"$10^{{{int(np.log10(y))}}}$" for y in yticks])
+
     ax.set_title("Temporal Snapshot: PERMANOVA F(t) at Each Timepoint")
     ax.legend(bbox_to_anchor=(1.05, 1), loc="upper left", fontsize=8)
-    ax.grid(True, alpha=0.3)
+    ax.grid(True, alpha=0.3, which="both")
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches="tight")
     print(f"Saved temporal snapshot plot to {output_path}")
