@@ -115,7 +115,7 @@ def compute_temporal_snapshot_tests(
 
 def generate_plot(input_tsv, output_png):
     """Call standalone plotting script to generate ANOSIM R visualization."""
-    plot_script = Path(__file__).parent / "plot-composition-snapshot.py"
+    plot_script = Path(__file__).parent / "plot-anosim-r-snapshot.py"
     try:
         subprocess.run(
             ["uv", "run", str(plot_script), str(input_tsv), str(output_png)], check=True
@@ -165,6 +165,8 @@ def main():
     interim_dir = project_dir / args.interim_dir
     output_dir = project_dir / args.output_dir
     output_dir.mkdir(exist_ok=True)
+    figures_dir = project_dir / "figures"
+    figures_dir.mkdir(exist_ok=True)
 
     print("=" * 70)
     print("Phase 1 Composition Tests: Temporal Snapshot (ANOSIM + PERMANOVA)")
@@ -195,12 +197,12 @@ def main():
         print(f"\nSaved results to {output_tsv}")
 
         # Generate ANOSIM R plot using standalone script
-        output_png = output_dir / "anosim-temporal-snapshot.png"
+        output_png = figures_dir / "anosim-temporal-snapshot.png"
         print(f"\nGenerating ANOSIM R(t) plot...")
         generate_plot(output_tsv, output_png)
 
         # Generate PERMANOVA F plot using standalone script
-        output_png_permanova = output_dir / "permanova-temporal-snapshot.png"
+        output_png_permanova = figures_dir / "permanova-temporal-snapshot.png"
         print(f"\nGenerating PERMANOVA F(t) plot...")
         generate_permanova_plot(output_tsv, output_png_permanova)
 
@@ -211,3 +213,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

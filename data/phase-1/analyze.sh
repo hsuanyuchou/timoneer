@@ -23,10 +23,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
+FIGURES_DIR="${SCRIPT_DIR}/figures"
 
 # Create directories if they don't exist
 mkdir -p "${INTERIM_DIR}"
 mkdir -p "${PROCESSED_DIR}"
+mkdir -p "${FIGURES_DIR}"
 
 # Verify synchronized start using Python script
 if ! "${SCRIPT_DIR}/scripts/validate-bot-sync.py" "${RAW_DIR}"; then
@@ -41,6 +43,7 @@ cat <<HEADER
 Raw data:       ${RAW_DIR}
 Interim data:   ${INTERIM_DIR}
 Processed data: ${PROCESSED_DIR}
+Figures:        ${FIGURES_DIR}
 Analysis period: T=0 to ${LAST_TIMEPOINT}
 
 HEADER
@@ -146,8 +149,9 @@ final_tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "timestamp-uri-feedCon
 final_reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-*.txt" -type f | wc -l || true)
 final_occurrence_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "first-occurrence-*.txt" -type f | wc -l || true)
 final_composition_tsv=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "composition-*.tsv" -type f | wc -l || true)
-final_anosim_png=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "anosim-*.png" -type f | wc -l || true)
-final_permanova_png=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "permanova-*.png" -type f | wc -l || true)
+final_anosim_png=$(find "${FIGURES_DIR}" -maxdepth 1 -name "anosim-*.png" -type f | wc -l || true)
+final_permanova_png=$(find "${FIGURES_DIR}" -maxdepth 1 -name "permanova-*.png" -type f | wc -l || true)
+final_composition_stackplot=$(find "${FIGURES_DIR}" -maxdepth 1 -name "composition-stackplot-*.png" -type f | wc -l || true)
 
 cat <<SUMMARY
 ---------------------------------------
@@ -163,8 +167,11 @@ Processed data (${PROCESSED_DIR}):
   - ${final_composition_tsv} composition test files (DV1, ANOSIM + PERMANOVA):
       * composition-temporal-snapshot.tsv (tests at each timepoint)
       * composition-temporal-cumulative.tsv (tests from T=0 to ${LAST_TIMEPOINT})
+
+Figures (${FIGURES_DIR}):
   - ${final_anosim_png} ANOSIM R(t) plots
   - ${final_permanova_png} PERMANOVA F(t) plots
+  - ${final_composition_stackplot} composition stack plots (proportion-based)
 
 Statistical test configuration:
   - Tests: ANOSIM (rank-based) + PERMANOVA (distance-based)

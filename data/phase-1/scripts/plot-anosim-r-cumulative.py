@@ -13,7 +13,7 @@ Reads anosim-temporal-cumulative.tsv and generates R(T) plot showing
 personalization dynamics as data accumulates from T=0 to T.
 
 Usage:
-    uv run plot-composition-cumulative.py [INPUT_TSV] [OUTPUT_PNG]
+    uv run plot-anosim-r-cumulative.py [INPUT_TSV] [OUTPUT_PNG]
 
 Arguments:
     INPUT_TSV    Path to temporal cumulative TSV (default: figures/anosim-temporal-cumulative.tsv)
