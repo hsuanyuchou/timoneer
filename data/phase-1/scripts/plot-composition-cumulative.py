@@ -16,8 +16,8 @@ Usage:
     uv run plot-composition-cumulative.py [INPUT_TSV] [OUTPUT_PNG]
 
 Arguments:
-    INPUT_TSV    Path to temporal cumulative TSV (default: 2-processed/anosim-temporal-cumulative.tsv)
-    OUTPUT_PNG   Output plot path (default: 2-processed/anosim-temporal-cumulative.png)
+    INPUT_TSV    Path to temporal cumulative TSV (default: figures/anosim-temporal-cumulative.tsv)
+    OUTPUT_PNG   Output plot path (default: figures/anosim-temporal-cumulative.png)
 """
 
 import sys
@@ -79,8 +79,8 @@ def main():
     # Default paths
     script_dir = Path(__file__).parent
     project_dir = script_dir.parent
-    default_input = project_dir / "2-processed" / "anosim-temporal-cumulative.tsv"
-    default_output = project_dir / "2-processed" / "anosim-temporal-cumulative.png"
+    default_input = project_dir / "figures" / "anosim-temporal-cumulative.tsv"
+    default_output = project_dir / "figures" / "anosim-temporal-cumulative.png"
 
     # Parse arguments
     if len(sys.argv) > 2:

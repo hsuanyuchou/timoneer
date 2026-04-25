@@ -17,7 +17,7 @@ Usage:
 
 Arguments:
     INPUT_TSV           Path to feedContext TSV (e.g., 1-interim/timestamp-uri-feedContext_bot-0-0.taipei.hsuanyuchou.net.tsv)
-    OUTPUT_PNG          Output plot path (default: 2-processed/composition-stackplot-{bot_id}.png)
+    OUTPUT_PNG          Output plot path (default: figures/composition-stackplot-{bot_id}.png)
     --last-timepoint N  Only consider data from T=0 to T=N (optional)
 """
 
@@ -64,11 +64,14 @@ def create_stack_plot(df, output_path, bot_id, last_timepoint=None):
     # Pivot the data: Rows = timestamps, Columns = category, Values = count
     pivot_df = df.groupby(["timestamp", "category"]).size().unstack(fill_value=0)
 
+    # Convert counts to proportions
+    pivot_df = pivot_df.div(pivot_df.sum(axis=1), axis=0)
+
     # Ensure all four main categories exist (in desired order)
     category_order = ["t-*-blip2", "nettop*", "userAff", "clusterv3:*"]
     for cat in category_order:
         if cat not in pivot_df.columns:
-            pivot_df[cat] = 0
+            pivot_df[cat] = 0.0
 
     # Reorder columns
     pivot_df = pivot_df[category_order]
@@ -90,7 +93,8 @@ def create_stack_plot(df, output_path, bot_id, last_timepoint=None):
         title += f" (T=0 to T={last_timepoint})"
     ax.set_title(title)
     ax.set_xlabel("Timestamp")
-    ax.set_ylabel("Count")
+    ax.set_ylabel("Proportion")
+    ax.set_ylim(0, 1)
     ax.tick_params(axis="x", rotation=45)
 
     # Reverse legend order (top-most visual layer = top-most legend item)
@@ -112,7 +116,7 @@ def main():
     # Default paths
     script_dir = Path(__file__).parent
     project_dir = script_dir.parent
-    processed_dir = project_dir / "2-processed"
+    processed_dir = project_dir / "figures"
 
     # Parse arguments
     args = sys.argv[1:]

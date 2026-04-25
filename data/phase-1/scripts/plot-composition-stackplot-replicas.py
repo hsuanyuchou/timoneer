@@ -17,7 +17,7 @@ Usage:
 
 Arguments:
     SIGNAL_TYPE         Signal type code (e.g., "rM" for requestMore, "0" for control, "iL" for interactionLike)
-    OUTPUT_PNG          Output plot path (default: 2-processed/composition-stackplot-replicas-{signal}.png)
+    OUTPUT_PNG          Output plot path (default: figures/composition-stackplot-{signal}.png)
     --last-timepoint N  Only consider data from T=0 to T=N (optional)
 
 Examples:
@@ -70,11 +70,14 @@ def prepare_stackplot_data(df, last_timepoint=None):
     # Pivot the data: Rows = timestamps, Columns = category, Values = count
     pivot_df = df.groupby(["timestamp", "category"]).size().unstack(fill_value=0)
 
+    # Convert counts to proportions
+    pivot_df = pivot_df.div(pivot_df.sum(axis=1), axis=0)
+
     # Ensure all four main categories exist (in desired order)
     category_order = ["t-*-blip2", "nettop*", "userAff", "clusterv3:*"]
     for cat in category_order:
         if cat not in pivot_df.columns:
-            pivot_df[cat] = 0
+            pivot_df[cat] = 0.0
 
     # Reorder columns
     pivot_df = pivot_df[category_order]
@@ -131,7 +134,8 @@ def create_replica_stackplots(signal_files, output_path, signal_type, last_timep
         # Styling
         ax.set_title(f"{replica_id}", fontsize=10)
         ax.set_xlabel("Timestamp", fontsize=9)
-        ax.set_ylabel("Count", fontsize=9)
+        ax.set_ylabel("Proportion", fontsize=9)
+        ax.set_ylim(0, 1)
         ax.tick_params(axis="x", rotation=45, labelsize=8)
         ax.tick_params(axis="y", labelsize=8)
 
@@ -166,7 +170,7 @@ def main():
     script_dir = Path(__file__).parent
     project_dir = script_dir.parent
     interim_dir = project_dir / "1-interim"
-    processed_dir = project_dir / "2-processed"
+    processed_dir = project_dir / "figures"
 
     # Parse arguments
     args = sys.argv[1:]
@@ -198,7 +202,7 @@ def main():
         output_path = Path(args[1])
     else:
         suffix = f"-T{last_timepoint}" if last_timepoint is not None else ""
-        output_path = processed_dir / f"composition-stackplot-replicas-{signal_type}{suffix}.png"
+        output_path = processed_dir / f"composition-stackplot-{signal_type}{suffix}.png"
 
     # Find all matching TSV files
     pattern = str(interim_dir / f"timestamp-uri-feedContext_bot-{signal_type}-*.taipei.hsuanyuchou.net.tsv")
