@@ -28,6 +28,14 @@ pnpm start
 
 This executes `ts-node --ignoreDiagnostics 2345 src/index.ts`, which ignores TypeScript diagnostic code 2345 during execution.
 
+**Format code:**
+
+```bash
+pnpm exec prettier --write .
+```
+
+The repository uses Prettier with Tailwind plugin for consistent code formatting.
+
 **Scheduled executions:**
 
 The bot is designed to run via cron. Example crontab entry:
@@ -76,11 +84,11 @@ Account credentials are stored in `.env.account.*` files (e.g., `.env.account.al
    - Login via password session
    - Fetch personalized Discover feed
    - Log feed data to `feed-{handle}.jsonl`
-   - Select target post(s) and send signals using one of three methods:
-     - **Phase 1** (if only `BOT_SIGNAL` is set):
+   - Select target post(s) and send signals:
+     - **Phase 1** (if `BOT_SIGNAL` is set):
        - Finds first post matching hardcoded `feedContext` pattern
        - Sends the configured signal
-     - **Control** (neither configured):
+     - **Control** (no `BOT_SIGNAL` configured):
        - No signals sent, observation only
    - Log interaction(s) to `interaction-{handle}.jsonl`
 
@@ -90,14 +98,8 @@ Account credentials are stored in `.env.account.*` files (e.g., `.env.account.al
 - `src/config.ts`: Account loading, `SignalStrategy` type definition, and Winston logger creation
 - `src/constants.ts`: Known interaction signals and feed URIs
 - `src/util.ts`: Post selection functions:
-  - `findTargetPost()`: Phase 1: Locate posts by feedContext pattern matching
-  - `findTargetPostByPreference()`: Phase 1: Use LLM to find most relevant post (legacy)
-  - `findTargetPostsByPreferenceAndStrategy()`: Phase 2: Use LLM with signal strategy
-- `src/llm.ts`: Claude LLM integration via Bedrock SDK:
-  - `findMostRelevantPost()`: Phase 1: Returns single post index
-  - `findPostsByStrategy()`: Phase 2: Returns recommendations array with reasoning
-  - `LLMRecommendation` interface: `{postIndex, postUri, signal, reasoning}`
-- `src/index.ts`: Main orchestration loop with Phase 1/Phase 2 routing logic
+  - `findTargetPost()`: Locate posts by feedContext pattern matching
+- `src/index.ts`: Main orchestration loop
 - `src/lexicons/`: ATProto lexicon TypeScript type definitions (auto-generated from `lexicons.json`)
 
 **Interaction signals:**
@@ -117,22 +119,6 @@ The bot fetches from `WHATS_HOT_URI` (Bluesky's Discover feed). To test with dif
 - Feed logs: `feed-{handle}.jsonl` or `feed-public.jsonl`
 - Interaction logs: `interaction-{handle}.jsonl`
 
-**Phase 2 interaction log format:**
-
-```json
-{
-  "timestamp": "2026-04-13T10:30:00.000Z",
-  "event": "app.bsky.feed.defs#requestMore",
-  "feedContext": "t-pets-blip2",
-  "item": "at://did:plc:xyz/app.bsky.feed.post/abc123",
-  "reqId": "1234567890",
-  "strategy": "requestMore",
-  "preference": "I want to see adorable pictures of pets...",
-  "reasoning": "This post features a cute dog photo with care tips.",
-  "postIndex": 7
-}
-```
-
 ## Experimental Phases
 
 ### Phase 1: Signal Response Characterization
@@ -151,9 +137,9 @@ The bot fetches from `WHATS_HOT_URI` (Bluesky's Discover feed). To test with dif
 
 - **Type:** Between-subjects, completely randomized design (CRD)
 - **Sample:** 65 bot accounts (13 signal types × 5 replicates per signal type) + 1 public observer
-- **Duration:** 3 days (144 feed snapshots per bot)
+- **Duration:** 7 days (337 feed snapshots per bot)
 - **Feed frequency:** Every 30 minutes (48 requests per day)
-- **Signal frequency:** 1 signal per feed request (1:1 ratio, 48 signals per day)
+- **Signal frequency:** 1 signal per feed request (1:1 ratio, 48 signals per day, 337 total signals)
 - **Signal targeting:** First pets-related post (`feedContext` = `t-pets-blip2`)
 - **Randomization:** Block randomization ensuring exactly 5 bots per signal type
 - **Public baseline:** 1 unauthenticated observer fetches "What's Hot" on same schedule (verified deterministic)
@@ -214,51 +200,60 @@ The bot fetches from `WHATS_HOT_URI` (Bluesky's Discover feed). To test with dif
   - Pilot validation: Target feedContext became dominant
   - Ecological validity: Mimics consistent user preference
   - Ensures steady-state convergence (pilot showed 12 hrs / 25 signals)
-  - Phase continuity: Phase 2 uses pets as one preference
 - Alternative rejected: Random post selection (may never reach steady state due to contradictory signals)
 
 **Complete design details:** See `PHASE1_DESIGN.md`
 
-**Results:** See `data/2026-04-17T03-43Z_test-all-12-known-signal-types/README.md` for pilot findings and `data/phase-1/README.md` for full analysis pipeline:
+**Results:** See `data/2026-04-17T03-43Z_test-all-12-known-signal-types/README.md` for pilot findings and `data/phase-1/results.md` for full analysis:
 
-- 6 signals produce strong personalization (53-54% cluster dominance)
-- `requestLess` removes entire feedContexts after single signal
-- 4 signals prevent post reappearance (act as read receipts)
-- `interactionSeen` and `clickthroughReposter` have no observable effect
+- 10 of 12 signals produce statistically significant feed composition changes (p ≤ 0.01)
+- 6 signals produce strong personalization (R = 1.00, F > 100) with cluster-dominated feeds (53-54%)
+- `requestLess` eliminates target feedContext completely (100% consistency, n=5)
+- 2 signals have no observable effect: `clickthroughReposter`, `interactionSeen`
 
-### Phase 2: Automated Preference-Aligned Steering
+### Phase 1.1: Accelerated Convergence Test
 
-**Objective:** Test whether LLM-based systems can identify preference-aligned content and steer feeds by sending appropriate signals.
+**Objective:** Replicate Phase 1 findings with high-frequency signaling over a compressed timeline, testing whether personalization effects are robust to signal frequency.
 
-**Research Question:** Can automated systems identify preference-aligned content and effectively steer algorithmic feeds by sending appropriate interaction signals?
+**Research Questions:**
 
-**Method:**
+- Primary RQ: Can Phase 1 personalization effects be replicated with high-frequency signaling over a compressed timeline?
+- RQ1.1a: Do strong personalization signals converge faster with 5-minute intervals vs. 30-minute intervals?
+- RQ1.1b: Does `clickthroughItem` reach complete separation (R=1.00) with faster signaling?
+- RQ1.1c: Are Phase 1 steady-state feedContext compositions replicable with n=3 replicas?
+- RQ1.1d: What is the temporal trajectory of R(t) under high-frequency signaling?
+- RQ1.1e: Do no-effect signals remain no-effect under high-frequency signaling?
 
-- 17 bot accounts: 1 control + 12 experimental (4 preferences × 3 strategies) + 4 random baselines
-- 4 user preferences × 5 signal strategies
-  - Preferences from El Malki et al. (2026, CHI) covering diverse content goals:
-    - P4: Geographic exclusion (no US content)
-    - P7: Niche interest (film festivals, critics)
-    - P8: Mainstream interest (adorable pets)
-    - P15: Content moderation (avoid controversial content)
-  - Strategies: `control` (no signals), `requestMore` (promotion), `requestLess` (suppression), `both` (combined), `random` (negative control)
-- Feed refreshes every 30 minutes for 5 days (240 snapshots per bot)
-- Claude Haiku analyzes all 30 posts per feed refresh
-- Selects most/least aligned post(s) based on stated preference
-- Sends targeted signals according to strategy
+**Experimental Design:**
 
-**Dependent Variables:**
+- **Type:** Between-subjects, completely randomized design (CRD)
+- **Sample:** 39 bot accounts (13 signal types × 3 replicates) + 1 public observer
+- **Duration:** 12 hours (144 feed snapshots per bot)
+- **Feed frequency:** Every 5 minutes (vs. 30 minutes in Phase 1)
+- **Signal frequency:** 1 signal per feed request (144 signals total, same as Phase 1)
+- **Signal targeting:** First pets-related post (`feedContext = t-pets-blip2`)
+- **Randomization:** Block randomization ensuring exactly 3 bots per signal type
+- **Replica IDs:** 10, 11, 12 (to avoid conflicts with Phase 1 accounts using 0-4)
 
-- DV1: Feed composition (ANOSIM with Bray-Curtis dissimilarity)
-- DV2: Preference alignment score (tracked over time)
-- DV3: Steering convergence and stability (convergence time, temporal variance)
+**Key differences from Phase 1:**
 
-**Validation:**
+- **6× faster signaling:** 5-min intervals compress 3-day timeline into 12 hours
+- **Smaller sample:** n=3 per signal (vs. n=5) for rapid validation
+- **Same signal count:** 144 signals per bot enables direct comparison of steady-state compositions
+- **All signals included:** Tests whether no-effect signals remain no-effect under high-frequency signaling
 
-- Manual annotation: 650 posts stratified across temporal phases
-- Cross-model validation: Claude Sonnet 4.5 and GPT-4 scoring for generalizability
+**Hypotheses:**
 
-**Implementation:** See `PHASE2_SETUP.md` for setup guide and technical details.
+- H1.1a: Strong signals reach R=1.00 with cluster-dominated feeds, replicating Phase 1
+- H1.1b: Moderate signals reach R=1.00 (may require full 12 hours)
+- H1.1c: `clickthroughItem` may show stronger effect (R > 0.64) with faster signaling
+- H1.1d: `requestLess` eliminates target feedContext immediately (R=1.00, 0 appearances)
+- H1.1e: Convergence occurs faster in wall-clock time but similar in signal count
+- H1.1f: No-effect signals remain indistinguishable from control (R ≈ 0, p > 0.05)
+
+**Complete design details:** See `PHASE1.1_DESIGN.md`
+
+**Data location:** `data/phase-1.1/`
 
 ## Data Directory
 
@@ -277,8 +272,15 @@ The `data/` directory contains experimental results:
 **Phase 1 Analysis:** `data/phase-1/`
 
 - Complete analysis pipeline for Phase 1 experiments (65 bots + 1 public observer)
-- Run `./analyze.sh` for automated analysis from raw JSONL to publication-ready results
-- See `README.md` for documentation
+- **Main entry point:** Run `cd data/phase-1 && ./analyze.sh` for automated analysis from raw JSONL to publication-ready results
+- Pipeline stages: `0-raw/` (JSONL logs) → `1-interim/` (TSV extracts) → `2-processed/` (statistical results + figures)
+- See `results.md` for full analysis and `README.md` for pipeline documentation
+
+**Phase 1.1 Analysis:** `data/phase-1.1/`
+
+- Accelerated convergence test (39 bots + 1 public observer)
+- Analysis pipeline adapted from Phase 1
+- Account creation and configuration scripts provided
 
 ## Development Best Practices
 
@@ -325,10 +327,16 @@ Check the build output for warnings and undefined citations. The Makefile runs `
 - `main.tex`: Main document (ACM format, anonymous submission)
 - `sec_introduction.tex`: Introduction with motivation and contributions
 - `sec_background.tex`: Related work
-- `sec_methods.tex`: Methodology for Phase 1 and Phase 2
-- `sec_results.tex`: Experimental results
+- `sec_methods.tex`: Methodology overview
+- `sec_methods_phase1.tex`: Phase 1 methods
+- `sec_results.tex`: Results overview
+- `sec_results_phase0.tex`: Phase 0 preliminary results
+- `sec_results_phase1.tex`: Phase 1 results
+- `sec_results_phase2.tex`: Phase 2 results (placeholder)
 - `sec_discussion.tex`: Discussion and implications
 - `sec_ethics.tex`: Ethical considerations
 - `sec_conclusion.tex`: Conclusion
+- `tab_signal_anosim_permanova.tex`: ANOSIM/PERMANOVA results table
 - `zotero.bib`: Bibliography (managed with Zotero)
 - `references/`: Reference materials
+- `notes/`: Working notes and drafts
