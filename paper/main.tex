@@ -1,14 +1,18 @@
 \documentclass[10pt,sigconf,anonymous,nonacm]{acmart}
 
 \usepackage{graphicx}
-\usepackage{enumitem} % \begin{itemize}[leftmargin=*]
+\usepackage{enumitem}  % \begin{itemize}[leftmargin=*]
+\usepackage{siunitx}   % \num % \begin{tabular}{S}
+    \sisetup{group-separator = {,}}
 
 % Custom texttt command with hyphenation enabled
 % E.g., \texttth{requestLess}
 \makeatletter
-\DeclareRobustCommand\ttfamily
-        {\not@math@alphabet\ttfamily\mathtt
-         \fontfamily\ttdefault\selectfont\hyphenchar\font=-1\relax}
+\DeclareRobustCommand\ttfamily{
+    \not@math@alphabet
+    \ttfamily\mathtt
+    \fontfamily\ttdefault\selectfont
+    \hyphenchar\font=-1\relax}
 \makeatother
 \DeclareTextFontCommand{\texttth}{\ttfamily\hyphenchar\font=45\relax}
 
@@ -34,7 +38,7 @@
 \input{sec_introduction}
 % \input{sec_background}
 \input{sec_methods}
-% \input{sec_results}
+\input{sec_results}
 % \input{sec_discussion}
 % \input{sec_conclusion}
 

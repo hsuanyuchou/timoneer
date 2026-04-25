@@ -1,0 +1,333 @@
+\subsection{Phase 1 Results: Signal Response Characterization}
+
+We report results from a 7-day experiment
+(April 17--24, 2026)
+with 65 bot accounts
+(5 replicates for each of the 12 signals
+and 5 in the control group).
+Feeds are requested every 30 minutes before
+(from the public point of view)
+and after logging into each account,
+resulting in 337 snapshots per account.
+We observed \num{22242} valid feeds in total.
+% [ ] TODO: exclude T=-1
+% [ ] TODO: check how many are valid (including T=0 and T=336)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{RQ1a: Statistical Significance of Feed Composition Changes}
+
+\input{tab_signal_anosim_permanova}
+
+Table~\ref{tab:signal_anosim_permanova} shows the statistical tests
+for differences in \texttth{feedContext} composition
+for the feeds received by bot accounts in a signal group comparing to the control group.
+ANOSIM tests whether feed compositions differ between each signal type and control,
+and PERMANOVA tests whether group centroids differ in multivariate space.
+Both tests use Bray-Curtis dissimilarity with 9999 permutations
+and a fixed random seed (42) for reproducibility.
+
+\textbf{Key finding:}
+Ten of twelve interaction signals produce statistically significant differences in feed composition
+(with ANOSIM \(R \approx 1\) at \(p \le 0.01\)
+and PERMANOVA pseudo-\(F \gg 1\) at \(p \le 0.01\)).
+Two signals,
+i.e., \texttth{clickthroughReposter} and \texttth{interactionSeen},
+show no observable effect
+(\(R \approx 0\) and \(F \approx 0\)).
+% [ ] TODO: better combined with RQ1d.
+This finding suggests that
+users can send interaction signals to influence their Discover feeds.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \subsubsection{RQ1b: Magnitude and Strength of Personalization}
+
+% We classify signals into three categories based on ANOSIM R effect sizes
+% (Figure~\ref{fig:phase1-anosim-cumulative}):
+
+% \textbf{Strong personalization} (\(R = 1.00\), \(F > 100\)):
+% Ten signals produce complete separation between experimental and control feeds.
+% The strongest effects come from \texttth{interactionLike} (\(F = 4744.09\)),
+% \texttth{clickthroughEmbed} (\(F = 1685.83\)),
+% and \texttth{clickthroughAuthor} (\(F = 1258.94\)).
+% These signals transform feed composition dramatically,
+% introducing 4--36 new cluster feedContexts that dominate 35--54\% of the feed.
+% For example,
+% pilot observations showed that the targeted content category (\texttt{t-pets-blip2}) becomes the most frequent feedContext,
+% and novel categories like \texttt{userAff} (user affinity) and cluster identifiers (e.g., \texttt{clusterv3:0}) appear.
+% The proportion of \texttt{nettop} content drops from approximately 40\% to 7.5--21\%,
+% and topic-based content decreases from approximately 60\% to 28--35\%.
+
+% \textbf{Weak personalization (extended observation required)}:
+% \texttth{clickthroughItem} eventually reaches complete separation (\(R = 1.00\), \(F = 152.01\), \(p < 0.001\)) after 7 days,
+% but requires significantly longer to manifest compared to other signals
+% (first significant at T=58, ~29 hours).
+% This signal introduces primarily \texttt{userAff} feedContext (approximately 3.3\% of feed)
+% with minimal cluster feedContexts.
+
+% \textbf{No observable effect} (\(R < 0\), \(p > 0.05\)):
+% \texttth{clickthroughReposter} (\(R = -0.16\), \(p = 0.82\))
+% and \texttth{interactionSeen} (\(R = -0.19\), \(p = 0.95\))
+% produce feeds indistinguishable from control even after 7 days.
+% These negative R values reflect random variation,
+% not meaningful anti-separation.
+
+% \subsubsection{RQ1c: Signal Families Based on Effect Patterns}
+
+% Based on statistical effect sizes and pilot study observations of feedContext composition,
+% we identify five signal families:
+
+% \textbf{Family 1: Strong content amplification} (6 signals).
+% \texttth{requestMore},
+% \texttth{interactionLike},
+% \texttth{interactionRepost},
+% \texttth{interactionReply},
+% \texttth{interactionQuote},
+% and \texttth{interactionShare}
+% all produce \(R = 1.00\) with \(F\) ranging from 204 to 4744.
+% These signals introduce 4--36 cluster feedContexts that dominate 53--54\% of the feed,
+% add \texttt{userAff} content (3.5--11\%),
+% and substantially reduce \texttt{nettop} and topic-based content.
+% Temporal dynamics differ:
+% \texttth{requestMore} shows immediate effect (clusters and \texttt{userAff} appear after a single signal),
+% while other signals require 2--3 signals for clusters and 5--27 signals for \texttt{userAff}.
+
+% \textbf{Family 2: Moderate content amplification} (2 signals).
+% \texttth{clickthroughAuthor} and \texttth{clickthroughEmbed}
+% produce \(R = 1.00\) with \(F\) of 1259--1686,
+% introducing 15--18 cluster feedContexts (approximately 35\% of feed)
+% and \texttt{userAff} (approximately 14--15\%).
+% Effects emerge more slowly,
+% appearing after 25--26 signals.
+
+% \textbf{Family 3: Slow-onset content amplification} (1 signal).
+% \texttth{clickthroughItem} produces \(R = 1.00\) (\(F = 152.01\)) after 7 days,
+% but requires significantly longer to manifest (first significant at ~29 hours).
+% Introduces primarily \texttt{userAff} (approximately 3.3\%)
+% with minimal cluster feedContexts.
+
+% \textbf{Family 4: Content suppression} (1 signal).
+% \texttth{requestLess} produces \(R = 1.00\) (\(F = 170.94\))
+% by eliminating the targeted feedContext entirely (see Section~\ref{sec:requestless-detail}).
+% This signal acts as a permanent content filter rather than a probabilistic adjustment.
+
+% \textbf{Family 5: No observable effect} (2 signals).
+% \texttth{clickthroughReposter} and \texttth{interactionSeen}
+% produce \(R \approx 0\) (\(p > 0.05\)),
+% with feed compositions identical to control.
+
+% These families suggest that Bluesky's Discover feed implements heterogeneous response mechanisms:
+% strong engagement signals (likes, reposts, replies) trigger content amplification,
+% explicit preference signals (\texttth{requestMore}/\texttth{requestLess}) directly modify content inclusion,
+% while some protocol-defined signals remain unimplemented or vestigial.
+
+% \subsubsection{RQ1d: Post Reappearance Patterns}
+
+% We analyzed whether posts receiving interaction signals subsequently reappeared in later feed refreshes.
+% Our non-paginated feed requests (without cursor parameters) allow posts to reappear,
+% enabling us to identify signals that act as implicit read receipts.
+
+% Table~\ref{tab:reappearance} summarizes reappearance rates aggregated across pilot observations.
+
+% \begin{table}[h]
+%     \centering
+%     \caption{Post Reappearance After Interaction Signals}
+%     \label{tab:reappearance}
+%     \begin{tabular}{llrrr}
+%         \toprule
+%         Signal Code & Signal Name          & Total & Reappeared & Rate                \\
+%         \midrule
+%         \multicolumn{5}{l}{\textit{Signals preventing reappearance (read receipts):}} \\
+%         rL          & requestLess          & 1     & 0          & 0.0\%               \\
+%         iL          & interactionLike      & 177   & 0          & 0.0\%               \\
+%         iS          & interactionSeen      & 166   & 0          & 0.0\%               \\
+%         cI          & clickthroughItem     & 159   & 0          & 0.0\%               \\
+%         \midrule
+%         \multicolumn{5}{l}{\textit{Signals allowing reappearance:}}                   \\
+%         cE          & clickthroughEmbed    & 130   & 116        & 89.2\%              \\
+%         cA          & clickthroughAuthor   & 121   & 111        & 91.7\%              \\
+%         cR          & clickthroughReposter & 164   & 154        & 93.9\%              \\
+%         iQ          & interactionQuote     & 176   & 170        & 96.6\%              \\
+%         iR          & interactionRepost    & 177   & 172        & 97.2\%              \\
+%         iC          & interactionReply     & 177   & 173        & 97.7\%              \\
+%         rM          & requestMore          & 177   & 174        & 98.3\%              \\
+%         iX          & interactionShare     & 177   & 174        & 98.3\%              \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+% Four signals prevent post reappearance entirely:
+% \texttth{requestLess} (100\% suppression),
+% \texttth{interactionLike} (100\% suppression),
+% \texttth{interactionSeen} (100\% suppression),
+% and \texttth{clickthroughItem} (100\% suppression).
+% These signals function as implicit read receipts,
+% permanently marking posts as consumed.
+
+% Eight signals allow posts to reappear at high rates (89--98\%):
+% \texttth{clickthroughEmbed},
+% \texttth{clickthroughAuthor},
+% \texttth{clickthroughReposter},
+% \texttth{interactionQuote},
+% \texttth{interactionRepost},
+% \texttth{interactionReply},
+% \texttth{requestMore},
+% and \texttth{interactionShare}.
+% Posts receiving these signals frequently reappear in subsequent feeds,
+% often multiple times (up to 22 reappearances observed for individual posts).
+
+% Notably, the \texttth{interactionSeen} signal prevents reappearance despite producing no feed composition changes (RQ1a).
+% This suggests that \texttth{interactionSeen} marks posts as consumed without triggering personalization mechanisms.
+
+% The \texttth{requestLess} signal's reappearance data is limited (only 1 interaction),
+% as most feeds lacked the target feedContext \texttt{t-pets-blip2} after the first signal removed it.
+
+% \subsubsection{Temporal Dynamics of Personalization}
+% \label{sec:temporal-dynamics}
+
+% Figure~\ref{fig:phase1-anosim-cumulative} shows cumulative ANOSIM \(R(T)\) aggregated from \(T=0\) to \(T\),
+% revealing when personalization emerges and converges.
+% The cumulative approach aggregates all data from the start of observation through time \(T\),
+% providing increasing statistical power as sample size grows
+% (from \(n=5\) observations per group at \(T=0\) to \(n=1,680\) at \(T=336\)).
+
+% Strong promotion signals (\texttth{requestMore}, \texttth{interactionLike}, etc.) produce rapid personalization:
+% \(R(T)\) increases sharply within the first 5--10 signals and plateaus near \(R = 1.0\) by 25 signals,
+% corresponding to approximately 12--24 hours of observation.
+% Moderate signals (\texttth{clickthroughAuthor}, \texttth{clickthroughEmbed}) exhibit slower convergence,
+% reaching maximum \(R\) values after 25--50 signals (24--48 hours).
+% The \texttth{requestLess} signal produces immediate divergence (\(R = 1.0\) after 1 signal),
+% consistent with its aggressive suppression behavior.
+% \texttth{clickthroughItem} exhibits the slowest onset,
+% with \(R(T)\) rising gradually over 48--72 hours.
+
+% No-effect signals (\texttth{clickthroughReposter}, \texttth{interactionSeen}) maintain \(R \approx 0\) throughout the observation period,
+% confirming lack of personalization response.
+
+% The cumulative view confirms that most personalization effects reach steady state within 48 hours.
+% However, \texttth{clickthroughItem} demonstrates a slower onset pattern,
+% first reaching significance (\(p \le 0.05\)) at T=58 (~29 hours) and continuing to strengthen through T=336.
+% This extended observation period (7 days) was necessary to fully characterize this slow-onset signal.
+% We also computed snapshot ANOSIM \(R(t)\) at individual timepoints to verify convergence patterns;
+% the snapshot analysis showed expected high variance due to small per-timepoint sample sizes
+% but confirmed the same onset and plateau dynamics observed in cumulative analysis.
+
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=\columnwidth]{../data/phase-1/figures/anosim-temporal-cumulative}
+%     \caption{Cumulative ANOSIM \(R(T)\) aggregated from \(T=0\) to \(T\). Strong personalization signals (Families 1--2) rise rapidly and plateau by 48 hours (~100 signals). \texttth{requestLess} reaches \(R = 1.00\) immediately. \texttth{clickthroughItem} shows slow onset, first significant at T=58 (~29 hours). No-effect signals remain near zero throughout 7 days. Final values at T=336 reported in Table~\ref{tab:signal_anosim_permanova}.}
+%     % \Description{}
+%     \label{fig:phase1-anosim-cumulative}
+% \end{figure}
+
+% \subsubsection{Detailed Analysis: requestLess Signal}
+% \label{sec:requestless-detail}
+
+% The \texttth{requestLess} signal warrants special attention due to its distinct mechanism.
+% Rather than shifting content probabilities,
+% it implements a complete content suppression mechanism.
+
+% Table~\ref{tab:requestless-elimination} compares \texttt{t-pets-blip2} appearances between control and \texttth{requestLess} bots over 336 timepoints (7 days).
+% Control bots observed frequent appearances throughout the observation period,
+% demonstrating that \texttt{t-pets-blip2} naturally occurs in the Discover feed.
+% In contrast,
+% all five \texttth{requestLess} bots saw the targeted feedContext 2--6 times before their first signal,
+% then zero appearances across all subsequent feed observations.
+
+% The effect is immediate (takes effect by the next feed fetch, 30 minutes after signal),
+% sustained (no recovery over 7 days),
+% and deterministic (100\% replication across all 5 bots).
+
+% \begin{table*}
+%     % \centering
+%     % \small
+%     \caption{\texttth{requestLess} signal eliminates targeted feedContext (\texttt{t-pets-blip2}) with 100\% consistency over 336 timepoints (7 days). Control bots see frequent appearances; \texttth{requestLess} bots see zero appearances after signaling.}
+%     \label{tab:requestless-elimination}
+%     \begin{tabular}{@{}lrrrl@{}}
+%         \toprule
+%         Bot           & Before Signal & After Signal & Total          & Eliminated?  \\
+%         \midrule
+%         \multicolumn{5}{l}{\textit{requestLess bots}}                                \\
+%         rL-0          & 2             & 0            & 2              & Yes          \\
+%         rL-1          & 5             & 0            & 5              & Yes          \\
+%         rL-2          & 6             & 0            & 6              & Yes          \\
+%         rL-3          & 3             & 0            & 3              & Yes          \\
+%         rL-4          & 5             & 0            & 5              & Yes          \\
+%         \textbf{Mean} & \textbf{4.2}  & \textbf{0}   & \textbf{4.2}   & \textbf{5/5} \\
+%         \midrule
+%         \multicolumn{5}{l}{\textit{Control bots (no signal)}}                        \\
+%         Control-0     & ---           & ---          & 465            & ---          \\
+%         Control-1     & ---           & ---          & 424            & ---          \\
+%         Control-2     & ---           & ---          & 439            & ---          \\
+%         Control-3     & ---           & ---          & 447            & ---          \\
+%         Control-4     & ---           & ---          & 439            & ---          \\
+%         \textbf{Mean} & ---           & ---          & \textbf{442.8} & ---          \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table*}
+
+% \textbf{Interpretation.}
+% The \texttth{requestLess} signal appears to implement a hard filter or blacklist at the feedContext level,
+% not a soft probabilistic adjustment typical of collaborative filtering systems.
+% A single signal is sufficient to permanently eliminate an entire content category,
+% with no observed decay over the 7-day observation window.
+
+% % TODO: Generate requestless-elimination.png figure
+% % Figure~\ref{fig:requestless-elimination} visualizes the temporal pattern:
+% % control bots show consistent \texttt{t-pets-blip2} occurrences throughout the experiment,
+% % while \texttth{requestLess} bots show a sharp drop to zero immediately after signaling.
+
+% % \begin{figure}[t]
+% %     \centering
+% %     \includegraphics[width=\columnwidth]{../data/phase-1/2-processed/requestless-elimination.png}
+% %     \caption{Timeline of \texttt{t-pets-blip2} occurrences comparing control bots (n=5, consistent occurrences) and \texttth{requestLess} bots (n=5, zero occurrences after first signal). Elimination is immediate, sustained, and deterministic.}
+% %     \label{fig:requestless-elimination}
+% % \end{figure}
+
+% \subsubsection{Validation Against Pilot Study}
+
+% Our pilot study (April 17, 2026, 13 bots with 1 per signal type)
+% used qualitative visual analysis of feedContext stackplots to identify signal effects.
+% Phase 1 confirms all major pilot findings with statistical rigor:
+
+% \begin{itemize}[leftmargin=*]
+%     \item \textbf{Strong personalization signals:} Pilot observed 53--54\% cluster dominance; Phase 1 confirms with \(R = 1.00\), \(p \le 0.01\).
+%     \item \textbf{No-effect signals:} Pilot identified \texttth{interactionSeen} and \texttth{clickthroughReposter} as control-identical; Phase 1 confirms with \(p > 0.05\).
+%     \item \textbf{Content elimination:} Pilot observed \texttth{requestLess} eliminates target feedContext; Phase 1 replicates with 100\% consistency (5/5 bots).
+%     \item \textbf{Signal families:} Pilot identified 5 groupings; Phase 1 confirms with quantitative effect sizes.
+%     \item \textbf{Post reappearance:} Pilot observations match Phase 1 per-bot reappearance patterns.
+% \end{itemize}
+
+% The pilot study (n=1 per signal) accurately identified all effects later confirmed with replication (n=5 per signal).
+% Phase 1 adds statistical confidence,
+% effect size quantification,
+% and demonstrates high within-signal consistency,
+% strengthening external validity.
+
+% \subsubsection{Summary of Phase 1 Findings}
+
+% \textbf{RQ1a (Significant changes):}
+% 10 of 12 signals produce statistically significant feed composition changes (\(p \le 0.01\)).
+% Two signals (\texttth{interactionSeen}, \texttth{clickthroughReposter}) show no effect even after 7 days.
+
+% \textbf{RQ1b (Personalization magnitude):}
+% Signal effects range from \(R = 1.0\) (10 signals, maximum separation) to \(R < 0\) (2 signals, no effect).
+% PERMANOVA F statistics range from 152.01 to 4744.09 for significant signals.
+% Most strong signals reach steady state within 48 hours, but \texttth{clickthroughItem} requires ~29 hours to first reach significance.
+
+% \textbf{RQ1c (Signal families):}
+% Signals partition into five families based on effect magnitude and temporal dynamics:
+% strong content amplification (6 signals, rapid onset),
+% moderate content amplification (2 signals, moderate onset),
+% slow-onset content amplification (1 signal, ~29 hours to significance),
+% content suppression (1 signal, immediate effect),
+% and no observable effect (2 signals, no change after 7 days).
+
+% \textbf{RQ1d (Post reappearance):}
+% Four signals prevent reappearance entirely (read receipts),
+% eight signals allow reappearance at 89--98\% rates,
+% revealing a binary partition of signal behavior independent of feed composition effects.
+
+% These findings establish that AT Protocol interaction signals produce heterogeneous effects on Bluesky's Discover feed,
+% with distinct mechanisms for content promotion, suppression, and read receipt marking.
