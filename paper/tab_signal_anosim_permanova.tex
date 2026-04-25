@@ -1,0 +1,31 @@
+\begin{table*}
+    \caption{
+        Statistical significance of feed differences in \texttt{feedContext} composition
+        between a signal group and the control group.
+        ANOSIM \(R\) ranges from -1 (anti-grouping) to 1 (strong grouping),
+        with 0 indicating random grouping.
+        PERMANOVA pseudo-\(F\) is the ratio of between-group variance to within-group variance.
+        Both tests use Bray-Curtis dissimilarity
+        (to quantify the dissimilarity in \texttt{feedContext} composition)
+        with 9999 permutations
+        (providing \(p\)-value precision of 0.0001).}
+    \label{tab:signal_anosim_permanova}
+    \begin{tabular}{@{} l S[table-format=+1.2] S[print-zero-integer=false,table-format=0.4] S[table-format=4.2] S[print-zero-integer=false,table-format=0.4] @{}}
+        \toprule
+        Signal               & {ANOSIM \(R\)} & {\(p\)} & {PERMANOVA \(F\)} & {\(p\)} \\
+        \midrule
+        requestLess          & 1.00           & .0086   & 170.94            & .0086   \\
+        requestMore          & 1.00           & .0086   & 203.79            & .0086   \\
+        clickthroughItem     & 1.00           & .0086   & 152.01            & .0010   \\
+        clickthroughAuthor   & 1.00           & .0086   & 1258.94           & .0086   \\
+        clickthroughReposter & -0.16          & .8249   & 0.62              & .6803   \\
+        clickthroughEmbed    & 1.00           & .0086   & 1685.83           & .0086   \\
+        interactionSeen      & -0.19          & .9497   & 0.34              & .9258   \\
+        interactionLike      & 1.00           & .0086   & 4744.09           & .0086   \\
+        interactionRepost    & 1.00           & .0086   & 1104.62           & .0076   \\
+        interactionReply     & 1.00           & .0086   & 765.21            & .0075   \\
+        interactionQuote     & 1.00           & .0086   & 581.78            & .0086   \\
+        interactionShare     & 1.00           & .0086   & 329.82            & .0086   \\
+        \bottomrule
+    \end{tabular}
+\end{table*}
