@@ -1,0 +1,25 @@
+⚠️ .env.aws.anthropic not found - AWS Bedrock features will be unavailable
+❌ Error fetching feed for bot-cE-12.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-rL-10.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-rL-11.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-rL-12.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
