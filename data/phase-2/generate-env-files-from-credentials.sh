@@ -29,17 +29,18 @@ SKIP_COUNT=0
 # Read TSV file, skip header line
 # Expected columns: bot_id, handle, email, password, preference_code, preference, signal_code, signal, strategy
 # Use awk to properly handle empty fields in TSV
-tail -n +2 "${CREDENTIALS_FILE}" | while IFS= read -r line; do
+# Use process substitution to avoid subshell and preserve counter variables
+while IFS= read -r line; do
   # Use awk to extract fields, handling empty values correctly
-  BOT_ID=$(echo "$line" | awk -F'\t' '{print $1}')
-  HANDLE=$(echo "$line" | awk -F'\t' '{print $2}')
-  _EMAIL=$(echo "$line" | awk -F'\t' '{print $3}')
-  PASSWORD=$(echo "$line" | awk -F'\t' '{print $4}')
-  _PREF_CODE=$(echo "$line" | awk -F'\t' '{print $5}')
-  PREFERENCE=$(echo "$line" | awk -F'\t' '{print $6}')
-  _SIGNAL_CODE=$(echo "$line" | awk -F'\t' '{print $7}')
-  SIGNAL=$(echo "$line" | awk -F'\t' '{print $8}')
-  STRATEGY=$(echo "$line" | awk -F'\t' '{print $9}')
+  BOT_ID=$(echo "${line}" | awk -F'\t' '{print $1}')
+  HANDLE=$(echo "${line}" | awk -F'\t' '{print $2}')
+  _EMAIL=$(echo "${line}" | awk -F'\t' '{print $3}')
+  PASSWORD=$(echo "${line}" | awk -F'\t' '{print $4}')
+  _PREF_CODE=$(echo "${line}" | awk -F'\t' '{print $5}')
+  PREFERENCE=$(echo "${line}" | awk -F'\t' '{print $6}')
+  _SIGNAL_CODE=$(echo "${line}" | awk -F'\t' '{print $7}')
+  SIGNAL=$(echo "${line}" | awk -F'\t' '{print $8}')
+  STRATEGY=$(echo "${line}" | awk -F'\t' '{print $9}')
 
   # Skip empty lines
   if [[ -z "${BOT_ID}" ]]; then
@@ -90,7 +91,7 @@ tail -n +2 "${CREDENTIALS_FILE}" | while IFS= read -r line; do
 
   echo "Created: ${ENV_FILE}"
   SUCCESS_COUNT=$((SUCCESS_COUNT + 1))
-done
+done < <(tail -n +2 "${CREDENTIALS_FILE}" || true)
 
 echo ""
 echo "========================================"
