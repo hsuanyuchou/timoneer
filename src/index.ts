@@ -7,7 +7,7 @@ import {
   selectLLMTarget,
   selectRandomTarget,
   TargetSelection,
-} from './util'
+} from './selection'
 
 async function fetchAndLogFeed(account: AccountConfig) {
   console.log(`🔐 Logging in as ${account.handle}...`)
