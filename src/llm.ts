@@ -106,7 +106,16 @@ Respond with ONLY valid JSON, no other text.`
     const responseText = contentBlock?.type === 'text' ? contentBlock.text : ''
     console.log('🤖 LLM Response:', responseText)
 
-    const parsed = JSON.parse(responseText)
+    // Parse the JSON response, stripping markdown code fences if present
+    // Some LLMs may wrap JSON in ```json ... ``` blocks despite instructions
+    let jsonText = responseText.trim()
+    if (jsonText.startsWith('```')) {
+      // Remove opening fence (```json or just ```)
+      jsonText = jsonText.replace(/^```(?:json)?\s*\n?/, '')
+      // Remove closing fence
+      jsonText = jsonText.replace(/\n?```\s*$/, '')
+    }
+    const parsed = JSON.parse(jsonText)
     const postIndex = parsed.postIndex
 
     if (
