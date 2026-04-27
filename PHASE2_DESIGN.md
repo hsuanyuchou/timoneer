@@ -83,17 +83,18 @@ Between-subjects design with two independent variables:
 
 ### Protocol
 
-**Duration**: 12 hours (144 feed snapshots per bot)
+**Duration**: 24 hours (144 feed snapshots per bot)
 
-- Rationale: Phase 1.1 validated that 5-minute intervals replicate Phase 1 findings with compressed timeline
-- 12 hours provides same signal count (144) as Phase 1.1
-- Faster iteration, lower account suspension risk
+- Rationale: Phase 1.1 validated that compressed timelines replicate Phase 1 findings
+- 24 hours provides same signal count (144) as Phase 1.1
+- More practical timeline (can span overnight)
+- Lower infrastructure load vs 5-minute intervals
 
-**Feed request frequency**: Every 5 minutes
+**Feed request frequency**: Every 10 minutes
 
-- 12 requests per hour
+- 6 requests per hour
 - 144 total feed snapshots per bot
-- Based on Phase 1.1 accelerated convergence protocol
+- 3× faster than Phase 1 (30-min intervals)
 
 **Signal sending frequency**: 1 signal per feed request (1:1 ratio)
 
@@ -129,14 +130,14 @@ Between-subjects design with two independent variables:
 
 **Control (no signal):**
 
-- Fetch feeds on same schedule (5-min intervals)
+- Fetch feeds on same schedule (10-min intervals)
 - No signals sent (no `BOT_SIGNAL` configured)
 - No preference assigned (no `BOT_PREFERENCE` configured)
 - No LLM evaluation
 
 **Random `requestMore` baseline:**
 
-- Fetch feeds on same schedule (5-min intervals)
+- Fetch feeds on same schedule (10-min intervals)
 - Send `requestMore` to a uniformly random post (index 0-29) from each feed
 - No preference assigned (no `BOT_PREFERENCE` configured)
 - No LLM evaluation
