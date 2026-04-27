@@ -1,0 +1,147 @@
+⚠️ .env.aws.anthropic not found - AWS Bedrock features will be unavailable
+❌ Error sending interaction for post at://did:plc:3wp4ie7xhoamxhtvxwoujl5y/app.bsky.feed.post/3mkgyb4iimc22: XrpcResponseError: Upstream service unreachable
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase1.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase1.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/tmnr-phase1.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async sendInteraction (/home/hychou/tmnr-phase1.1/src/api.ts:33:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:105:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'app.bsky.feed.sendInteractions',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: undefined,
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '68',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Mon, 27 Apr 2026 02:47:11 GMT',
+      etag: 'W/"44-AJX0etNgxpDCFPcvTwgVOxfw5aw"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.sendInteractions'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'UpstreamFailure',
+      message: 'Upstream service unreachable'
+    }
+  }
+}
+❌ Error fetching feed for bot-cA-10.taipei.hsuanyuchou.net: XrpcResponseError: Upstream service unreachable
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase1.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase1.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/tmnr-phase1.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async sendInteraction (/home/hychou/tmnr-phase1.1/src/api.ts:33:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:105:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'app.bsky.feed.sendInteractions',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: undefined,
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '68',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Mon, 27 Apr 2026 02:47:11 GMT',
+      etag: 'W/"44-AJX0etNgxpDCFPcvTwgVOxfw5aw"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.sendInteractions'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'UpstreamFailure',
+      message: 'Upstream service unreachable'
+    }
+  }
+}
+❌ Error fetching feed for bot-cA-11.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-cA-12.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-cE-11.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-cI-10.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-cI-12.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-rL-10.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-rL-11.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
+❌ Error fetching feed for bot-rL-12.taipei.hsuanyuchou.net: Error: No post found matching context: t-pets-blip2
+    at findTargetPost (/home/hychou/tmnr-phase1.1/src/util.ts:20:11)
+    at fetchPrivateFeed (/home/hychou/tmnr-phase1.1/src/index.ts:99:34)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase1.1/src/index.ts:146:5)
+    at async main (/home/hychou/tmnr-phase1.1/src/index.ts:155:3)
