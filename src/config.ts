@@ -4,6 +4,8 @@ import * as path from 'path'
 import * as process from 'process'
 import * as winston from 'winston'
 
+import { KNOWN_SIGNALS, KNOWN_STRATEGIES, Signal, Strategy } from './constants'
+
 export function createLogger(filename: string) {
   return winston.createLogger({
     level: 'info',
@@ -15,16 +17,51 @@ export function createLogger(filename: string) {
   })
 }
 
-export type SignalStrategy = 'requestLess' | 'requestMore' | 'both'
-
 export interface AccountConfig {
   nickname: string
   pds: string
   handle: string
   password: string
-  signal?: string | undefined
-  signalStrategy?: SignalStrategy
-  preference?: string | undefined
+  signal?: Signal
+  strategy?: Strategy
+  preference?: string
+}
+
+function validateEnvConfig(envConfig: Record<string, string>): void {
+  if (!envConfig.BOT_PDS || !envConfig.BOT_HANDLE || !envConfig.BOT_PASSWORD)
+    throw new Error('Missing BOT_PDS, BOT_HANDLE, or BOT_PASSWORD')
+
+  if (
+    envConfig.BOT_SIGNAL &&
+    !KNOWN_SIGNALS.includes(envConfig.BOT_SIGNAL as Signal)
+  )
+    throw new Error(`Invalid BOT_SIGNAL="${envConfig.BOT_SIGNAL}"`)
+
+  if (
+    envConfig.BOT_STRATEGY &&
+    !KNOWN_STRATEGIES.includes(envConfig.BOT_STRATEGY as Strategy)
+  )
+    throw new Error(`Invalid BOT_STRATEGY="${envConfig.BOT_STRATEGY}"`)
+
+  if (envConfig.BOT_STRATEGY === 'llm' && !envConfig.BOT_PREFERENCE)
+    throw new Error('BOT_STRATEGY="llm" requires BOT_PREFERENCE')
+}
+
+function buildAccountConfig(
+  nickname: string,
+  envConfig: Record<string, string | undefined>,
+): AccountConfig {
+  return {
+    nickname,
+    pds: envConfig.BOT_PDS!,
+    handle: envConfig.BOT_HANDLE!,
+    password: envConfig.BOT_PASSWORD!,
+    ...(envConfig.BOT_SIGNAL && { signal: envConfig.BOT_SIGNAL as Signal }),
+    ...(envConfig.BOT_STRATEGY && {
+      strategy: envConfig.BOT_STRATEGY as Strategy,
+    }),
+    ...(envConfig.BOT_PREFERENCE && { preference: envConfig.BOT_PREFERENCE }),
+  }
 }
 
 export function loadAccountConfigs(
@@ -33,32 +70,20 @@ export function loadAccountConfigs(
   const accounts: AccountConfig[] = []
   const envDir = process.cwd()
 
-  try {
-    const files = fs.readdirSync(envDir)
-    const accountEnvFiles = files.filter((file) => file.startsWith(pattern))
+  const files = fs.readdirSync(envDir)
+  const accountEnvFiles = files.filter((file) => file.startsWith(pattern))
 
-    accountEnvFiles.forEach((file) => {
-      const envPath = path.join(envDir, file)
-      const envConfig = dotenv.parse(fs.readFileSync(envPath, 'utf-8'))
+  for (const file of accountEnvFiles) {
+    console.log(`Loading ${file}...`)
 
-      if (envConfig.BOT_PDS && envConfig.BOT_HANDLE && envConfig.BOT_PASSWORD) {
-        accounts.push({
-          nickname: file.replace(/^\.env\./, ''),
-          pds: envConfig.BOT_PDS,
-          handle: envConfig.BOT_HANDLE,
-          password: envConfig.BOT_PASSWORD,
-          signal: envConfig.BOT_SIGNAL,
-          preference: envConfig.BOT_PREFERENCE,
-          signalStrategy: envConfig.BOT_SIGNAL_STRATEGY as SignalStrategy,
-        })
-      } else {
-        console.warn(
-          `⚠️ Skipping ${file}: Missing required variables (BOT_PDS, BOT_HANDLE, BOT_PASSWORD)`,
-        )
-      }
-    })
-  } catch (error) {
-    console.error('❌ Error loading account configurations:', error)
+    const envPath = path.join(envDir, file)
+    const envConfig = dotenv.parse(fs.readFileSync(envPath, 'utf-8'))
+
+    validateEnvConfig(envConfig)
+
+    const nickname = file.replace(/^\.env\./, '')
+    const account = buildAccountConfig(nickname, envConfig)
+    accounts.push(account)
   }
 
   return accounts

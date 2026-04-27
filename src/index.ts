@@ -2,126 +2,90 @@ import { Client } from '@atproto/lex'
 
 import { getFeed, login, sendInteraction } from './api'
 import { AccountConfig, createLogger, loadAccountConfigs } from './config'
-import { KNOWN_SIGNALS } from './constants'
 import {
-  findTargetPost,
-  findTargetPostByPreference,
-  findTargetPostsByPreferenceAndStrategy,
+  selectFirstTPetsBlip2,
+  selectLLMTarget,
+  selectRandomTarget,
+  TargetSelection,
 } from './util'
 
-async function fetchPrivateFeed(account: AccountConfig) {
+async function fetchAndLogFeed(account: AccountConfig) {
   console.log(`🔐 Logging in as ${account.handle}...`)
 
+  const session = await login(account)
+  const client = new Client(session)
+  const hydratedFeed = await getFeed(client)
+  const feedLogger = createLogger(`feed-${account.handle}.jsonl`)
+
+  feedLogger.info({ hydratedFeed: hydratedFeed })
+  console.log(`✅ Feed logged`)
+
+  return { client, feed: hydratedFeed.feed }
+}
+
+async function sendAndLogSignal(
+  client: Client,
+  signal: string,
+  target: TargetSelection,
+  handle: string,
+) {
+  console.log(`📤 Sending ${signal}...`)
+
+  await sendInteraction(
+    client,
+    signal,
+    target.post.feedContext,
+    target.post.post.uri,
+    target.post.reqId,
+  )
+  console.log(`✅ Signal sent`)
+
+  const interactionLogger = createLogger(`interaction-${handle}.jsonl`)
+
+  const logEntry: Record<string, unknown> = {
+    event: signal,
+    feedContext: target.post.feedContext,
+    item: target.post.post.uri,
+    reqId: target.post.reqId,
+    postIndex: target.postIndex,
+  }
+
+  if (target.reasoning) {
+    logEntry.reasoning = target.reasoning
+  }
+
+  if (target.alignmentScore !== undefined) {
+    logEntry.alignmentScore = target.alignmentScore
+  }
+
+  interactionLogger.info(logEntry)
+  console.log(`✅ Interaction logged`)
+}
+
+async function fetchPrivateFeed(account: AccountConfig) {
   try {
-    const session = await login(account)
-    const client = new Client(session)
-    const hydratedFeed = await getFeed(client)
-    const feedLogger = createLogger(`feed-${account.handle}.jsonl`)
+    const { client, feed } = await fetchAndLogFeed(account)
 
-    feedLogger.info({ hydratedFeed: hydratedFeed })
-    console.log(`✅ Feed logged`)
-
-    // Phase 2: New signal strategy approach
-    if (account.signalStrategy) {
-      if (!account.preference) {
-        console.log('⚠️ Signal strategy configured without preference.')
-        return
-      }
-
-      const recommendations = await findTargetPostsByPreferenceAndStrategy(
-        hydratedFeed.feed,
-        account.preference,
-        account.signalStrategy,
-      )
-
-      if (recommendations.length === 0) {
-        console.log('⚠️ No recommendations - skipping interactions.')
-        return
-      }
-
-      const interaction_logger = createLogger(
-        `interaction-${account.handle}.jsonl`,
-      )
-
-      for (const rec of recommendations) {
-        const targetPost = hydratedFeed.feed[rec.postIndex]
-        if (!targetPost) {
-          console.error(
-            `⚠️ Post at index ${rec.postIndex} not found - skipping`,
-          )
-          continue
-        }
-
-        console.log(`📤 Sending ${rec.signal}...`)
-
-        await sendInteraction(
-          client,
-          rec.signal,
-          targetPost.feedContext,
-          targetPost.post.uri,
-          targetPost.reqId,
-        )
-        console.log(`✅ Signal sent`)
-
-        interaction_logger.info({
-          event: rec.signal,
-          feedContext: targetPost.feedContext,
-          item: targetPost.post.uri,
-          reqId: targetPost.reqId,
-          strategy: account.signalStrategy,
-          preference: account.preference,
-          reasoning: rec.reasoning,
-          postIndex: rec.postIndex,
-        })
-        console.log(`✅ Interaction logged`)
-      }
-
-      return
-    }
-
-    // Phase 1: Legacy signal approach (for backward compatibility)
     if (!account.signal) {
-      console.log('⚠️ Signal not configured.')
-      return
-    }
-    if (!(account.signal && KNOWN_SIGNALS.includes(account.signal))) {
-      console.log(`⚠️ Signal ${account.signal} unknown.`)
+      console.log('⚠️ No signal configured - control group.')
       return
     }
 
-    let targetPost
-    if (account.preference) {
-      targetPost = await findTargetPostByPreference(
-        hydratedFeed.feed,
-        account.preference,
-      )
-    } else {
-      targetPost = findTargetPost(hydratedFeed.feed, 't-pets-blip2')
+    let target: TargetSelection | null = null
+
+    if (!account.strategy) {
+      target = selectFirstTPetsBlip2(feed)
+    } else if (account.strategy === 'random') {
+      target = selectRandomTarget(feed)
+    } else if (account.strategy === 'llm') {
+      target = await selectLLMTarget(feed, account.preference!)
     }
 
-    console.log(`✅ Target post found`)
-    console.log(`📤 Sending ${account.signal}...`)
+    if (!target) {
+      return
+    }
 
-    await sendInteraction(
-      client,
-      account.signal,
-      targetPost.feedContext,
-      targetPost.post.uri,
-      targetPost.reqId,
-    )
-    console.log(`✅ Signal sent`)
-
-    const interaction_logger = createLogger(
-      `interaction-${account.handle}.jsonl`,
-    )
-
-    interaction_logger.info({
-      event: account.signal,
-      feedContext: targetPost.feedContext,
-      item: targetPost.post.uri,
-      reqId: targetPost.reqId,
-    })
-    console.log(`✅ Interaction logged`)
+    await sendAndLogSignal(client, account.signal, target, account.handle)
   } catch (error) {
     console.error(`❌ Error fetching feed for ${account.handle}:`, error)
   }

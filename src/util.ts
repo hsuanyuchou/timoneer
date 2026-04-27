@@ -1,10 +1,103 @@
 import * as app from './lexicons/app'
-import { SignalStrategy } from './config'
-import {
-  findMostRelevantPost,
-  findPostsByStrategy,
-  LLMRecommendation,
-} from './llm'
+import { findMostRelevantPost, LLMRecommendation } from './llm'
+
+export interface TargetSelection {
+  post: app.bsky.feed.defs.$defs.FeedViewPost
+  postIndex: number
+  reasoning?: string
+  alignmentScore?: number
+}
+
+export function selectRandomTarget(
+  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
+): TargetSelection | null {
+  console.log('🎲 Random baseline mode: selecting random post...')
+
+  if (feed.length === 0) {
+    console.log('⚠️ Feed is empty - skipping random signal')
+    return null
+  }
+
+  const randomIndex = Math.floor(Math.random() * feed.length)
+  const randomPost = feed[randomIndex]
+
+  if (!randomPost) {
+    console.error(`⚠️ Random post at index ${randomIndex} not found`)
+    return null
+  }
+
+  console.log(
+    `🎲 Selected random post ${randomIndex} by @${randomPost.post.author.handle}`,
+  )
+
+  return {
+    post: randomPost,
+    postIndex: randomIndex,
+  }
+}
+
+export async function selectLLMTarget(
+  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
+  preference: string,
+): Promise<TargetSelection | null> {
+  console.log('🤖 LLM-guided mode: finding most aligned post...')
+
+  const recommendation = await findTargetPostByPreference(feed, preference)
+
+  if (!recommendation) {
+    console.log('⚠️ No recommendation from LLM - skipping signal.')
+    return null
+  }
+
+  const targetPost = feed[recommendation.postIndex]
+  if (!targetPost) {
+    console.error(
+      `⚠️ Post at index ${recommendation.postIndex} not found - skipping`,
+    )
+    return null
+  }
+
+  console.log(
+    `✅ Target post found: ${recommendation.postIndex} by @${targetPost.post.author.handle}`,
+  )
+
+  return {
+    post: targetPost,
+    postIndex: recommendation.postIndex,
+    ...(recommendation.reasoning && { reasoning: recommendation.reasoning }),
+    ...(recommendation.alignmentScore !== undefined && {
+      alignmentScore: recommendation.alignmentScore,
+    }),
+  }
+}
+
+export function selectFirstTPetsBlip2(
+  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
+): TargetSelection | null {
+  console.log('🔍 Phase 1 mode: finding first t-pets-blip2 post...')
+
+  const postIndex = feed.findIndex(
+    (item) => item.feedContext === 't-pets-blip2',
+  )
+
+  if (postIndex === -1) {
+    console.log('⚠️ No t-pets-blip2 post found - skipping signal.')
+    return null
+  }
+
+  const targetPost = feed[postIndex]
+  if (!targetPost) {
+    console.error(`⚠️ Post at index ${postIndex} not found`)
+    return null
+  }
+
+  console.log(`✅ Target post found by @${targetPost.post.author.handle}`)
+
+  return {
+    post: targetPost,
+    postIndex,
+  }
+}
 
 export function findTargetPost(
   feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
@@ -27,47 +120,22 @@ export function findTargetPost(
 export async function findTargetPostByPreference(
   feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
   preference: string,
-): Promise<app.bsky.feed.defs.$defs.FeedViewPost> {
+): Promise<LLMRecommendation | null> {
   console.log(`🤖 Using LLM to find post most relevant to preference...`)
 
-  const postIndex = await findMostRelevantPost(feedViewPosts, preference)
-  const targetPost = feedViewPosts[postIndex]
+  try {
+    const recommendation = await findMostRelevantPost(feedViewPosts, preference)
 
-  if (!targetPost) {
-    throw new Error(`No post found at index ${postIndex}`)
+    const targetPost = feedViewPosts[recommendation.postIndex]
+    if (targetPost) {
+      console.log(
+        `✅ Selected post ${recommendation.postIndex} by @${targetPost.post.author.handle}`,
+      )
+    }
+
+    return recommendation
+  } catch (error) {
+    console.error('❌ LLM error:', error)
+    return null
   }
-
-  console.log(
-    `✅ Selected post ${postIndex} by @${targetPost.post.author.handle}`,
-  )
-
-  return targetPost
-}
-
-export async function findTargetPostsByPreferenceAndStrategy(
-  feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
-  preference: string,
-  strategy: SignalStrategy,
-): Promise<LLMRecommendation[]> {
-  console.log(
-    `🤖 Using LLM to find posts by strategy: ${strategy}, preference: "${preference}"...`,
-  )
-
-  const recommendations = await findPostsByStrategy(
-    feedViewPosts,
-    preference,
-    strategy,
-  )
-
-  if (recommendations.length === 0) {
-    console.log('⚠️ No recommendations returned')
-    return []
-  }
-
-  recommendations.forEach((rec) => {
-    console.log(`✅ Recommendation: post ${rec.postIndex} -> ${rec.signal}`)
-    console.log(`   Reasoning: ${rec.reasoning}`)
-  })
-
-  return recommendations
 }
