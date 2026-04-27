@@ -284,6 +284,45 @@ The `data/` directory contains experimental results:
 
 ## Development Best Practices
 
+**Code style - Guard clauses over nested if-else:**
+
+Always prefer guard clauses (early returns) over nested if-else blocks for better readability:
+
+```typescript
+// ❌ Avoid: Nested if-else
+if (condition1) {
+  if (condition2) {
+    if (condition3) {
+      // happy path deeply nested
+    } else {
+      throw new Error('condition3 failed')
+    }
+  } else {
+    throw new Error('condition2 failed')
+  }
+} else {
+  throw new Error('condition1 failed')
+}
+
+// ✅ Prefer: Guard clauses
+if (!condition1) {
+  throw new Error('condition1 failed')
+}
+if (!condition2) {
+  throw new Error('condition2 failed')
+}
+if (!condition3) {
+  throw new Error('condition3 failed')
+}
+// happy path at base indentation level
+```
+
+**Benefits:**
+- Reduces indentation levels
+- Makes error conditions explicit and visible
+- Happy path remains at consistent indentation
+- Easier to add/remove conditions without refactoring
+
 **Python scripts:**
 
 All Python scripts for data analysis must use the following shebang and PEP 723 metadata block:
@@ -306,6 +345,29 @@ shellcheck script.sh
 ```
 
 Fix all warnings and errors before committing. Use `|| true` to suppress SC2312 warnings for safe command substitutions.
+
+**Parsing TSV files with empty fields:**
+
+Bash `read` with `IFS=$'\t'` does **not** handle empty TSV fields correctly - it collapses consecutive tabs and misaligns columns. Instead, use `awk` to extract fields by position:
+
+```bash
+# ❌ Avoid: bash read collapses empty fields
+while IFS=$'\t' read -r col1 col2 col3 col4 col5; do
+  # If col3 is empty in TSV, col4 gets col3's value, col5 gets col4's value
+done < file.tsv
+
+# ✅ Prefer: awk preserves empty fields
+while IFS= read -r line; do
+  col1=$(echo "$line" | awk -F'\t' '{print $1}')
+  col2=$(echo "$line" | awk -F'\t' '{print $2}')
+  col3=$(echo "$line" | awk -F'\t' '{print $3}')  # Correctly empty if TSV field is empty
+  col4=$(echo "$line" | awk -F'\t' '{print $4}')
+  col5=$(echo "$line" | awk -F'\t' '{print $5}')
+  # ... process columns
+done < file.tsv
+```
+
+This ensures empty TSV fields remain empty in bash variables, preserving column alignment.
 
 **LaTeX/paper editing:**
 
