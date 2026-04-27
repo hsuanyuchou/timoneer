@@ -66,6 +66,10 @@ async function fetchPrivateFeed(account: AccountConfig) {
   try {
     const { client, feed } = await fetchAndLogFeed(account)
 
+    if (!feed || feed.length === 0) {
+      console.log('⚠️ Empty feed - skipping signal.')
+      return
+    }
     if (!account.signal) {
       console.log('⚠️ No signal configured - control group.')
       return
