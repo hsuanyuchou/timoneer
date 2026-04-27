@@ -21,12 +21,12 @@ interface PostSummary {
   authorHandle: string
   authorDisplayName: string
   text: string
-  // TODO: Include other modalities for Haiku to check
-  // hasImage: boolean
-  // hasVideo: boolean
-  // hasLink: boolean
-  // imageAlt?: string  // Alt text for images
-  // videoAlt?: string  // Alt text for videos
+  hasImage?: boolean
+  hasVideo?: boolean
+  hasExternal?: boolean
+  imageAlts?: string[]
+  externalTitle?: string
+  externalDescription?: string
 }
 
 function summarizePosts(
@@ -34,24 +34,38 @@ function summarizePosts(
 ): PostSummary[] {
   return feedViewPosts.map((item, index) => {
     const post = item.post
-    // TODO: Extract embed metadata and alt text
-    // const embed = post.embed
-    // const hasImage = embed?.$type?.includes('images') || false
-    // const hasVideo = embed?.$type?.includes('video') || false
-    // const hasLink = embed?.$type?.includes('external') || false
-    // const imageAlt = embed?.images?.[0]?.alt || undefined
-    // const videoAlt = embed?.video?.alt || undefined
+    const embed = post.embed as app.bsky.feed.defs.$defs.PostView['embed']
+
+    const hasImage = embed?.$type === 'app.bsky.embed.images#view'
+    const hasVideo = embed?.$type === 'app.bsky.embed.video#view'
+    const hasExternal = embed?.$type === 'app.bsky.embed.external#view'
+
+    const imageAlts =
+      hasImage && 'images' in embed && embed.images
+        ? embed.images.map((img) => img.alt).filter((alt) => alt && alt !== '')
+        : undefined
+
+    const externalTitle =
+      hasExternal && 'external' in embed && embed.external?.title
+        ? embed.external.title
+        : undefined
+
+    const externalDescription =
+      hasExternal && 'external' in embed && embed.external?.description
+        ? embed.external.description
+        : undefined
 
     return {
       index,
       authorHandle: post.author.handle || 'unknown',
       authorDisplayName: post.author.displayName || 'unknown',
       text: (post.record as any).text || '',
-      // hasImage,
-      // hasVideo,
-      // hasLink,
-      // imageAlt,
-      // videoAlt,
+      ...(hasImage && { hasImage }),
+      ...(hasVideo && { hasVideo }),
+      ...(hasExternal && { hasExternal }),
+      ...(imageAlts && imageAlts.length > 0 && { imageAlts }),
+      ...(externalTitle && { externalTitle }),
+      ...(externalDescription && { externalDescription }),
     }
   })
 }
