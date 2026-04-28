@@ -5,42 +5,73 @@
 **Sample:** 65 bot accounts (5 replicates per signal type) + 1 public observer  
 **Total Signals:** 337 per bot, 22242 total
 
-## Research Questions
+## Methods
 
-### RQ1.1: Do signals work?
+### How to measure the difference between two feeds?
 
-> Do AT Protocol interaction signals produce statistically significant changes in Bluesky Discover feed composition?
+#### level of analysis
 
-#### Qualitative Analysis
+- post (URI)
+- `feedContext`
+- `feedContext` category
 
-- **Observable changes:** Emergence of new feedContext types (userAff, clusters), shifts in proportions
+#### dissimilarity measures
 
-#### Quantitative Analysis
+- Jaccard distance
+- Bray--Curtis dissimilarity
+- Jensen--Shannon distance
 
-- **Bray-Curtis dissimilarity**: per feedContext
-- <!-- [ ] TODO: **Bray-Curtis dissimilarity**: per feedContext category -->
-- <!-- [ ] TODO: **Jaccard distance**: Interaction over union -->
-- **ANOSIM R statistic**: Measures dissimilarity between signal group and control group (-1 to 1, where R ≈ 1 = complete separation)
-- **PERMANOVA F statistic**: Ratio of between-group to within-group variance in multivariate space
-- <!-- [ ] TODO: **PERMDISP (beta dispersion test) statistic** -->
-- **Statistical significance:** Permutation tests (9999 permutations) for p-values
+### How to test whether the grouping is statistically significant?
 
-<!-- [ ] TODO: visualize: a table showing the cumulative (T=0 to T=336) ANOSIM R (p), PERMANOVA F (p) of each signal type -->
+- ANOSIM R statistic + permutation test (p-values)
+- PERMANOVA pseudo-F statistic + permutation test (p-values)
+- PERMDISP (beta dispersion test) statistic?
 
-### RQ1.2: How do signals work?
+## RQ1: Can a user change their Discover feed by sending interaction signals?
 
-> What are the mechanisms by which signals alter feed composition?
+Yes.
+We observed that
+comparing to the control group where posts in consecutive feeds might overlap,
+posts interacted with four signal types
+(namely `requestLess`, `clickthroughItem`, `interactionSeen`, and `interactionLike`)
+by an account
+do not reappear in future feeds requested by the same account.
+Moreover,
+we observed changes in `feedContext` values
+in all groups except for `clickthroughReposter` and `interactionSeen`.
 
-#### 1.2.1 Read Signal Behavior (Post Reappearance)
+We use the ANOSIM test and the PERMANOVA test
+to establish the statistical significance of feed differences
+between each signal group and the control group.
+We quantify the dissimilarity in `feedContext` composition using Bray--Curtis dissimilarity
+and access statistical significance via permutation tests.
+We conducted 9999 random permutations to provide the p-value precision of 0.0001.
 
-**Analysis:** For each interacted post, does it reappear in subsequent feeds?
+| Signal               |     R |     p |       F |     p |
+| :------------------- | ----: | ----: | ------: | ----: |
+| requestLess          |  1.00 | .0086 |  170.94 | .0086 |
+| requestMore          |  1.00 | .0086 |  203.79 | .0086 |
+| clickthroughItem     |  1.00 | .0086 |  152.01 | .0010 |
+| clickthroughAuthor   |  1.00 | .0086 | 1258.94 | .0086 |
+| clickthroughReposter | -0.16 | .8249 |    0.62 | .6803 |
+| clickthroughEmbed    |  1.00 | .0086 | 1685.83 | .0086 |
+| interactionSeen      | -0.19 | .9497 |    0.34 | .9258 |
+| interactionLike      |  1.00 | .0086 | 4744.09 | .0086 |
+| interactionRepost    |  1.00 | .0086 | 1104.62 | .0076 |
+| interactionReply     |  1.00 | .0086 |  765.21 | .0075 |
+| interactionQuote     |  1.00 | .0086 |  581.78 | .0086 |
+| interactionShare     |  1.00 | .0086 |  329.82 | .0086 |
 
-- **Suppression signals:** Posts never reappear (act as "read receipts")
-<!-- [ ] TODO: visualize: list the signals -->
-- **Amplification signals:** Posts frequently reappear (89-98% reappearance rates)
-<!-- [ ] TODO: visualize: list the signals -->
+### 1.1 Read receipts
 
-#### 1.2.2 Signal-Induced feedContext Patterns
+The following four signal types cause interacted posts to never reappear in any of the future feeds:
+
+- `requestLess`
+- `clickthroughItem`
+- `interactionSeen`
+- `interactionLike`
+
+### 1.2 feedContext Patterns
 
 **Number of unique feedContext categories**
 
