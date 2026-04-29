@@ -1,0 +1,28 @@
+❌ Error using LLM to find relevant post: Error: Invalid post index returned by LLM: ```json
+{
+  "postIndex": null,
+  "alignmentScore": 0.0,
+  "reasoning": "No posts in the feed are aligned with the user preference for videogame development content. The feed contains nature photography, news articles, art, entertainment, sports, politics, and other general content, but no videogame development posts. All posts fail to meet the primary requirement of being about videogame development."
+}
+```
+    at findMostRelevantPost (/home/hychou/tmnr-phase2/src/llm.ts:140:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async findTargetPostByPreference (/home/hychou/tmnr-phase2/src/selection.ts:127:28)
+    at async selectLLMTarget (/home/hychou/tmnr-phase2/src/selection.ts:45:26)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2/src/index.ts:85:16)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2/src/index.ts:114:5)
+    at async main (/home/hychou/tmnr-phase2/src/index.ts:123:3)
+❌ LLM error: Error: Invalid post index returned by LLM: ```json
+{
+  "postIndex": null,
+  "alignmentScore": 0.0,
+  "reasoning": "No posts in the feed are aligned with the user preference for videogame development content. The feed contains nature photography, news articles, art, entertainment, sports, politics, and other general content, but no videogame development posts. All posts fail to meet the primary requirement of being about videogame development."
+}
+```
+    at findMostRelevantPost (/home/hychou/tmnr-phase2/src/llm.ts:140:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async findTargetPostByPreference (/home/hychou/tmnr-phase2/src/selection.ts:127:28)
+    at async selectLLMTarget (/home/hychou/tmnr-phase2/src/selection.ts:45:26)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2/src/index.ts:85:16)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2/src/index.ts:114:5)
+    at async main (/home/hychou/tmnr-phase2/src/index.ts:123:3)

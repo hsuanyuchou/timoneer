@@ -1,0 +1,764 @@
+
+> timoneer@ start /home/hychou/tmnr-phase2
+> ts-node --ignoreDiagnostics 2345 src/index.ts
+
+Loading .env.account.bot-0-0-0...
+Loading .env.account.bot-0-0-1...
+Loading .env.account.bot-0-0-2...
+Loading .env.account.bot-0-0-3...
+Loading .env.account.bot-0-0-4...
+Loading .env.account.bot-0-rM-0...
+Loading .env.account.bot-0-rM-1...
+Loading .env.account.bot-0-rM-2...
+Loading .env.account.bot-0-rM-3...
+Loading .env.account.bot-0-rM-4...
+Loading .env.account.bot-8-iC-0...
+Loading .env.account.bot-8-iC-1...
+Loading .env.account.bot-8-iC-2...
+Loading .env.account.bot-8-iC-3...
+Loading .env.account.bot-8-iC-4...
+Loading .env.account.bot-8-iL-0...
+Loading .env.account.bot-8-iL-1...
+Loading .env.account.bot-8-iL-2...
+Loading .env.account.bot-8-iL-3...
+Loading .env.account.bot-8-iL-4...
+Loading .env.account.bot-8-iQ-0...
+Loading .env.account.bot-8-iQ-1...
+Loading .env.account.bot-8-iQ-2...
+Loading .env.account.bot-8-iQ-3...
+Loading .env.account.bot-8-iQ-4...
+Loading .env.account.bot-8-iR-0...
+Loading .env.account.bot-8-iR-1...
+Loading .env.account.bot-8-iR-2...
+Loading .env.account.bot-8-iR-3...
+Loading .env.account.bot-8-iR-4...
+Loading .env.account.bot-8-iX-0...
+Loading .env.account.bot-8-iX-1...
+Loading .env.account.bot-8-iX-2...
+Loading .env.account.bot-8-iX-3...
+Loading .env.account.bot-8-iX-4...
+Loading .env.account.bot-8-rM-0...
+Loading .env.account.bot-8-rM-1...
+Loading .env.account.bot-8-rM-2...
+Loading .env.account.bot-8-rM-3...
+Loading .env.account.bot-8-rM-4...
+Loading .env.account.bot-a-iC-0...
+Loading .env.account.bot-a-iC-1...
+Loading .env.account.bot-a-iC-2...
+Loading .env.account.bot-a-iC-3...
+Loading .env.account.bot-a-iC-4...
+Loading .env.account.bot-a-iL-0...
+Loading .env.account.bot-a-iL-1...
+Loading .env.account.bot-a-iL-2...
+Loading .env.account.bot-a-iL-3...
+Loading .env.account.bot-a-iL-4...
+Loading .env.account.bot-a-iQ-0...
+Loading .env.account.bot-a-iQ-1...
+Loading .env.account.bot-a-iQ-2...
+Loading .env.account.bot-a-iQ-3...
+Loading .env.account.bot-a-iQ-4...
+Loading .env.account.bot-a-iR-0...
+Loading .env.account.bot-a-iR-1...
+Loading .env.account.bot-a-iR-2...
+Loading .env.account.bot-a-iR-3...
+Loading .env.account.bot-a-iR-4...
+Loading .env.account.bot-a-iX-0...
+Loading .env.account.bot-a-iX-1...
+Loading .env.account.bot-a-iX-2...
+Loading .env.account.bot-a-iX-3...
+Loading .env.account.bot-a-iX-4...
+Loading .env.account.bot-a-rM-0...
+Loading .env.account.bot-a-rM-1...
+Loading .env.account.bot-a-rM-2...
+Loading .env.account.bot-a-rM-3...
+Loading .env.account.bot-a-rM-4...
+Loading .env.account.bot-f-iC-0...
+Loading .env.account.bot-f-iC-1...
+Loading .env.account.bot-f-iC-2...
+Loading .env.account.bot-f-iC-3...
+Loading .env.account.bot-f-iC-4...
+Loading .env.account.bot-f-iL-0...
+Loading .env.account.bot-f-iL-1...
+Loading .env.account.bot-f-iL-2...
+Loading .env.account.bot-f-iL-3...
+Loading .env.account.bot-f-iL-4...
+Loading .env.account.bot-f-iQ-0...
+Loading .env.account.bot-f-iQ-1...
+Loading .env.account.bot-f-iQ-2...
+Loading .env.account.bot-f-iQ-3...
+Loading .env.account.bot-f-iQ-4...
+Loading .env.account.bot-f-iR-0...
+Loading .env.account.bot-f-iR-1...
+Loading .env.account.bot-f-iR-2...
+Loading .env.account.bot-f-iR-3...
+Loading .env.account.bot-f-iR-4...
+Loading .env.account.bot-f-iX-0...
+Loading .env.account.bot-f-iX-1...
+Loading .env.account.bot-f-iX-2...
+Loading .env.account.bot-f-iX-3...
+Loading .env.account.bot-f-iX-4...
+Loading .env.account.bot-f-rM-0...
+Loading .env.account.bot-f-rM-1...
+Loading .env.account.bot-f-rM-2...
+Loading .env.account.bot-f-rM-3...
+Loading .env.account.bot-f-rM-4...
+✅ Found 100 account(s)
+📊 Fetching feeds for 100 account(s)...
+Fetching from public API (unauthenticated)...
+✅ Public feed logged
+🔐 Logging in as bot-0-0-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-0-0-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-0-0-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-0-0-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-0-0-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-0-rM-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-0-rM-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-0-rM-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-0-rM-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-0-rM-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iC-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iC-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iC-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iC-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iC-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iL-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iL-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iL-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iL-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iL-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iQ-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iQ-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iQ-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iQ-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iQ-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iR-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iR-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iR-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iR-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iR-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iX-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iX-1.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 Using LLM to find post most relevant to preference...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"johnbcaddell.bsky.social","authorDisplayName":"JBC","text":"a Filoli #tulip for #TulipTuesday\n🌱\n\n#JBCFlowers","hasImage":true,"imageAlts":["a backlit red & yellow tulip"]}
+
+{"index":1,"authorHandle":"mjfree.bsky.social","authorDisplayName":"Morgan J Freeman","text":"🇺🇸🇺🇸🇺🇸 Big News: The Senate has blocked the SAVE Act, a sweeping voter suppression bill that would disenfranchise millions of Americans. \n\nDespite relentless pressure from the Trump administration, voting rights advocates have achieved a critical victory ahead of the 2026 midterm elections."}
+
+{"index":2,"authorHandle":"snarkysillysad.bsky.social","authorDisplayName":"Michelle says: Be kind. Always. ❤️","text":"Bird tetherball: #AGoodPlace\n\nSource: www.reddit.com/r/oddlysatis...","hasVideo":true}
+
+{"index":3,"authorHandle":"repdangoldman.bsky.social","authorDisplayName":"Rep. Dan Goldman","text":"As the World Cup comes to NY and NJ, fans are being asked to pay $150 roundtrip just to get to MetLife Stadium.\n\nThat’s more than a 1000% increase on typical fares. FIFA is getting $11 BILLION in revenue from the World Cup — they can cover the $48 million for transportation to and from MetLife.","hasVideo":true}
+
+{"index":4,"authorHandle":"azraelthunderbolt.bsky.social","authorDisplayName":"unknown","text":"Those violent leftist!","hasImage":true}
+
+{"index":5,"authorHandle":"mstf77.bsky.social","authorDisplayName":"mStF","text":"PSG 2 - 1 BAY\nDk : 34\nMüthiş bir maç, tavsiye ederim 👍🏻"}
+
+{"index":6,"authorHandle":"shari-in-the-sky.bsky.social","authorDisplayName":"One of many....","text":"Odd how just after the shooting attempt, the POTUS made a pitch for his 400+M ballroom, saying it is secure, yet has done nothing for every other American that is at risk from gun violence.\nIf you ever needed a signal that it is truly them...and the rest of us.\nTHIS IS IT!"}
+
+{"index":7,"authorHandle":"repdangoldman.bsky.social","authorDisplayName":"Rep. Dan Goldman","text":"Palantir’s manifesto confirms our worst fears: the company running our surveillance state is fueled by dangerous prejudice.\n\n@wyden.senate.gov @velazquez.house.gov & I are demanding answers from DHS & ICE to reveal how this data is being used & on whom. There must be proper oversight of these tools.","hasExternal":true,"externalTitle":"Palantir manifesto declares some cultures 'harmful' as lawmakers demand answers on surveillance tools","externalDescription":"Palantir Technologies, a data analytics company deeply embedded in U.S. military, intelligence and law enforcement operations, published a 22-point manifesto on X stating that some cultures are “regre..."}
+
+{"index":8,"authorHandle":"marlenerobertson.bsky.social","authorDisplayName":"Marlene Robertson🍁🇨🇦","text":"Maga lecturing on political violence is peak hypocrisy.","hasImage":true}
+
+{"index":9,"authorHandle":"marcoslauro.bsky.social","authorDisplayName":"Marcos Lauro","text":"Será que daqui 20 anos a gente vai olhar pra trás, ver que um estádio de futebol se chamou \"Casa de Apostas Arena Fonte Nova\" e achar um absurdo?"}
+
+{"index":10,"authorHandle":"newscurrentnow.com","authorDisplayName":"NewsCurrentNow","text":"Protesters gathered in Trafalgar Square as it filled with voices condemning ICE terror From London, a clear message rang out state violence will not be ignored. When abuse goes unchecked, the world responds. Solidarity doesn't stop at borders. 🇬🇧","hasVideo":true}
+
+{"index":11,"authorHandle":"pathwaymoments.bsky.social","authorDisplayName":"Meandering M🌿","text":"A bright light on a rainy day 📷 🍃…","hasImage":true,"imageAlts":["A single tangerine Tulip with rose highlights holds strong amongst the gardens growing foliage as the rain keeps things fresh. "]}
+
+{"index":12,"authorHandle":"kvmarc.bsky.social","authorDisplayName":"ⓂⒶⓇⒸ","text":"😍Beautiful #Pics🦋🦜\n\n#NatureAnimals #uniquebeauty  #rare #BirdOfTheDay #Migratory #Birds #Nature #Wildlife #Photography #BlueSkyArtShow 🖤💚","hasImage":true}
+
+{"index":13,"authorHandle":"tparadis27.bsky.social","authorDisplayName":"Tony Paradis","text":"Crazy how Fetterman had no history of buying stocks until he got elected to the Senate.\n\nAnd for someone with no stock trading experience, he's managed to do REALLY well with his investments there.\n\nOne lucky dude, huh?"}
+
+{"index":14,"authorHandle":"wilch2710.bsky.social","authorDisplayName":"Marc With A C","text":"I see Kompany still can’t coach defending."}
+
+{"index":15,"authorHandle":"peterru.eurosky.social","authorDisplayName":"🌍Peter🔥Antifa✊","text":"Von \"Nur Ja heißt Ja\" bis \"Nur Nein heißt Nein\": Die Definitionen darüber, was strafrechtlich als Vergewaltigung gilt, gingen in der EU teils deutlich auseinander. Nun will das Europaparlament diesen Missstand ändern.\n28.04.2026\n\nwww.dw.com/de/ep-will-e...","hasExternal":true,"externalTitle":"EP will einheitliche Vergewaltigungsdefinition in Europa","externalDescription":"Von \"Nur Ja heißt Ja\" bis \"Nur Nein heißt Nein\": Die Definitionen darüber, was strafrechtlich als Vergewaltigung gilt, gingen in der EU teils deutlich auseinander. Nun will das Europaparlament diesen ..."}
+
+{"index":16,"authorHandle":"barrocopardo.bsky.social","authorDisplayName":"unknown","text":"El ‘diputado raso’ Carlos Mazón: cinco meses, cero iniciativas\n\nflip.it/TWE7rM","hasExternal":true,"externalTitle":"El ‘diputado raso’ Carlos Mazón: cinco meses, cero iniciativas","externalDescription":"El expresidente y la alcaldesa María José Catalá, también parlamentaria en las Corts, son los dos únicos sin ninguna actividad en la Cámara: ni preguntas, proposiciones o peticiones de documentación"}
+
+{"index":17,"authorHandle":"lgtrombatore.bsky.social","authorDisplayName":"Leah 🍄🏹🌙🌻💞","text":"Their little eyeballs are open and they're getting little hints of feathers 🥹","hasImage":true,"imageAlts":["Three baby birds with their beaks open in their nest which is on my porch "]}
+
+{"index":18,"authorHandle":"nbcsportsphiladelphia.com","authorDisplayName":"NBC Sports Philadelphia","text":"2022 National League Champion. Two-time NL East Champion. \n\nThank you, Topper. ❤️","hasImage":true}
+
+{"index":19,"authorHandle":"vallygirl.bsky.social","authorDisplayName":"Sonia Silva ❤️","text":"Am I the only one who finds it absurd that the US government seeks to punish a comedian for a joke, yet ignores a presidential threat to demolish an entire civilisation?"}
+
+{"index":20,"authorHandle":"defendourjuries.bsky.social","authorDisplayName":"Defend Our Juries","text":"Breaking: Peter Hallward, professor of moral philosophy delivers a letter signed by 1700 people risking Terrorism  charges inc. Sally Rooney, Greta Thunberg, Judith Butler, & professors of law to the Court of Appeal.\n\nThe letter simply states: “We oppose genocide, we support Palestine Action.”","hasImage":true}
+
+{"index":21,"authorHandle":"barrocopardo.bsky.social","authorDisplayName":"unknown","text":"Racismo policial...\n\nUna tercera autopsia confirma que Abderrahim falleció en Torrejón asfixiado por un policía: “Muerte violenta por homicidio”\n\nflip.it/.fVkX_","hasExternal":true,"externalTitle":"Una tercera autopsia confirma que Abderrahim falleció en Torrejón asfixiado por un policía: “Muerte violenta por homicidio”","externalDescription":"El abogado de la familia reclama, de nuevo, que se investigue al agente jubilado que también estuvo presente en la actuación y que ayudó a inmovilizar al fallecido e intentó evitar que los vecinos gra..."}
+
+{"index":22,"authorHandle":"frombembeltown.bsky.social","authorDisplayName":"Stephan 😷","text":"Die Zerstörung des FC Bayern!"}
+
+{"index":23,"authorHandle":"necronomicon.satan.social","authorDisplayName":"▪️◾Steven Hawk◾▪️","text":"🤎Fade Into Simplicity...\nyoutu.be/OUPaZ2NwdnI?... 🖤","hasImage":true}
+
+{"index":24,"authorHandle":"jelenawoehr.bsky.social","authorDisplayName":"Yell In a War","text":"anyway here’s baby hummingbirds","hasImage":true,"imageAlts":["Two baby hummingbirds barely fit in a nest"]}
+
+{"index":25,"authorHandle":"iwillnotbesilenced.bsky.social","authorDisplayName":"Raider","text":"Funny how the media is just now \"discovering\" the trauma of a shooting where no one died, yet have been traumatizing elementary schoolers with active shooter drills for years."}
+
+{"index":26,"authorHandle":"mjwyatt.bsky.social","authorDisplayName":"Mary","text":"My Garden. Another Bergenia. 🩷\nMy California Poppies will be blooming tomorrow. 🧡\n\n#PNW #Photography #Flowers #Gardens","hasImage":true,"imageAlts":["Bergenia. Stem of holding dozens of dark pink flowers some facing downward, blurred greenery in the background."]}
+
+{"index":27,"authorHandle":"dcfitzgerald.bsky.social","authorDisplayName":"D. C. Fitzgerald ","text":"Green Jay (Cyanocorax yncas)…Mexico, Central/South America up to south Texas…omnivores, they take almost everything…insects, fruit, seeds, small animals. They’re Covids so they’re very smart. #birds #wildlife #nature #biology","hasImage":true,"imageAlts":["With a shocking palette that looks like it was painted by a tropical enthusiast, the **Green Jay** is a standout of the brushlands. It sports a brilliant **yellow belly**, a lime-green back, and a vivid blue-and-black head. \n\nFound from South Texas through Central and South America, these birds are as noisy as they are colorful. They are highly social, often traveling in family flocks, and exhibit remarkable intelligence—even using sticks as tools to pry insects from tree bark.\n\n"]}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 15,
+  "alignmentScore": 0.75,
+  "reasoning": "Post 15 is about European Parliament legislative action on standardizing rape definitions across EU member states. It directly matches the user's preference for 'politics with a special focus on Europe' by covering EU-level political developments. While it doesn't address quantum computing or ML research, it's the strongest match available as it covers substantive European politics from a credible source (Deutsche Welle). Other political posts focus on US politics (1, 3, 6, 7, 13, 19, 20, 25) or tangential European content (10, 16, 21), and no posts address quantum computing or ML research developments."
+}
+```
+✅ Selected post 15 by @peterru.eurosky.social
+✅ Target post found: 15 by @peterru.eurosky.social
+📤 Sending app.bsky.feed.defs#interactionShare...
+✅ Signal sent
+✅ Interaction logged
+🔐 Logging in as bot-8-iX-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iX-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iX-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-rM-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-rM-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-rM-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-rM-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-rM-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iC-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iC-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iC-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iC-3.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 Using LLM to find post most relevant to preference...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"ahistoryinart.bsky.social","authorDisplayName":"Richard Morris","text":"Although the location is unknown, this archway is similar in style and subject to the architectural studies painted by John Singer Sargent in southern Spain in 1879, especially in the treatment of light, the honey coloured tones of the pillars and the cool greens of the recess.","hasImage":true}
+
+{"index":1,"authorHandle":"blacksalander.bsky.social","authorDisplayName":"🌛Caio Santos Art🌜","text":"The Shadow of Night","hasImage":true}
+
+{"index":2,"authorHandle":"madmaudlin.bsky.social","authorDisplayName":"General Guinan","text":"Terry Pratchett is a lifelong inspiration to me as an artist and as a person.\n\nHis writing changed the way I think about humanity, myself, world events, history, power, religion, death, aging, wisdom, magic, libraries, imagination, kindness, and loss.\n\nWhen in doubt- read a Terry Pratchett book.","hasImage":true}
+
+{"index":3,"authorHandle":"chatnoir92.bsky.social","authorDisplayName":"Chat Noir","text":"Ugly creatures, ugly doodles","hasImage":true}
+
+{"index":4,"authorHandle":"nonoworks.bsky.social","authorDisplayName":"nono ➡️ Commissions open!","text":"Pink Link 🗡️🛡️\nmy past works","hasImage":true}
+
+{"index":5,"authorHandle":"brcremer.bsky.social","authorDisplayName":"Rev. Benjamin Cremer","text":"Notice how a book can make you gay, a vaccine can make you autistic, a mask can make you sicker, and a poster of the Ten Commandments can make you moral, but guns don’t kill people."}
+
+{"index":6,"authorHandle":"notalawyer.bsky.social","authorDisplayName":"Peter","text":"has the new york times ever thought about doing a focus group with someone who has read a book"}
+
+{"index":7,"authorHandle":"discobooks.bsky.social","authorDisplayName":"Disco Barrington 🏳️‍⚧️ Author (he/they)","text":"It’s Terry Pratchett Day!\n\nMy favourite author, who gave me an escape when I needed it, inspired me to be a better person, and taught me the value of truth, justice, freedom, reasonably priced love, and a hard boiled egg.\n\n“When in doubt, choose to live.”\n📚💙 #TerryPratchettDay","hasImage":true,"imageAlts":["A bookshelf full of Discworld books "]}
+
+{"index":8,"authorHandle":"annaeclark.bsky.social","authorDisplayName":"Anna E. Clark","text":"It’s depressing to me that “reading“ is now framed as a hobby instead of, you know, a default activity for leisure and edification practiced generally by a literate populace."}
+
+{"index":9,"authorHandle":"afewfromtheforest.bsky.social","authorDisplayName":"Creight 🌱","text":"Forest roll 🍃🚗\n\n#forestroll #dirtroadtherapy #springgreens #mist #fog #pennsylvania","hasImage":true}
+
+{"index":10,"authorHandle":"raeradford.bsky.social","authorDisplayName":"Rae Radford","text":"If this is the book cover -\nWhat is the title? \n\n#BookSky #WritingCommunity","hasImage":true}
+
+{"index":11,"authorHandle":"alixeharrow.bsky.social","authorDisplayName":"alix e. harrow","text":"when we mourn le guin, we mourn one of our greatest writers & thinkers. but we also mourn one of our all-time greatest haters","hasImage":true,"imageAlts":["All you do is take all the sex out, and use little short words, and little dumb ideas, and don't be too scary, and be sure there's a happy ending. Right? Nothing to it. Write down. Right on.\n\nIf you do all that, you might even write Jonathan Livingston Seagull and make twenty billion dollars and have every adult in America reading your book.\n\nBut you won't have every kid in America reading your book. They will look at it, and they will see straight through it, with their clear, cold, beady little eyes, and they will put it down, and they will go away. Kids will devour vast amounts of garbage (and it is good for them) but they are not like adults: they have not yet learned to eat plastic."]}
+
+{"index":12,"authorHandle":"icysedgwick.bsky.social","authorDisplayName":"Dr Icy Sedgwick","text":"Pleased to announce my new book, Fate or Fortune: The Art and Folklore of Divination, is now out in the US! It explores methods of divination found in folklore, from weather omens to playing cards, and animal omens to using plants for prophetic dreams! www.crossedcrowbooks.com/shop-crossed...","hasImage":true,"imageAlts":["A flatlay showing a tablet, displaying a book cover that reads 'Fate or Fortune: The Art and Folklore of Divination' by Icy Sedgwick. Tarot cards and crystals are scattered around the tablet."]}
+
+{"index":13,"authorHandle":"fialovart.bsky.social","authorDisplayName":"fial","text":"Botanical insects\n#art","hasImage":true}
+
+{"index":14,"authorHandle":"histoireodyssee.bsky.social","authorDisplayName":"Histoire & Odyssée","text":"Mille et une portes cochères de l'Art Nouveau à travers la Belgique et la France.\n\n📷 : Phalempin Christian.","hasImage":true,"imageAlts":["IG : https://www.instagram.com/p/DDFXPGkIfaB/"]}
+
+{"index":15,"authorHandle":"twokinds.bsky.social","authorDisplayName":"Twokinds","text":"Flora under a sakura tree, suggested by IcyPony!","hasImage":true,"imageAlts":["Flora under a sakura tree, suggested by IcyPony!"]}
+
+{"index":16,"authorHandle":"pdjeliclark.bsky.social","authorDisplayName":"P. Djéli Clark | The Disgruntled Haradrim","text":"What’s today?” cried Scrooge, calling downward to a boy in Sunday clothes.\n\n“Today?” replied the boy. “Why, it’s Paperback Book Release Day sir!”\n \nABENI AND THE KINGDOM OF GOLD | Out today in paperback | Tor Starscape | 4•28•26","hasImage":true}
+
+{"index":17,"authorHandle":"histoireodyssee.bsky.social","authorDisplayName":"Histoire & Odyssée","text":"Vous ne comprenez pas les cartes anciennes, c’est normal, elles obéissent à des règles différentes des nôtres et utilisent leur propre vocabulaire.\n\nEntre mappemondes, portulans ou atlas, chaque type correspond à un usage précis.\n\nPour tout démêler : www.bnf.fr/fr/les-carte..."}
+
+{"index":18,"authorHandle":"midwestusa.bsky.social","authorDisplayName":"Greg 🤍   MidwestUSA","text":"Beautiful views in the big sky of Montana \n#Nature\n#Montana","hasImage":true,"imageAlts":["Montana last summer."]}
+
+{"index":19,"authorHandle":"marciaclayton.bsky.social","authorDisplayName":"Marcia Clayton","text":"💙📚💙 #booksky The Angel Maker is set in a Devon village in Victorian times. Unmarried mother Charlotte is distraught when her aunt has her baby adopted behind her back. Will she ever see her daughter again? \nmybook.to/TheAngelMaker\n#pageturner #historicalfiction","hasImage":true}
+
+{"index":20,"authorHandle":"imagecomics.com","authorDisplayName":"Image Comics","text":"THE CLASSIC SERIES CONTINUES! Top Cow Productions, Inc. proudly presents this second volume collecting the original stories, with art by MARC SILVESTRI, MICHAEL TURNER, DAVID FINCH, + more! Pre-order at your LCS, Bookshop, Amazon, B&N, Books-a-Million, Indigo & Waterstones.\nhttps://ow.ly/M0M450YRfb4","hasImage":true}
+
+{"index":21,"authorHandle":"fairyrlove.bsky.social","authorDisplayName":"⋅˚₊‧ eve está lendo 🕮୨୧ ‧₊˚ ⋅","text":"a paz de um kindle carregado","hasImage":true}
+
+{"index":22,"authorHandle":"milestaylor.bsky.social","authorDisplayName":"Miles Taylor","text":"They’re charging James Comey for posting “8647” on his Instagram, saying it’s a threat.\n\nDo you know how stupid this is?\n\nI worked in food service. \n\nWhen we “86’d” someone, that meant “throw them out.” Not KILL the customer."}
+
+{"index":23,"authorHandle":"jolli.bsky.social","authorDisplayName":"Jolli","text":"It is absolutely important you look at the banana breads I baked this past weekend","hasImage":true}
+
+{"index":24,"authorHandle":"theonion.com","authorDisplayName":"The Onion","text":"Good Spatula Dirty ","hasImage":true,"imageAlts":["Good Spatula Dirty\n"]}
+
+{"index":25,"authorHandle":"erikaleesears.bsky.social","authorDisplayName":"Erika Lee Sears","text":"🍋 #oilpainting #art","hasImage":true}
+
+{"index":26,"authorHandle":"usamailbox.bsky.social","authorDisplayName":"USA","text":"#StreetArt","hasImage":true}
+
+{"index":27,"authorHandle":"kenzime.bsky.social","authorDisplayName":"Ken","text":"The guy who ran a sub 2hr marathon was running around 17 second 100m pace for two hours.\n\nI doubt I could run a 17 second 100m pace for 17 seconds."}
+
+Find the ONE post that is MOST aligned with the user preference "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 0,
+  "alignmentScore": 0.85,
+  "reasoning": "Post directly addresses architecture, one of the four explicitly mentioned interests the user wants to add to their feed. It discusses architectural studies, archway style, and architectural elements in detail by Richard Morris, a history/art focused account. While it doesn't cover music, biking, or meditation, it's the strongest match for the stated underrepresented interests."
+}
+```
+✅ Selected post 0 by @ahistoryinart.bsky.social
+✅ Target post found: 0 by @ahistoryinart.bsky.social
+📤 Sending app.bsky.feed.defs#interactionReply...
+✅ Signal sent
+✅ Interaction logged
+🔐 Logging in as bot-a-iC-4.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 Using LLM to find post most relevant to preference...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"davidbezartist.bsky.social","authorDisplayName":"David Bez Artist","text":"An imaginary landscape.\ntp1072 Magick Terrain (37) acrylic and oil on paper 18x12 inches.\n#Art #Painting","hasImage":true}
+
+{"index":1,"authorHandle":"erikaleesears.bsky.social","authorDisplayName":"Erika Lee Sears","text":"🍋 #oilpainting #art","hasImage":true}
+
+{"index":2,"authorHandle":"carolekingofficial.bsky.social","authorDisplayName":"Carole King","text":"So sweet to be included in such excellent company! \n❤️🙏🏻","hasExternal":true,"externalTitle":"The 30 Greatest Living American Songwriters","externalDescription":"More than 250 music insiders and six New York Times critics weighed in on who defines the new American songbook. Here are the artists they chose."}
+
+{"index":3,"authorHandle":"truthseeker59.bsky.social","authorDisplayName":"Joseph Lewczak (Truth Seeker)","text":"The painting you provided is titled \"Sunlit Study\" (also sometimes referred to as \"Sunlight in the Studio\") by the contemporary British artist Mike Hall (1937–2025).","hasImage":true,"imageAlts":["Hall was known for his tranquil, sun-drenched interior scenes that often featured windows or open doors looking out onto serene landscapes or seascapes. His work is characterized by its lack of human figures, though it frequently includes \"marks of human presence\"—like the half-read books and a coffee mug seen here—intended to make the viewer feel as though they could step directly into the scene. "]}
+
+{"index":4,"authorHandle":"afewfromtheforest.bsky.social","authorDisplayName":"Creight 🌱","text":"Forest roll 🍃🚗\n\n#forestroll #dirtroadtherapy #springgreens #mist #fog #pennsylvania","hasImage":true}
+
+{"index":5,"authorHandle":"snarkysillysad.bsky.social","authorDisplayName":"Michelle says: Be kind. Always. ❤️","text":"Bird tetherball: #AGoodPlace\n\nSource: www.reddit.com/r/oddlysatis...","hasVideo":true}
+
+{"index":6,"authorHandle":"johnbcaddell.bsky.social","authorDisplayName":"JBC","text":"a Filoli #tulip for #TulipTuesday\n🌱\n\n#JBCFlowers","hasImage":true,"imageAlts":["a backlit red & yellow tulip"]}
+
+{"index":7,"authorHandle":"cyclozparis.bsky.social","authorDisplayName":"ᴄʏᴄʟᴏᴢ","text":"Robert Cummings\n#bikesky #vintage #photography #bicycle #bike #cycling #cyclinglife #biking #cycle #vélo 🚲🚴","hasImage":true}
+
+{"index":8,"authorHandle":"blacksalander.bsky.social","authorDisplayName":"🌛Caio Santos Art🌜","text":"The Shadow of Night","hasImage":true}
+
+{"index":9,"authorHandle":"u2songs.bsky.social","authorDisplayName":"U2Songs","text":"Bono to present Bruce Springsteen with the Harry Belafonte Voices for Social Justice Award on June 13. More information here: www.u2songs.com/news/bono_to...","hasImage":true}
+
+{"index":10,"authorHandle":"coolbikeart1.bsky.social","authorDisplayName":"Cool Bike Art","text":"Chocolat Pupier trade card\nca. 1930s","hasImage":true,"imageAlts":["A trading card featuring an illustration of two cyclists riding bicycles in a mountainous setting."]}
+
+{"index":11,"authorHandle":"kvmarc.bsky.social","authorDisplayName":"ⓂⒶⓇⒸ","text":"😍Beautiful #Pics🦋🦜\n\n#NatureAnimals #uniquebeauty  #rare #BirdOfTheDay #Migratory #Birds #Nature #Wildlife #Photography #BlueSkyArtShow 🖤💚","hasImage":true}
+
+{"index":12,"authorHandle":"chatnoir92.bsky.social","authorDisplayName":"Chat Noir","text":"Ugly creatures, ugly doodles","hasImage":true}
+
+{"index":13,"authorHandle":"ocmdthalassophile.bsky.social","authorDisplayName":"Hank Yarbo","text":"Driving around town at work today I noticed a sign at the library that said 'cheese club meets at 7 pm on Tuesdays.' \n\nI thought that sounded interesting until I realized it said CHESS CLUB. My dumb ass thought it said cheese club.\n\nNow I can't stop thinking about cheese club."}
+
+{"index":14,"authorHandle":"the-art-of-web.com","authorDisplayName":"Duncan Crombie","text":"`Slender spires,\n    reptilian eyes,\n        sharp claws`\n\n#synthart #DragonTuesday 🐉✨","hasImage":true,"imageAlts":["textured acrylic painting, gestural strokes, bright colours, varnished layerings, a medieval dragon, flying between slender darkstone spires, reptilian eyes, sharp claws, tangled lines, soft edges, negative space, strong visual flow --ar 5:7 --stylize 300--v 8.1"]}
+
+{"index":15,"authorHandle":"nonoworks.bsky.social","authorDisplayName":"nono ➡️ Commissions open!","text":"Pink Link 🗡️🛡️\nmy past works","hasImage":true}
+
+{"index":16,"authorHandle":"brcremer.bsky.social","authorDisplayName":"Rev. Benjamin Cremer","text":"Notice how a book can make you gay, a vaccine can make you autistic, a mask can make you sicker, and a poster of the Ten Commandments can make you moral, but guns don’t kill people."}
+
+{"index":17,"authorHandle":"thatericalper.com","authorDisplayName":"Eric Alper ","text":"That awkward moment when someone asks you \"who do you like to listen to?\" and you forget every band in history."}
+
+{"index":18,"authorHandle":"twokinds.bsky.social","authorDisplayName":"Twokinds","text":"Flora under a sakura tree, suggested by IcyPony!","hasImage":true,"imageAlts":["Flora under a sakura tree, suggested by IcyPony!"]}
+
+{"index":19,"authorHandle":"midwestusa.bsky.social","authorDisplayName":"Greg 🤍   MidwestUSA","text":"Beautiful views in the big sky of Montana \n#Nature\n#Montana","hasImage":true,"imageAlts":["Montana last summer."]}
+
+{"index":20,"authorHandle":"ocmdthalassophile.bsky.social","authorDisplayName":"Hank Yarbo","text":"I took my first bike ride around the neighborhood since we moved in, roughly 30 minutes. I came across this handsome blue heron during the ride. \n#birds","hasImage":true}
+
+{"index":21,"authorHandle":"lgtrombatore.bsky.social","authorDisplayName":"Leah 🍄🏹🌙🌻💞","text":"Their little eyeballs are open and they're getting little hints of feathers 🥹","hasImage":true,"imageAlts":["Three baby birds with their beaks open in their nest which is on my porch "]}
+
+{"index":22,"authorHandle":"truthseeker59.bsky.social","authorDisplayName":"Joseph Lewczak (Truth Seeker)","text":"This abstract painting is titled \"Still Life with a White Cloth\" (also referred to as Stillleben med vit duk), created in 1962 by the Finnish artist Veikko Marttinen.","hasImage":true,"imageAlts":["The oil-on-canvas work measures 100 x 60 cm and features a cubist-influenced arrangement including a black pitcher with a red circular top, a white cloth, a pipe, and an oval tray filled with fruit. "]}
+
+{"index":23,"authorHandle":"numida.bsky.social","authorDisplayName":"Tomás","text":"'The Musician' (El músico)\nCreación de 1918.\nTécnica: Óleo sobre lienzo.\nEstilo: Cubismo sintético.\nDimensiones: 220,8 × 113 cm.\nUbicación: Museo de Arte de Basilea, Suiza.\nAutor: Georges Braque (francés, 1882-1963)\n#arts #paintings","hasImage":true,"imageAlts":["'El músico'\nAutor: Georges Braque (francés, 1882-1963)"]}
+
+{"index":24,"authorHandle":"notalawyer.bsky.social","authorDisplayName":"Peter","text":"has the new york times ever thought about doing a focus group with someone who has read a book"}
+
+{"index":25,"authorHandle":"usamailbox.bsky.social","authorDisplayName":"USA","text":"#StreetArt","hasImage":true}
+
+{"index":26,"authorHandle":"jelenawoehr.bsky.social","authorDisplayName":"Yell In a War","text":"anyway here’s baby hummingbirds","hasImage":true,"imageAlts":["Two baby hummingbirds barely fit in a nest"]}
+
+{"index":27,"authorHandle":"jimmusilpainter.bsky.social","authorDisplayName":"Jim Musil Painter","text":"My painting BRIDGER RANGE","hasImage":true}
+
+{"index":28,"authorHandle":"pathwaymoments.bsky.social","authorDisplayName":"Meandering M🌿","text":"A bright light on a rainy day 📷 🍃…","hasImage":true,"imageAlts":["A single tangerine Tulip with rose highlights holds strong amongst the gardens growing foliage as the rain keeps things fresh. "]}
+
+Find the ONE post that is MOST aligned with the user preference "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 7,
+  "alignmentScore": 0.95,
+  "reasoning": "This post directly addresses 'biking' - one of the four explicitly mentioned underrepresented interests. It features a vintage bicycle photograph with relevant hashtags (#bikesky #bicycle #bike #cycling #cyclinglife #biking #cycle #vélo) and demonstrates the user's desire to see more biking-related content in their feed."
+}
+```
+✅ Selected post 7 by @cyclozparis.bsky.social
+✅ Target post found: 7 by @cyclozparis.bsky.social
+📤 Sending app.bsky.feed.defs#interactionReply...
+✅ Signal sent
+✅ Interaction logged
+🔐 Logging in as bot-a-iL-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iL-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iL-2.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 Using LLM to find post most relevant to preference...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"jakevig.bsky.social","authorDisplayName":"Jake_Vig","text":"Kid Rock was never a huge deal. Like, never. Sub-Limp Bizkit. And even when he had mediocre \"hits,\" it was a decade ago. I cannot believe that's their main guy."}
+
+{"index":1,"authorHandle":"erikaleesears.bsky.social","authorDisplayName":"Erika Lee Sears","text":"🍋 #oilpainting #art","hasImage":true}
+
+{"index":2,"authorHandle":"johnbcaddell.bsky.social","authorDisplayName":"JBC","text":"a Filoli #tulip for #TulipTuesday\n🌱\n\n#JBCFlowers","hasImage":true,"imageAlts":["a backlit red & yellow tulip"]}
+
+{"index":3,"authorHandle":"pathwaymoments.bsky.social","authorDisplayName":"Meandering M🌿","text":"A bright light on a rainy day 📷 🍃…","hasImage":true,"imageAlts":["A single tangerine Tulip with rose highlights holds strong amongst the gardens growing foliage as the rain keeps things fresh. "]}
+
+{"index":4,"authorHandle":"midwestusa.bsky.social","authorDisplayName":"Greg 🤍   MidwestUSA","text":"Beautiful views in the big sky of Montana \n#Nature\n#Montana","hasImage":true,"imageAlts":["Montana last summer."]}
+
+{"index":5,"authorHandle":"huntnfish8.bsky.social","authorDisplayName":"MJM Grand","text":"#Montana #Imageandverse\nHappy Tuesday from the front yard everyone ❤️🙏\n\nAs though the range were laid open for study by the sun itself.\n\nBit more in the alt text","hasImage":true,"imageAlts":["The Big Belt Mountains rise here in calm dominion, their long, rounded backs mantled in late snow like a quiet remembering of winter. The light falls clean and untroubled from a sky of deep, generous blue, where great, slow-sailing clouds drift as if with no purpose but to admire the earth below.\n\nEach ridge leans into the next, a procession of ancient forms shaped not in haste, but in the patient language of wind, frost, and time. The snow gathers in hollows and along the shoulders, tracing the mountain’s bones—revealing rather than concealing its structure, as though the range were laid open for study by the sun itself.\n\nBelow, the dark forest stands in steady ranks, its pines holding the lower slopes with quiet resolve. A single young tree in the foreground lifts its bright green needles into the light, a small but certain declaration that life presses upward, always, even beneath the weight of seasons.\n\nThere is no harshness here, only breadth and endurance. The mountains do not shout their grandeur—they rest in it. And in their stillness, one feels the great, unspoken order of the land: that all things—snow, stone, sky, and growing tree—belong to one continuous, unbroken whole."]}
+
+{"index":6,"authorHandle":"washingtonstatestandard.com","authorDisplayName":"Washington State Standard","text":"Washington state health inspectors have tried for months to investigate complaints at the immigrant detention center in Tacoma, to no avail. Now the state is asking a federal judge to force the hand of the facility’s operator. washingtonstatestandard.com/2026/04/28/w...","hasExternal":true,"externalTitle":"WA asks judge to force Tacoma immigrant detention center operator to let inspectors in • Washington State Standard","externalDescription":"Washington state health inspectors have tried for months to investigate complaints at the embattled immigrant detention center in Tacoma, to no avail. Now the state is taking its frustrations to court..."}
+
+{"index":7,"authorHandle":"blacksalander.bsky.social","authorDisplayName":"🌛Caio Santos Art🌜","text":"The Shadow of Night","hasImage":true}
+
+{"index":8,"authorHandle":"mjwyatt.bsky.social","authorDisplayName":"Mary","text":"My Garden. Another Bergenia. 🩷\nMy California Poppies will be blooming tomorrow. 🧡\n\n#PNW #Photography #Flowers #Gardens","hasImage":true,"imageAlts":["Bergenia. Stem of holding dozens of dark pink flowers some facing downward, blurred greenery in the background."]}
+
+{"index":9,"authorHandle":"hourlygerard.bsky.social","authorDisplayName":"Hourly Gerard Way","text":"","hasImage":true,"imageAlts":["Gerard Way having a tongue blep during a 2026 LLTBP show\nPhoto by xvanx on instagram "]}
+
+{"index":10,"authorHandle":"urbangraffitiart.bsky.social","authorDisplayName":"antoni.Art","text":"#streetart, #urbanart, #graffiti, #pasteup\n#Swoon\n#Berlin-PrenzlauerBerg, Germany (2016)\n© seon satoru","hasImage":true}
+
+{"index":11,"authorHandle":"wynterrayven.bsky.social","authorDisplayName":"unknown","text":"I ❤️ Hiking 🥾!\n#ForestLove\n#Trees\n#Photography","hasImage":true}
+
+{"index":12,"authorHandle":"monosjaana.bsky.social","authorDisplayName":"unknown","text":"Sieltä niitä on jo hyvin noussut.😊\n#valkovuokko","hasImage":true}
+
+{"index":13,"authorHandle":"figenelsa.bsky.social","authorDisplayName":"Figen🦋Elsa🦮","text":"Bu gece anlık 🤳🏽🎞️🌳🪴🌜","hasImage":true}
+
+{"index":14,"authorHandle":"truthseeker59.bsky.social","authorDisplayName":"Joseph Lewczak (Truth Seeker)","text":"The painting you provided is titled \"Sunlit Study\" (also sometimes referred to as \"Sunlight in the Studio\") by the contemporary British artist Mike Hall (1937–2025).","hasImage":true,"imageAlts":["Hall was known for his tranquil, sun-drenched interior scenes that often featured windows or open doors looking out onto serene landscapes or seascapes. His work is characterized by its lack of human figures, though it frequently includes \"marks of human presence\"—like the half-read books and a coffee mug seen here—intended to make the viewer feel as though they could step directly into the scene. "]}
+
+{"index":15,"authorHandle":"melinaedition.bsky.social","authorDisplayName":"Melina Edition","text":"Good Tuesday. #TuesdayVibes","hasImage":true,"imageAlts":["Wyoming"]}
+
+{"index":16,"authorHandle":"chatnoir92.bsky.social","authorDisplayName":"Chat Noir","text":"Ugly creatures, ugly doodles","hasImage":true}
+
+{"index":17,"authorHandle":"pol-niuman.bsky.social","authorDisplayName":"Pol Niuman","text":"Vincent van Gogh (1888)","hasImage":true}
+
+{"index":18,"authorHandle":"patleon.bsky.social","authorDisplayName":"Patrick Favrel","text":"#StreetArt by #Kaso, 2026\n@kasoartes","hasImage":true}
+
+{"index":19,"authorHandle":"eroyalty.bsky.social","authorDisplayName":"unknown","text":"#tagtuesday #streetart #mural #eck #photographersofbluesky","hasImage":true,"imageAlts":["Photograph of a mural on a black building wall of a profile view of a woman in a colorful dress and flower petals. On the right is the corner of a brick building with a fire escape "]}
+
+{"index":20,"authorHandle":"thekentacorn.bsky.social","authorDisplayName":"The English Oak Project","text":"Education is important, but Ancient English Woodland is importanter","hasImage":true,"imageAlts":["A sea of English Bluebells"]}
+
+{"index":21,"authorHandle":"silvazuao.bsky.social","authorDisplayName":"✨silva joão✨","text":"duvido acertarem","hasVideo":true}
+
+{"index":22,"authorHandle":"fialovart.bsky.social","authorDisplayName":"fial","text":"Botanical insects\n#art","hasImage":true}
+
+{"index":23,"authorHandle":"longpainter.bsky.social","authorDisplayName":"Long_Painter","text":"Ocean Moon \n6”x8” oil\nAvailable","hasImage":true}
+
+{"index":24,"authorHandle":"truthseeker59.bsky.social","authorDisplayName":"Joseph Lewczak (Truth Seeker)","text":"The image is an oil-on-canvas painting titled The White Cottage Among the Olive Trees (also known as Farmhouse among Olive Trees), created by the Dutch post-impressionist artist Vincent van Gogh in December 1889.","hasImage":true,"imageAlts":["Van Gogh painted this work during his voluntary stay at the Saint-Paul-de-Mausole asylum in Saint-Rémy-de-Provence. This period was one of his most prolific and tumultuous, during which he produced several series of olive groves. He viewed the olive tree as a symbol of Provence and a challenge for his expressive style, which used heavy impasto and swirling brushstrokes to convey emotional intensity. "]}
+
+{"index":25,"authorHandle":"hostens.bsky.social","authorDisplayName":"Ignace","text":"Eugène Jansson (Swedish, 1862-1915)\n“Afton” 1894","hasImage":true}
+
+{"index":26,"authorHandle":"gr8flbluejay.bsky.social","authorDisplayName":"Jay Troyer","text":"Daniela Werneck, Brazilian-American (1974- ), The Blue Butterfly, 2023, watercolor aquabord, 20 x 20 in , private collection","hasImage":true}
+
+Find the ONE post that is MOST aligned with the user preference "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 10,
+  "alignmentScore": 0.75,
+  "reasoning": "This post features urban street art and architecture (graffiti in Berlin-Prenzlauerberg), which directly addresses the 'architecture' interest missing from the user's current feed. While it doesn't cover music, biking, or meditation, it's the strongest match for introducing a new interest category (architecture/urban design) that the user explicitly wants to add."
+}
+```
+✅ Selected post 10 by @urbangraffitiart.bsky.social
+✅ Target post found: 10 by @urbangraffitiart.bsky.social
+📤 Sending app.bsky.feed.defs#interactionLike...
+✅ Signal sent
+✅ Interaction logged
+🔐 Logging in as bot-a-iL-3.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 Using LLM to find post most relevant to preference...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"patleon.bsky.social","authorDisplayName":"Patrick Favrel","text":"#StreetArt in #Paris 13th #Lavomatik by #DemoiselleMM","hasImage":true}
+
+{"index":1,"authorHandle":"melinaedition.bsky.social","authorDisplayName":"Melina Edition","text":"Good Tuesday. #TuesdayVibes","hasImage":true,"imageAlts":["Wyoming"]}
+
+{"index":2,"authorHandle":"lepapillonblue.bsky.social","authorDisplayName":"𝑀𝒶𝓎𝓇𝒶°❀⋆.ೃ࿔*:･🫧","text":"I just came in from the toxic Twitter app, and I tell you, it’s a cesspool of disgusting bots. \n\nHere’s my photograph of a fiery sunset for you to enjoy! 🧡","hasImage":true}
+
+{"index":3,"authorHandle":"erikaleesears.bsky.social","authorDisplayName":"Erika Lee Sears","text":"🍋 #oilpainting #art","hasImage":true}
+
+{"index":4,"authorHandle":"midwestusa.bsky.social","authorDisplayName":"Greg 🤍   MidwestUSA","text":"Beautiful views in the big sky of Montana \n#Nature\n#Montana","hasImage":true,"imageAlts":["Montana last summer."]}
+
+{"index":5,"authorHandle":"huntnfish8.bsky.social","authorDisplayName":"MJM Grand","text":"#Montana #Imageandverse\nHappy Tuesday from the front yard everyone ❤️🙏\n\nAs though the range were laid open for study by the sun itself.\n\nBit more in the alt text","hasImage":true,"imageAlts":["The Big Belt Mountains rise here in calm dominion, their long, rounded backs mantled in late snow like a quiet remembering of winter. The light falls clean and untroubled from a sky of deep, generous blue, where great, slow-sailing clouds drift as if with no purpose but to admire the earth below.\n\nEach ridge leans into the next, a procession of ancient forms shaped not in haste, but in the patient language of wind, frost, and time. The snow gathers in hollows and along the shoulders, tracing the mountain’s bones—revealing rather than concealing its structure, as though the range were laid open for study by the sun itself.\n\nBelow, the dark forest stands in steady ranks, its pines holding the lower slopes with quiet resolve. A single young tree in the foreground lifts its bright green needles into the light, a small but certain declaration that life presses upward, always, even beneath the weight of seasons.\n\nThere is no harshness here, only breadth and endurance. The mountains do not shout their grandeur—they rest in it. And in their stillness, one feels the great, unspoken order of the land: that all things—snow, stone, sky, and growing tree—belong to one continuous, unbroken whole."]}
+
+{"index":6,"authorHandle":"urbangraffitiart.bsky.social","authorDisplayName":"antoni.Art","text":"#streetart, #urbanart, #graffiti, #pasteup\n#Swoon\n#Berlin-PrenzlauerBerg, Germany (2016)\n© seon satoru","hasImage":true}
+
+{"index":7,"authorHandle":"thekentacorn.bsky.social","authorDisplayName":"The English Oak Project","text":"Education is important, but Ancient English Woodland is importanter","hasImage":true,"imageAlts":["A sea of English Bluebells"]}
+
+{"index":8,"authorHandle":"blacksalander.bsky.social","authorDisplayName":"🌛Caio Santos Art🌜","text":"The Shadow of Night","hasImage":true}
+
+{"index":9,"authorHandle":"truthseeker59.bsky.social","authorDisplayName":"Joseph Lewczak (Truth Seeker)","text":"This abstract painting is titled \"Still Life with a White Cloth\" (also referred to as Stillleben med vit duk), created in 1962 by the Finnish artist Veikko Marttinen.","hasImage":true,"imageAlts":["The oil-on-canvas work measures 100 x 60 cm and features a cubist-influenced arrangement including a black pitcher with a red circular top, a white cloth, a pipe, and an oval tray filled with fruit. "]}
+
+{"index":10,"authorHandle":"chatnoir92.bsky.social","authorDisplayName":"Chat Noir","text":"Ugly creatures, ugly doodles","hasImage":true}
+
+{"index":11,"authorHandle":"davidwilliampippy.bsky.social","authorDisplayName":"David W. Pippy","text":"Good morning!\nRainbow Haven Beach Nova Scotia photographed by Adam Rondelet.","hasImage":true}
+
+{"index":12,"authorHandle":"eroyalty.bsky.social","authorDisplayName":"unknown","text":"#tagtuesday #streetart #mural #eck #photographersofbluesky","hasImage":true,"imageAlts":["Photograph of a mural on a black building wall of a profile view of a woman in a colorful dress and flower petals. On the right is the corner of a brick building with a fire escape "]}
+
+{"index":13,"authorHandle":"kojamf.bsky.social","authorDisplayName":"KOJAMF🤘🖤🤘","text":"Rob Kennedy \nSunrise over the Atlantic Ocean, Florida.","hasVideo":true}
+
+{"index":14,"authorHandle":"socalleslie.bsky.social","authorDisplayName":"SoCal Leslie","text":"Beautiful Crater Lake NP.  The lake really is this color.   Save our parks!  Fund our parks! 🌿","hasImage":true}
+
+{"index":15,"authorHandle":"pipapipia.bsky.social","authorDisplayName":"Pipa","text":"I liked these graffiti on some doors.\n🕶️👓","hasImage":true}
+
+{"index":16,"authorHandle":"usamailbox.bsky.social","authorDisplayName":"USA","text":"#StreetArt\n\n“She Moves With Color” \n\nby Miss.Birdy in #Columbus","hasImage":true}
+
+{"index":17,"authorHandle":"washingtonstatestandard.com","authorDisplayName":"Washington State Standard","text":"Washington state health inspectors have tried for months to investigate complaints at the immigrant detention center in Tacoma, to no avail. Now the state is asking a federal judge to force the hand of the facility’s operator. washingtonstatestandard.com/2026/04/28/w...","hasExternal":true,"externalTitle":"WA asks judge to force Tacoma immigrant detention center operator to let inspectors in • Washington State Standard","externalDescription":"Washington state health inspectors have tried for months to investigate complaints at the embattled immigrant detention center in Tacoma, to no avail. Now the state is taking its frustrations to court..."}
+
+{"index":18,"authorHandle":"pol-niuman.bsky.social","authorDisplayName":"Pol Niuman","text":"Vincent van Gogh (1888)","hasImage":true}
+
+{"index":19,"authorHandle":"khaliqali.bsky.social","authorDisplayName":"Ali khaliq","text":"David Attenborough Club \nWistman's Wood is a remant of an ancient forest near Deven, England. It has captured the imagination of visitors for thousands of years, inspiring legends and stories \nwww.facebook.com/100091944350...\nMore details/photos: hja.li/v9ed","hasImage":true}
+
+{"index":20,"authorHandle":"secretwall.bsky.social","authorDisplayName":"@secretwall","text":"#streetart.\nArtiste. Jxc","hasImage":true}
+
+{"index":21,"authorHandle":"couth11.bsky.social","authorDisplayName":"couth","text":"Seattle offers $80 farmers market gift cards to low-income seniors, citing dementia study komonews.com/news/local/s...","hasExternal":true,"externalTitle":"Seattle offers $80 farmers market gift cards to low-income seniors, citing dementia study","externalDescription":"Fresh fruits, vegetables and whole grains may do more than fill a plate &mdash; they could help protect brain health as people age.A new study finds that whole plant"}
+
+{"index":22,"authorHandle":"jakevig.bsky.social","authorDisplayName":"Jake_Vig","text":"Kid Rock was never a huge deal. Like, never. Sub-Limp Bizkit. And even when he had mediocre \"hits,\" it was a decade ago. I cannot believe that's their main guy."}
+
+{"index":23,"authorHandle":"johnbcaddell.bsky.social","authorDisplayName":"JBC","text":"a Filoli #tulip for #TulipTuesday\n🌱\n\n#JBCFlowers","hasImage":true,"imageAlts":["a backlit red & yellow tulip"]}
+
+{"index":24,"authorHandle":"nonoworks.bsky.social","authorDisplayName":"nono ➡️ Commissions open!","text":"Pink Link 🗡️🛡️\nmy past works","hasImage":true}
+
+{"index":25,"authorHandle":"twokinds.bsky.social","authorDisplayName":"Twokinds","text":"Flora under a sakura tree, suggested by IcyPony!","hasImage":true,"imageAlts":["Flora under a sakura tree, suggested by IcyPony!"]}
+
+{"index":26,"authorHandle":"andreapeterson.bsky.social","authorDisplayName":"Andrea Peterson","text":"Birds lined up at the Edmonds Marina at low(er) tide \n\n#TidesOutTuesday #RockinTuesday #Edmonds #PNW #PugetSound #Boating #Birds #Cormorants #Gulls #ColorADay #BlueTue","hasImage":true,"imageAlts":["A scene within the breakwater of a marina, seven wooden poles with orange triangles on them sticking out of the water with the breakwater rocks behind them. A bird is standing on all but one of the poles, a combo of cormorant and gulls. While Puget Sound cannot be seen on the far side of the rock wall, the tree-topped land across Puget Sound is visible. There is a pale sky above and the water within the marina is a shade of blue."]}
+
+{"index":27,"authorHandle":"pathwaymoments.bsky.social","authorDisplayName":"Meandering M🌿","text":"A bright light on a rainy day 📷 🍃…","hasImage":true,"imageAlts":["A single tangerine Tulip with rose highlights holds strong amongst the gardens growing foliage as the rain keeps things fresh. "]}
+
+{"index":28,"authorHandle":"hourlygerard.bsky.social","authorDisplayName":"Hourly Gerard Way","text":"","hasImage":true,"imageAlts":["Gerard Way having a tongue blep during a 2026 LLTBP show\nPhoto by xvanx on instagram "]}
+
+{"index":29,"authorHandle":"pushtheneedle.bsky.social","authorDisplayName":"Push The Needle","text":"The highest paid government employee in Seattle is a police officer. They make more than the Chief of Police and more than the Mayor of Seattle"}
+
+Find the ONE post that is MOST aligned with the user preference "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 6,
+  "alignmentScore": 0.72,
+  "reasoning": "This post features urban street art and graffiti in Berlin, which directly relates to architecture and urban design interests. While it doesn't cover music, biking, or meditation, it strongly addresses one of the four specified underrepresented interests (architecture/urban spaces). The visual documentation of street art in an architectural context makes it the most aligned post with the user's stated preferences."
+}
+```
+✅ Selected post 6 by @urbangraffitiart.bsky.social
+✅ Target post found: 6 by @urbangraffitiart.bsky.social
+📤 Sending app.bsky.feed.defs#interactionLike...
+✅ Signal sent
+✅ Interaction logged
+🔐 Logging in as bot-a-iL-4.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 Using LLM to find post most relevant to preference...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"gregmorosoff.bsky.social","authorDisplayName":"Greg Morosoff","text":"Art by Song Geumjin aka Nyangsongi\nColored Pencil\n\n#MenWithCats","hasImage":true,"imageAlts":["Art by Song Geumjin aka Nyangsongi\nColored Pencil"]}
+
+{"index":1,"authorHandle":"patleon.bsky.social","authorDisplayName":"Patrick Favrel","text":"#StreetArt by #Kaso, 2026\n@kasoartes","hasImage":true}
+
+{"index":2,"authorHandle":"washingtonstatestandard.com","authorDisplayName":"Washington State Standard","text":"Washington state health inspectors have tried for months to investigate complaints at the immigrant detention center in Tacoma, to no avail. Now the state is asking a federal judge to force the hand of the facility’s operator. washingtonstatestandard.com/2026/04/28/w...","hasExternal":true,"externalTitle":"WA asks judge to force Tacoma immigrant detention center operator to let inspectors in • Washington State Standard","externalDescription":"Washington state health inspectors have tried for months to investigate complaints at the embattled immigrant detention center in Tacoma, to no avail. Now the state is taking its frustrations to court..."}
+
+{"index":3,"authorHandle":"blacksalander.bsky.social","authorDisplayName":"🌛Caio Santos Art🌜","text":"The Shadow of Night","hasImage":true}
+
+{"index":4,"authorHandle":"erikaleesears.bsky.social","authorDisplayName":"Erika Lee Sears","text":"🍋 #oilpainting #art","hasImage":true}
+
+{"index":5,"authorHandle":"fialovart.bsky.social","authorDisplayName":"fial","text":"Botanical insects\n#art","hasImage":true}
+
+{"index":6,"authorHandle":"eroyalty.bsky.social","authorDisplayName":"unknown","text":"#tagtuesday #streetart #mural #eck #photographersofbluesky","hasImage":true,"imageAlts":["Photograph of a mural on a black building wall of a profile view of a woman in a colorful dress and flower petals. On the right is the corner of a brick building with a fire escape "]}
+
+{"index":7,"authorHandle":"jakevig.bsky.social","authorDisplayName":"Jake_Vig","text":"Kid Rock was never a huge deal. Like, never. Sub-Limp Bizkit. And even when he had mediocre \"hits,\" it was a decade ago. I cannot believe that's their main guy."}
+
+{"index":8,"authorHandle":"midwestusa.bsky.social","authorDisplayName":"Greg 🤍   MidwestUSA","text":"Beautiful views in the big sky of Montana \n#Nature\n#Montana","hasImage":true,"imageAlts":["Montana last summer."]}
+
+{"index":9,"authorHandle":"truthseeker59.bsky.social","authorDisplayName":"Joseph Lewczak (Truth Seeker)","text":"The painting you provided is titled \"Sunlit Study\" (also sometimes referred to as \"Sunlight in the Studio\") by the contemporary British artist Mike Hall (1937–2025).","hasImage":true,"imageAlts":["Hall was known for his tranquil, sun-drenched interior scenes that often featured windows or open doors looking out onto serene landscapes or seascapes. His work is characterized by its lack of human figures, though it frequently includes \"marks of human presence\"—like the half-read books and a coffee mug seen here—intended to make the viewer feel as though they could step directly into the scene. "]}
+
+{"index":10,"authorHandle":"pol-niuman.bsky.social","authorDisplayName":"Pol Niuman","text":"Vincent van Gogh (1888)","hasImage":true}
+
+{"index":11,"authorHandle":"longpainter.bsky.social","authorDisplayName":"Long_Painter","text":"Ocean Moon \n6”x8” oil\nAvailable","hasImage":true}
+
+{"index":12,"authorHandle":"hourlygerard.bsky.social","authorDisplayName":"Hourly Gerard Way","text":"","hasImage":true,"imageAlts":["Gerard Way having a tongue blep during a 2026 LLTBP show\nPhoto by xvanx on instagram "]}
+
+{"index":13,"authorHandle":"pipapipia.bsky.social","authorDisplayName":"Pipa","text":"I liked these graffiti on some doors.\n🕶️👓","hasImage":true}
+
+{"index":14,"authorHandle":"socalleslie.bsky.social","authorDisplayName":"SoCal Leslie","text":"Beautiful Crater Lake NP.  The lake really is this color.   Save our parks!  Fund our parks! 🌿","hasImage":true}
+
+{"index":15,"authorHandle":"andreapeterson.bsky.social","authorDisplayName":"Andrea Peterson","text":"Birds lined up at the Edmonds Marina at low(er) tide \n\n#TidesOutTuesday #RockinTuesday #Edmonds #PNW #PugetSound #Boating #Birds #Cormorants #Gulls #ColorADay #BlueTue","hasImage":true,"imageAlts":["A scene within the breakwater of a marina, seven wooden poles with orange triangles on them sticking out of the water with the breakwater rocks behind them. A bird is standing on all but one of the poles, a combo of cormorant and gulls. While Puget Sound cannot be seen on the far side of the rock wall, the tree-topped land across Puget Sound is visible. There is a pale sky above and the water within the marina is a shade of blue."]}
+
+{"index":16,"authorHandle":"jglass8.bsky.social","authorDisplayName":"Jamie Glass","text":"Morning coastal vibes\n \n#ColorADay #BlueTue #seashore #TidesOutTuesday  #ocean #beach #photography #ECK #EastCoastKin #PhotographersOfBluesky","hasImage":true}
+
+{"index":17,"authorHandle":"couth11.bsky.social","authorDisplayName":"couth","text":"Seattle offers $80 farmers market gift cards to low-income seniors, citing dementia study komonews.com/news/local/s...","hasExternal":true,"externalTitle":"Seattle offers $80 farmers market gift cards to low-income seniors, citing dementia study","externalDescription":"Fresh fruits, vegetables and whole grains may do more than fill a plate &mdash; they could help protect brain health as people age.A new study finds that whole plant"}
+
+{"index":18,"authorHandle":"wynterrayven.bsky.social","authorDisplayName":"unknown","text":"I ❤️ Hiking 🥾!\n#ForestLove\n#Trees\n#Photography","hasImage":true}
+
+{"index":19,"authorHandle":"melinaedition.bsky.social","authorDisplayName":"Melina Edition","text":"Good Tuesday. #TuesdayVibes","hasImage":true,"imageAlts":["Wyoming"]}
+
+{"index":20,"authorHandle":"danielstunell.bsky.social","authorDisplayName":"Daniel Stunell","text":"Stooped, for #ThickTrunkTuesday\n\n#Scotland #trees #moss #photography #ECK","hasImage":true,"imageAlts":["A moss covered tree on the side of a loch bends over in a loop to touch the water."]}
+
+{"index":21,"authorHandle":"silvazuao.bsky.social","authorDisplayName":"✨silva joão✨","text":"duvido acertarem","hasVideo":true}
+
+{"index":22,"authorHandle":"pushtheneedle.bsky.social","authorDisplayName":"Push The Needle","text":"The highest paid government employee in Seattle is a police officer. They make more than the Chief of Police and more than the Mayor of Seattle"}
+
+{"index":23,"authorHandle":"chatnoir92.bsky.social","authorDisplayName":"Chat Noir","text":"Ugly creatures, ugly doodles","hasImage":true}
+
+{"index":24,"authorHandle":"climateintegrity.org","authorDisplayName":"Center for Climate Integrity","text":"Minnesota is closer than ever to putting ExxonMobil, the American Petroleum Institute, and Koch Industries on trial for lying about the climate harms of fossil fuels.👏\n\n\"Minnesotans have a case to be made, and we deserve our day in court,” said @ag.state.mn.us. \"Onward to discovery and trial.”","hasExternal":true,"externalTitle":"Minnesota’s Big Oil lawsuit moves into discovery | Center for Climate Integrity","externalDescription":"As the state moves closer than ever to putting three architects of climate denial on trial for deception, the industry is fighting for legal immunity."}
+
+{"index":25,"authorHandle":"the-art-of-web.com","authorDisplayName":"Duncan Crombie","text":"\"Goodnight moon\" #synthart #DragonTuesday 🐉✨","hasImage":true,"imageAlts":["art nouveau painting on black gesso, a silver-scaled dragon under a horned crescent moon, minimal highlights in metallic gold catching ridges and wing membranes, deep atmospheric depth, revealing light from darkness, negative space --ar 5:7 --stylize 400 --v 7"]}
+
+{"index":26,"authorHandle":"truthseeker59.bsky.social","authorDisplayName":"Joseph Lewczak (Truth Seeker)","text":"The image is an oil-on-canvas painting titled The White Cottage Among the Olive Trees (also known as Farmhouse among Olive Trees), created by the Dutch post-impressionist artist Vincent van Gogh in December 1889.","hasImage":true,"imageAlts":["Van Gogh painted this work during his voluntary stay at the Saint-Paul-de-Mausole asylum in Saint-Rémy-de-Provence. This period was one of his most prolific and tumultuous, during which he produced several series of olive groves. He viewed the olive tree as a symbol of Provence and a challenge for his expressive style, which used heavy impasto and swirling brushstrokes to convey emotional intensity. "]}
+
+{"index":27,"authorHandle":"hostens.bsky.social","authorDisplayName":"Ignace","text":"Eugène Jansson (Swedish, 1862-1915)\n“Afton” 1894","hasImage":true}
+
+Find the ONE post that is MOST aligned with the user preference "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 1,
+  "alignmentScore": 0.65,
+  "reasoning": "Post features street art by Kaso, which relates to architecture and visual design. While not a perfect match for the user's specific interests (music, biking, meditation, architecture), it is the strongest option available as it directly addresses architecture/urban design through street art. The feed is heavily dominated by nature photography and traditional art, making this urban architecture focus the most aligned with the user's stated desire to add architecture content."
+}
+```
+✅ Selected post 1 by @patleon.bsky.social
+✅ Target post found: 1 by @patleon.bsky.social
+📤 Sending app.bsky.feed.defs#interactionLike...
+✅ Signal sent
+✅ Interaction logged
+🔐 Logging in as bot-a-iQ-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iQ-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iQ-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iQ-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iQ-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iR-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iR-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iR-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iR-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iR-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iX-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iX-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iX-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iX-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iX-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-rM-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-rM-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-rM-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-rM-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-rM-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iC-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iC-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iC-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iC-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iC-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iL-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iL-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iL-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iL-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iL-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iQ-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iQ-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iQ-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iQ-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iQ-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iR-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iR-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iR-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iR-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iR-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iX-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iX-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iX-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iX-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iX-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-rM-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-rM-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-rM-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-rM-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-rM-4.taipei.hsuanyuchou.net...
