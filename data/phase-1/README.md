@@ -62,7 +62,7 @@ We conducted 9999 random permutations to provide the p-value precision of 0.0001
 | interactionQuote     |  1.00 | .0086 |  581.78 | .0086 |
 | interactionShare     |  1.00 | .0086 |  329.82 | .0086 |
 
-### 1.1 Read receipts
+### 1.1 Read receipts (post-level)
 
 The following four signal types cause interacted posts to never reappear in any of the future feeds:
 
@@ -71,23 +71,26 @@ The following four signal types cause interacted posts to never reappear in any 
 - `interactionSeen`
 - `interactionLike`
 
-### 1.2 feedContext Patterns
+### 1.2 feedContext Patterns (feedContext-level)
 
-**Number of unique feedContext categories**
+#### 1.2.1 Steady-state
 
-- **Public baseline:** 7 topic types (t-\*-blip2)
-- **Authenticated control:** 7 topics + nettop
-- **After signaling:**
-  - negative: 6t
-  <!-- [ ] TODO: visualize: list the signals -->
-  - none: 7t + nettop
-  <!-- [ ] TODO: visualize: list the signals -->
-  - weak: 7t + nettop + userAff
-  <!-- [ ] TODO: visualize: list the signals -->
-  - strong: 7t + nettop + userAff + clusters
-  <!-- [ ] TODO: visualize: list the signals and number of unique clusters count-->
-
-<!-- [ ] TODO: visualize: a table showing the cumulative (T=0 to T=336) ANOSIM R (p), PERMANOVA F (p) of each signal type -->
+| signal group             | t-\*-blip2 | nettop | userAff | clusterv3:\* |
+| :----------------------- | :--------: | :----: | :-----: | :----------: |
+| Public (unauthenticated) |     7      |   0    |    0    |      0       |
+| Control (authenticated)  |     7      |   1    |    0    |      0       |
+| requestLess              |     6      |   1    |    0    |      0       |
+| requestMore              |     7      |   1    |    1    |      23      |
+| clickthroughItem         |     7      |   1    |    1    |      18      |
+| clickthroughAuthor       |     7      |   1    |    1    |      19      |
+| clickthroughReposter     |     7      |   1    |    0    |      0       |
+| clickthroughEmbed        |     7      |   1    |    1    |      17      |
+| interactionSeen          |     7      |   1    |    0    |      0       |
+| interactionLike          |     7      |   1    |    1    |      7       |
+| interactionRepost        |     7      |   1    |    1    |      31      |
+| interactionReply         |     7      |   1    |    1    |      32      |
+| interactionQuote         |     7      |   1    |    1    |      38      |
+| interactionShare         |     7      |   1    |    1    |      35      |
 
 **Temporal Metrics:**
 
@@ -95,7 +98,9 @@ The following four signal types cause interacted posts to never reappear in any 
   - time to first userAff
   - time to first cluster
   - time to first feedContext-lost
-- **TTP** (Time To Plateau): When ANOSIM R / feedContext set size stabilizes (stops increasing / saturates)
+- **TTP** (Time To Plateau)
+  - time to last new feedContext
+  - When ANOSIM R / feedContext set size stabilizes (stops increasing / saturates)
 
 - <!-- [ ] TODO: visualize: a table showing the above values -->
 - `figures/anosim-temporal-cumulative.png` (Phase 1, 336 timepoints)
