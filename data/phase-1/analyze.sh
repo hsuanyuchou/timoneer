@@ -52,8 +52,7 @@ HEADER
 
 ################################################################################
 
-# Step 0: Clip raw data to timestamp range
-echo "* Step 0: Clipping raw data..."
+echo "* Step 0: Clipping raw data to timestamp range..."
 
 if ! "${SCRIPT_DIR}/scripts/clip-raw-feeds.py" \
   "${RAW_DIR}" \
@@ -75,8 +74,7 @@ fi
 
 ################################################################################
 
-# Step 1: Extract feedContext distributions from clipped feed files
-echo "* Step 1: Extracting feedContext distributions..."
+echo "* Step 1: Extracting feedContext distributions from clipped feed files..."
 
 for f in "${INTERIM_DIR}"/clipped-feeds-*.jsonl; do
   filename="$(basename "${f}")"
@@ -93,8 +91,7 @@ echo ""
 
 ################################################################################
 
-# Step 2: Analyze post reappearance for all accounts
-echo "* Step 2: Analyzing post reappearance (DV2)..."
+echo "* Step 2: Analyzing post reappearance..."
 
 # Array of all signal codes (including control '0')
 SIGNALS=(0 rL rM cI cA cR cE iS iL iR iC iQ iX)
@@ -120,7 +117,6 @@ echo ""
 
 ################################################################################
 
-# Step 3: Get first feedContext occurrence for all bots
 echo "* Step 3: Analyzing feedContext first occurrences (temporal analysis)..."
 
 for signal in "${SIGNALS[@]}"; do
@@ -148,8 +144,7 @@ echo ""
 
 ################################################################################
 
-# Step 4: Run composition tests (ANOSIM + PERMANOVA)
-echo "* Step 4: Running composition tests (DV1: feed composition)..."
+echo "* Step 4: Running composition tests..."
 echo ""
 
 echo "* Step 4a: Running temporal snapshot tests (ANOSIM + PERMANOVA at each timepoint)..."
@@ -168,18 +163,45 @@ echo ""
 
 ################################################################################
 
-# Step 5: Generate composition stack plots
-echo "* Step 5: Generating composition stack plots..."
+echo "* Step 5: Calculating time to first feedContext..."
 echo ""
 
-echo "* Step 5a: Generating per-signal stack plots (all 13 signal types)..."
+echo "* Step 5a: Generating time measurements for individual bots..."
+for signal in rL rM cI cA cR cE iS iL iR iC iQ iX; do
+  for replica in {0..4}; do
+    handle="bot-${signal}-${replica}.taipei.hsuanyuchou.net"
+    echo "  Processing ${handle}..."
+    "${SCRIPT_DIR}/scripts/count-time-before-first-feedContext-category-appears.py" "${handle}"
+  done
+done
+
+time_individual_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "time-before-first-feedContext-category_bot-*.tsv" -type f | wc -l || true)
+echo "* Generated ${time_individual_count} individual time measurement files"
+echo ""
+
+echo "* Step 5b: Aggregating time measurements by signal group..."
+for signal in rL rM cI cA cR cE iS iL iR iC iQ iX; do
+  echo "  Aggregating signal: ${signal}..."
+  "${SCRIPT_DIR}/scripts/aggregate-time-before-first-feedContext-category-by-signal-group.py" "${signal}"
+done
+
+time_aggregated_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "time-before-first-feedContext-category_signal-*_aggregated.tsv" -type f | wc -l || true)
+echo "* Generated ${time_aggregated_count} aggregated time measurement files"
+echo ""
+
+################################################################################
+
+echo "* Step 6: Generating composition stack plots..."
+echo ""
+
+echo "* Step 6a: Generating per-signal stack plots (all 13 signal types)..."
 for signal in 0 rL rM cI cA cR cE iS iL iR iC iQ iX; do
   echo "  Plotting signal: ${signal}..."
   "${SCRIPT_DIR}/scripts/plot-composition-stackplot-per-signal.py" "${signal}"
 done
 
 echo ""
-echo "* Step 5b: Generating public feed stack plot..."
+echo "* Step 6b: Generating public feed stack plot..."
 public_tsv="${INTERIM_DIR}/timestamp-uri-feedContext_public.tsv"
 if [[ -f "${public_tsv}" ]]; then
   "${SCRIPT_DIR}/scripts/plot-composition-stackplot-per-bot.py" "${public_tsv}"
@@ -191,7 +213,6 @@ echo ""
 
 ################################################################################
 
-# Summary
 final_tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "timestamp-uri-feedContext_*.tsv" -type f | wc -l || true)
 final_reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-*.txt" -type f | wc -l || true)
 final_occurrence_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "first-occurrence-*.txt" -type f | wc -l || true)
@@ -199,6 +220,8 @@ final_composition_tsv=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "composition-*
 final_anosim_png=$(find "${FIGURES_DIR}" -maxdepth 1 -name "anosim-*.png" -type f | wc -l || true)
 final_permanova_png=$(find "${FIGURES_DIR}" -maxdepth 1 -name "permanova-*.png" -type f | wc -l || true)
 final_composition_stackplot=$(find "${FIGURES_DIR}" -maxdepth 1 -name "stackplot-*.png" -type f | wc -l || true)
+final_time_individual=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "time-before-first-feedContext-category_bot-*.tsv" -type f | wc -l || true)
+final_time_aggregated=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "time-before-first-feedContext-category_signal-*_aggregated.tsv" -type f | wc -l || true)
 
 cat <<SUMMARY
 ---------------------------------------
@@ -214,6 +237,8 @@ Processed data (${PROCESSED_DIR}):
   - ${final_composition_tsv} composition test files (DV1, ANOSIM + PERMANOVA):
       * composition-temporal-snapshot.tsv (tests at each timepoint)
       * composition-temporal-cumulative.tsv (cumulative tests from experiment start)
+  - ${final_time_individual} individual time measurement files (wall-clock time to first feedContext)
+  - ${final_time_aggregated} aggregated time measurement files (by signal group)
 
 Figures (${FIGURES_DIR}):
   - ${final_anosim_png} ANOSIM R(t) plots
