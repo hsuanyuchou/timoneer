@@ -49,18 +49,18 @@ We conducted 9999 random permutations to provide the p-value precision of 0.0001
 
 | Signal               |     R |     p |       F |     p |
 | :------------------- | ----: | ----: | ------: | ----: |
-| requestLess          |  1.00 | .0086 |  170.94 | .0086 |
-| requestMore          |  1.00 | .0086 |  203.79 | .0086 |
-| clickthroughItem     |  1.00 | .0086 |  152.01 | .0010 |
-| clickthroughAuthor   |  1.00 | .0086 | 1258.94 | .0086 |
-| clickthroughReposter | -0.16 | .8249 |    0.62 | .6803 |
-| clickthroughEmbed    |  1.00 | .0086 | 1685.83 | .0086 |
-| interactionSeen      | -0.19 | .9497 |    0.34 | .9258 |
-| interactionLike      |  1.00 | .0086 | 4744.09 | .0086 |
-| interactionRepost    |  1.00 | .0086 | 1104.62 | .0076 |
-| interactionReply     |  1.00 | .0086 |  765.21 | .0075 |
-| interactionQuote     |  1.00 | .0086 |  581.78 | .0086 |
-| interactionShare     |  1.00 | .0086 |  329.82 | .0086 |
+| requestLess          |  1.00 | .0086 |  171.11 | .0086 |
+| requestMore          |  1.00 | .0086 |  205.33 | .0052 |
+| clickthroughItem     |  1.00 | .0086 |  151.95 | .0086 |
+| clickthroughAuthor   |  1.00 | .0086 | 1261.11 | .0086 |
+| clickthroughReposter | -0.13 | .7662 |    0.69 | .6442 |
+| clickthroughEmbed    |  1.00 | .0086 | 1684.52 | .0086 |
+| interactionSeen      | -0.16 | .9030 |    0.44 | .8882 |
+| interactionLike      |  1.00 | .0086 | 4669.62 | .0086 |
+| interactionRepost    |  1.00 | .0086 | 1119.14 | .0086 |
+| interactionReply     |  1.00 | .0086 |  768.46 | .0086 |
+| interactionQuote     |  1.00 | .0086 |  585.33 | .0086 |
+| interactionShare     |  1.00 | .0086 |  332.25 | .0086 |
 
 ### 1.1 Read receipts (post-level)
 
