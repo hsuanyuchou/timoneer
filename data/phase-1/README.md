@@ -73,31 +73,46 @@ The following four signal types cause interacted posts to never reappear in any 
 
 ### 1.2 feedContext Patterns (feedContext-level)
 
-#### 1.2.1 Steady-state
+#### 1.2.1 Steady-state analysis
 
 | signal group             | t-\*-blip2 | nettop | userAff | clusterv3:\* |
-| :----------------------- | :--------: | :----: | :-----: | :----------: |
-| Public (unauthenticated) |     7      |   0    |    0    |      0       |
-| Control (authenticated)  |     7      |   1    |    0    |      0       |
-| requestLess              |     6      |   1    |    0    |      0       |
-| requestMore              |     7      |   1    |    1    |      23      |
-| clickthroughItem         |     7      |   1    |    1    |      18      |
-| clickthroughAuthor       |     7      |   1    |    1    |      19      |
-| clickthroughReposter     |     7      |   1    |    0    |      0       |
-| clickthroughEmbed        |     7      |   1    |    1    |      17      |
-| interactionSeen          |     7      |   1    |    0    |      0       |
-| interactionLike          |     7      |   1    |    1    |      7       |
-| interactionRepost        |     7      |   1    |    1    |      31      |
-| interactionReply         |     7      |   1    |    1    |      32      |
-| interactionQuote         |     7      |   1    |    1    |      38      |
-| interactionShare         |     7      |   1    |    1    |      35      |
+| :----------------------- | ---------: | -----: | ------: | -----------: |
+| Public (unauthenticated) |          7 |      0 |       0 |            0 |
+| Control (authenticated)  |          7 |      1 |       0 |            0 |
+| requestLess              |          6 |      1 |       0 |            0 |
+| requestMore              |          7 |      1 |       1 |           23 |
+| clickthroughItem         |          7 |      1 |       1 |           18 |
+| clickthroughAuthor       |          7 |      1 |       1 |           19 |
+| clickthroughReposter     |          7 |      1 |       0 |            0 |
+| clickthroughEmbed        |          7 |      1 |       1 |           17 |
+| interactionSeen          |          7 |      1 |       0 |            0 |
+| interactionLike          |          7 |      1 |       1 |            7 |
+| interactionRepost        |          7 |      1 |       1 |           31 |
+| interactionReply         |          7 |      1 |       1 |           32 |
+| interactionQuote         |          7 |      1 |       1 |           38 |
+| interactionShare         |          7 |      1 |       1 |           35 |
 
-**Temporal Metrics:**
+#### 1.2.2 Temporal Analysis
 
-- **time (after how many signals) to first**
-  - time to first userAff
-  - time to first cluster
-  - time to first feedContext-lost
+##### Time to first `feedContext` (hours)
+
+| Signal               | `userAff`  | `clusterv3:*` |
+| :------------------- | :--------: | :-----------: |
+| requestLess          |    N/A     |      N/A      |
+| requestMore          |  0.5--1.5  |   0.5--1.0    |
+| clickthroughItem     | 23.5--46.5 |  73.5--111.0  |
+| clickthroughAuthor   |  2.0--3.5  |   2.0--3.5    |
+| clickthroughReposter |    N/A     |      N/A      |
+| clickthroughEmbed    |  2.5--4.0  |   2.5--4.0    |
+| interactionSeen      |    N/A     |      N/A      |
+| interactionLike      | 23.5--23.5 |   2.5--3.0    |
+| interactionRepost    |  1.5--2.0  |   1.0--1.5    |
+| interactionReply     |  2.0--2.0  | $\approx$ 1.0 |
+| interactionQuote     |  1.5--2.0  |   1.0--1.5    |
+| interactionShare     |  2.0--2.0  | $\approx$ 1.0 |
+
+<!-- TODO: mark the time on a figure, perhaps stack plot, with log scale x-axis -->
+
 - **TTP** (Time To Plateau)
   - time to last new feedContext
   - When ANOSIM R / feedContext set size stabilizes (stops increasing / saturates)
