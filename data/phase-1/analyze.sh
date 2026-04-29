@@ -16,8 +16,10 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 ################################################################################
 
 # Configuration
-LAST_TIMEPOINT=336  # T=0 to 336 (7 days x 48 measurements/day)
-PERMUTATIONS=9999   # Use 9999 for publication quality (slower)
+KEEP_AFTER="2026-04-17T04:11Z"   # Keep feeds after this timestamp
+KEEP_BEFORE="2026-04-24T04:14Z"  # Keep feeds before this timestamp
+PERMUTATIONS=9999                # Use 9999 for publication quality
+# PERMUTATIONS=1                   # Use 1 for testing (faster)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
@@ -44,22 +46,45 @@ Raw data:       ${RAW_DIR}
 Interim data:   ${INTERIM_DIR}
 Processed data: ${PROCESSED_DIR}
 Figures:        ${FIGURES_DIR}
-Analysis period: T=0 to ${LAST_TIMEPOINT}
+Time range:     ${KEEP_AFTER} to ${KEEP_BEFORE}
 
 HEADER
 
 ################################################################################
 
-# Step 1: Extract feedContext distributions from all feed files
+# Step 0: Clip raw data to timestamp range
+echo "* Step 0: Clipping raw data..."
+
+if ! "${SCRIPT_DIR}/scripts/clip-raw-feeds.py" \
+  "${RAW_DIR}" \
+  "${INTERIM_DIR}" \
+  "${KEEP_AFTER}" \
+  "${KEEP_BEFORE}"; then
+  echo "ERROR: Failed to clip raw feed data"
+  exit 1
+fi
+
+if ! "${SCRIPT_DIR}/scripts/clip-raw-interactions.py" \
+  "${RAW_DIR}" \
+  "${INTERIM_DIR}" \
+  "${KEEP_AFTER}" \
+  "${KEEP_BEFORE}"; then
+  echo "ERROR: Failed to clip raw interaction data"
+  exit 1
+fi
+
+################################################################################
+
+# Step 1: Extract feedContext distributions from clipped feed files
 echo "* Step 1: Extracting feedContext distributions..."
 
-for f in "${RAW_DIR}"/feed-*.jsonl; do
+for f in "${INTERIM_DIR}"/clipped-feeds-*.jsonl; do
   filename="$(basename "${f}")"
   echo "  Processing ${filename}..."
-  identifier="${filename#feed-}"
+  identifier="${filename#clipped-feeds-}"
   identifier="${identifier%.jsonl}"
   output_name="timestamp-uri-feedContext_${identifier}.tsv"
-  "${SCRIPT_DIR}/scripts/extract-feed-contexts.py" "${f}" "${LAST_TIMEPOINT}" > "${INTERIM_DIR}/${output_name}"
+  "${SCRIPT_DIR}/scripts/extract-feed-contexts.py" "${f}" > "${INTERIM_DIR}/${output_name}"
 done
 
 tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "timestamp-uri-feedContext_*.tsv" -type f | wc -l || true)
@@ -76,15 +101,14 @@ SIGNALS=(0 rL rM cI cA cR cE iS iL iR iC iQ iX)
 
 for signal in "${SIGNALS[@]}"; do
   for replica in {0..4}; do
-    feed_file="${RAW_DIR}/feed-bot-${signal}-${replica}.taipei.hsuanyuchou.net.jsonl"
-    interaction_file="${RAW_DIR}/interaction-bot-${signal}-${replica}.taipei.hsuanyuchou.net.jsonl"
+    feed_file="${INTERIM_DIR}/clipped-feeds-bot-${signal}-${replica}.taipei.hsuanyuchou.net.jsonl"
+    interaction_file="${INTERIM_DIR}/clipped-interactions-bot-${signal}-${replica}.taipei.hsuanyuchou.net.jsonl"
 
     if [[ -f "${feed_file}" && -f "${interaction_file}" ]]; then
       echo "  Checking bot-${signal}-${replica}..."
       "${SCRIPT_DIR}/scripts/analyze-post-reappearance.py" \
         "${feed_file}" \
         "${interaction_file}" \
-        "${LAST_TIMEPOINT}" \
         > "${PROCESSED_DIR}/reappearance-bot-${signal}-${replica}.txt"
     fi
   done
@@ -189,7 +213,7 @@ Processed data (${PROCESSED_DIR}):
   - ${final_occurrence_count} first-occurrence reports (66 total: all bots + public)
   - ${final_composition_tsv} composition test files (DV1, ANOSIM + PERMANOVA):
       * composition-temporal-snapshot.tsv (tests at each timepoint)
-      * composition-temporal-cumulative.tsv (tests from T=0 to ${LAST_TIMEPOINT})
+      * composition-temporal-cumulative.tsv (cumulative tests from experiment start)
 
 Figures (${FIGURES_DIR}):
   - ${final_anosim_png} ANOSIM R(t) plots

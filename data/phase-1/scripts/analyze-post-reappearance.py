@@ -31,14 +31,15 @@ def should_skip_timepoint(
     seen_buckets: Set[int],
     bot_start: Optional[datetime],
     max_timepoints: Optional[int],
+    first_timepoint: int = 0,
 ) -> Tuple[bool, datetime, Set[int]]:
     """
-    Check if we should skip this timepoint based on max_timepoints filter.
+    Check if we should skip this timepoint based on max_timepoints and first_timepoint filters.
 
     Returns:
         (should_skip, bot_start, seen_buckets) - updated values
     """
-    if max_timepoints is None:
+    if max_timepoints is None and first_timepoint == 0:
         return False, bot_start, seen_buckets
 
     # Set bot start time from first timestamp
@@ -49,11 +50,15 @@ def should_skip_timepoint(
     minutes_from_start = (timestamp - bot_start).total_seconds() / 60
     bucket_index = int(round(minutes_from_start / 30.0))
 
+    # Skip timepoints before first_timepoint
+    if bucket_index < first_timepoint:
+        return True, bot_start, seen_buckets
+
     # Track unique timepoint buckets
     seen_buckets.add(bucket_index)
 
     # Skip if we've exceeded max_timepoints
-    if len(seen_buckets) > max_timepoints:
+    if max_timepoints is not None and len(seen_buckets) > max_timepoints:
         return True, bot_start, seen_buckets
 
     return False, bot_start, seen_buckets
@@ -62,6 +67,7 @@ def should_skip_timepoint(
 def load_interactions(
     interaction_file: str,
     max_timepoints: Optional[int] = None,
+    first_timepoint: int = 0,
 ) -> List[Dict]:
     """
     Load interactions from JSONL file.
@@ -70,6 +76,7 @@ def load_interactions(
     Args:
         interaction_file: Path to interaction JSONL file
         max_timepoints: Maximum number of 30-min timepoint buckets from bot's first timestamp
+        first_timepoint: First timepoint bucket to include (default: 0)
     """
     interactions = []
     seen_timepoint_buckets = set()
@@ -84,10 +91,10 @@ def load_interactions(
 
                 # Apply timepoint bucket filter if specified
                 should_skip, bot_start, seen_timepoint_buckets = should_skip_timepoint(
-                    timestamp, seen_timepoint_buckets, bot_start, max_timepoints
+                    timestamp, seen_timepoint_buckets, bot_start, max_timepoints, first_timepoint
                 )
                 if should_skip:
-                    break
+                    continue
 
                 interactions.append(
                     {
@@ -103,6 +110,7 @@ def load_interactions(
 def load_feeds(
     feed_file: str,
     max_timepoints: Optional[int] = None,
+    first_timepoint: int = 0,
 ) -> List[Dict]:
     """
     Load feeds from JSONL file.
@@ -111,6 +119,7 @@ def load_feeds(
     Args:
         feed_file: Path to feed JSONL file
         max_timepoints: Maximum number of 30-min timepoint buckets from bot's first timestamp
+        first_timepoint: First timepoint bucket to include (default: 0)
     """
     feeds = []
     seen_timepoint_buckets = set()
@@ -125,10 +134,10 @@ def load_feeds(
 
                 # Apply timepoint bucket filter if specified
                 should_skip, bot_start, seen_timepoint_buckets = should_skip_timepoint(
-                    timestamp, seen_timepoint_buckets, bot_start, max_timepoints
+                    timestamp, seen_timepoint_buckets, bot_start, max_timepoints, first_timepoint
                 )
                 if should_skip:
-                    break
+                    continue
 
                 # Extract post URIs from feed
                 post_uris = set()
@@ -267,15 +276,18 @@ def print_report(stats: Dict):
 def main():
     if len(sys.argv) < 3:
         print(
-            "Usage: python analyze-post-reappearance.py <feed-file.jsonl> <interaction-file.jsonl> [max_timepoints]"
+            "Usage: python analyze-post-reappearance.py <feed-file.jsonl> <interaction-file.jsonl> [max_timepoints] [first_timepoint]"
         )
         print("\nArgs:")
         print(
             "  max_timepoints: Maximum number of 30-min timepoint buckets from bot's first timestamp (e.g., 144 for 3 days)"
         )
+        print(
+            "  first_timepoint: First timepoint bucket to include (default: 0). Use 1 to skip the first timepoint."
+        )
         print("\nExample:")
         print(
-            "  python analyze-post-reappearance.py feed-bot1c.jsonl interaction-bot1c.jsonl 144"
+            "  python analyze-post-reappearance.py feed-bot1c.jsonl interaction-bot1c.jsonl 144 1"
         )
         print(
             "\nPer-bot mode: Counts timepoint buckets from each bot's own first timestamp."
@@ -288,18 +300,23 @@ def main():
     feed_file = sys.argv[1]
     interaction_file = sys.argv[2]
     max_timepoints = int(sys.argv[3]) if len(sys.argv) > 3 else None
+    first_timepoint = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 
     if max_timepoints is not None:
         print(
             f"Limiting analysis to first {max_timepoints} timepoint buckets (~{max_timepoints * 30 / 60:.1f} hours) from bot's first timestamp\n"
         )
+    if first_timepoint > 0:
+        print(
+            f"Skipping first {first_timepoint} timepoint bucket(s) (~{first_timepoint * 30 / 60:.1f} hours)\n"
+        )
 
     print(f"Loading interactions from: {interaction_file}")
-    interactions = load_interactions(interaction_file, max_timepoints)
+    interactions = load_interactions(interaction_file, max_timepoints, first_timepoint)
     print(f"  Loaded {len(interactions)} interactions\n")
 
     print(f"Loading feeds from: {feed_file}")
-    feeds = load_feeds(feed_file, max_timepoints)
+    feeds = load_feeds(feed_file, max_timepoints, first_timepoint)
     print(f"  Loaded {len(feeds)} feed requests\n")
 
     print("Analyzing post reappearance patterns...")
