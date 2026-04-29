@@ -17,7 +17,8 @@ Examples:
     count-signals-before-first-feedContext-appears.py public
 
 Output:
-    Tab-separated table with columns: feedContext, signals_before_first_appearance
+    Writes TSV file to 2-processed/signals-before-first-feedContext_{handle}.tsv
+    Columns: feedContext, signals_before_first_appearance
 """
 
 import bisect
@@ -150,14 +151,14 @@ def main():
             "Usage: count-signals-before-first-feedContext-appears.py <handle>",
             file=sys.stderr,
         )
+        print("Examples:", file=sys.stderr)
         print(
-            "Examples:", file=sys.stderr
+            "  count-signals-before-first-feedContext-appears.py bot-cA-0.taipei.hsuanyuchou.net",
+            file=sys.stderr,
         )
         print(
-            "  count-signals-before-first-feedContext-appears.py bot-cA-0.taipei.hsuanyuchou.net", file=sys.stderr
-        )
-        print(
-            "  count-signals-before-first-feedContext-appears.py public", file=sys.stderr
+            "  count-signals-before-first-feedContext-appears.py public",
+            file=sys.stderr,
         )
         sys.exit(1)
 
@@ -172,13 +173,22 @@ def main():
     signal_times = parse_signal_timestamps(interactions_file)
     first_occurrences = parse_feed_contexts(feeds_file)
 
-    # Output header
-    print("feedContext\tsignals_before_first_appearance")
+    # Construct output file path
+    output_dir = Path(__file__).parent.parent / "2-processed"
+    output_dir.mkdir(exist_ok=True)
+    output_file = output_dir / f"signals-before-first-feedContext_{handle}.tsv"
 
-    # Calculate and print results
-    for feed_context, occurrence_time in sorted(first_occurrences.items()):
-        count = count_signals_before(signal_times, occurrence_time)
-        print(f"{feed_context}\t{count}")
+    # Write results to file
+    with open(output_file, "w", encoding="utf-8") as f:
+        # Write header
+        f.write("feedContext\tsignals_before_first_appearance\n")
+
+        # Calculate and write results
+        for feed_context, occurrence_time in sorted(first_occurrences.items()):
+            count = count_signals_before(signal_times, occurrence_time)
+            f.write(f"{feed_context}\t{count}\n")
+
+    print(f"Results written to: {output_file}")
 
 
 if __name__ == "__main__":
