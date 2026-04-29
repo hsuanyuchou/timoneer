@@ -66,6 +66,14 @@ def main():
     # Collect all unique feedContext values per signal type
     signal_feedcontexts = defaultdict(set)
 
+    # Process public feed file first
+    public_filepath = interim_dir / "timestamp-uri-feedContext_public.tsv"
+    if public_filepath.exists():
+        df = load_tsv_file(public_filepath)
+        if df is not None and len(df) > 0:
+            unique_contexts = df["feedContext"].unique()
+            signal_feedcontexts["public"].update(unique_contexts)
+
     # Process all bot files
     for signal_code, signal_name in SIGNAL_MAP.items():
         for replica in range(5):
@@ -114,8 +122,9 @@ def main():
     print("| " + " | ".join(header_parts) + " |")
     print("| " + " | ".join(["---"] * len(header_parts)) + " |")
 
-    # Data rows: one per signal type
+    # Data rows: one per signal type (public first, then control, then experimental)
     signal_order = [
+        "public",
         "control",
         "requestLess",
         "requestMore",
