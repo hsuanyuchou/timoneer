@@ -111,7 +111,7 @@ The following four signal types cause interacted posts to never reappear in any 
 | interactionQuote     |  1.5--2.0  |   1.0--1.5    |
 | interactionShare     |  2.0--2.0  | $\approx$ 1.0 |
 
-<!-- TODO: mark the time on a figure, perhaps stack plot, with log scale x-axis -->
+<!-- [ ] TODO: mark the time on a figure, perhaps stack plot, with log scale x-axis -->
 
 - **TTP** (Time To Plateau)
   - time to last new feedContext

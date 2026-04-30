@@ -1,17 +1,20 @@
 #!/bin/bash
-# Phase 1 Data Processing Pipeline
-# Complete pipeline: Raw JSONL -> Interim TSV -> ANOSIM Analysis
+# Phase 1 Data Analysis Pipeline:
+#      Raw JSONL
+#   -> Clipped JSONL
+#   -> Interim TSV
+#   -> Processed MD / Figures PNG
 #
 # Steps:
-#   1. Extract feedContext distributions (0-raw/ -> 1-interim/)
-#   2. Analyze post reappearance (DV2)
-#   3. Run composition tests (ANOSIM + PERMANOVA) (DV1)
+#   1. Extract feedContext distributions
+#   2. Analyze post reappearance
+#   3. Run statistical tests (ANOSIM, PERMANOVA)
 #   4. Calculate time to first feedContext category
 #   5. Generate composition stack plots
 #
 # Usage: ./analyze.sh
 
-set -e  # Exit on error
+set -e                    # Exit on error
 shopt -s inherit_errexit  # Inherit set -e in command substitutions
 
 ################################################################################
@@ -19,8 +22,8 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 # Configuration
 KEEP_AFTER="2026-04-17T04:11Z"   # Keep feeds after this timestamp
 KEEP_BEFORE="2026-04-24T04:14Z"  # Keep feeds before this timestamp
-PERMUTATIONS=9999                # Use 9999 for publication quality
-# PERMUTATIONS=1                   # Use 1 for testing (faster)
+# PERMUTATIONS=9999                # Use 9999 for publication quality
+PERMUTATIONS=1                   # Use 1 for testing (faster)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
@@ -82,11 +85,11 @@ for f in "${INTERIM_DIR}"/clipped-feeds-*.jsonl; do
   echo "  Processing ${filename}..."
   identifier="${filename#clipped-feeds-}"
   identifier="${identifier%.jsonl}"
-  output_name="timestamp-uri-feedContext_${identifier}.tsv"
+  output_name="epoch-timestamp-feedContext-uri_${identifier}.tsv"
   "${SCRIPT_DIR}/scripts/extract-feed-contexts.py" "${f}" > "${INTERIM_DIR}/${output_name}"
 done
 
-tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "timestamp-uri-feedContext_*.tsv" -type f | wc -l || true)
+tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-feedContext-uri_*.tsv" -type f | wc -l || true)
 echo "* Generated ${tsv_count} TSV files"
 echo ""
 echo ""
@@ -176,7 +179,7 @@ done
 
 echo ""
 echo "* Step 5b: Generating public feed stack plot..."
-public_tsv="${INTERIM_DIR}/timestamp-uri-feedContext_public.tsv"
+public_tsv="${INTERIM_DIR}/epoch-timestamp-feedContext-uri_public.tsv"
 if [[ -f "${public_tsv}" ]]; then
   "${SCRIPT_DIR}/scripts/plot-composition-stackplot-per-bot.py" "${public_tsv}"
 fi
@@ -187,7 +190,7 @@ echo ""
 echo ""
 echo "#########################################################################"
 
-final_tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "timestamp-uri-feedContext_*.tsv" -type f | wc -l || true)
+final_tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-feedContext-uri_*.tsv" -type f | wc -l || true)
 final_reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-*.txt" -type f | wc -l || true)
 final_composition_tsv=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "composition-*.tsv" -type f | wc -l || true)
 final_anosim_png=$(find "${FIGURES_DIR}" -maxdepth 1 -name "anosim-*.png" -type f | wc -l || true)
@@ -202,7 +205,7 @@ cat <<SUMMARY
 ---------------------------------------
 
 Interim data (${INTERIM_DIR}):
-  - ${final_tsv_count} TSV files (format: timestamp-uri-feedContext) (66 total: 65 bots + 1 public)
+  - ${final_tsv_count} TSV files (format: epoch-timestamp-feedContext-uri) (66 total: 65 bots + 1 public)
 
 Processed data (${PROCESSED_DIR}):
   - ${final_reappearance_count} reappearance reports (DV2, experimental bots only)
