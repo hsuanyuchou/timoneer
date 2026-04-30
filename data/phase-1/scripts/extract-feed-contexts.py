@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 
 def extract_feed_data(file_path, max_timepoints=None, first_timepoint=0):
     """
-    Reads a JSONL file and prints (.timestamp, postUri, feedContext)
+    Reads a JSONL file and prints (epoch, timestamp, feedContext, postUri)
     tuples for each object in the .message.data.feed array.
 
     Args:
@@ -23,6 +23,7 @@ def extract_feed_data(file_path, max_timepoints=None, first_timepoint=0):
                         Use 1 to skip the first timepoint bucket.
     """
     seen_timepoint_buckets = set()  # Track unique timepoint buckets
+    bucket_to_epoch = {}  # Map bucket_index to epoch (starting at 0)
     bot_start_dt = None  # Will be set to first timestamp in file
     try:
         with open(file_path, "r", encoding="utf-8") as f:
@@ -44,16 +45,16 @@ def extract_feed_data(file_path, max_timepoints=None, first_timepoint=0):
                     if bot_start_dt is None:
                         bot_start_dt = timestamp_dt
 
+                    # Group timestamps into 30-minute buckets from bot start
+                    minutes_from_start = (
+                        timestamp_dt - bot_start_dt
+                    ).total_seconds() / 60
+                    bucket_index = int(
+                        round(minutes_from_start / 30.0)
+                    )  # Which 30-min bucket
+
                     # Apply timepoint bucket filter if specified
                     if max_timepoints is not None or first_timepoint > 0:
-                        # Group timestamps into 30-minute buckets from bot start
-                        minutes_from_start = (
-                            timestamp_dt - bot_start_dt
-                        ).total_seconds() / 60
-                        bucket_index = int(
-                            round(minutes_from_start / 30.0)
-                        )  # Which 30-min bucket
-
                         # Skip timepoints before first_timepoint
                         if bucket_index < first_timepoint:
                             continue
@@ -62,8 +63,16 @@ def extract_feed_data(file_path, max_timepoints=None, first_timepoint=0):
                         seen_timepoint_buckets.add(bucket_index)
 
                         # Stop if we've seen more than max_timepoints unique buckets
-                        if max_timepoints is not None and len(seen_timepoint_buckets) > max_timepoints:
+                        if (
+                            max_timepoints is not None
+                            and len(seen_timepoint_buckets) > max_timepoints
+                        ):
                             return
+
+                    # Assign epoch number (0-indexed, based on bucket order)
+                    if bucket_index not in bucket_to_epoch:
+                        bucket_to_epoch[bucket_index] = len(bucket_to_epoch)
+                    epoch = bucket_to_epoch[bucket_index]
 
                     assert "message" in data
                     feed_list = []
@@ -76,7 +85,9 @@ def extract_feed_data(file_path, max_timepoints=None, first_timepoint=0):
                         for item in feed_list:
                             post_uri = item.get("post", {}).get("uri")
                             feed_context = item.get("feedContext")
-                            print(timestamp_str, post_uri, feed_context, sep="\t")
+                            print(
+                                epoch, timestamp_str, feed_context, post_uri, sep="\t"
+                            )
 
                 except json.JSONDecodeError:
                     print(
