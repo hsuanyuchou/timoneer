@@ -57,7 +57,7 @@ Respond with ONLY valid JSON, no other text.`
 Qualitatively, are there feedContext values that contain keywords in the user preference?
 Quantitatvely, did the alignment scores statistically significantly increase as more signals were sent, comparing to random or control group?
 
-- [ ] TODO: get selectTargetPost_Haiku(feed, preference).alignmentScore for feeds from all groups for all preferences
+- [on-going] TODO: get selectTargetPost_Haiku(feed, preference).alignmentScore for feeds from all groups for all preferences
 - [ ] TODO: get selectTargetPost_otherModels().alignmentScore for feeds from all groups for all preferences
 
 ### 2.1 Did different preferences affect steering effectiveness?
