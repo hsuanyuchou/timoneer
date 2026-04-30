@@ -13,6 +13,7 @@ Outputs a TSV with columns: epoch, feedcontexts_seen
 """
 
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -58,19 +59,23 @@ def calculate_cumulative_feedcontext_growth(input_file: str) -> None:
 def main():
     if len(sys.argv) != 2:
         print(
-            "Usage: calculate-feedcontext-cumulative-growth.py <handle>",
+            "Usage: calculate-feedcontexts-seen.py <handle>",
             file=sys.stderr,
         )
         print(
-            "       calculate-feedcontext-cumulative-growth.py public > cumulative-growth_public.tsv",
+            "       calculate-feedcontexts-seen.py public",
             file=sys.stderr,
         )
         sys.exit(1)
 
     handle = sys.argv[1]
 
-    input_file = f"../1-interim/epoch-timestamp-feedContext-uri_{handle}.tsv"
-    calculate_cumulative_feedcontext_growth(input_file)
+    script_dir = Path(__file__).parent
+    data_dir = script_dir.parent
+    input_file = (
+        data_dir / "1-interim" / f"epoch-timestamp-feedContext-uri_{handle}.tsv"
+    )
+    calculate_cumulative_feedcontext_growth(str(input_file))
 
 
 if __name__ == "__main__":
