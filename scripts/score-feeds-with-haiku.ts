@@ -195,10 +195,10 @@ function parseArgs(): { preference: string; feedFile: string } {
 
   if (args.length < 2) {
     console.error(
-      'Usage: ts-node score-feeds-with-llm.ts --preference <8|a|f> <feed-file.jsonl>',
+      'Usage: ts-node score-feeds-with-haiku.ts --preference <8|a|f> <feed-file.jsonl>',
     )
     console.error(
-      'Example: ts-node score-feeds-with-llm.ts --preference 8 data/phase2/0-raw/feed-bot-0-0-0.taipei.hsuanyuchou.net.jsonl',
+      'Example: ts-node score-feeds-with-haiku.ts --preference 8 data/phase2/0-raw/feed-bot-0-0-0.taipei.hsuanyuchou.net.jsonl',
     )
     process.exit(1)
   }
