@@ -1,0 +1,10 @@
+❌ Line 64: Unexpected error: SyntaxError: Unterminated string in JSON at position 61678 (line 1 column 61679)
+    at JSON.parse (<anonymous>)
+    at processFeedFile (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:288:29)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:381:3)
+❌ Line 65: Unexpected error: SyntaxError: Unexpected token '“', "“It’s actu"... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at processFeedFile (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:288:29)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:381:3)

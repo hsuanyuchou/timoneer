@@ -1,0 +1,7 @@
+❌ Error using LLM to find relevant post: SyntaxError: Expected ',' or '}' after property value in JSON at position 593 (line 4 column 547)
+    at JSON.parse (<anonymous>)
+    at findMostRelevantPost (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:139:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async processFeedFile (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:316:22)
+    at async main (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:381:3)
+❌ Line 47: Expected ',' or '}' after property value in JSON at position 593 (line 4 column 547) (index: -1)

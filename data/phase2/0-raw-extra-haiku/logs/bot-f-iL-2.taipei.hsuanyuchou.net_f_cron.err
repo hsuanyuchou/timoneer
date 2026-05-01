@@ -1,0 +1,8 @@
+❌ Line 8: Invalid post index: -1 (valid range: 0-28) (index: -1)
+❌ Error using LLM to find relevant post: SyntaxError: Unterminated string in JSON at position 730 (line 4 column 685)
+    at JSON.parse (<anonymous>)
+    at findMostRelevantPost (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:139:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async processFeedFile (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:316:22)
+    at async main (/home/hychou/timoneer/scripts/score-feeds-with-llm.ts:381:3)
+❌ Line 34: Unterminated string in JSON at position 730 (line 4 column 685) (index: -1)
