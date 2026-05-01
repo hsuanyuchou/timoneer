@@ -257,7 +257,7 @@ async function processFeedFile(
   const handle = filenameMatch[1]
 
   // Create output directory if it doesn't exist
-  const outputDir = 'data/phase2/0-raw-extra'
+  const outputDir = 'data/phase2/0-raw-extra-opus'
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true })
   }

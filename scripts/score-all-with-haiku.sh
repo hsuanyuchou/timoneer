@@ -1,5 +1,5 @@
 #!/bin/bash
-# Score all Phase 2 feeds (100 bots + 1 public) against all 3 preferences
+# Score all Phase 2 feeds (100 bots + 1 public) against all 3 preferences using Haiku 4.5
 # Each feed × preference combination runs in parallel background process
 # Total: 101 feeds × 3 preferences = 303 background jobs
 
@@ -11,7 +11,7 @@ LOG_DIR="data/phase2/0-raw-extra/logs"
 # Create log directory
 mkdir -p "${LOG_DIR}"
 
-echo "Starting Phase 2 feed scoring..."
+echo "Starting Phase 2 feed scoring with Claude Haiku 4.5..."
 echo "Feed directory: ${FEED_DIR}"
 echo "Log directory: ${LOG_DIR}"
 echo ""
@@ -22,7 +22,7 @@ TOTAL_FEEDS=$(echo "${FEED_FILES}" | wc -l)
 
 echo "Found ${TOTAL_FEEDS} feed files"
 echo "Will launch $((TOTAL_FEEDS * 3)) background jobs (3 preferences per feed)"
-echo "Max parallel jobs: 3"
+echo "Max parallel jobs: 30"
 echo ""
 
 MAX_PARALLEL=30
@@ -45,7 +45,7 @@ for FEED_FILE in ${FEED_FILES}; do
 
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] Launching job $((LAUNCHED_COUNT + 1))/303: ${BASENAME} with preference ${PREF}"
 
-    pnpm exec ts-node --ignoreDiagnostics 2345 scripts/score-feeds-with-llm.ts \
+    pnpm exec ts-node --ignoreDiagnostics 2345 scripts/score-feeds-with-haiku.ts \
       --preference "${PREF}" \
       "${FEED_FILE}" \
       >> "${LOG_BASE}_cron.out" \
