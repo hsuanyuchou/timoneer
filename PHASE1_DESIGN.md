@@ -32,11 +32,11 @@ RQ1: How do the 12 Bluesky-defined interaction signals affect the Bluesky Discov
 
 ### Protocol
 
-**Duration**: 3 days total
+**Duration**: 7 days total
 
-- 144 signals per bot (48 per day)
-- Rationale: Pilot showed convergence in around 12 hours (25 signals); 3 days (144 signals) provides 6× convergence time
-- **All data analyzed**: ANOSIM computed at each time step t (1-144) to observe temporal dynamics
+- 337 signals per bot (48 per day \* 7 and 1)
+- Rationale: While pilot showed most signals converge in ~12 hours (25 signals), the weak signal (`clickthroughItem`) requires extended observation to reach statistical significance (first significant at T=58, ~29 hours). Extended duration to 7 days ensures complete characterization of all signal types, including slow-onset effects.
+- **All data analyzed**: ANOSIM computed at each time step t (1-336) to observe temporal dynamics
   - Shows personalization emergence: when does R(t) first increase?
   - Shows convergence: when does R(t) plateau?
   - No arbitrary warm-up exclusion - full temporal trajectory analyzed
@@ -46,14 +46,14 @@ RQ1: How do the 12 Bluesky-defined interaction signals affect the Bluesky Discov
 - Aligns with Bonsai (El Malki et al. 2026) feed update frequency
 - Provides sufficient temporal resolution to observe feed changes without excessive API load
 - 48 requests per day per bot
-- 144 total feed snapshots per bot over 3 days
+- 337 total feed snapshots per bot over 7 days
 
 **Signal sending frequency**: 1 signal per feed request (1:1 ratio)
 
 - Send signal immediately after each feed fetch
 - 48 signals per day per bot
-- 144 total signals per bot over 3 days
-- Accumulation: 720 signals per signal type across 5 bots over 3 days
+- 336 total signals per bot over 7 days
+- Accumulation: 1,680 signals per signal type across 5 bots over 7 days
 
 **Error handling and fallback behavior**:
 
