@@ -8,11 +8,12 @@
 Extract unique feedContext values from (_, _, feedContext, _) TSV files.
 
 Usage:
-    ./get-unique-feedContexts.py <FILE> [FILE2 ...]
-    ./get-unique-feedContexts.py *_public.tsv
-    ./get-unique-feedContexts.py *_bot-0-rM-*.*.tsv
+    get-unique-feedContexts.py [--intersection] FILE [FILE ...]
+    get-unique-feedContexts.py *_public.tsv
+    get-unique-feedContexts.py --intersection *_bot-0-rM-*.*.tsv
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -47,21 +48,43 @@ def get_unique_feedcontexts(tsv_path: Path) -> set[str]:
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: get-unique-feedContexts.py <FILE> [FILE2 ...]", file=sys.stderr)
-        print("       get-unique-feedContexts.py *_public.tsv", file=sys.stderr)
-        print("       get-unique-feedContexts.py *_bot-0-rM-*.*.tsv", file=sys.stderr)
-        sys.exit(1)
+    parser = argparse.ArgumentParser(
+        description="Extract unique feedContext values from (_, _, feedContext, _) TSV files.",
+    )
+    parser.add_argument(
+        "files",
+        nargs="+",
+        metavar="FILE",
+        help="TSV file(s) to process",
+    )
+    parser.add_argument(
+        "--intersection",
+        action="store_true",
+        help="Show intersection elements in bold, union elements normally",
+    )
 
-    paths = [Path(p) for p in sys.argv[1:]]
+    args = parser.parse_args()
+    use_intersection = args.intersection
+    paths = [Path(p) for p in args.files]
 
-    all_feedcontexts = set()
+    all_sets = []
     for path in paths:
         feedcontexts = get_unique_feedcontexts(path)
-        all_feedcontexts.update(feedcontexts)
+        all_sets.append(feedcontexts)
 
-    for fc in sorted(all_feedcontexts):
-        print(fc)
+    intersection = all_sets[0]
+    for feedcontext_set in all_sets[1:]:
+        intersection = intersection.intersection(feedcontext_set)
+
+    union = set()
+    for feedcontext_set in all_sets:
+        union.update(feedcontext_set)
+
+    for fc in sorted(union):
+        if use_intersection and fc in intersection:
+            print(f"**{fc}**")
+        else:
+            print(fc)
 
 
 if __name__ == "__main__":
