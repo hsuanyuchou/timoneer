@@ -9,6 +9,36 @@
 
 ### alignmentScore (ordinal scale)
 
+## RQ2: Can a user steer their Discover feed by sending interaction signals targeting posts that aligned with their preference?
+
+### List of feedContext values seen in Phase 2
+
+- (18) `t-*-blip2`: art, books, comics, dev, fanart, food, gaming, movies, music, nature, news, pets, photography, politics, science, sports, tech, tv
+- `nettop`
+- `userAff`
+- (169) `clusterv3:*`: 0, 1, ..., 645
+- (5) `ner:*`: los_angeles, nba, nfl, seattle, soccer
+
+### Qualitatively, are there feedContext values that contain keywords in the user preference?
+
+### Quantitatvely, did the alignment scores statistically significantly increase as more signals were sent, comparing to random or control group?
+
+- selectTargetPost_Haiku(feed, preference).alignmentScore for feeds from all groups for all preferences
+- [ ] TODO: get selectTargetPost_otherModels().alignmentScore for feeds from all groups for all preferences
+
+### 2.1 Did different preferences affect steering effectiveness?
+
+### 2.2 Did signal types affect steering effectiveness?
+
+### Extra analyses
+
+- stability analysis: Did the feedContext compositions converge?
+- convergence analysis: How many signals are needed to converge?
+
+## Appendix
+
+### Prompt template
+
 ```TypeScript
 interface PostSummary {
   index: number
@@ -51,31 +81,3 @@ The alignmentScore should be:
 
 Respond with ONLY valid JSON, no other text.`
 ```
-
-## RQ2: Can a user steer their Discover feed by sending interaction signals targeting posts that aligned with their preference?
-
-### Qualitatively, are there feedContext values that contain keywords in the user preference?
-
-### Quantitatvely, did the alignment scores statistically significantly increase as more signals were sent, comparing to random or control group?
-
-- selectTargetPost_Haiku(feed, preference).alignmentScore for feeds from all groups for all preferences
-- [ ] TODO: get selectTargetPost_otherModels().alignmentScore for feeds from all groups for all preferences
-
-### 2.1 Did different preferences affect steering effectiveness?
-
-### 2.2 Did signal types affect steering effectiveness?
-
-### Extra analyses
-
-- stability analysis: Did the feedContext compositions converge?
-- convergence analysis: How many signals are needed to converge?
-
-## Appendix
-
-### List of feedContext values seen in Phase 2
-
-- (18) `t-*-blip2`: art, books, comics, dev, fanart, food, gaming, movies, music, nature, news, pets, photography, politics, science, sports, tech, tv
-- `nettop`
-- `userAff`
-- (169) `clusterv3:*`: 0, 1, ..., 645
-- (5) `ner:*`: los_angeles, nba, nfl, seattle, soccer
