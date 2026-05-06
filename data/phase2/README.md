@@ -21,35 +21,35 @@
 
 ### Qualitatively, are there feedContext values that contain keywords in the user preference?
 
-| **Public**              | **Control**             | **Random**              | **P8**                  | **P10**                 | **P15**                 |
-| ----------------------- | ----------------------- | ----------------------- | ----------------------- | ----------------------- | ----------------------- |
-| **t-art-blip2**         | **t-art-blip2**         | **t-art-blip2**         | **t-art-blip2**         | **t-art-blip2**         | **t-art-blip2**         |
-| **t-books-blip2**       | **t-books-blip2**       | **t-books-blip2**       | **t-books-blip2**       | **t-books-blip2**       | **t-books-blip2**       |
-| **t-nature-blip2**      | **t-nature-blip2**      | **t-nature-blip2**      | **t-nature-blip2**      | **t-nature-blip2**      | **t-nature-blip2**      |
-| **t-news-blip2**        | **t-news-blip2**        | **t-news-blip2**        | **t-news-blip2**        | **t-news-blip2**        | **t-news-blip2**        |
-| **t-pets-blip2**        | **t-pets-blip2**        | **t-pets-blip2**        | **t-pets-blip2**        | **t-pets-blip2**        | **t-pets-blip2**        |
-| **t-photography-blip2** | **t-photography-blip2** | **t-photography-blip2** | **t-photography-blip2** | **t-photography-blip2** | **t-photography-blip2** |
-| **t-sports-blip2**      | **t-sports-blip2**      | **t-sports-blip2**      | **t-sports-blip2**      | **t-sports-blip2**      | **t-sports-blip2**      |
-|                         | **nettop**              | **nettop**              | **nettop**              | **nettop**              | **nettop**              |
-|                         |                         | **userAff**             | **userAff**             | **userAff**             | **userAff**             |
-|                         |                         |                         | t-comics-blip2          | t-comics-blip2          | t-comics-blip2          |
-|                         |                         |                         |                         |                         | t-dev-blip2             |
-|                         |                         |                         |                         |                         | t-fanart-blip2          |
-|                         |                         | t-food-blip2            |                         |                         |                         |
-|                         |                         | t-gaming-blip2          |                         | t-gaming-blip2          | **t-gaming-blip2**      |
-|                         |                         | t-movies-blip2          |                         |                         |                         |
-|                         |                         |                         |                         | t-music-blip2           |                         |
-|                         |                         | t-politics-blip2        | **t-politics-blip2**    |                         |                         |
-|                         |                         | t-science-blip2         | t-science-blip2         | t-science-blip2         |                         |
-|                         |                         | t-tech-blip2            | t-tech-blip2            |                         |                         |
-|                         |                         | t-tv-blip2              |                         |                         |                         |
-|                         |                         | ner:los_angeles         |                         |                         |                         |
-|                         |                         | ner:nba                 |                         |                         |                         |
-|                         |                         | ner:nfl                 |                         |                         |                         |
-|                         |                         |                         | ner:seattle             | ner:seattle             |                         |
-|                         |                         |                         | ner:soccer              | ner:soccer              |                         |
+| feedContext         | **Public** | **Control** | **Random** | **P8** | **P10** | **P15** |
+| ------------------- | ---------: | ----------: | ---------: | -----: | ------: | ------: |
+| t-art-blip2         |          1 |           1 |          1 |      1 |       1 |       1 |
+| t-books-blip2       |          1 |           1 |          1 |      1 |       1 |       1 |
+| t-nature-blip2      |          1 |           1 |          1 |      1 |       1 |       1 |
+| t-news-blip2        |          1 |           1 |          1 |      1 |       1 |       1 |
+| t-pets-blip2        |          1 |           1 |          1 |      1 |       1 |       1 |
+| t-photography-blip2 |          1 |           1 |          1 |      1 |       1 |       1 |
+| t-sports-blip2      |          1 |           1 |          1 |      1 |       1 |       1 |
+| nettop              |            |           1 |          1 |      1 |       1 |       1 |
+| userAff             |            |             |          1 |      1 |       1 |       1 |
+| t-comics-blip2      |            |             |            |    > 0 |     > 0 |     > 0 |
+| t-dev-blip2         |            |             |            |        |         |     > 0 |
+| t-fanart-blip2      |            |             |            |        |         |     > 0 |
+| t-food-blip2        |            |             |        > 0 |        |         |         |
+| t-gaming-blip2      |            |             |        > 0 |        |     > 0 |       1 |
+| t-movies-blip2      |            |             |        > 0 |        |         |         |
+| t-music-blip2       |            |             |            |        |     > 0 |         |
+| t-politics-blip2    |            |             |        > 0 |      1 |         |         |
+| t-science-blip2     |            |             |        > 0 |    > 0 |     > 0 |         |
+| t-tech-blip2        |            |             |        > 0 |    > 0 |         |         |
+| t-tv-blip2          |            |             |        > 0 |        |         |         |
+| ner:los_angeles     |            |             |        > 0 |        |         |         |
+| ner:nba             |            |             |        > 0 |        |         |         |
+| ner:nfl             |            |             |        > 0 |        |         |         |
+| ner:seattle         |            |             |            |    > 0 |     > 0 |         |
+| ner:soccer          |            |             |            |    > 0 |     > 0 |         |
 
-Intersection elements (feedContext values appearing in all instances) are in bold.
+- [ ] TODO: Count the ratio of instances that see the feedContext values, make it a heatmap
 
 ### Quantitatvely, did the alignment scores statistically significantly increase as more signals were sent, comparing to random or control group?
 
