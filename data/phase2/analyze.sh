@@ -5,7 +5,7 @@
 #   -> Processed MD / Figures PNG
 #
 # Steps:
-#   1. Extract feedContext distributions
+#   1. Extract (epoch, timestamp, feedContext, uri) from feed-*.jsonl
 #   2. Qualitative analysis: feedContext keywords matching preferences
 #   3. [TODO] Extract alignment scores (once LLM scoring completes)
 #   4. [TODO] Analyze alignment score trajectories
@@ -20,6 +20,8 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 ################################################################################
 
 # Configuration
+KEEP_AFTER="2026-04-27T06:48:09.215Z"   # Keep feeds after this timestamp
+KEEP_BEFORE="2026-04-28T14:58Z"         # Keep feeds before this timestamp
 # Note: PERMUTATIONS will be used in Steps 5-6 when implemented
 # PERMUTATIONS=9999                # Use 9999 for publication quality
 # PERMUTATIONS=1                   # Use 1 for testing (faster)
@@ -48,7 +50,7 @@ HEADER
 
 echo "#########################################################################"
 echo ""
-echo "* Step 1: Extracting feedContext distributions from feed files..."
+echo "* Step 1: Extracting (epoch, timestamp, feedContext, uri) from feed-*.jsonl..."
 echo ""
 
 for f in "${RAW_DIR}"/feed-*.jsonl; do
@@ -64,7 +66,8 @@ for f in "${RAW_DIR}"/feed-*.jsonl; do
   identifier="${identifier%.jsonl}"
 
   output_name="epoch-timestamp-feedContext-uri_${identifier}.tsv"
-  "${SCRIPT_DIR}/scripts/feed-jsonl-to-epoch-timestamp-feedContext-uri.py" "${f}" > "${INTERIM_DIR}/${output_name}"
+  "${SCRIPT_DIR}/scripts/feed-jsonl-to-epoch-timestamp-feedContext-uri.py" "${f}" \
+    > "${INTERIM_DIR}/${output_name}"
 done
 
 tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-feedContext-uri_*.tsv" -type f | wc -l || true)
@@ -126,13 +129,37 @@ echo ""
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 3: [PENDING] Extract alignment scores..."
+echo "* Step 3: Extract alignment scores..."
 echo ""
-echo "  Waiting for LLM scoring to complete."
-echo "  Once alignment scores are available in feed JSONL files,"
-echo "  we will extract them to TSV format."
+
+for f in "${RAW_DIR}"/interaction-*.jsonl; do
+  if [[ ! -f "${f}" ]]; then
+    continue
+  fi
+
+  filename="$(basename "${f}")"
+  echo "  Processing ${filename}..."
+
+  # Extract identifier from interaction-{identifier}.jsonl
+  identifier="${filename#interaction-}"
+  identifier="${identifier%.jsonl}"
+
+  if [[ "${identifier}" == bot-0-rM* ]]; then
+    echo "    Skipping the random group in 0-raw/ because they did not query any LLM..."
+    continue
+  fi
+
+  output_name="epoch-timestamp-alignmentScore_${identifier}.tsv"
+  "${SCRIPT_DIR}/scripts/interaction-to-epoch-timestamp-alignmentScore.py" \
+    --t0 "${KEEP_AFTER}" \
+    --tn "${KEEP_BEFORE}" \
+    "${f}" \
+    > "${INTERIM_DIR}/${output_name}"
+done
+
+tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-alignmentScore_*.tsv" -type f | wc -l || true)
 echo ""
-echo "  TODO: Implement scripts/extract-alignment-scores.py"
+echo "* Generated ${tsv_count} alignment score TSV files"
 echo ""
 echo ""
 echo "#########################################################################"
