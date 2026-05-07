@@ -53,8 +53,11 @@
 
 ### Quantitatvely, did the alignment scores statistically significantly increase as more signals were sent, comparing to random or control group?
 
-- selectTargetPost_Haiku(feed, preference).alignmentScore for feeds from all groups for all preferences
-- [ ] TODO: get selectTargetPost_otherModels().alignmentScore for feeds from all groups for all preferences
+- ad hoc: selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from preference group i (training)
+- post hoc
+  - selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from all groups for preference i (validation)
+  - selectTargetPost_Opus(feed, preference_i).alignmentScore for feeds from all groups for preference i (test)
+  - [ ] TODO: selectTargetPost_AnOpenWeightLLM(feed, preference_i).alignmentScore for feeds from all groups for preference i (test)
 
 ### 2.1 Did different preferences affect steering effectiveness?
 
