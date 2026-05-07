@@ -100,45 +100,43 @@ for f in "${RAW_DIR}"/interaction-*.jsonl; do
     > "${INTERIM_DIR}/epoch-timestamp-alignmentScore_${identifier}.tsv"
 done
 
-# echo ""
-# echo "  Processing ${RAW_HAIKU_DIR}..."
-# for f in "${RAW_HAIKU_DIR}"/interaction-*-haiku.jsonl; do
-#   if [[ ! -f "${f}" ]]; then
-#     continue
-#   fi
+echo ""
+echo "  Processing ${RAW_HAIKU_DIR}..."
+for f in "${RAW_HAIKU_DIR}"/interaction-*-haiku.jsonl; do
+  if [[ ! -f "${f}" ]]; then
+    continue
+  fi
 
-#   filename="$(basename "${f}")"
-#   echo "  Processing ${filename}..."
+  filename="$(basename "${f}")"
+  echo "  Processing ${filename}..."
 
-#   identifier="${filename#interaction-}"
-#   identifier="${identifier%-haiku.jsonl}"
+  identifier="${filename#interaction-}"
+  identifier="${identifier%-haiku.jsonl}"
 
-#   "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-alignmentScore-from-interactions.py" \
-#     --t0 "${KEEP_AFTER}" \
-#     --tn "${KEEP_BEFORE}" \
-#     "${f}" \
-#     > "${INTERIM_DIR}/epoch-timestamp-alignmentScore_${identifier}_haiku.tsv"
-# done
+  "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-alignmentScore-from-interactions.py" \
+    --no-epoch \
+    "${f}" \
+    > "${INTERIM_DIR}/epoch-timestamp-alignmentScore_${identifier}_haiku.tsv"
+done
 
-# echo ""
-# echo "  Processing ${RAW_OPUS_DIR}..."
-# for f in "${RAW_OPUS_DIR}"/interaction-*-opus.jsonl; do
-#   if [[ ! -f "${f}" ]]; then
-#     continue
-#   fi
+echo ""
+echo "  Processing ${RAW_OPUS_DIR}..."
+for f in "${RAW_OPUS_DIR}"/interaction-*-opus.jsonl; do
+  if [[ ! -f "${f}" ]]; then
+    continue
+  fi
 
-#   filename="$(basename "${f}")"
-#   echo "  Processing ${filename}..."
+  filename="$(basename "${f}")"
+  echo "  Processing ${filename}..."
 
-#   identifier="${filename#interaction-}"
-#   identifier="${identifier%-opus.jsonl}"
+  identifier="${filename#interaction-}"
+  identifier="${identifier%-opus.jsonl}"
 
-#   "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-alignmentScore-from-interactions.py" \
-#     --t0 "${KEEP_AFTER}" \
-#     --tn "${KEEP_BEFORE}" \
-#     "${f}" \
-#     > "${INTERIM_DIR}/epoch-timestamp-alignmentScore_${identifier}_opus.tsv"
-# done
+  "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-alignmentScore-from-interactions.py" \
+    --no-epoch \
+    "${f}" \
+    > "${INTERIM_DIR}/epoch-timestamp-alignmentScore_${identifier}_opus.tsv"
+done
 
 tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-alignmentScore_*.tsv" -type f | wc -l || true)
 echo ""

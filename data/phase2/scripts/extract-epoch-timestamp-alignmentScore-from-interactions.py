@@ -8,7 +8,7 @@
 import argparse
 import json
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 
 def read_jsonl_lines(file_path):
@@ -27,16 +27,29 @@ if __name__ == "__main__":
         description="Extract (epoch, timestamp, alignmentScore) from interaction*.jsonl"
     )
     parser.add_argument("file_path")
-    parser.add_argument("--t0", dest="start_time", required=True)
-    parser.add_argument("--tn", dest="end_time", required=True)
+    parser.add_argument("--t0", dest="start_time")
+    parser.add_argument("--tn", dest="end_time")
+    parser.add_argument(
+        "--no-epoch",
+        dest="no_epoch",
+        action="store_true",
+        help="Skip epoch calculation and print -1 instead",
+    )
 
     args = parser.parse_args()
-    t0 = datetime.fromisoformat(args.start_time.replace("Z", "+00:00"))
-    tn = datetime.fromisoformat(args.end_time.replace("Z", "+00:00"))
+    assert args.no_epoch != bool(args.start_time and args.end_time)
+
+    if args.no_epoch:
+        t0 = datetime.min.replace(tzinfo=timezone.utc)
+        tn = datetime.max.replace(tzinfo=timezone.utc)
+        epoch = -1
+    else:
+        t0 = datetime.fromisoformat(args.start_time.replace("Z", "+00:00"))
+        tn = datetime.fromisoformat(args.end_time.replace("Z", "+00:00"))
+        epoch = 0
 
     IDEAL_INTERVAL = timedelta(minutes=10)
     last_t = t0
-    epoch = 0
     for data in read_jsonl_lines(args.file_path):
         assert "timestamp" in data
         timestamp = data.get("timestamp")
@@ -46,12 +59,17 @@ if __name__ == "__main__":
         assert t >= last_t
         if t > tn:
             break
-        interval = t - last_t
-        epoch += round(interval.total_seconds() / IDEAL_INTERVAL.total_seconds())
+
+        if not args.no_epoch:
+            interval = t - last_t
+            epoch += round(interval.total_seconds() / IDEAL_INTERVAL.total_seconds())
 
         assert "message" in data
-        assert "alignmentScore" in data["message"], data["message"]
-        alignment_score = data["message"]["alignmentScore"]
+        if "error" in data["message"]:
+            alignment_score = ""
+        else:
+            assert "alignmentScore" in data["message"], data["message"]
+            alignment_score = data["message"]["alignmentScore"]
 
         print(epoch, timestamp, alignment_score, sep="\t")
 
