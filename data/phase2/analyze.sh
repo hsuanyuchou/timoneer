@@ -6,11 +6,11 @@
 #
 # Steps:
 #   1. Extract (epoch, timestamp, feedContext, uri) from feed-*.jsonl
-#   2. Qualitative analysis: feedContext keywords matching preferences
-#   3. [TODO] Extract alignment scores (once LLM scoring completes)
-#   4. [TODO] Analyze alignment score trajectories
-#   5. [TODO] Statistical tests on alignment scores
-#   6. [TODO] Generate alignment score plots
+#   2. [CURRENT TASK] Extract (alignment scores) from 0-raw*/interaction*.jsonl
+#   3. [ ] Qualitative analysis: feedContext keywords matching preferences
+#   4. [ ] Analyze alignment score trajectories
+#   5. [ ] Statistical tests on alignment scores
+#   6. [ ] Generate alignment score plots
 #
 # Usage: ./analyze.sh
 
@@ -20,8 +20,8 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 ################################################################################
 
 # Configuration
-KEEP_AFTER="2026-04-27T06:48:09.215Z"   # Keep feeds after this timestamp
-KEEP_BEFORE="2026-04-28T14:58Z"         # Keep feeds before this timestamp
+KEEP_AFTER="2026-04-27T06:48:03.023Z"   # Keep feeds after this timestamp
+KEEP_BEFORE="2026-04-28T06:58:03.023Z"  # Keep feeds before this timestamp
 # Note: PERMUTATIONS will be used in Steps 5-6 when implemented
 # PERMUTATIONS=9999                # Use 9999 for publication quality
 # PERMUTATIONS=1                   # Use 1 for testing (faster)
@@ -66,7 +66,10 @@ for f in "${RAW_DIR}"/feed-*.jsonl; do
   identifier="${identifier%.jsonl}"
 
   output_name="epoch-timestamp-feedContext-uri_${identifier}.tsv"
-  "${SCRIPT_DIR}/scripts/feed-jsonl-to-epoch-timestamp-feedContext-uri.py" "${f}" \
+  "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-feedContext-uri-from-feeds.py" \
+    --t0 "${KEEP_AFTER}" \
+    --tn "${KEEP_BEFORE}" \
+    "${f}" \
     > "${INTERIM_DIR}/${output_name}"
 done
 
@@ -77,7 +80,42 @@ echo ""
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 2: Qualitative analysis - feedContext keyword matching..."
+echo "* Step 2: Extracting (epoch, timestamp, alignmentScore) from interaction-*.jsonl..."
+echo ""
+
+for f in "${RAW_DIR}"/interaction-*.jsonl; do
+  if [[ ! -f "${f}" ]]; then
+    continue
+  fi
+
+  filename="$(basename "${f}")"
+  echo "  Processing ${filename}..."
+
+  # Extract identifier from interaction-{identifier}.jsonl
+  identifier="${filename#interaction-}"
+  identifier="${identifier%.jsonl}"
+
+  if [[ "${identifier}" == bot-0-rM* ]]; then
+    echo "    Skipping the random group in 0-raw/ because they did not query any LLM..."
+    continue
+  fi
+
+  output_name="epoch-timestamp-alignmentScore_${identifier}.tsv"
+  "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-alignmentScore-from-interactions.py" \
+    --t0 "${KEEP_AFTER}" \
+    --tn "${KEEP_BEFORE}" \
+    "${f}" \
+    > "${INTERIM_DIR}/${output_name}"
+done
+
+tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-alignmentScore_*.tsv" -type f | wc -l || true)
+echo ""
+echo "* Generated ${tsv_count} alignment score TSV files"
+echo ""
+echo ""
+echo "#########################################################################"
+echo ""
+echo "* Step 3: Qualitative analysis - feedContext keyword matching..."
 echo ""
 
 # # Extract all unique feedContext values
@@ -129,42 +167,7 @@ echo ""
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 3: Extract alignment scores..."
-echo ""
-
-for f in "${RAW_DIR}"/interaction-*.jsonl; do
-  if [[ ! -f "${f}" ]]; then
-    continue
-  fi
-
-  filename="$(basename "${f}")"
-  echo "  Processing ${filename}..."
-
-  # Extract identifier from interaction-{identifier}.jsonl
-  identifier="${filename#interaction-}"
-  identifier="${identifier%.jsonl}"
-
-  if [[ "${identifier}" == bot-0-rM* ]]; then
-    echo "    Skipping the random group in 0-raw/ because they did not query any LLM..."
-    continue
-  fi
-
-  output_name="epoch-timestamp-alignmentScore_${identifier}.tsv"
-  "${SCRIPT_DIR}/scripts/interaction-to-epoch-timestamp-alignmentScore.py" \
-    --t0 "${KEEP_AFTER}" \
-    --tn "${KEEP_BEFORE}" \
-    "${f}" \
-    > "${INTERIM_DIR}/${output_name}"
-done
-
-tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-alignmentScore_*.tsv" -type f | wc -l || true)
-echo ""
-echo "* Generated ${tsv_count} alignment score TSV files"
-echo ""
-echo ""
-echo "#########################################################################"
-echo ""
-echo "* Step 4: [PENDING] Analyze alignment score trajectories..."
+echo "* Step 4: Analyze alignment score trajectories..."
 echo ""
 echo "  Once alignment scores are extracted, analyze:"
 echo "  - Do alignment scores increase over time?"
@@ -177,7 +180,7 @@ echo ""
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 5: [PENDING] Statistical tests on alignment scores..."
+echo "* Step 5: Statistical tests on alignment scores..."
 echo ""
 echo "  Statistical tests to implement:"
 echo "  - Linear mixed-effects models (time x signal x preference)"
@@ -190,7 +193,7 @@ echo ""
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 6: [PENDING] Generate alignment score plots..."
+echo "* Step 6: Generate alignment score plots..."
 echo ""
 echo "  Plots to generate:"
 echo "  - Alignment score over time (by signal, preference, replica)"
@@ -204,10 +207,6 @@ echo ""
 echo "#########################################################################"
 
 final_tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-feedContext-uri_*.tsv" -type f | wc -l || true)
-final_unique_feedContexts=$(wc -l < "${PROCESSED_DIR}/unique-feedContexts.txt" 2>/dev/null || echo "0")
-final_p8_matches=$(wc -l < "${PROCESSED_DIR}/feedContext-keywords-p8.txt" 2>/dev/null || echo "0")
-final_p10_matches=$(wc -l < "${PROCESSED_DIR}/feedContext-keywords-p10.txt" 2>/dev/null || echo "0")
-final_p15_matches=$(wc -l < "${PROCESSED_DIR}/feedContext-keywords-p15.txt" 2>/dev/null || echo "0")
 
 cat <<SUMMARY
 ---------------------------------------
@@ -216,29 +215,10 @@ cat <<SUMMARY
 
 Completed steps:
 
-[OK] Step 1: feedContext extraction
+Step 1: feedContext extraction
   - ${final_tsv_count} TSV files generated
   - Format: epoch-timestamp-feedContext-uri
 
-[OK] Step 2: Qualitative feedContext analysis
-  - ${final_unique_feedContexts} unique feedContext values extracted
-  - Saved to: ${PROCESSED_DIR}/unique-feedContexts.txt
-  - Keyword matches found:
-      * P8 (quantum/ML/politics): ${final_p8_matches} matches
-      * P10 (music/biking/meditation/architecture): ${final_p10_matches} matches
-      * P15 (gaming/dev): ${final_p15_matches} matches
-
-Pending steps (waiting for alignment scores):
-
-[...] Step 3: Extract alignment scores from LLM-annotated feeds
-[...] Step 4: Analyze alignment score trajectories
-[...] Step 5: Run statistical tests
-[...] Step 6: Generate alignment score visualizations
-
-Next actions:
-1. Define the 3 user preferences in this script
-2. Grep feedContext values for preference keywords
-3. Wait for LLM scoring to complete
-4. Implement alignment score analysis scripts
+...
 
 SUMMARY

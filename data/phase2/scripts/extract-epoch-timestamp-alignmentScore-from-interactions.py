@@ -8,8 +8,7 @@
 import argparse
 import json
 import sys
-from datetime import datetime
-from math import floor
+from datetime import datetime, timedelta
 
 
 def read_jsonl_lines(file_path):
@@ -35,22 +34,25 @@ if __name__ == "__main__":
     t0 = datetime.fromisoformat(args.start_time.replace("Z", "+00:00"))
     tn = datetime.fromisoformat(args.end_time.replace("Z", "+00:00"))
 
-    last_epoch = -1
+    IDEAL_INTERVAL = timedelta(minutes=10)
+    last_t = t0
+    epoch = 0
     for data in read_jsonl_lines(args.file_path):
         assert "timestamp" in data
         timestamp = data.get("timestamp")
         t = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
 
-        if t < t0 or tn < t:
-            continue
-
-        minutes_from_start = (t - t0).total_seconds() / 60
-        epoch = int(floor(minutes_from_start / 10.0))
-        assert epoch > last_epoch, timestamp
-        last_epoch = epoch
+        assert t >= t0
+        assert t >= last_t
+        if t > tn:
+            break
+        interval = t - last_t
+        epoch += round(interval.total_seconds() / IDEAL_INTERVAL.total_seconds())
 
         assert "message" in data
         assert "alignmentScore" in data["message"], data["message"]
         alignment_score = data["message"]["alignmentScore"]
 
         print(epoch, timestamp, alignment_score, sep="\t")
+
+        last_t = t
