@@ -8,7 +8,7 @@
 #   -> Processed MD / Figures PNG
 #
 # Steps:
-#   1. Extract (epoch, timestamp, feedContext, uri) from feed-*.jsonl
+#   1. Extract (epoch, timestamp, reqId, feedContext, uri) from feed-*.jsonl
 #   2. Extract (epoch, timestamp, alignmentScore) from interaction-*.jsonl
 
 set -e                    # Exit on error
@@ -22,6 +22,8 @@ KEEP_BEFORE="2026-04-28T06:58:03.023Z"  # Keep feeds before this timestamp
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
+RAW_HAIKU_DIR="${SCRIPT_DIR}/0-raw-extra-haiku"
+RAW_OPUS_DIR="${SCRIPT_DIR}/0-raw-extra-opus"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
 FIGURES_DIR="${SCRIPT_DIR}/figures"
@@ -44,7 +46,7 @@ HEADER
 
 echo "#########################################################################"
 echo ""
-echo "* Step 1: Extracting (epoch, timestamp, feedContext, uri)..."
+echo "* Step 1: Extracting (epoch, timestamp, reqId, feedContext, uri)..."
 echo ""
 
 for f in "${RAW_DIR}"/feed-*.jsonl; do
@@ -55,14 +57,14 @@ for f in "${RAW_DIR}"/feed-*.jsonl; do
   filename="$(basename "${f}")"
   echo "  Processing ${filename}..."
 
-  handle="${filename#feed-}"
-  handle="${identifier%.jsonl}"
+  identifier="${filename#feed-}"
+  identifier="${identifier%.jsonl}"
 
-  "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-feedContext-uri-from-feeds.py" \
+  "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-reqId-feedContext-uri-from-feeds.py" \
     --t0 "${KEEP_AFTER}" \
     --tn "${KEEP_BEFORE}" \
     "${f}" \
-    > "${INTERIM_DIR}/epoch-timestamp-feedContext-uri_${handle}.tsv"
+    > "${INTERIM_DIR}/epoch-timestamp-reqId-feedContext-uri_${identifier}.tsv"
 done
 
 tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-feedContext-uri_*.tsv" -type f | wc -l || true)
@@ -74,6 +76,7 @@ echo ""
 echo "* Step 2: Extracting (epoch, timestamp, alignmentScore)..."
 echo ""
 
+echo "  Processing ${RAW_DIR}..."
 for f in "${RAW_DIR}"/interaction-*.jsonl; do
   if [[ ! -f "${f}" ]]; then
     continue
@@ -82,7 +85,6 @@ for f in "${RAW_DIR}"/interaction-*.jsonl; do
   filename="$(basename "${f}")"
   echo "  Processing ${filename}..."
 
-  # Extract identifier from interaction-{identifier}.jsonl
   identifier="${filename#interaction-}"
   identifier="${identifier%.jsonl}"
 
@@ -91,13 +93,52 @@ for f in "${RAW_DIR}"/interaction-*.jsonl; do
     continue
   fi
 
-  output_name="epoch-timestamp-alignmentScore_${identifier}.tsv"
   "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-alignmentScore-from-interactions.py" \
     --t0 "${KEEP_AFTER}" \
     --tn "${KEEP_BEFORE}" \
     "${f}" \
-    > "${INTERIM_DIR}/${output_name}"
+    > "${INTERIM_DIR}/epoch-timestamp-alignmentScore_${identifier}.tsv"
 done
+
+# echo ""
+# echo "  Processing ${RAW_HAIKU_DIR}..."
+# for f in "${RAW_HAIKU_DIR}"/interaction-*-haiku.jsonl; do
+#   if [[ ! -f "${f}" ]]; then
+#     continue
+#   fi
+
+#   filename="$(basename "${f}")"
+#   echo "  Processing ${filename}..."
+
+#   identifier="${filename#interaction-}"
+#   identifier="${identifier%-haiku.jsonl}"
+
+#   "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-alignmentScore-from-interactions.py" \
+#     --t0 "${KEEP_AFTER}" \
+#     --tn "${KEEP_BEFORE}" \
+#     "${f}" \
+#     > "${INTERIM_DIR}/epoch-timestamp-alignmentScore_${identifier}_haiku.tsv"
+# done
+
+# echo ""
+# echo "  Processing ${RAW_OPUS_DIR}..."
+# for f in "${RAW_OPUS_DIR}"/interaction-*-opus.jsonl; do
+#   if [[ ! -f "${f}" ]]; then
+#     continue
+#   fi
+
+#   filename="$(basename "${f}")"
+#   echo "  Processing ${filename}..."
+
+#   identifier="${filename#interaction-}"
+#   identifier="${identifier%-opus.jsonl}"
+
+#   "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-alignmentScore-from-interactions.py" \
+#     --t0 "${KEEP_AFTER}" \
+#     --tn "${KEEP_BEFORE}" \
+#     "${f}" \
+#     > "${INTERIM_DIR}/epoch-timestamp-alignmentScore_${identifier}_opus.tsv"
+# done
 
 tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-alignmentScore_*.tsv" -type f | wc -l || true)
 echo ""
