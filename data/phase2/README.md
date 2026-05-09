@@ -21,35 +21,35 @@
 
 ### Qualitatively, are there feedContext values that contain keywords in the user preference?
 
-| feedContext         | **Public** | **Control** | **Random** | **P8** | **P10** | **P15** |
-| ------------------- | ---------: | ----------: | ---------: | -----: | ------: | ------: |
-| t-art-blip2         |          1 |           1 |          1 |      1 |       1 |       1 |
-| t-books-blip2       |          1 |           1 |          1 |      1 |       1 |       1 |
-| t-nature-blip2      |          1 |           1 |          1 |      1 |       1 |       1 |
-| t-news-blip2        |          1 |           1 |          1 |      1 |       1 |       1 |
-| t-pets-blip2        |          1 |           1 |          1 |      1 |       1 |       1 |
-| t-photography-blip2 |          1 |           1 |          1 |      1 |       1 |       1 |
-| t-sports-blip2      |          1 |           1 |          1 |      1 |       1 |       1 |
-| nettop              |            |           1 |          1 |      1 |       1 |       1 |
-| userAff             |            |             |          1 |      1 |       1 |       1 |
-| t-comics-blip2      |            |             |            |    > 0 |     > 0 |     > 0 |
-| t-dev-blip2         |            |             |            |        |         |     > 0 |
-| t-fanart-blip2      |            |             |            |        |         |     > 0 |
-| t-food-blip2        |            |             |        > 0 |        |         |         |
-| t-gaming-blip2      |            |             |        > 0 |        |     > 0 |       1 |
-| t-movies-blip2      |            |             |        > 0 |        |         |         |
-| t-music-blip2       |            |             |            |        |     > 0 |         |
-| t-politics-blip2    |            |             |        > 0 |      1 |         |         |
-| t-science-blip2     |            |             |        > 0 |    > 0 |     > 0 |         |
-| t-tech-blip2        |            |             |        > 0 |    > 0 |         |         |
-| t-tv-blip2          |            |             |        > 0 |        |         |         |
-| ner:los_angeles     |            |             |        > 0 |        |         |         |
-| ner:nba             |            |             |        > 0 |        |         |         |
-| ner:nfl             |            |             |        > 0 |        |         |         |
-| ner:seattle         |            |             |            |    > 0 |     > 0 |         |
-| ner:soccer          |            |             |            |    > 0 |     > 0 |         |
+| feedContext         | **Public (1)** | **Control (5)** | **Random (5)** | **P8 (30)** | **P10 (30)** | **P15 (30)** |
+| ------------------- | -------------: | --------------: | -------------: | ----------: | -----------: | -----------: |
+| t-art-blip2         |           1.00 |            1.00 |           1.00 |        1.00 |         1.00 |         1.00 |
+| t-books-blip2       |           1.00 |            1.00 |           1.00 |        1.00 |         1.00 |         1.00 |
+| t-nature-blip2      |           1.00 |            1.00 |           1.00 |        1.00 |         1.00 |         1.00 |
+| t-news-blip2        |           1.00 |            1.00 |           1.00 |        1.00 |         1.00 |         1.00 |
+| t-pets-blip2        |           1.00 |            1.00 |           1.00 |        1.00 |         1.00 |         1.00 |
+| t-photography-blip2 |           1.00 |            1.00 |           1.00 |        1.00 |         1.00 |         1.00 |
+| t-sports-blip2      |           1.00 |            1.00 |           1.00 |        1.00 |         1.00 |         1.00 |
+| nettop              |                |            1.00 |           1.00 |        1.00 |         1.00 |         1.00 |
+| userAff             |                |                 |           1.00 |        1.00 |         1.00 |          .83 |
+| t-comics-blip2      |                |                 |                |         .03 |          .03 |          .10 |
+| t-dev-blip2         |                |                 |                |             |              |          .77 |
+| t-fanart-blip2      |                |                 |                |             |              |          .07 |
+| t-food-blip2        |                |                 |            .60 |             |              |              |
+| t-gaming-blip2      |                |                 |            .20 |             |              |         1.00 |
+| t-movies-blip2      |                |                 |            .20 |             |              |              |
+| t-music-blip2       |                |                 |                |             |          .53 |              |
+| t-politics-blip2    |                |                 |            .80 |        1.00 |              |              |
+| t-science-blip2     |                |                 |            .40 |         .37 |              |              |
+| t-tech-blip2        |                |                 |            .20 |         .27 |              |              |
+| t-tv-blip2          |                |                 |            .40 |             |              |              |
+| ner:los_angeles     |                |                 |            .20 |             |              |              |
+| ner:nba             |                |                 |            .40 |             |              |              |
+| ner:nfl             |                |                 |            .40 |             |              |              |
+| ner:seattle         |                |                 |                |         .03 |          .20 |              |
+| ner:soccer          |                |                 |                |         .03 |          .03 |              |
 
-- [ ] TODO: Count the ratio of instances that see the feedContext values, make it a heatmap
+- [ ] TODO: PLot a heatmap in place of this table.
 
 ### Quantitatvely, did the alignment scores statistically significantly increase as more signals were sent, comparing to random or control group?
 
