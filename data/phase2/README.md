@@ -55,11 +55,26 @@
 
 #### upper bound
 
-- ad hoc: selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from preference group i (training)
+- ad hoc: selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from preference group i
 - post hoc
-  - selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from all groups for preference i (validation)
-  - selectTargetPost_Opus(feed, preference_i).alignmentScore for feeds from all groups for preference i (test)
-  - [ ] TODO: selectTargetPost_AnOpenWeightLLM(feed, preference_i).alignmentScore for feeds from all groups for preference i (test)
+  - selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from all groups for preference i
+  - selectTargetPost_Opus(feed, preference_i).alignmentScore for feeds from all groups for preference i
+  - [ ] TODO: selectTargetPost_AnOpenWeightLLM(feed, preference_i).alignmentScore for feeds from all groups for preference i
+
+|    Ad hoc |              **P8**              |             **P10**              |             **P15**              |
+| --------: | :------------------------------: | :------------------------------: | :------------------------------: |
+| Haiku 4.5 | ![](./figures/upper-bound-8.png) | ![](./figures/upper-bound-a.png) | ![](./figures/upper-bound-f.png) |
+
+|          Post hoc |                  **Public**                   |                  **Null**                   |                  **Random**                   |                  **P8**                  |                 **P10**                  |                 **P15**                  |
+| ----------------: | :-------------------------------------------: | :-----------------------------------------: | :-------------------------------------------: | :--------------------------------------: | :--------------------------------------: | :--------------------------------------: |
+|     Haiku 4.5, P8 | ![](./figures/upper-bound-public-haiku-8.png) | ![](./figures/upper-bound-null-haiku-8.png) | ![](./figures/upper-bound-random-haiku-8.png) | ![](./figures/upper-bound-8-haiku-8.png) | ![](./figures/upper-bound-a-haiku-8.png) | ![](./figures/upper-bound-f-haiku-8.png) |
+|    Haiku 4.5, P10 | ![](./figures/upper-bound-public-haiku-a.png) | ![](./figures/upper-bound-null-haiku-a.png) | ![](./figures/upper-bound-random-haiku-a.png) | ![](./figures/upper-bound-8-haiku-a.png) | ![](./figures/upper-bound-a-haiku-a.png) | ![](./figures/upper-bound-f-haiku-a.png) |
+|    Haiku 4.5, P15 | ![](./figures/upper-bound-public-haiku-f.png) | ![](./figures/upper-bound-null-haiku-f.png) | ![](./figures/upper-bound-random-haiku-f.png) | ![](./figures/upper-bound-8-haiku-f.png) | ![](./figures/upper-bound-a-haiku-f.png) | ![](./figures/upper-bound-f-haiku-f.png) |
+|  **Opus 4.7, P8** | ![](./figures/upper-bound-public-opus-8.png)  | ![](./figures/upper-bound-null-opus-8.png)  | ![](./figures/upper-bound-random-opus-8.png)  | ![](./figures/upper-bound-8-opus-8.png)  | ![](./figures/upper-bound-a-opus-8.png)  | ![](./figures/upper-bound-f-opus-8.png)  |
+| **Opus 4.7, P10** | ![](./figures/upper-bound-public-opus-a.png)  | ![](./figures/upper-bound-null-opus-a.png)  | ![](./figures/upper-bound-random-opus-a.png)  | ![](./figures/upper-bound-8-opus-a.png)  | ![](./figures/upper-bound-a-opus-a.png)  | ![](./figures/upper-bound-f-opus-a.png)  |
+| **Opus 4.7, P15** | ![](./figures/upper-bound-public-opus-f.png)  | ![](./figures/upper-bound-null-opus-f.png)  | ![](./figures/upper-bound-random-opus-f.png)  | ![](./figures/upper-bound-8-opus-f.png)  | ![](./figures/upper-bound-a-opus-f.png)  | ![](./figures/upper-bound-f-opus-f.png)  |
+
+We use Opus in post-hoc evaluation to examine whether the alignment effects are real or just artifacts of Haiku selecting its own preferred posts during training.
 
 #### full picture
 
