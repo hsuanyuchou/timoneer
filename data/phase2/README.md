@@ -49,15 +49,21 @@
 | ner:seattle         |                |                 |                |         .03 |          .20 |              |
 | ner:soccer          |                |                 |                |         .03 |          .03 |              |
 
-- [ ] TODO: PLot a heatmap in place of this table.
+- [ ] TODO: Plot a heatmap in place of this table.
 
 ### Quantitatvely, did the alignment scores statistically significantly increase as more signals were sent, comparing to random or control group?
+
+#### upper bound
 
 - ad hoc: selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from preference group i (training)
 - post hoc
   - selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from all groups for preference i (validation)
   - selectTargetPost_Opus(feed, preference_i).alignmentScore for feeds from all groups for preference i (test)
   - [ ] TODO: selectTargetPost_AnOpenWeightLLM(feed, preference_i).alignmentScore for feeds from all groups for preference i (test)
+
+#### full picture
+
+- Extract post text + metadata from all 101 bots at T=0 (epoch 0) and T=144 (epoch 144).
 
 ### 2.1 Did different preferences affect steering effectiveness?
 
