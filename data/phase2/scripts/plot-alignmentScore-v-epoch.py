@@ -30,14 +30,14 @@ for input_path in args.input_files:
         input_path,
         sep="\t",
         header=None,
-        names=["epoch", "timestamp", "alignmentScore"],
+        names=["_", "__", "alignmentScore"],
     )
 
     label = filename.replace("epoch-timestamp-alignmentScore_", "").replace(
         ".taipei.hsuanyuchou.net", ""
     )
     ax.plot(
-        data["epoch"],
+        range(len(data)),
         data["alignmentScore"],
         label=label,
         marker="o",
@@ -57,7 +57,7 @@ ax.legend(
     loc="lower right",
     fontsize=9,
     bbox_to_anchor=(0.98, 0.02),
-    ncol=len(args.input_files) / 5,
+    ncol=max(1, len(args.input_files) // 5),
 )
 plt.tight_layout()
 plt.savefig(sys.stdout.buffer, format="png", bbox_inches="tight")
