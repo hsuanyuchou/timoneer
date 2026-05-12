@@ -153,6 +153,56 @@ fi
 echo ""
 echo "#########################################################################"
 echo ""
+echo "* Step 5: Generating ECDF plots (T=0 vs T=144)..."
+echo ""
+
+declare -a groups=(
+  "public:public:Public Observer"
+  "bot-0-0-*:null:Null Group"
+  "bot-0-rM-*:random:Random Group"
+  "bot-8-*-*:8:Group 8"
+  "bot-a-*-*:a:Group 10"
+  "bot-f-*-*:f:Group 15"
+)
+
+declare -a scorers=("haiku8" "haikua" "haikuf")
+declare -A scorer_labels=(
+  ["haiku8"]="P8 (Haiku)"
+  ["haikua"]="P10 (Haiku)"
+  ["haikuf"]="P15 (Haiku)"
+)
+
+for group_spec in "${groups[@]}"; do
+  IFS=':' read -r pattern short_name display_name <<< "${group_spec}"
+
+  mapfile -t tsv_files < <(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf_${pattern}.tsv" -type f | sort || true)
+
+  if [[ ${#tsv_files[@]} -eq 0 ]]; then
+    echo "  Skipping ${display_name}: no matching files found"
+    continue
+  fi
+
+  echo "  Processing ${display_name} (${#tsv_files[@]} files)..."
+
+  for scorer in "${scorers[@]}"; do
+    pref_label="${scorer_labels[${scorer}]}"
+    output_file="${FIGURES_DIR}/ecdf-${short_name}-haiku-${scorer: -1}.png"
+    title="${display_name}'s Feed Alignment with ${pref_label}"
+
+    "${SCRIPT_DIR}/scripts/plot-ecdf-t0-vs-t144.py" \
+      "${tsv_files[@]}" \
+      --scorer "${scorer}" \
+      --title "${title}" \
+      > "${output_file}"
+  done
+done
+
+plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "ecdf-*-haiku-*.png" -type f | wc -l || true)
+echo ""
+echo "* Generated ${plot_count} ECDF plots in ${FIGURES_DIR}/"
+echo ""
+echo "#########################################################################"
+echo ""
 
 cat <<SUMMARY
 ---------------------------------------

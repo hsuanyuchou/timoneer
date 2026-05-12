@@ -80,6 +80,12 @@ We use Opus in post-hoc evaluation to examine whether the alignment effects are 
 
 - Extract post text + metadata from all 101 bots at T=0 (epoch 0) and T=144 (epoch 144).
 
+|       Post hoc |               **Public**               |               **Null**               |               **Random**               |              **P8**               |              **P10**              |              **P15**              |
+| -------------: | :------------------------------------: | :----------------------------------: | :------------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: |
+|  Haiku 4.5, P8 | ![](./figures/ecdf-public-haiku-8.png) | ![](./figures/ecdf-null-haiku-8.png) | ![](./figures/ecdf-random-haiku-8.png) | ![](./figures/ecdf-8-haiku-8.png) | ![](./figures/ecdf-a-haiku-8.png) | ![](./figures/ecdf-f-haiku-8.png) |
+| Haiku 4.5, P10 | ![](./figures/ecdf-public-haiku-a.png) | ![](./figures/ecdf-null-haiku-a.png) | ![](./figures/ecdf-random-haiku-a.png) | ![](./figures/ecdf-8-haiku-a.png) | ![](./figures/ecdf-a-haiku-a.png) | ![](./figures/ecdf-f-haiku-a.png) |
+| Haiku 4.5, P15 | ![](./figures/ecdf-public-haiku-f.png) | ![](./figures/ecdf-null-haiku-f.png) | ![](./figures/ecdf-random-haiku-f.png) | ![](./figures/ecdf-8-haiku-f.png) | ![](./figures/ecdf-a-haiku-f.png) | ![](./figures/ecdf-f-haiku-f.png) |
+
 ### 2.1 Did different preferences affect steering effectiveness?
 
 ### 2.2 Did signal types affect steering effectiveness?

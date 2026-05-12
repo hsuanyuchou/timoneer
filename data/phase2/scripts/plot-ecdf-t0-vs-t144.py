@@ -82,7 +82,7 @@ def plot_ecdf_comparison(df: pd.DataFrame, score_column: str, title: str):
         scores_t0,
         cdf_t0,
         where="post",
-        label=f"\(T = 0\)",
+        label=r"\(T = 0\)",
         linestyle=":",
         marker="o",
     )
@@ -90,7 +90,7 @@ def plot_ecdf_comparison(df: pd.DataFrame, score_column: str, title: str):
         scores_t144,
         cdf_t144,
         where="post",
-        label=f"\(T = 144\)",
+        label=r"\(T = 144\)",
         linestyle="-",
         marker="X",
     )
@@ -105,7 +105,8 @@ def plot_ecdf_comparison(df: pd.DataFrame, score_column: str, title: str):
     ax.set_ylim(-0.05, 1.05)
 
     plt.tight_layout()
-    plt.savefig(sys.stdout.buffer, format="pdf", bbox_inches="tight")
+    # plt.savefig(sys.stdout.buffer, format="pdf", bbox_inches="tight")
+    plt.savefig(sys.stdout.buffer, format="png", bbox_inches="tight", dpi=300)
 
 
 if __name__ == "__main__":
