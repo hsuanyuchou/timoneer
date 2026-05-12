@@ -10,6 +10,7 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 # Configuration
 KEEP_AFTER="2026-04-27T06:48:03.023Z"   # Keep feeds after this timestamp
 KEEP_BEFORE="2026-04-28T06:58:03.023Z"  # Keep feeds before this timestamp
+MAX_EPOCH=144
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
@@ -149,6 +150,51 @@ if [[ -f "${feed_tsv_files[0]}" ]]; then
 else
   echo "  No feed TSV files found to process"
 fi
+
+echo ""
+echo "#########################################################################"
+echo ""
+echo "* Step 4: Generating upper bound plots (alignment score trajectories)..."
+echo ""
+
+PLOT_SCRIPT="${SCRIPT_DIR}/scripts/plot-alignmentScore-mean-95ci.py"
+
+declare -a ad_hoc_groups=("8" "a" "f")
+declare -a post_hoc_groups=(
+  "public:public"
+  "bot-0-0-*:null"
+  "bot-0-rM-*:random"
+  "bot-8-*:8"
+  "bot-a-*:a"
+  "bot-f-*:f"
+)
+declare -a preferences=("8" "a" "f")
+declare -a scorers=("haiku" "opus")
+
+echo "  Generating ad hoc plots (3)..."
+for group in "${ad_hoc_groups[@]}"; do
+  mapfile -t files < <(find "${INTERIM_DIR}" -name "epoch-timestamp-alignmentScore_bot-${group}-*.tsv" ! -name '*_haiku.tsv' ! -name '*_opus.tsv' | sort || true)
+  "${PLOT_SCRIPT}" --max-epoch "${MAX_EPOCH}" "${files[@]}" > "${FIGURES_DIR}/upper-bound-${group}.png"
+done
+
+for scorer in "${scorers[@]}"; do
+  echo "  Generating post hoc ${scorer} plots (18)..."
+  for pref in "${preferences[@]}"; do
+    for group_spec in "${post_hoc_groups[@]}"; do
+      IFS=':' read -r pattern short_name <<< "${group_spec}"
+
+      mapfile -t files < <(find "${INTERIM_DIR}" -name "epoch-timestamp-alignmentScore_${pattern}-${pref}_${scorer}.tsv" -type f | sort || true)
+      if [[ ${#files[@]} -eq 0 ]]; then
+        continue
+      fi
+      "${PLOT_SCRIPT}" --max-epoch "${MAX_EPOCH}" "${files[@]}" > "${FIGURES_DIR}/upper-bound-${short_name}-${scorer}-${pref}.png"
+    done
+  done
+done
+
+upper_bound_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "upper-bound-*.png" -type f | wc -l || true)
+echo ""
+echo "* Generated ${upper_bound_count} upper bound plots"
 
 echo ""
 echo "#########################################################################"

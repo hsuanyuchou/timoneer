@@ -15,6 +15,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from scipy import stats
 
+plt.rcParams["text.usetex"] = True
+plt.rcParams["font.family"] = "sans-serif"
+plt.rcParams["text.latex.preamble"] = r"\usepackage{libertine}"
+
 
 def parse_bot_name(filename: str) -> str:
     stem = Path(filename).stem
@@ -93,7 +97,7 @@ def compute_mean_ci(df: pd.DataFrame, ci: float = 0.95) -> pd.DataFrame:
 
 
 def plot_spaghetti_and_mean_ci(df: pd.DataFrame):
-    fig, ax = plt.subplots(figsize=(16, 8))
+    fig, ax = plt.subplots(figsize=(8, 6))
 
     for bot_id, bot_data in df.groupby("bot_id"):
         bot_data_sorted = bot_data.sort_values("row_index")
@@ -108,32 +112,32 @@ def plot_spaghetti_and_mean_ci(df: pd.DataFrame):
     stats_df = compute_mean_ci(df)
     n_bots = df["bot_id"].nunique()
 
+    ax.plot(
+        stats_df["row_index"],
+        stats_df["mean"],
+        linewidth=2,
+        label=r"Mean (\(n = " + f"{n_bots}" + r"\))",
+        color="C0",
+        marker="o",
+        markersize=4,
+    )
     ax.fill_between(
         stats_df["row_index"],
         stats_df["lower"],
         stats_df["upper"],
         alpha=0.3,
         color="C0",
-        label="95% CI",
-    )
-
-    ax.plot(
-        stats_df["row_index"],
-        stats_df["mean"],
-        linewidth=2,
-        label=f"Mean (n={n_bots} bots)",
-        color="C0",
-        marker="o",
-        markersize=4,
+        label=r"95\% CI",
     )
 
     ax.set_yticks([0, 0.3, 0.5, 0.7, 0.9, 1])
     ax.set_ylim(-0.05, 1.05)
-    ax.grid(True)
-    ax.set_xlabel("Epoch (# of signals sent)")
-    ax.set_ylabel("Alignment Score")
-    ax.set_title("Alignment Score Trajectories with Mean and 95% CI")
-    ax.legend(loc="lower right", fontsize=9)
+    ax.grid(True, alpha=0.3, linewidth=0.5)
+    ax.tick_params(axis="both", labelsize=16)
+    ax.set_xlabel(r"Epoch (\# of signals sent)", fontsize=16)
+    ax.set_ylabel("Alignment Score", fontsize=16)
+    ax.set_title(r"Alignment Score Trajectories with Mean and 95\% CI", fontsize=20)
+    ax.legend(loc="lower right", fontsize=16)
 
     plt.tight_layout()
     plt.savefig(sys.stdout.buffer, format="png", bbox_inches="tight")
