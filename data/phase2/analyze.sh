@@ -1,15 +1,6 @@
 #!/bin/bash
 #
 # Usage: ./analyze.sh
-#
-# Phase 2 Data Analysis Pipeline:
-#      Raw JSONL
-#   -> Interim TSV
-#   -> Processed MD / Figures PNG
-#
-# Steps:
-#   1. Extract (epoch, timestamp, reqId, feedContext, uri) from feed-*.jsonl
-#   2. Extract (epoch, timestamp, alignmentScore) from interaction-*.jsonl
 
 set -e                    # Exit on error
 shopt -s inherit_errexit  # Inherit set -e in command substitutions
@@ -141,6 +132,24 @@ done
 tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-alignmentScore_*.tsv" -type f | wc -l || true)
 echo ""
 echo "* Generated ${tsv_count} alignment score TSV files"
+echo ""
+echo "#########################################################################"
+echo ""
+echo "* Step 3: Joining alignment scores to feed files..."
+echo ""
+
+feed_tsv_files=("${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri_*.tsv)
+
+if [[ -f "${feed_tsv_files[0]}" ]]; then
+  "${SCRIPT_DIR}/scripts/join-scores-to-feeds.py" \
+    --scores-dir "${SCRIPT_DIR}/0-raw-extra" \
+    --model haiku \
+    --output-dir "${INTERIM_DIR}" \
+    "${feed_tsv_files[@]}"
+else
+  echo "  No feed TSV files found to process"
+fi
+
 echo ""
 echo "#########################################################################"
 echo ""
