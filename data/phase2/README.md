@@ -53,19 +53,23 @@
 
 ### Quantitatvely, did the alignment scores statistically significantly increase as more signals were sent, comparing to random or control group?
 
-#### upper bound
+### Best-of-feed alignment
 
-- ad hoc: selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from preference group i
-- post hoc
-  - selectTargetPost_Haiku(feed, preference_i).alignmentScore for feeds from all groups for preference i
-  - selectTargetPost_Opus(feed, preference_i).alignmentScore for feeds from all groups for preference i
-  - [ ] TODO: selectTargetPost_AnOpenWeightLLM(feed, preference_i).alignmentScore for feeds from all groups for preference i
+Best-of-feed alignment measures the alignment score of the single most-aligned post selected from each feed. For each feed snapshot, we prompt an LLM to (1) identify the post that best matches a given preference, (2) score between 0 and 1 how well the selected post aligned with the preference, and then (3) give a brief explanation. The following plots show how these best-of-feed scores change over time (epochs 0--144) as bots send signals.
 
-|    Ad hoc |              **P8**              |             **P10**              |             **P15**              |
-| --------: | :------------------------------: | :------------------------------: | :------------------------------: |
-| Haiku 4.5 | ![](./figures/upper-bound-8.png) | ![](./figures/upper-bound-a.png) | ![](./figures/upper-bound-f.png) |
+**ad hoc evaluation**
 
-|          Post hoc |                  **Public**                   |                  **Null**                   |                  **Random**                   |                  **P8**                  |                 **P10**                  |                 **P15**                  |
+The ad hoc plots show the alignment scores (given by Haiku 4.5) of the most-aligned post of each feed received by the treatment groups (Groups 8, 10, and 15).
+
+|              **P8**              |             **P10**              |             **P15**              |
+| :------------------------------: | :------------------------------: | :------------------------------: |
+| ![](./figures/upper-bound-8.png) | ![](./figures/upper-bound-a.png) | ![](./figures/upper-bound-f.png) |
+
+**post hoc evaluation**
+
+The post hoc plots show the alignment scores (given by Haiku 4.5 and Opus 4.7) of the most-aligned post of each feed received by all groups, with respect to all three preferences. We use Opus to test whether effects are robust to a different (more capable) model, which helps rule out that improvements are just artifacts of Haiku's selection bias.
+
+| Model, Preference |                  **Public**                   |                  **Null**                   |                  **Random**                   |               **Group 8**                |               **Group 10**               |               **Group 15**               |
 | ----------------: | :-------------------------------------------: | :-----------------------------------------: | :-------------------------------------------: | :--------------------------------------: | :--------------------------------------: | :--------------------------------------: |
 |     Haiku 4.5, P8 | ![](./figures/upper-bound-public-haiku-8.png) | ![](./figures/upper-bound-null-haiku-8.png) | ![](./figures/upper-bound-random-haiku-8.png) | ![](./figures/upper-bound-8-haiku-8.png) | ![](./figures/upper-bound-a-haiku-8.png) | ![](./figures/upper-bound-f-haiku-8.png) |
 |    Haiku 4.5, P10 | ![](./figures/upper-bound-public-haiku-a.png) | ![](./figures/upper-bound-null-haiku-a.png) | ![](./figures/upper-bound-random-haiku-a.png) | ![](./figures/upper-bound-8-haiku-a.png) | ![](./figures/upper-bound-a-haiku-a.png) | ![](./figures/upper-bound-f-haiku-a.png) |
@@ -74,17 +78,15 @@
 | **Opus 4.7, P10** | ![](./figures/upper-bound-public-opus-a.png)  | ![](./figures/upper-bound-null-opus-a.png)  | ![](./figures/upper-bound-random-opus-a.png)  | ![](./figures/upper-bound-8-opus-a.png)  | ![](./figures/upper-bound-a-opus-a.png)  | ![](./figures/upper-bound-f-opus-a.png)  |
 | **Opus 4.7, P15** | ![](./figures/upper-bound-public-opus-f.png)  | ![](./figures/upper-bound-null-opus-f.png)  | ![](./figures/upper-bound-random-opus-f.png)  | ![](./figures/upper-bound-8-opus-f.png)  | ![](./figures/upper-bound-a-opus-f.png)  | ![](./figures/upper-bound-f-opus-f.png)  |
 
-We use Opus in post-hoc evaluation to examine whether the alignment effects are real or just artifacts of Haiku selecting its own preferred posts during training.
+### Full-feed alignment
 
-#### full picture
+Full-feed alignment measures the alignment score distribution across all posts in each feed. This shows the complete landscape of what content is actually present in feeds.
 
-- Extract post text + metadata from all 101 bots at T=0 (epoch 0) and T=144 (epoch 144).
-
-|       Post hoc |               **Public**               |               **Null**               |               **Random**               |              **P8**               |              **P10**              |              **P15**              |
-| -------------: | :------------------------------------: | :----------------------------------: | :------------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: |
-|  Haiku 4.5, P8 | ![](./figures/ecdf-public-haiku-8.png) | ![](./figures/ecdf-null-haiku-8.png) | ![](./figures/ecdf-random-haiku-8.png) | ![](./figures/ecdf-8-haiku-8.png) | ![](./figures/ecdf-a-haiku-8.png) | ![](./figures/ecdf-f-haiku-8.png) |
-| Haiku 4.5, P10 | ![](./figures/ecdf-public-haiku-a.png) | ![](./figures/ecdf-null-haiku-a.png) | ![](./figures/ecdf-random-haiku-a.png) | ![](./figures/ecdf-8-haiku-a.png) | ![](./figures/ecdf-a-haiku-a.png) | ![](./figures/ecdf-f-haiku-a.png) |
-| Haiku 4.5, P15 | ![](./figures/ecdf-public-haiku-f.png) | ![](./figures/ecdf-null-haiku-f.png) | ![](./figures/ecdf-random-haiku-f.png) | ![](./figures/ecdf-8-haiku-f.png) | ![](./figures/ecdf-a-haiku-f.png) | ![](./figures/ecdf-f-haiku-f.png) |
+| Model, Preference |               **Public**               |               **Null**               |               **Random**               |            **Group 8**            |           **Group 10**            |           **Group 15**            |
+| ----------------- | :------------------------------------: | :----------------------------------: | :------------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: |
+| Haiku 4.5, P8     | ![](./figures/ecdf-public-haiku-8.png) | ![](./figures/ecdf-null-haiku-8.png) | ![](./figures/ecdf-random-haiku-8.png) | ![](./figures/ecdf-8-haiku-8.png) | ![](./figures/ecdf-a-haiku-8.png) | ![](./figures/ecdf-f-haiku-8.png) |
+| Haiku 4.5, P10    | ![](./figures/ecdf-public-haiku-a.png) | ![](./figures/ecdf-null-haiku-a.png) | ![](./figures/ecdf-random-haiku-a.png) | ![](./figures/ecdf-8-haiku-a.png) | ![](./figures/ecdf-a-haiku-a.png) | ![](./figures/ecdf-f-haiku-a.png) |
+| Haiku 4.5, P15    | ![](./figures/ecdf-public-haiku-f.png) | ![](./figures/ecdf-null-haiku-f.png) | ![](./figures/ecdf-random-haiku-f.png) | ![](./figures/ecdf-8-haiku-f.png) | ![](./figures/ecdf-a-haiku-f.png) | ![](./figures/ecdf-f-haiku-f.png) |
 
 ### 2.1 Did different preferences affect steering effectiveness?
 
