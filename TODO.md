@@ -2,6 +2,7 @@
 
 ## [ ] Analyze Phase 2 data
 
+- [ ] plot full-feed alignment for 0-raw-full-opus
 - [ ] Score all 30 posts × 2 epochs × 3 preferences using a open weight LLM
 - [ ] calculate post-level overlap with Jaccard distance (intra group / inter group) over time
 - [ ] Statistical analysis:
