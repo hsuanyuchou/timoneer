@@ -1,0 +1,7 @@
+❌ Error using LLM to find relevant post: SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at scorePost (/home/hychou/timoneer/scripts/score-posts-with-opus.ts:126:25)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async processPostFile (/home/hychou/timoneer/scripts/score-posts-with-opus.ts:291:20)
+    at async main (/home/hychou/timoneer/scripts/score-posts-with-opus.ts:330:3)
+❌ Error scoring at://did:plc:dfflgvr5si2o6tsr577wnptv/app.bsky.feed.post/3mkjcdnfszs22: Unexpected end of JSON input
