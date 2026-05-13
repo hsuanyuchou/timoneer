@@ -57,9 +57,7 @@
 
 Best-of-feed alignment measures the alignment score of the single most-aligned post selected from each feed. For each feed snapshot, we prompt an LLM to (1) identify the post that best matches a given preference, (2) score between 0 and 1 how well the selected post aligned with the preference, and then (3) give a brief explanation. The following plots show how these best-of-feed scores change over time (epochs 0--144) as bots send signals.
 
-**ad hoc evaluation**
-
-The ad hoc plots show the alignment scores (given by Haiku 4.5) of the most-aligned post of each feed received by the treatment groups (Groups 8, 10, and 15).
+The **ad hoc** plots show the alignment scores (given by Haiku 4.5) of the most-aligned post of each feed received by the treatment groups (Groups 8, 10, and 15).
 
 |           **Group 8**            |           **Group 10**           |           **Group 15**           |
 | :------------------------------: | :------------------------------: | :------------------------------: |
@@ -70,9 +68,9 @@ The ad hoc plots show the alignment scores (given by Haiku 4.5) of the most-alig
 
 **Observations.** The best-of-feed alignment scores of all three groups increased over time. Group 8 (quantum computing, Machine Learning research, and European politics) started the lowest (at around 0.35) of all three and ended the lowest around 0.65; Group 10 (music, biking, meditation, and architecture) started the highest at 0.75 and increased a little to end around 0.85; Group 15 (videogame development; avoid news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content) started around 0.45 and ended the highest at around 0.95. In terms of convergence, Group 8 plateaued before the 20th epoch in the "moderately aligned" range (0.5--0.7) and rarely entered the "well alinged" zone; Group 10 started already in the "well aligned" range, drifted upward gradually, but the mean never left the same range; Group 15 improved rapidly in the first 20 epochs from "weakly aligned" to "well aligned" and then slowly ascended until plateauing around the 60th epoch in the "perfect match" zone.
 
-**post hoc evaluation**
+**Implications.** (1) It takes at least 20 signals for each account to consistently get at least one post in the feed that is in the maxium achievable alignment range. (2) Patterns differ considerably between preferences. Different starting points suggest inherent alignment between default feed and the specific preference. (Cf. how well the three control groups aligned with each of the three preferences.) In addition, wide within-group variations even at steady state might be due to the inherent randomness in the feed algorithm or the scorer LLM. (Cf. the distribution of scores produced by an LLM for a fixed post.)
 
-The post hoc plots show the alignment scores (given by Haiku 4.5 and Opus 4.7) of the most-aligned post of each feed received by all groups, with respect to all three preferences. We use Opus to test whether effects are robust to a different (more capable) model, which helps rule out that improvements are just artifacts of Haiku's selection bias.
+The **post hoc** plots show the alignment scores (given by Haiku 4.5 and Opus 4.7) of the most-aligned post of each feed received by all groups, with respect to all three preferences. We use Opus to test whether effects are robust to a different (more capable) model, which helps rule out that improvements are just artifacts of Haiku's selection bias.
 
 | Model, Preference |                  **Public**                   |                  **Null**                   |                  **Random**                   |               **Group 8**                |               **Group 10**               |               **Group 15**               |
 | ----------------: | :-------------------------------------------: | :-----------------------------------------: | :-------------------------------------------: | :--------------------------------------: | :--------------------------------------: | :--------------------------------------: |

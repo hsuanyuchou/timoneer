@@ -2,30 +2,14 @@
 
 ## [ ] Analyze Phase 2 data
 
-- [ ] Score all 30 posts × 2 epochs × 3 preferences using Haiku
-  - Total: 101 bots × 2 epochs × 30 posts × 3 preferences = 18,180 calls
-- [ ] Compute feed-level metrics per bot:
-  - Mean/median alignment score (primary)
-  - Standard deviation (feed coherence)
+- [on-going] Score all 30 posts × 2 epochs × 3 preferences using Opus
+- [waiting for the former to end] Score all 30 posts × 2 epochs × 3 preferences using a open weight LLM
+- [ ] replace best-of-feed plots with violin plots
+- [ ] calculate post-level overlap with Jaccard distance (intra group / inter group) over time
 - [ ] Statistical analysis:
   - Paired t-test: Δ alignment (T=144 - T=0) within each group
   - ANOVA/Kruskal-Wallis: Compare Δ across LLM-guided vs Random vs Control
   - Effect sizes (Cohen's d)
-- [ ] Visualizations:
-  - Violin plots: Alignment distribution at T=0 vs T=144 for each group
-  - Box plots: Δ mean alignment by group (P8/P10/P15/Random/Control)
-  - Heatmap: feedContext presence across groups (from README line 52)
-
-**Phase B: Optional (Convergence dynamics, Cost: +$15)**
-
-- [ ] Add T=72 (midpoint) scoring to show temporal trajectory
-- [ ] Plot mean alignment over time (T=0, T=72, T=144)
-- [ ] Compute convergence time: When does Δ plateau?
-
-**Phase C: Validation (Cost: free, uses local LLM)**
-
-- [ ] Run open-weight LLM (Llama 3.1 70B or Qwen 2.5 72B) on subset
-- [ ] Validate results are model-agnostic
 
 **Documentation updates:**
 
