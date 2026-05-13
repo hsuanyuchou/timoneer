@@ -96,8 +96,8 @@ def compute_mean_ci(df: pd.DataFrame, ci: float = 0.95) -> pd.DataFrame:
     return pd.DataFrame(results)
 
 
-def plot_spaghetti_and_mean_ci(df: pd.DataFrame):
-    fig, ax = plt.subplots(figsize=(8, 6))
+def plot_spaghetti_and_mean_ci(df: pd.DataFrame, title: str = None):
+    fig, ax = plt.subplots(figsize=(8, 4))
 
     for bot_id, bot_data in df.groupby("bot_id"):
         bot_data_sorted = bot_data.sort_values("row_index")
@@ -136,7 +136,10 @@ def plot_spaghetti_and_mean_ci(df: pd.DataFrame):
     ax.tick_params(axis="both", labelsize=16)
     ax.set_xlabel(r"Epoch (\# of signals sent)", fontsize=16)
     ax.set_ylabel("Alignment Score", fontsize=16)
-    ax.set_title(r"Alignment Score Trajectories with Mean and 95\% CI", fontsize=20)
+
+    if title is None:
+        title = r"Alignment Score Trajectories with Mean and 95\% CI"
+    ax.set_title(title, fontsize=20)
     ax.legend(loc="lower right", fontsize=16)
 
     plt.tight_layout()
@@ -157,6 +160,12 @@ if __name__ == "__main__":
         default=None,
         help="Maximum epoch to include (clips data to 0..max_epoch)",
     )
+    parser.add_argument(
+        "--title",
+        type=str,
+        default=None,
+        help="Custom title for the plot (default: generic mean/CI title)",
+    )
     args = parser.parse_args()
 
     df = load_data(args.input_files)
@@ -168,4 +177,4 @@ if __name__ == "__main__":
             file=sys.stderr,
         )
 
-    plot_spaghetti_and_mean_ci(df)
+    plot_spaghetti_and_mean_ci(df, title=args.title)

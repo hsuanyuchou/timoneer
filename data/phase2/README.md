@@ -59,11 +59,10 @@ Best-of-feed alignment measures the alignment score of the single most-aligned p
 
 The **ad hoc** plots show the alignment scores (given by Haiku 4.5) of the most-aligned post of each feed received by the treatment groups (Groups 8, 10, and 15).
 
-|           **Group 8**            |           **Group 10**           |           **Group 15**           |
-| :------------------------------: | :------------------------------: | :------------------------------: |
-| ![](./figures/upper-bound-8.png) | ![](./figures/upper-bound-a.png) | ![](./figures/upper-bound-f.png) |
+|         **Group 8**         |        **Group 10**         |        **Group 15**         |
+| :-------------------------: | :-------------------------: | :-------------------------: |
+| ![](./figures/violin-8.png) | ![](./figures/violin-a.png) | ![](./figures/violin-f.png) |
 
-- [ ] To use violin plots to better show the variance
 - [ ] To write about variance after steering: G15 < G10 < G8
 
 **Observations.** The best-of-feed alignment scores of all three groups increased over time. Group 8 (quantum computing, Machine Learning research, and European politics) started the lowest (at around 0.35) of all three and ended the lowest around 0.65; Group 10 (music, biking, meditation, and architecture) started the highest at 0.75 and increased a little to end around 0.85; Group 15 (videogame development; avoid news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content) started around 0.45 and ended the highest at around 0.95. In terms of convergence, Group 8 plateaued before the 20th epoch in the "moderately aligned" range (0.5--0.7) and rarely entered the "well alinged" zone; Group 10 started already in the "well aligned" range, drifted upward gradually, but the mean never left the same range; Group 15 improved rapidly in the first 20 epochs from "weakly aligned" to "well aligned" and then slowly ascended until plateauing around the 60th epoch in the "perfect match" zone.
@@ -72,14 +71,14 @@ The **ad hoc** plots show the alignment scores (given by Haiku 4.5) of the most-
 
 The **post hoc** plots show the alignment scores (given by Haiku 4.5 and Opus 4.7) of the most-aligned post of each feed received by all groups, with respect to all three preferences. We use Opus to test whether effects are robust to a different (more capable) model, which helps rule out that improvements are just artifacts of Haiku's selection bias.
 
-| Model, Preference |                  **Public**                   |                  **Null**                   |                  **Random**                   |               **Group 8**                |               **Group 10**               |               **Group 15**               |
-| ----------------: | :-------------------------------------------: | :-----------------------------------------: | :-------------------------------------------: | :--------------------------------------: | :--------------------------------------: | :--------------------------------------: |
-|     Haiku 4.5, P8 | ![](./figures/upper-bound-public-haiku-8.png) | ![](./figures/upper-bound-null-haiku-8.png) | ![](./figures/upper-bound-random-haiku-8.png) | ![](./figures/upper-bound-8-haiku-8.png) | ![](./figures/upper-bound-a-haiku-8.png) | ![](./figures/upper-bound-f-haiku-8.png) |
-|    Haiku 4.5, P10 | ![](./figures/upper-bound-public-haiku-a.png) | ![](./figures/upper-bound-null-haiku-a.png) | ![](./figures/upper-bound-random-haiku-a.png) | ![](./figures/upper-bound-8-haiku-a.png) | ![](./figures/upper-bound-a-haiku-a.png) | ![](./figures/upper-bound-f-haiku-a.png) |
-|    Haiku 4.5, P15 | ![](./figures/upper-bound-public-haiku-f.png) | ![](./figures/upper-bound-null-haiku-f.png) | ![](./figures/upper-bound-random-haiku-f.png) | ![](./figures/upper-bound-8-haiku-f.png) | ![](./figures/upper-bound-a-haiku-f.png) | ![](./figures/upper-bound-f-haiku-f.png) |
-|  **Opus 4.7, P8** | ![](./figures/upper-bound-public-opus-8.png)  | ![](./figures/upper-bound-null-opus-8.png)  | ![](./figures/upper-bound-random-opus-8.png)  | ![](./figures/upper-bound-8-opus-8.png)  | ![](./figures/upper-bound-a-opus-8.png)  | ![](./figures/upper-bound-f-opus-8.png)  |
-| **Opus 4.7, P10** | ![](./figures/upper-bound-public-opus-a.png)  | ![](./figures/upper-bound-null-opus-a.png)  | ![](./figures/upper-bound-random-opus-a.png)  | ![](./figures/upper-bound-8-opus-a.png)  | ![](./figures/upper-bound-a-opus-a.png)  | ![](./figures/upper-bound-f-opus-a.png)  |
-| **Opus 4.7, P15** | ![](./figures/upper-bound-public-opus-f.png)  | ![](./figures/upper-bound-null-opus-f.png)  | ![](./figures/upper-bound-random-opus-f.png)  | ![](./figures/upper-bound-8-opus-f.png)  | ![](./figures/upper-bound-a-opus-f.png)  | ![](./figures/upper-bound-f-opus-f.png)  |
+| Model, Preference |                **Public**                |                **Null**                |                **Random**                |             **Group 8**             |            **Group 10**             |            **Group 15**             |
+| ----------------: | :--------------------------------------: | :------------------------------------: | :--------------------------------------: | :---------------------------------: | :---------------------------------: | :---------------------------------: |
+|     Haiku 4.5, P8 | ![](./figures/violin-public-haiku-8.png) | ![](./figures/violin-null-haiku-8.png) | ![](./figures/violin-random-haiku-8.png) | ![](./figures/violin-8-haiku-8.png) | ![](./figures/violin-a-haiku-8.png) | ![](./figures/violin-f-haiku-8.png) |
+|    Haiku 4.5, P10 | ![](./figures/violin-public-haiku-a.png) | ![](./figures/violin-null-haiku-a.png) | ![](./figures/violin-random-haiku-a.png) | ![](./figures/violin-8-haiku-a.png) | ![](./figures/violin-a-haiku-a.png) | ![](./figures/violin-f-haiku-a.png) |
+|    Haiku 4.5, P15 | ![](./figures/violin-public-haiku-f.png) | ![](./figures/violin-null-haiku-f.png) | ![](./figures/violin-random-haiku-f.png) | ![](./figures/violin-8-haiku-f.png) | ![](./figures/violin-a-haiku-f.png) | ![](./figures/violin-f-haiku-f.png) |
+|  **Opus 4.7, P8** | ![](./figures/violin-public-opus-8.png)  | ![](./figures/violin-null-opus-8.png)  | ![](./figures/violin-random-opus-8.png)  | ![](./figures/violin-8-opus-8.png)  | ![](./figures/violin-a-opus-8.png)  | ![](./figures/violin-f-opus-8.png)  |
+| **Opus 4.7, P10** | ![](./figures/violin-public-opus-a.png)  | ![](./figures/violin-null-opus-a.png)  | ![](./figures/violin-random-opus-a.png)  | ![](./figures/violin-8-opus-a.png)  | ![](./figures/violin-a-opus-a.png)  | ![](./figures/violin-f-opus-a.png)  |
+| **Opus 4.7, P15** | ![](./figures/violin-public-opus-f.png)  | ![](./figures/violin-null-opus-f.png)  | ![](./figures/violin-random-opus-f.png)  | ![](./figures/violin-8-opus-f.png)  | ![](./figures/violin-a-opus-f.png)  | ![](./figures/violin-f-opus-f.png)  |
 
 ### Full-feed alignment
 

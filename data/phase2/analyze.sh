@@ -154,47 +154,87 @@ fi
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 4: Generating upper bound plots (alignment score trajectories)..."
+echo "* Step 4: Generating best-of-feed plots..."
 echo ""
 
-PLOT_SCRIPT="${SCRIPT_DIR}/scripts/plot-alignmentScore-mean-95ci.py"
+VIOLIN_SCRIPT="${SCRIPT_DIR}/scripts/plot-violin-best-of-feed.py"
+LINEPLOT_SCRIPT="${SCRIPT_DIR}/scripts/plot-alignmentScore-v-epoch.py"
 
-declare -a ad_hoc_groups=("8" "a" "f")
+declare -a ad_hoc_groups=(
+  "8:Group 8"
+  "a:Group 10"
+  "f:Group 15"
+)
 declare -a post_hoc_groups=(
-  "public:public"
-  "bot-0-0-*:null"
-  "bot-0-rM-*:random"
-  "bot-8-*:8"
-  "bot-a-*:a"
-  "bot-f-*:f"
+  "public:public:Public Observer"
+  "bot-0-0-*:null:Null Group"
+  "bot-0-rM-*:random:Random Group"
+  "bot-8-*:8:Group 8"
+  "bot-a-*:a:Group 10"
+  "bot-f-*:f:Group 15"
 )
 declare -a preferences=("8" "a" "f")
 declare -a scorers=("haiku" "opus")
+declare -A scorer_labels=(
+  ["haiku"]="Haiku"
+  ["opus"]="Opus"
+)
+declare -A pref_labels=(
+  ["8"]="P8"
+  ["a"]="P10"
+  ["f"]="P15"
+)
 
 echo "  Generating ad hoc plots (3)..."
-for group in "${ad_hoc_groups[@]}"; do
+for group_spec in "${ad_hoc_groups[@]}"; do
+  IFS=':' read -r group group_name <<< "${group_spec}"
+
   mapfile -t files < <(find "${INTERIM_DIR}" -name "epoch-timestamp-alignmentScore_bot-${group}-*.tsv" ! -name '*_haiku.tsv' ! -name '*_opus.tsv' | sort || true)
-  "${PLOT_SCRIPT}" --max-epoch "${MAX_EPOCH}" "${files[@]}" > "${FIGURES_DIR}/upper-bound-${group}.png"
+
+  "${VIOLIN_SCRIPT}" \
+    --max-epoch "${MAX_EPOCH}" \
+    --title "${group_name}'s Best-of-Feed Alignment" \
+    "${files[@]}" \
+    > "${FIGURES_DIR}/violin-${group}.png"
 done
 
 for scorer in "${scorers[@]}"; do
+  scorer_name="${scorer_labels[${scorer}]}"
   echo "  Generating post hoc ${scorer} plots (18)..."
+
   for pref in "${preferences[@]}"; do
+    pref_name="${pref_labels[${pref}]}"
+
     for group_spec in "${post_hoc_groups[@]}"; do
-      IFS=':' read -r pattern short_name <<< "${group_spec}"
+      IFS=':' read -r pattern short_name group_name <<< "${group_spec}"
 
       mapfile -t files < <(find "${INTERIM_DIR}" -name "epoch-timestamp-alignmentScore_${pattern}-${pref}_${scorer}.tsv" -type f | sort || true)
       if [[ ${#files[@]} -eq 0 ]]; then
         continue
       fi
-      "${PLOT_SCRIPT}" --max-epoch "${MAX_EPOCH}" "${files[@]}" > "${FIGURES_DIR}/upper-bound-${short_name}-${scorer}-${pref}.png"
+
+      title="${group_name}'s Best-of-Feed Alignment with ${pref_name} (${scorer_name})"
+
+      if [[ "${short_name}" == "public" ]]; then
+        "${LINEPLOT_SCRIPT}" \
+          --max-epoch "${MAX_EPOCH}" \
+          --title "${title}" \
+          "${files[@]}" \
+          > "${FIGURES_DIR}/violin-${short_name}-${scorer}-${pref}.png"
+      else
+        "${VIOLIN_SCRIPT}" \
+          --max-epoch "${MAX_EPOCH}" \
+          --title "${title}" \
+          "${files[@]}" \
+          > "${FIGURES_DIR}/violin-${short_name}-${scorer}-${pref}.png"
+      fi
     done
   done
 done
 
-upper_bound_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "upper-bound-*.png" -type f | wc -l || true)
+violin_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "violin-*.png" -type f | wc -l || true)
 echo ""
-echo "* Generated ${upper_bound_count} upper bound plots"
+echo "* Generated ${violin_count} violin plots"
 
 echo ""
 echo "#########################################################################"
