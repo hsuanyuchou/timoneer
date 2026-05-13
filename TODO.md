@@ -2,14 +2,13 @@
 
 ## [ ] Analyze Phase 2 data
 
-- [on-going] Score all 30 posts × 2 epochs × 3 preferences using Opus
-- [waiting for the former to end] Score all 30 posts × 2 epochs × 3 preferences using a open weight LLM
-- [ ] replace best-of-feed plots with violin plots
+- [ ] Score all 30 posts × 2 epochs × 3 preferences using a open weight LLM
 - [ ] calculate post-level overlap with Jaccard distance (intra group / inter group) over time
 - [ ] Statistical analysis:
   - Paired t-test: Δ alignment (T=144 - T=0) within each group
   - ANOVA/Kruskal-Wallis: Compare Δ across LLM-guided vs Random vs Control
   - Effect sizes (Cohen's d)
+- [ ] RQ 2.2: Did signal types affect steering effectiveness?
 
 **Documentation updates:**
 
