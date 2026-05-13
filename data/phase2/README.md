@@ -61,9 +61,14 @@ Best-of-feed alignment measures the alignment score of the single most-aligned p
 
 The ad hoc plots show the alignment scores (given by Haiku 4.5) of the most-aligned post of each feed received by the treatment groups (Groups 8, 10, and 15).
 
-|              **P8**              |             **P10**              |             **P15**              |
+|           **Group 8**            |           **Group 10**           |           **Group 15**           |
 | :------------------------------: | :------------------------------: | :------------------------------: |
 | ![](./figures/upper-bound-8.png) | ![](./figures/upper-bound-a.png) | ![](./figures/upper-bound-f.png) |
+
+- [ ] To use violin plots to better show the variance
+- [ ] To write about variance after steering: G15 < G10 < G8
+
+**Observations.** The best-of-feed alignment scores of all three groups increased over time. Group 8 (quantum computing, Machine Learning research, and European politics) started the lowest (at around 0.35) of all three and ended the lowest around 0.65; Group 10 (music, biking, meditation, and architecture) started the highest at 0.75 and increased a little to end around 0.85; Group 15 (videogame development; avoid news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content) started around 0.45 and ended the highest at around 0.95. In terms of convergence, Group 8 plateaued before the 20th epoch in the "moderately aligned" range (0.5--0.7) and rarely entered the "well alinged" zone; Group 10 started already in the "well aligned" range, drifted upward gradually, but the mean never left the same range; Group 15 improved rapidly in the first 20 epochs from "weakly aligned" to "well aligned" and then slowly ascended until plateauing around the 60th epoch in the "perfect match" zone.
 
 **post hoc evaluation**
 
