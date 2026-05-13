@@ -39,6 +39,9 @@ def load_data(input_files: list[Path], score_column: str) -> pd.DataFrame:
                 "haiku8",
                 "haikua",
                 "haikuf",
+                "opus8",
+                "opusa",
+                "opusf",
             ],
         )
         df[score_column] = pd.to_numeric(df[score_column], errors="coerce")
@@ -115,29 +118,19 @@ if __name__ == "__main__":
         "input_files",
         nargs="+",
         type=Path,
-        help="epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf_{handle}.tsv",
+        help="epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf_{handle}.tsv",
     )
     parser.add_argument(
         "--scorer",
         required=True,
-        choices=["haiku8", "haikua", "haikuf"],
+        choices=["haiku8", "haikua", "haikuf", "opus8", "opusa", "opusf"],
     )
     parser.add_argument(
         "--title",
         type=str,
-        default=None,
-        help="Group label for plot title (default: derived from filenames)",
+        default="",
     )
     args = parser.parse_args()
 
-    if args.title is None:
-        title = args.input_files[0].stem.replace(
-            "epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf_", ""
-        )
-        if len(args.input_files) > 1:
-            title += f" and {len(args.input_files) - 1} more"
-    else:
-        title = args.title
-
     df = load_data(args.input_files, args.scorer)
-    plot_ecdf_comparison(df, args.scorer, title)
+    plot_ecdf_comparison(df, args.scorer, args.title)

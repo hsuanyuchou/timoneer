@@ -45,8 +45,8 @@ def load_scores(scores_dir: Path, model: str) -> dict[str, dict[str, float]]:
 
 def process_feed_file(
     feed_file: Path,
-    scores: dict[str, dict[str, float]],
-    model: str,
+    haiku_scores: dict[str, dict[str, float]],
+    opus_scores: dict[str, dict[str, float]],
     output_file: Path,
 ):
     print(f"Processing: {feed_file.name}", file=sys.stderr)
@@ -66,14 +66,20 @@ def process_feed_file(
             feed_context = parts[3]
             uri = parts[4]
 
-            uri_scores = scores.get(uri, {})
-            score_8 = uri_scores.get("8", "")
-            score_a = uri_scores.get("a", "")
-            score_f = uri_scores.get("f", "")
+            haiku_uri_scores = haiku_scores.get(uri, {})
+            haiku_8 = haiku_uri_scores.get("8", "")
+            haiku_a = haiku_uri_scores.get("a", "")
+            haiku_f = haiku_uri_scores.get("f", "")
+
+            opus_uri_scores = opus_scores.get(uri, {})
+            opus_8 = opus_uri_scores.get("8", "")
+            opus_a = opus_uri_scores.get("a", "")
+            opus_f = opus_uri_scores.get("f", "")
 
             f_out.write(
                 f"{epoch}\t{timestamp}\t{req_id}\t{feed_context}\t{uri}\t"
-                f"{score_8}\t{score_a}\t{score_f}\n"
+                f"{haiku_8}\t{haiku_a}\t{haiku_f}\t"
+                f"{opus_8}\t{opus_a}\t{opus_f}\n"
             )
 
 
@@ -86,15 +92,16 @@ def main():
         help="epoch-timestamp-reqId-feedContext-uri_{handle}.tsv",
     )
     parser.add_argument(
-        "--scores-dir",
+        "--haiku-scores-dir",
         type=Path,
-        default=Path("data/phase2/0-raw-extra"),
-        help="Directory containing scores JSONL files (default: data/phase2/0-raw-extra)",
+        default=Path("data/phase2/0-raw-full-haiku"),
+        help="Directory containing Haiku scores JSONL files (default: data/phase2/0-raw-full-haiku)",
     )
     parser.add_argument(
-        "--model",
-        default="haiku",
-        help="Model name for score files (default: haiku)",
+        "--opus-scores-dir",
+        type=Path,
+        default=Path("data/phase2/0-raw-full-opus"),
+        help="Directory containing Opus scores JSONL files (default: data/phase2/0-raw-full-opus)",
     )
     parser.add_argument(
         "--output-dir",
@@ -105,10 +112,13 @@ def main():
 
     args = parser.parse_args()
 
-    print("Loading alignment scores...", file=sys.stderr)
-    scores = load_scores(args.scores_dir, args.model)
+    print("Loading Haiku alignment scores...", file=sys.stderr)
+    haiku_scores = load_scores(args.haiku_scores_dir, "haiku")
+    assert haiku_scores
 
-    assert scores
+    print("Loading Opus alignment scores...", file=sys.stderr)
+    opus_scores = load_scores(args.opus_scores_dir, "opus")
+    assert opus_scores
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -119,15 +129,13 @@ def main():
         original_name = feed_file.name
         if original_name.startswith("epoch-timestamp-reqId-feedContext-uri_"):
             suffix = original_name[len("epoch-timestamp-reqId-feedContext-uri_") :]
-            output_name = (
-                f"epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf_{suffix}"
-            )
+            output_name = f"epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf_{suffix}"
         else:
             output_name = f"{feed_file.stem}-with-scores.tsv"
 
         output_file = args.output_dir / output_name
 
-        process_feed_file(feed_file, scores, args.model, output_file)
+        process_feed_file(feed_file, haiku_scores, opus_scores, output_file)
         print(f"  → {output_file.name}", file=sys.stderr)
 
     print(f"\n[Done] All files processed!", file=sys.stderr)

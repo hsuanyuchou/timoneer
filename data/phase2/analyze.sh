@@ -14,8 +14,10 @@ MAX_EPOCH=144
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
-RAW_HAIKU_DIR="${SCRIPT_DIR}/0-raw-extra-haiku"
-RAW_OPUS_DIR="${SCRIPT_DIR}/0-raw-extra-opus"
+RAW_BEST_HAIKU_DIR="${SCRIPT_DIR}/0-raw-best-haiku"
+RAW_BEST_OPUS_DIR="${SCRIPT_DIR}/0-raw-best-opus"
+RAW_FULL_HAIKU_DIR="${SCRIPT_DIR}/0-raw-full-haiku"
+RAW_FULL_OPUS_DIR="${SCRIPT_DIR}/0-raw-full-opus"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
 FIGURES_DIR="${SCRIPT_DIR}/figures"
@@ -93,8 +95,8 @@ for f in "${RAW_DIR}"/interaction-*.jsonl; do
 done
 
 echo ""
-echo "  Processing ${RAW_HAIKU_DIR}..."
-for f in "${RAW_HAIKU_DIR}"/interaction-*-haiku.jsonl; do
+echo "  Processing ${RAW_BEST_HAIKU_DIR}..."
+for f in "${RAW_BEST_HAIKU_DIR}"/interaction-*-haiku.jsonl; do
   if [[ ! -f "${f}" ]]; then
     continue
   fi
@@ -112,8 +114,8 @@ for f in "${RAW_HAIKU_DIR}"/interaction-*-haiku.jsonl; do
 done
 
 echo ""
-echo "  Processing ${RAW_OPUS_DIR}..."
-for f in "${RAW_OPUS_DIR}"/interaction-*-opus.jsonl; do
+echo "  Processing ${RAW_BEST_OPUS_DIR}..."
+for f in "${RAW_BEST_OPUS_DIR}"/interaction-*-opus.jsonl; do
   if [[ ! -f "${f}" ]]; then
     continue
   fi
@@ -143,18 +145,16 @@ feed_tsv_files=("${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri_*.tsv)
 
 if [[ -f "${feed_tsv_files[0]}" ]]; then
   "${SCRIPT_DIR}/scripts/join-scores-to-feeds.py" \
-    --scores-dir "${SCRIPT_DIR}/0-raw-extra" \
-    --model haiku \
-    --output-dir "${INTERIM_DIR}" \
-    "${feed_tsv_files[@]}"
-else
-  echo "  No feed TSV files found to process"
+    "${feed_tsv_files[@]}" \
+    --haiku-scores-dir "${RAW_FULL_HAIKU_DIR}" \
+    --opus-scores-dir "${RAW_FULL_OPUS_DIR}" \
+    --output-dir "${INTERIM_DIR}"
 fi
 
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 4: Generating best-of-feed plots..."
+echo "* Step 4: Plotting best-of-feed alignment..."
 echo ""
 
 VIOLIN_SCRIPT="${SCRIPT_DIR}/scripts/plot-violin-best-of-feed.py"
@@ -239,7 +239,7 @@ echo "* Generated ${violin_count} violin plots"
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 5: Generating ECDF plots (T=0 vs T=144)..."
+echo "* Step 5: Plotting full-feed alignment (T=0 vs T=144)..."
 echo ""
 
 declare -a groups=(
@@ -251,17 +251,20 @@ declare -a groups=(
   "bot-f-*-*:f:Group 15"
 )
 
-declare -a scorers=("haiku8" "haikua" "haikuf")
+declare -a scorers=("haiku8" "haikua" "haikuf" "opus8" "opusa" "opusf")
 declare -A scorer_labels=(
   ["haiku8"]="P8 (Haiku)"
   ["haikua"]="P10 (Haiku)"
   ["haikuf"]="P15 (Haiku)"
+  ["opus8"]="P8 (Opus)"
+  ["opusa"]="P10 (Opus)"
+  ["opusf"]="P15 (Opus)"
 )
 
 for group_spec in "${groups[@]}"; do
   IFS=':' read -r pattern short_name display_name <<< "${group_spec}"
 
-  mapfile -t tsv_files < <(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf_${pattern}.tsv" -type f | sort || true)
+  mapfile -t tsv_files < <(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf_${pattern}.tsv" -type f | sort || true)
 
   if [[ ${#tsv_files[@]} -eq 0 ]]; then
     echo "  Skipping ${display_name}: no matching files found"
@@ -272,7 +275,9 @@ for group_spec in "${groups[@]}"; do
 
   for scorer in "${scorers[@]}"; do
     pref_label="${scorer_labels[${scorer}]}"
-    output_file="${FIGURES_DIR}/ecdf-${short_name}-haiku-${scorer: -1}.png"
+    model_name="${scorer%?}"
+    pref_code="${scorer: -1}"
+    output_file="${FIGURES_DIR}/ecdf-${short_name}-${model_name}-${pref_code}.png"
     title="${display_name}'s Feed Alignment with ${pref_label}"
 
     "${SCRIPT_DIR}/scripts/plot-ecdf-t0-vs-t144.py" \
@@ -283,9 +288,9 @@ for group_spec in "${groups[@]}"; do
   done
 done
 
-plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "ecdf-*-haiku-*.png" -type f | wc -l || true)
+plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "ecdf-*.png" -type f | wc -l || true)
 echo ""
-echo "* Generated ${plot_count} ECDF plots in ${FIGURES_DIR}/"
+echo "* Generated ${plot_count} ECDF plots (36 expected: 6 groups × 6 scorers) in ${FIGURES_DIR}/"
 echo ""
 echo "#########################################################################"
 echo ""

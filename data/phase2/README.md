@@ -71,24 +71,33 @@ The **ad hoc** plots show the alignment scores (given by Haiku 4.5) of the most-
 
 The **post hoc** plots show the alignment scores (given by Haiku 4.5 and Opus 4.7) of the most-aligned post of each feed received by all groups, with respect to all three preferences. We use Opus to test whether effects are robust to a different (more capable) model, which helps rule out that improvements are just artifacts of Haiku's selection bias.
 
-| Model, Preference |                **Public**                |                **Null**                |                **Random**                |             **Group 8**             |            **Group 10**             |            **Group 15**             |
-| ----------------: | :--------------------------------------: | :------------------------------------: | :--------------------------------------: | :---------------------------------: | :---------------------------------: | :---------------------------------: |
-|     Haiku 4.5, P8 | ![](./figures/violin-public-haiku-8.png) | ![](./figures/violin-null-haiku-8.png) | ![](./figures/violin-random-haiku-8.png) | ![](./figures/violin-8-haiku-8.png) | ![](./figures/violin-a-haiku-8.png) | ![](./figures/violin-f-haiku-8.png) |
-|    Haiku 4.5, P10 | ![](./figures/violin-public-haiku-a.png) | ![](./figures/violin-null-haiku-a.png) | ![](./figures/violin-random-haiku-a.png) | ![](./figures/violin-8-haiku-a.png) | ![](./figures/violin-a-haiku-a.png) | ![](./figures/violin-f-haiku-a.png) |
-|    Haiku 4.5, P15 | ![](./figures/violin-public-haiku-f.png) | ![](./figures/violin-null-haiku-f.png) | ![](./figures/violin-random-haiku-f.png) | ![](./figures/violin-8-haiku-f.png) | ![](./figures/violin-a-haiku-f.png) | ![](./figures/violin-f-haiku-f.png) |
-|  **Opus 4.7, P8** | ![](./figures/violin-public-opus-8.png)  | ![](./figures/violin-null-opus-8.png)  | ![](./figures/violin-random-opus-8.png)  | ![](./figures/violin-8-opus-8.png)  | ![](./figures/violin-a-opus-8.png)  | ![](./figures/violin-f-opus-8.png)  |
-| **Opus 4.7, P10** | ![](./figures/violin-public-opus-a.png)  | ![](./figures/violin-null-opus-a.png)  | ![](./figures/violin-random-opus-a.png)  | ![](./figures/violin-8-opus-a.png)  | ![](./figures/violin-a-opus-a.png)  | ![](./figures/violin-f-opus-a.png)  |
-| **Opus 4.7, P15** | ![](./figures/violin-public-opus-f.png)  | ![](./figures/violin-null-opus-f.png)  | ![](./figures/violin-random-opus-f.png)  | ![](./figures/violin-8-opus-f.png)  | ![](./figures/violin-a-opus-f.png)  | ![](./figures/violin-f-opus-f.png)  |
+| Haiku 4.5 |                  Public                  |                  Null                  |                  Random                  |               Group 8               |              Group 10               |              Group 15               |
+| :-------: | :--------------------------------------: | :------------------------------------: | :--------------------------------------: | :---------------------------------: | :---------------------------------: | :---------------------------------: |
+|    P8     | ![](./figures/violin-public-haiku-8.png) | ![](./figures/violin-null-haiku-8.png) | ![](./figures/violin-random-haiku-8.png) | ![](./figures/violin-8-haiku-8.png) | ![](./figures/violin-a-haiku-8.png) | ![](./figures/violin-f-haiku-8.png) |
+|    P10    | ![](./figures/violin-public-haiku-a.png) | ![](./figures/violin-null-haiku-a.png) | ![](./figures/violin-random-haiku-a.png) | ![](./figures/violin-8-haiku-a.png) | ![](./figures/violin-a-haiku-a.png) | ![](./figures/violin-f-haiku-a.png) |
+|    P15    | ![](./figures/violin-public-haiku-f.png) | ![](./figures/violin-null-haiku-f.png) | ![](./figures/violin-random-haiku-f.png) | ![](./figures/violin-8-haiku-f.png) | ![](./figures/violin-a-haiku-f.png) | ![](./figures/violin-f-haiku-f.png) |
+
+| Opus 4.7 |                 Public                  |                 Null                  |                 Random                  |              Group 8               |              Group 10              |              Group 15              |
+| :------: | :-------------------------------------: | :-----------------------------------: | :-------------------------------------: | :--------------------------------: | :--------------------------------: | :--------------------------------: |
+|    P8    | ![](./figures/violin-public-opus-8.png) | ![](./figures/violin-null-opus-8.png) | ![](./figures/violin-random-opus-8.png) | ![](./figures/violin-8-opus-8.png) | ![](./figures/violin-a-opus-8.png) | ![](./figures/violin-f-opus-8.png) |
+|   P10    | ![](./figures/violin-public-opus-a.png) | ![](./figures/violin-null-opus-a.png) | ![](./figures/violin-random-opus-a.png) | ![](./figures/violin-8-opus-a.png) | ![](./figures/violin-a-opus-a.png) | ![](./figures/violin-f-opus-a.png) |
+|   P15    | ![](./figures/violin-public-opus-f.png) | ![](./figures/violin-null-opus-f.png) | ![](./figures/violin-random-opus-f.png) | ![](./figures/violin-8-opus-f.png) | ![](./figures/violin-a-opus-f.png) | ![](./figures/violin-f-opus-f.png) |
 
 ### Full-feed alignment
 
 Full-feed alignment measures the alignment score distribution across all posts in each feed. This shows the complete landscape of what content is actually present in feeds.
 
-| Model, Preference |               **Public**               |               **Null**               |               **Random**               |            **Group 8**            |           **Group 10**            |           **Group 15**            |
-| ----------------- | :------------------------------------: | :----------------------------------: | :------------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: |
-| Haiku 4.5, P8     | ![](./figures/ecdf-public-haiku-8.png) | ![](./figures/ecdf-null-haiku-8.png) | ![](./figures/ecdf-random-haiku-8.png) | ![](./figures/ecdf-8-haiku-8.png) | ![](./figures/ecdf-a-haiku-8.png) | ![](./figures/ecdf-f-haiku-8.png) |
-| Haiku 4.5, P10    | ![](./figures/ecdf-public-haiku-a.png) | ![](./figures/ecdf-null-haiku-a.png) | ![](./figures/ecdf-random-haiku-a.png) | ![](./figures/ecdf-8-haiku-a.png) | ![](./figures/ecdf-a-haiku-a.png) | ![](./figures/ecdf-f-haiku-a.png) |
-| Haiku 4.5, P15    | ![](./figures/ecdf-public-haiku-f.png) | ![](./figures/ecdf-null-haiku-f.png) | ![](./figures/ecdf-random-haiku-f.png) | ![](./figures/ecdf-8-haiku-f.png) | ![](./figures/ecdf-a-haiku-f.png) | ![](./figures/ecdf-f-haiku-f.png) |
+| Haiku 4.5 |                 Public                 |                 Null                 |                 Random                 |              Group 8              |             Group 10              |             Group 15              |
+| :-------: | :------------------------------------: | :----------------------------------: | :------------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: |
+|    P8     | ![](./figures/ecdf-public-haiku-8.png) | ![](./figures/ecdf-null-haiku-8.png) | ![](./figures/ecdf-random-haiku-8.png) | ![](./figures/ecdf-8-haiku-8.png) | ![](./figures/ecdf-a-haiku-8.png) | ![](./figures/ecdf-f-haiku-8.png) |
+|    P10    | ![](./figures/ecdf-public-haiku-a.png) | ![](./figures/ecdf-null-haiku-a.png) | ![](./figures/ecdf-random-haiku-a.png) | ![](./figures/ecdf-8-haiku-a.png) | ![](./figures/ecdf-a-haiku-a.png) | ![](./figures/ecdf-f-haiku-a.png) |
+|    P15    | ![](./figures/ecdf-public-haiku-f.png) | ![](./figures/ecdf-null-haiku-f.png) | ![](./figures/ecdf-random-haiku-f.png) | ![](./figures/ecdf-8-haiku-f.png) | ![](./figures/ecdf-a-haiku-f.png) | ![](./figures/ecdf-f-haiku-f.png) |
+
+| Opus 4.7 |                Public                 |                Null                 |                Random                 |             Group 8              |             Group 10             |             Group 15             |
+| :------: | :-----------------------------------: | :---------------------------------: | :-----------------------------------: | :------------------------------: | :------------------------------: | :------------------------------: |
+|    P8    | ![](./figures/ecdf-public-opus-8.png) | ![](./figures/ecdf-null-opus-8.png) | ![](./figures/ecdf-random-opus-8.png) | ![](./figures/ecdf-8-opus-8.png) | ![](./figures/ecdf-a-opus-8.png) | ![](./figures/ecdf-f-opus-8.png) |
+|   P10    | ![](./figures/ecdf-public-opus-a.png) | ![](./figures/ecdf-null-opus-a.png) | ![](./figures/ecdf-random-opus-a.png) | ![](./figures/ecdf-8-opus-a.png) | ![](./figures/ecdf-a-opus-a.png) | ![](./figures/ecdf-f-opus-a.png) |
+|   P15    | ![](./figures/ecdf-public-opus-f.png) | ![](./figures/ecdf-null-opus-f.png) | ![](./figures/ecdf-random-opus-f.png) | ![](./figures/ecdf-8-opus-f.png) | ![](./figures/ecdf-a-opus-f.png) | ![](./figures/ecdf-f-opus-f.png) |
 
 ### 2.1 Did different preferences affect steering effectiveness?
 
