@@ -1,0 +1,87 @@
+#!/bin/bash
+
+set -e
+shopt -s inherit_errexit
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+INTERIM_DIR="${SCRIPT_DIR}/1-interim"
+FIGURES_DIR="${SCRIPT_DIR}/3-figures"
+
+if [[ ! -d "${INTERIM_DIR}" ]]; then
+  echo "ERROR: Interim directory not found: ${INTERIM_DIR}" >&2
+  exit 1
+fi
+
+mkdir -p "${FIGURES_DIR}"
+
+declare -A SIGNAL_NAMES=(
+  [0]="Control (No Signal)"
+  [rL]="requestLess"
+  [rM]="requestMore"
+  [cI]="clickthroughItem"
+  [cA]="clickthroughAuthor"
+  [cR]="clickthroughReposter"
+  [cE]="clickthroughEmbed"
+  [iS]="interactionSeen"
+  [iL]="interactionLike"
+  [iR]="interactionRepost"
+  [iC]="interactionReply"
+  [iQ]="interactionQuote"
+  [iX]="interactionShare"
+)
+
+SIGNALS=(0 rL rM cI cA cR cE iS iL iR iC iQ iX)
+
+echo "=========================================="
+echo "Generating Within-Group Jaccard Overlap Plots"
+echo "=========================================="
+echo ""
+
+total_jobs=0
+success_count=0
+
+for signal in "${SIGNALS[@]}"; do
+  total_jobs=$((total_jobs + 1))
+  signal_name="${SIGNAL_NAMES[${signal}]}"
+
+  # Collect all replica files for this signal
+  input_files=()
+  for replica in {0..4}; do
+    file="${INTERIM_DIR}/epoch-timestamp-feedContext-uri_bot-${signal}-${replica}.taipei.hsuanyuchou.net.tsv"
+    if [[ -f "${file}" ]]; then
+      input_files+=("${file}")
+    fi
+  done
+
+  # Check if we have at least 2 replicas
+  if [[ ${#input_files[@]} -lt 2 ]]; then
+    echo "  [SKIP ${total_jobs}/13] ${signal}: Need at least 2 replicas, found ${#input_files[@]}"
+    continue
+  fi
+
+  output_file="${FIGURES_DIR}/jaccard-within-group-${signal}.png"
+  title="Within-Group Overlap: ${signal_name}"
+
+  echo "  [${total_jobs}/13] ${signal}: Computing overlap for ${#input_files[@]} replicas..."
+
+  if "${SCRIPT_DIR}/scripts/plot-jaccard-group-overlap.py" \
+    "${input_files[@]}" \
+    --title "${title}" \
+    > "${output_file}"; then
+    success_count=$((success_count + 1))
+    echo "  [DONE ${total_jobs}/13] ${signal}"
+  else
+    echo "  [FAIL ${total_jobs}/13] ${signal}: Script failed" >&2
+  fi
+done
+
+echo ""
+echo "=========================================="
+echo "Summary"
+echo "=========================================="
+echo "Total plots attempted: ${total_jobs}"
+echo "Successfully generated: ${success_count}"
+echo "Failed: $((total_jobs - success_count))"
+echo ""
+echo "Output directory: ${FIGURES_DIR}"
+echo "=========================================="
