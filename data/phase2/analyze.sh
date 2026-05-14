@@ -20,7 +20,7 @@ RAW_FULL_HAIKU_DIR="${SCRIPT_DIR}/0-raw-full-haiku"
 RAW_FULL_OPUS_DIR="${SCRIPT_DIR}/0-raw-full-opus"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
-FIGURES_DIR="${SCRIPT_DIR}/figures"
+FIGURES_DIR="${SCRIPT_DIR}/3-figures"
 
 # Create directories if they don't exist
 mkdir -p "${INTERIM_DIR}"
