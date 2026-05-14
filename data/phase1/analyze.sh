@@ -22,8 +22,8 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 # Configuration
 KEEP_AFTER="2026-04-17T04:11Z"   # Keep feeds after this timestamp
 KEEP_BEFORE="2026-04-24T04:14Z"  # Keep feeds before this timestamp
-# PERMUTATIONS=9999                # Use 9999 for publication quality
-PERMUTATIONS=1                   # Use 1 for testing (faster)
+PERMUTATIONS=9999                # Use 9999 for publication quality
+# PERMUTATIONS=1                 # Use 1 for testing (faster)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
@@ -189,42 +189,10 @@ echo "* Generated ${stackplot_count} stack plots"
 echo ""
 echo ""
 echo "#########################################################################"
-
-final_tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-feedContext-uri_*.tsv" -type f | wc -l || true)
-final_reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-*.txt" -type f | wc -l || true)
-final_composition_tsv=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "composition-*.tsv" -type f | wc -l || true)
-final_anosim_png=$(find "${FIGURES_DIR}" -maxdepth 1 -name "anosim-*.png" -type f | wc -l || true)
-final_permanova_png=$(find "${FIGURES_DIR}" -maxdepth 1 -name "permanova-*.png" -type f | wc -l || true)
-final_composition_stackplot=$(find "${FIGURES_DIR}" -maxdepth 1 -name "stackplot-*.png" -type f | wc -l || true)
-final_time_individual=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "time-before-first-feedContext-category_bot-*.tsv" -type f | wc -l || true)
-final_time_aggregated=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "time-before-first-feedContext-category_signal-*_aggregated.tsv" -type f | wc -l || true)
+echo ""
 
 cat <<SUMMARY
 ---------------------------------------
        Processing Complete
 ---------------------------------------
-
-Interim data (${INTERIM_DIR}):
-  - ${final_tsv_count} TSV files (format: epoch-timestamp-feedContext-uri) (66 total: 65 bots + 1 public)
-
-Processed data (${PROCESSED_DIR}):
-  - ${final_reappearance_count} reappearance reports (DV2, experimental bots only)
-  - ${final_composition_tsv} composition test files (DV1, ANOSIM + PERMANOVA):
-      * composition-temporal-snapshot.tsv (tests at each timepoint)
-      * composition-temporal-cumulative.tsv (cumulative tests from experiment start)
-  - ${final_time_individual} individual time measurement files (wall-clock time to first feedContext)
-  - ${final_time_aggregated} aggregated time measurement files (by signal group)
-
-Figures (${FIGURES_DIR}):
-  - ${final_anosim_png} ANOSIM R(t) plots
-  - ${final_permanova_png} PERMANOVA F(t) plots
-  - ${final_composition_stackplot} composition stack plots (proportion-based)
-
-Statistical test configuration:
-  - Tests: ANOSIM (rank-based) + PERMANOVA (distance-based)
-  - Permutations: ${PERMUTATIONS} per test
-  - Random seed: 42 (deterministic, reproducible)
-  - Distance metric: Bray-Curtis dissimilarity
-
-All analysis complete! Results ready for publication.
 SUMMARY
