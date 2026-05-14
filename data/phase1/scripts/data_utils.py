@@ -57,10 +57,10 @@ EXPERIMENTAL_SIGNALS = [
 
 
 def load_tsv_file(filepath):
-    """Load a processed TSV file with timestamp, postUri, feedContext."""
+    """Load a processed TSV file with epoch, timestamp, feedContext, postUri."""
     try:
         df = pd.read_csv(
-            filepath, sep="\t", names=["timestamp", "postUri", "feedContext"]
+            filepath, sep="\t", names=["epoch", "timestamp", "feedContext", "postUri"]
         )
         df["timestamp"] = pd.to_datetime(df["timestamp"])
         return df
@@ -74,7 +74,7 @@ def extract_feedcontext_proportions(df, time_window=None):
     Extract feedContext proportions from a dataframe.
 
     Args:
-        df: DataFrame with columns [timestamp, postUri, feedContext]
+        df: DataFrame with columns [epoch, timestamp, feedContext, postUri]
         time_window: Optional tuple (start_time, end_time) to filter data
 
     Returns:
@@ -125,7 +125,7 @@ def load_all_bot_data(interim_dir):
     Load all bot TSV files from interim data directory.
 
     Args:
-        interim_dir: Path to directory containing timestamp-uri-feedContext_bot-*.tsv files
+        interim_dir: Path to directory containing epoch-timestamp-feedContext-uri_bot-*.tsv files
 
     Returns:
         dict: {signal_code: {replica_id: DataFrame}}
@@ -137,7 +137,7 @@ def load_all_bot_data(interim_dir):
 
     for signal in ["0"] + EXPERIMENTAL_SIGNALS:
         for replica in range(5):
-            pattern = f"timestamp-uri-feedContext_bot-{signal}-{replica}.taipei.hsuanyuchou.net.tsv"
+            pattern = f"epoch-timestamp-feedContext-uri_bot-{signal}-{replica}.taipei.hsuanyuchou.net.tsv"
             filepath = interim_path / pattern
 
             if filepath.exists():

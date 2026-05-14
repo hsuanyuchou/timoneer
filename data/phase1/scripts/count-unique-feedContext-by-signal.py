@@ -6,7 +6,7 @@
 """
 Count unique feedContext values seen by each signal group.
 
-Reads timestamp-uri-feedContext TSV files from interim directory and counts
+Reads epoch-timestamp-feedContext-uri TSV files from interim directory and counts
 the unique feedContext values observed by each signal type. Outputs a Markdown
 table showing which feedContext types appear in each signal group's feeds.
 
@@ -67,7 +67,7 @@ def main():
     signal_feedcontexts = defaultdict(set)
 
     # Process public feed file first
-    public_filepath = interim_dir / "timestamp-uri-feedContext_public.tsv"
+    public_filepath = interim_dir / "epoch-timestamp-feedContext-uri_public.tsv"
     if public_filepath.exists():
         df = load_tsv_file(public_filepath)
         if df is not None and len(df) > 0:
@@ -77,7 +77,7 @@ def main():
     # Process all bot files
     for signal_code, signal_name in SIGNAL_MAP.items():
         for replica in range(5):
-            pattern = f"timestamp-uri-feedContext_bot-{signal_code}-{replica}.taipei.hsuanyuchou.net.tsv"
+            pattern = f"epoch-timestamp-feedContext-uri_bot-{signal_code}-{replica}.taipei.hsuanyuchou.net.tsv"
             filepath = interim_dir / pattern
 
             if not filepath.exists():

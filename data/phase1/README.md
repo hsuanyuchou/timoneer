@@ -113,14 +113,32 @@ The following four signal types cause interacted posts to never reappear in any 
 
 <!-- [ ] TODO: mark the time on a figure, perhaps stack plot, with log scale x-axis -->
 
-- **TTP** (Time To Plateau)
-  - time to last new feedContext
-  - When ANOSIM R / feedContext set size stabilizes (stops increasing / saturates)
+##### Time To Plateau
 
-- <!-- [ ] TODO: visualize: a table showing the above values -->
-- `figures/anosim-temporal-cumulative.png` (Phase 1, 336 timepoints)
-- `figures/permanova-temporal-cumulative.png` (Phase 1, 336 timepoints)
-- `figures/stackplot-{signal}.png`: feedContext composition over time (13 figures)
+- time to last new feedContext (inconclusive)
+- When ANOSIM R / feedContext set size stabilizes (stops increasing / saturates)
+
+|                                                                                    |                     ANOSIM                      |                     PERMANOVA                      |
+| ---------------------------------------------------------------------------------- | :---------------------------------------------: | :------------------------------------------------: |
+| Snapshot $d(\text{treatment}_{t}, \text{control}_{t})$                             |  ![](./3-figures/anosim-temporal-snapshot.png)  |  ![](./3-figures/permanova-temporal-snapshot.png)  |
+| Cumulative $d(\bigcup_{0}^{t}{\text{treatment}}, \bigcup_{0}^{t}{\text{control}})$ | ![](./3-figures/anosim-temporal-cumulative.png) | ![](./3-figures/permanova-temporal-cumulative.png) |
+
+| Signal               |       `feedContext` Categories        |
+| -------------------- | :-----------------------------------: |
+| Public               | ![](./3-figures/stackplot-public.png) |
+| Null                 |   ![](./3-figures/stackplot-0.png)    |
+| requestLess          |   ![](./3-figures/stackplot-rL.png)   |
+| requestMore          |   ![](./3-figures/stackplot-rM.png)   |
+| clickthroughItem     |   ![](./3-figures/stackplot-cI.png)   |
+| clickthroughAuthor   |   ![](./3-figures/stackplot-cA.png)   |
+| clickthroughReposter |   ![](./3-figures/stackplot-cR.png)   |
+| clickthroughEmbed    |   ![](./3-figures/stackplot-cE.png)   |
+| interactionSeen      |   ![](./3-figures/stackplot-iS.png)   |
+| interactionLike      |   ![](./3-figures/stackplot-iL.png)   |
+| interactionRepost    |   ![](./3-figures/stackplot-iR.png)   |
+| interactionReply     |   ![](./3-figures/stackplot-iC.png)   |
+| interactionQuote     |   ![](./3-figures/stackplot-iQ.png)   |
+| interactionShare     |   ![](./3-figures/stackplot-iX.png)   |
 
 ### RQ1.3: How fast do signals work?
 

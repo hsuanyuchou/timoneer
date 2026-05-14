@@ -16,8 +16,8 @@ Usage:
     uv run plot-permanova-f-snapshot.py [INPUT_TSV] [OUTPUT_PNG]
 
 Arguments:
-    INPUT_TSV    Path to temporal snapshot TSV (default: figures/composition-temporal-snapshot.tsv)
-    OUTPUT_PNG   Output plot path (default: figures/permanova-temporal-snapshot.png)
+    INPUT_TSV    Path to temporal snapshot TSV (default: 3-figures/composition-temporal-snapshot.tsv)
+    OUTPUT_PNG   Output plot path (default: 3-figures/permanova-temporal-snapshot.png)
 """
 
 import sys
@@ -88,8 +88,8 @@ def main():
     # Default paths
     script_dir = Path(__file__).parent
     project_dir = script_dir.parent
-    default_input = project_dir / "figures" / "composition-temporal-snapshot.tsv"
-    default_output = project_dir / "figures" / "permanova-temporal-snapshot.png"
+    default_input = project_dir / "3-figures" / "composition-temporal-snapshot.tsv"
+    default_output = project_dir / "3-figures" / "permanova-temporal-snapshot.png"
 
     # Parse arguments
     if len(sys.argv) > 2:

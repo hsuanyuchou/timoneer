@@ -165,7 +165,7 @@ def main():
     interim_dir = project_dir / args.interim_dir
     output_dir = project_dir / args.output_dir
     output_dir.mkdir(exist_ok=True)
-    figures_dir = project_dir / "figures"
+    figures_dir = project_dir / "3-figures"
     figures_dir.mkdir(exist_ok=True)
 
     print("=" * 70)

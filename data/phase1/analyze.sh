@@ -29,7 +29,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
-FIGURES_DIR="${SCRIPT_DIR}/figures"
+FIGURES_DIR="${SCRIPT_DIR}/3-figures"
 
 # Create directories if they don't exist
 mkdir -p "${INTERIM_DIR}"

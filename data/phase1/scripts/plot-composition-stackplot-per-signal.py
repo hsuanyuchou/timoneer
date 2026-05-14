@@ -9,7 +9,7 @@
 """
 Plot feedContext Composition Stack Plots for Signal Replicas
 
-Reads all timestamp-uri-feedContext_bot-{signal}-*.tsv files for a given signal type
+Reads all epoch-timestamp-feedContext-uri_bot-{signal}-*.tsv files for a given signal type
 and generates a multi-panel stack plot showing all replicas.
 
 Usage:
@@ -17,7 +17,7 @@ Usage:
 
 Arguments:
     SIGNAL_TYPE         Signal type code (e.g., "rM" for requestMore, "0" for control, "iL" for interactionLike)
-    OUTPUT_PNG          Output plot path (default: figures/stackplot-{signal}.png)
+    OUTPUT_PNG          Output plot path (default: 3-figures/stackplot-{signal}.png)
     --last-timepoint N  Only consider data from T=0 to T=N (optional)
 
 Examples:
@@ -115,10 +115,10 @@ def create_replica_stackplots(signal_files, output_path, signal_type, last_timep
         ax = axes[idx]
 
         # Extract replica ID from filename
-        replica_id = Path(file_path).stem.replace("timestamp-uri-feedContext_bot-", "")
+        replica_id = Path(file_path).stem.replace("epoch-timestamp-feedContext-uri_bot-", "")
 
         # Load data
-        df = pd.read_csv(file_path, sep="\t", names=["timestamp", "uri", "feedContext"])
+        df = pd.read_csv(file_path, sep="\t", names=["epoch", "timestamp", "feedContext", "uri"])
 
         # Prepare data
         pivot_df = prepare_stackplot_data(df, last_timepoint)
@@ -170,7 +170,7 @@ def main():
     script_dir = Path(__file__).parent
     project_dir = script_dir.parent
     interim_dir = project_dir / "1-interim"
-    processed_dir = project_dir / "figures"
+    processed_dir = project_dir / "3-figures"
 
     # Parse arguments
     args = sys.argv[1:]
@@ -205,7 +205,7 @@ def main():
         output_path = processed_dir / f"stackplot-{signal_type}{suffix}.png"
 
     # Find all matching TSV files
-    pattern = str(interim_dir / f"timestamp-uri-feedContext_bot-{signal_type}-*.taipei.hsuanyuchou.net.tsv")
+    pattern = str(interim_dir / f"epoch-timestamp-feedContext-uri_bot-{signal_type}-*.taipei.hsuanyuchou.net.tsv")
     signal_files = glob(pattern)
 
     if not signal_files:

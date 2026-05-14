@@ -9,15 +9,15 @@
 """
 Plot feedContext Composition Stack Plot
 
-Reads timestamp-uri-feedContext_{id}.tsv and generates a stack plot showing
+Reads epoch-timestamp-feedContext-uri_{id}.tsv and generates a stack plot showing
 the count of four feedContext value types over time.
 
 Usage:
     uv run plot-stackplot-per-bot.py INPUT_TSV [OUTPUT_PNG] [--last-timepoint N]
 
 Arguments:
-    INPUT_TSV           Path to feedContext TSV (e.g., 1-interim/timestamp-uri-feedContext_bot-0-0.taipei.hsuanyuchou.net.tsv)
-    OUTPUT_PNG          Output plot path (default: figures/stackplot-{bot_id}.png)
+    INPUT_TSV           Path to feedContext TSV (e.g., 1-interim/epoch-timestamp-feedContext-uri_bot-0-0.taipei.hsuanyuchou.net.tsv)
+    OUTPUT_PNG          Output plot path (default: 3-figures/stackplot-{bot_id}.png)
     --last-timepoint N  Only consider data from T=0 to T=N (optional)
 """
 
@@ -116,7 +116,7 @@ def main():
     # Default paths
     script_dir = Path(__file__).parent
     project_dir = script_dir.parent
-    processed_dir = project_dir / "figures"
+    processed_dir = project_dir / "3-figures"
 
     # Parse arguments
     args = sys.argv[1:]
@@ -145,7 +145,7 @@ def main():
     input_path = Path(args[0])
 
     # Extract bot ID from filename
-    bot_id = input_path.stem.replace("timestamp-uri-feedContext_", "")
+    bot_id = input_path.stem.replace("epoch-timestamp-feedContext-uri_", "")
 
     if len(args) > 1:
         output_path = Path(args[1])
@@ -155,7 +155,7 @@ def main():
 
     # Load data
     print(f"Loading data from {input_path}...")
-    df = pd.read_csv(input_path, sep="\t", names=["timestamp", "uri", "feedContext"])
+    df = pd.read_csv(input_path, sep="\t", names=["epoch", "timestamp", "feedContext", "uri"])
 
     # Generate plot
     if last_timepoint is not None:

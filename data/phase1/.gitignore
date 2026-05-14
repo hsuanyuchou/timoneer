@@ -1,6 +1,5 @@
 1-interim/
 2-processed/
-!2-processed/*.png
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

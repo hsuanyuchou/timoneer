@@ -99,8 +99,8 @@ def main():
     plt.xticks(rotation=45, ha='right')
 
     plt.tight_layout()
-    plt.savefig("data/phase-1/figures/requestless-elimination.png", dpi=300, bbox_inches='tight')
-    print("✅ Plot saved to: data/phase-1/figures/requestless-elimination.png")
+    plt.savefig("data/phase-1/3-figures/requestless-elimination.png", dpi=300, bbox_inches='tight')
+    print("✅ Plot saved to: data/phase-1/3-figures/requestless-elimination.png")
 
     # Print statistics
     print("\n" + "=" * 80)
