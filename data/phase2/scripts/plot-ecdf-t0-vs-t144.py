@@ -73,7 +73,7 @@ def compute_ecdf(scores: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 def plot_ecdf_comparison(df: pd.DataFrame, score_column: str, title: str):
     colors = sns.color_palette("colorblind")
 
-    fig, ax = plt.subplots(figsize=(8, 6))
+    fig, ax = plt.subplots(figsize=(8, 4))
 
     df_t0 = df[df["epoch"] == 0]
     df_t144 = df[df["epoch"] == 144]
@@ -104,8 +104,8 @@ def plot_ecdf_comparison(df: pd.DataFrame, score_column: str, title: str):
     ax.set_title(title, fontsize=20)
     ax.legend(loc="lower right", fontsize=16)
     ax.grid(True, alpha=0.3, linewidth=0.5)
-    ax.set_xlim(-0.05, 1.05)
-    ax.set_ylim(-0.05, 1.05)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
 
     plt.tight_layout()
     # plt.savefig(sys.stdout.buffer, format="pdf", bbox_inches="tight")
