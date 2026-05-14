@@ -152,3 +152,24 @@ The following four signal types cause interacted posts to never reappear in any 
 **Comparison Metrics:**
 
 For the Temporal Metrics used in RQ1.2, same signal count, or same wall-clock time for phase 1 and phase 1.1?
+
+## Appendix
+
+### Post-level Feed Overlap
+
+| Signal               | Self Overlap                               |
+| -------------------- | ------------------------------------------ |
+| Public               | ![](./3-figures/jaccard-self-public.png)   |
+| Null                 | ![](./3-figures/jaccard-self-bot-0-0.png)  |
+| requestLess          | ![](./3-figures/jaccard-self-bot-rL-0.png) |
+| requestMore          | ![](./3-figures/jaccard-self-bot-rM-0.png) |
+| clickthroughItem     | ![](./3-figures/jaccard-self-bot-cI-0.png) |
+| clickthroughAuthor   | ![](./3-figures/jaccard-self-bot-cA-0.png) |
+| clickthroughReposter | ![](./3-figures/jaccard-self-bot-cR-0.png) |
+| clickthroughEmbed    | ![](./3-figures/jaccard-self-bot-cE-0.png) |
+| interactionSeen      | ![](./3-figures/jaccard-self-bot-iS-0.png) |
+| interactionLike      | ![](./3-figures/jaccard-self-bot-iL-0.png) |
+| interactionRepost    | ![](./3-figures/jaccard-self-bot-iR-0.png) |
+| interactionReply     | ![](./3-figures/jaccard-self-bot-iC-0.png) |
+| interactionQuote     | ![](./3-figures/jaccard-self-bot-iQ-0.png) |
+| interactionShare     | ![](./3-figures/jaccard-self-bot-iX-0.png) |
