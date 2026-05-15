@@ -119,6 +119,7 @@ def plot_jaccard_group_overlap(
     ax.set_xlabel("Epoch (30-minute intervals)", fontsize=16)
     ax.set_ylabel("Jaccard Index (Intersection over Union)", fontsize=16)
     ax.set_title(f"{title} (n={num_instances})", fontsize=20)
+    ax.set_xlim(-8, 336 + 8)
     ax.set_ylim(-0.05, 1.05)
     ax.tick_params(axis="both", labelsize=14)
 

@@ -113,6 +113,7 @@ def plot_self_overlap(
     ax.tick_params(axis="both", labelsize=14)
     ax.legend(loc="best", fontsize=11, ncol=1)
     ax.grid(True, alpha=0.3, linewidth=0.5)
+    ax.set_xlim(-8, 336 + 8)
     ax.set_ylim(-0.05, 1.05)
 
     plt.tight_layout()
