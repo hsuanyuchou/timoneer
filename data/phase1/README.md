@@ -157,19 +157,19 @@ For the Temporal Metrics used in RQ1.2, same signal count, or same wall-clock ti
 
 ### Post-level Feed Overlap
 
-| Signal               | Self Overlap                               | Within-Group Overlap                         |
-| -------------------- | ------------------------------------------ | -------------------------------------------- |
-| Public               | ![](./3-figures/jaccard-self-public.png)   |                                              |
-| Null                 | ![](./3-figures/jaccard-self-bot-0-0.png)  | ![](./3-figures/jaccard-within-group-0.png)  |
-| requestLess          | ![](./3-figures/jaccard-self-bot-rL-0.png) | ![](./3-figures/jaccard-within-group-rL.png) |
-| requestMore          | ![](./3-figures/jaccard-self-bot-rM-0.png) | ![](./3-figures/jaccard-within-group-rM.png) |
-| clickthroughItem     | ![](./3-figures/jaccard-self-bot-cI-0.png) | ![](./3-figures/jaccard-within-group-cI.png) |
-| clickthroughAuthor   | ![](./3-figures/jaccard-self-bot-cA-0.png) | ![](./3-figures/jaccard-within-group-cA.png) |
-| clickthroughReposter | ![](./3-figures/jaccard-self-bot-cR-0.png) | ![](./3-figures/jaccard-within-group-cR.png) |
-| clickthroughEmbed    | ![](./3-figures/jaccard-self-bot-cE-0.png) | ![](./3-figures/jaccard-within-group-cE.png) |
-| interactionSeen      | ![](./3-figures/jaccard-self-bot-iS-0.png) | ![](./3-figures/jaccard-within-group-iS.png) |
-| interactionLike      | ![](./3-figures/jaccard-self-bot-iL-0.png) | ![](./3-figures/jaccard-within-group-iL.png) |
-| interactionRepost    | ![](./3-figures/jaccard-self-bot-iR-0.png) | ![](./3-figures/jaccard-within-group-iR.png) |
-| interactionReply     | ![](./3-figures/jaccard-self-bot-iC-0.png) | ![](./3-figures/jaccard-within-group-iC.png) |
-| interactionQuote     | ![](./3-figures/jaccard-self-bot-iQ-0.png) | ![](./3-figures/jaccard-within-group-iQ.png) |
-| interactionShare     | ![](./3-figures/jaccard-self-bot-iX-0.png) | ![](./3-figures/jaccard-within-group-iX.png) |
+| Signal               | Self Overlap                               | Within-Group Overlap                         | Between-Group Overlap                           |
+| -------------------- | ------------------------------------------ | -------------------------------------------- | ----------------------------------------------- |
+| Public               | ![](./3-figures/jaccard-self-public.png)   |                                              |                                                 |
+| Null                 | ![](./3-figures/jaccard-self-bot-0-0.png)  | ![](./3-figures/jaccard-within-group-0.png)  |                                                 |
+| requestLess          | ![](./3-figures/jaccard-self-bot-rL-0.png) | ![](./3-figures/jaccard-within-group-rL.png) | ![](./3-figures/jaccard-between-rL-control.png) |
+| requestMore          | ![](./3-figures/jaccard-self-bot-rM-0.png) | ![](./3-figures/jaccard-within-group-rM.png) | ![](./3-figures/jaccard-between-rM-control.png) |
+| clickthroughItem     | ![](./3-figures/jaccard-self-bot-cI-0.png) | ![](./3-figures/jaccard-within-group-cI.png) | ![](./3-figures/jaccard-between-cI-control.png) |
+| clickthroughAuthor   | ![](./3-figures/jaccard-self-bot-cA-0.png) | ![](./3-figures/jaccard-within-group-cA.png) | ![](./3-figures/jaccard-between-cA-control.png) |
+| clickthroughReposter | ![](./3-figures/jaccard-self-bot-cR-0.png) | ![](./3-figures/jaccard-within-group-cR.png) | ![](./3-figures/jaccard-between-cR-control.png) |
+| clickthroughEmbed    | ![](./3-figures/jaccard-self-bot-cE-0.png) | ![](./3-figures/jaccard-within-group-cE.png) | ![](./3-figures/jaccard-between-cE-control.png) |
+| interactionSeen      | ![](./3-figures/jaccard-self-bot-iS-0.png) | ![](./3-figures/jaccard-within-group-iS.png) | ![](./3-figures/jaccard-between-iS-control.png) |
+| interactionLike      | ![](./3-figures/jaccard-self-bot-iL-0.png) | ![](./3-figures/jaccard-within-group-iL.png) | ![](./3-figures/jaccard-between-iL-control.png) |
+| interactionRepost    | ![](./3-figures/jaccard-self-bot-iR-0.png) | ![](./3-figures/jaccard-within-group-iR.png) | ![](./3-figures/jaccard-between-iR-control.png) |
+| interactionReply     | ![](./3-figures/jaccard-self-bot-iC-0.png) | ![](./3-figures/jaccard-within-group-iC.png) | ![](./3-figures/jaccard-between-iC-control.png) |
+| interactionQuote     | ![](./3-figures/jaccard-self-bot-iQ-0.png) | ![](./3-figures/jaccard-within-group-iQ.png) | ![](./3-figures/jaccard-between-iQ-control.png) |
+| interactionShare     | ![](./3-figures/jaccard-self-bot-iX-0.png) | ![](./3-figures/jaccard-within-group-iX.png) | ![](./3-figures/jaccard-between-iX-control.png) |
