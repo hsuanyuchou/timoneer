@@ -120,3 +120,42 @@ echo "Failed: $((total_jobs - success_count))"
 echo ""
 echo "Output directory: ${FIGURES_DIR}"
 echo "=========================================="
+
+echo ""
+echo "=========================================="
+echo "Generating Self-Overlap Violin Plots"
+echo "=========================================="
+echo ""
+
+DELTA_VALUES=(1 4 16 64)
+
+for delta in "${DELTA_VALUES[@]}"; do
+  echo "  Generating violin plot for delta=${delta}..."
+
+  if "${SCRIPT_DIR}/scripts/plot-jaccard-violin-self-overlap.py" \
+    --delta "${delta}" \
+    --group "Public" "${INTERIM_DIR}/epoch-timestamp-feedContext-uri_public.tsv" \
+    --group "Control" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-0-*.taipei.hsuanyuchou.net.tsv \
+    --group "requestLess" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-rL-*.taipei.hsuanyuchou.net.tsv \
+    --group "requestMore" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-rM-*.taipei.hsuanyuchou.net.tsv \
+    --group "clickthroughItem" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-cI-*.taipei.hsuanyuchou.net.tsv \
+    --group "clickthroughAuthor" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-cA-*.taipei.hsuanyuchou.net.tsv \
+    --group "clickthroughReposter" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-cR-*.taipei.hsuanyuchou.net.tsv \
+    --group "clickthroughEmbed" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-cE-*.taipei.hsuanyuchou.net.tsv \
+    --group "interactionSeen" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-iS-*.taipei.hsuanyuchou.net.tsv \
+    --group "interactionLike" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-iL-*.taipei.hsuanyuchou.net.tsv \
+    --group "interactionRepost" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-iR-*.taipei.hsuanyuchou.net.tsv \
+    --group "interactionReply" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-iC-*.taipei.hsuanyuchou.net.tsv \
+    --group "interactionQuote" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-iQ-*.taipei.hsuanyuchou.net.tsv \
+    --group "interactionShare" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-iX-*.taipei.hsuanyuchou.net.tsv \
+    > "${FIGURES_DIR}/jaccard-violin-self-overlap-delta${delta}.png"; then
+    echo "  [DONE] delta=${delta}"
+  else
+    echo "  [FAIL] delta=${delta}: Script failed" >&2
+  fi
+done
+
+echo ""
+echo "Violin plots generated for delta values: ${DELTA_VALUES[*]}"
+echo ""
+echo "=========================================="
