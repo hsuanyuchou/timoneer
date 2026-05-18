@@ -81,11 +81,14 @@ def plot_ecdf_comparison(df: pd.DataFrame, score_column: str, title: str):
     scores_t0, cdf_t0 = compute_ecdf(df_t0[score_column].values)
     scores_t144, cdf_t144 = compute_ecdf(df_t144[score_column].values)
 
+    mean_t0 = df_t0[score_column].mean()
+    mean_t144 = df_t144[score_column].mean()
+
     ax.step(
         scores_t0,
         cdf_t0,
         where="post",
-        label=r"\(T = 0\)",
+        label=r"\(T = 0\) (mean: {:.3f})".format(mean_t0),
         linestyle=":",
         marker="o",
     )
@@ -93,7 +96,7 @@ def plot_ecdf_comparison(df: pd.DataFrame, score_column: str, title: str):
         scores_t144,
         cdf_t144,
         where="post",
-        label=r"\(T = 144\)",
+        label=r"\(T = 144\) (mean: {:.3f})".format(mean_t144),
         linestyle="-",
         marker="X",
     )
