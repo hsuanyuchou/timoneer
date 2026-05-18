@@ -76,21 +76,20 @@ def plot_between_group_overlap(
     jaccard_values = [jaccard_by_epoch[e] for e in epochs]
     mean_jaccard = sum(jaccard_values) / len(jaccard_values)
 
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(8, 4))
 
     colors = sns.color_palette("colorblind")
-    color = colors[0]
 
-    ax.scatter(epochs, jaccard_values, s=10, color=color, alpha=0.3)
-    ax.axhline(
-        y=mean_jaccard,
-        color=color,
-        linewidth=1.5,
+    ax.scatter(
+        epochs,
+        jaccard_values,
+        s=50,
+        color=colors[0],
         label=f"mean={mean_jaccard:.3f}",
     )
 
     ax.set_xlabel("Epoch (30-minute intervals)", fontsize=16)
-    ax.set_ylabel("Jaccard Index (Intersection over Union)", fontsize=16)
+    ax.set_ylabel("Jaccard Index", fontsize=16)
     ax.set_title(
         f"{title} (treatment n={num_treatment}, control n={num_control})", fontsize=20
     )
