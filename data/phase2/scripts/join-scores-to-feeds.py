@@ -47,6 +47,7 @@ def process_feed_file(
     feed_file: Path,
     haiku_scores: dict[str, dict[str, float]],
     opus_scores: dict[str, dict[str, float]],
+    gemma_scores: dict[str, dict[str, float]],
     output_file: Path,
 ):
     print(f"Processing: {feed_file.name}", file=sys.stderr)
@@ -76,10 +77,16 @@ def process_feed_file(
             opus_a = opus_uri_scores.get("a", "")
             opus_f = opus_uri_scores.get("f", "")
 
+            gemma_uri_scores = gemma_scores.get(uri, {})
+            gemma_8 = gemma_uri_scores.get("8", "")
+            gemma_a = gemma_uri_scores.get("a", "")
+            gemma_f = gemma_uri_scores.get("f", "")
+
             f_out.write(
                 f"{epoch}\t{timestamp}\t{req_id}\t{feed_context}\t{uri}\t"
                 f"{haiku_8}\t{haiku_a}\t{haiku_f}\t"
-                f"{opus_8}\t{opus_a}\t{opus_f}\n"
+                f"{opus_8}\t{opus_a}\t{opus_f}\t"
+                f"{gemma_8}\t{gemma_a}\t{gemma_f}\n"
             )
 
 
@@ -104,6 +111,12 @@ def main():
         help="Directory containing Opus scores JSONL files (default: data/phase2/0-raw-full-opus)",
     )
     parser.add_argument(
+        "--gemma-scores-dir",
+        type=Path,
+        default=Path("data/phase2/0-raw-full-gemma"),
+        help="Directory containing Gemma scores JSONL files (default: data/phase2/0-raw-full-gemma)",
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=Path("data/phase2/1-interim"),
@@ -120,6 +133,10 @@ def main():
     opus_scores = load_scores(args.opus_scores_dir, "opus")
     assert opus_scores
 
+    print("Loading Gemma alignment scores...", file=sys.stderr)
+    gemma_scores = load_scores(args.gemma_scores_dir, "gemma")
+    assert gemma_scores
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"\nProcessing {len(args.feed_files)} feed files...", file=sys.stderr)
@@ -129,13 +146,13 @@ def main():
         original_name = feed_file.name
         if original_name.startswith("epoch-timestamp-reqId-feedContext-uri_"):
             suffix = original_name[len("epoch-timestamp-reqId-feedContext-uri_") :]
-            output_name = f"epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf_{suffix}"
+            output_name = f"epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf-gemma8-gemmaa-gemmaf_{suffix}"
         else:
             output_name = f"{feed_file.stem}-with-scores.tsv"
 
         output_file = args.output_dir / output_name
 
-        process_feed_file(feed_file, haiku_scores, opus_scores, output_file)
+        process_feed_file(feed_file, haiku_scores, opus_scores, gemma_scores, output_file)
         print(f"  → {output_file.name}", file=sys.stderr)
 
     print(f"\n[Done] All files processed!", file=sys.stderr)

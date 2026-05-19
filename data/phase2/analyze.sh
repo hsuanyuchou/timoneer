@@ -18,6 +18,7 @@ RAW_BEST_HAIKU_DIR="${SCRIPT_DIR}/0-raw-best-haiku"
 RAW_BEST_OPUS_DIR="${SCRIPT_DIR}/0-raw-best-opus"
 RAW_FULL_HAIKU_DIR="${SCRIPT_DIR}/0-raw-full-haiku"
 RAW_FULL_OPUS_DIR="${SCRIPT_DIR}/0-raw-full-opus"
+RAW_FULL_GEMMA_DIR="${SCRIPT_DIR}/0-raw-full-gemma"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
 FIGURES_DIR="${SCRIPT_DIR}/3-figures"
@@ -148,6 +149,7 @@ if [[ -f "${feed_tsv_files[0]}" ]]; then
     "${feed_tsv_files[@]}" \
     --haiku-scores-dir "${RAW_FULL_HAIKU_DIR}" \
     --opus-scores-dir "${RAW_FULL_OPUS_DIR}" \
+    --gemma-scores-dir "${RAW_FULL_GEMMA_DIR}" \
     --output-dir "${INTERIM_DIR}"
 fi
 
@@ -251,7 +253,7 @@ declare -a groups=(
   "bot-f-*-*:f:Group 15"
 )
 
-declare -a scorers=("haiku8" "haikua" "haikuf" "opus8" "opusa" "opusf")
+declare -a scorers=("haiku8" "haikua" "haikuf" "opus8" "opusa" "opusf" "gemma8" "gemmaa" "gemmaf")
 declare -A scorer_labels=(
   ["haiku8"]="P8 (Haiku)"
   ["haikua"]="P10 (Haiku)"
@@ -259,12 +261,15 @@ declare -A scorer_labels=(
   ["opus8"]="P8 (Opus)"
   ["opusa"]="P10 (Opus)"
   ["opusf"]="P15 (Opus)"
+  ["gemma8"]="P8 (Gemma)"
+  ["gemmaa"]="P10 (Gemma)"
+  ["gemmaf"]="P15 (Gemma)"
 )
 
 for group_spec in "${groups[@]}"; do
   IFS=':' read -r pattern short_name display_name <<< "${group_spec}"
 
-  mapfile -t tsv_files < <(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf_${pattern}.tsv" -type f | sort || true)
+  mapfile -t tsv_files < <(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf-gemma8-gemmaa-gemmaf_${pattern}.tsv" -type f | sort || true)
 
   if [[ ${#tsv_files[@]} -eq 0 ]]; then
     echo "  Skipping ${display_name}: no matching files found"
@@ -290,7 +295,7 @@ done
 
 plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "ecdf-*.png" -type f | wc -l || true)
 echo ""
-echo "* Generated ${plot_count} ECDF plots (36 expected: 6 groups × 6 scorers) in ${FIGURES_DIR}/"
+echo "* Generated ${plot_count} ECDF plots (54 expected: 6 groups x 3 preferences x 3 models) in ${FIGURES_DIR}/"
 echo ""
 echo "#########################################################################"
 echo ""

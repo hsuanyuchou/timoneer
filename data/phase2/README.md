@@ -87,7 +87,7 @@ The **post hoc** plots in the two tables below show the alignment scores (given 
 
 ### Full-feed alignment
 
-Full-feed alignment measures the alignment score distribution across all posts in each feed. This shows the complete landscape of what content is actually present in feeds.
+Full-feed alignment measures the alignment score distribution across all posts in each feed. This shows the complete landscape of what content is actually present in feeds. We evaluate alignment using three models (Haiku 4.5, Opus 4.7, and Gemma 4) to test robustness across different scoring approaches.
 
 | Haiku 4.5 |                  Public                  |                  Null                  |                  Random                  |               Group 8               |              Group 10               |              Group 15               |
 | :-------: | :--------------------------------------: | :------------------------------------: | :--------------------------------------: | :---------------------------------: | :---------------------------------: | :---------------------------------: |
@@ -100,6 +100,12 @@ Full-feed alignment measures the alignment score distribution across all posts i
 |    P8    | ![](./3-figures/ecdf-public-opus-8.png) | ![](./3-figures/ecdf-null-opus-8.png) | ![](./3-figures/ecdf-random-opus-8.png) | ![](./3-figures/ecdf-8-opus-8.png) | ![](./3-figures/ecdf-a-opus-8.png) | ![](./3-figures/ecdf-f-opus-8.png) |
 |   P10    | ![](./3-figures/ecdf-public-opus-a.png) | ![](./3-figures/ecdf-null-opus-a.png) | ![](./3-figures/ecdf-random-opus-a.png) | ![](./3-figures/ecdf-8-opus-a.png) | ![](./3-figures/ecdf-a-opus-a.png) | ![](./3-figures/ecdf-f-opus-a.png) |
 |   P15    | ![](./3-figures/ecdf-public-opus-f.png) | ![](./3-figures/ecdf-null-opus-f.png) | ![](./3-figures/ecdf-random-opus-f.png) | ![](./3-figures/ecdf-8-opus-f.png) | ![](./3-figures/ecdf-a-opus-f.png) | ![](./3-figures/ecdf-f-opus-f.png) |
+
+| Gemma 4 |                  Public                  |                  Null                  |                  Random                  |               Group 8               |              Group 10               |              Group 15               |
+| :-----: | :--------------------------------------: | :------------------------------------: | :--------------------------------------: | :---------------------------------: | :---------------------------------: | :---------------------------------: |
+|   P8    | ![](./3-figures/ecdf-public-gemma-8.png) | ![](./3-figures/ecdf-null-gemma-8.png) | ![](./3-figures/ecdf-random-gemma-8.png) | ![](./3-figures/ecdf-8-gemma-8.png) | ![](./3-figures/ecdf-a-gemma-8.png) | ![](./3-figures/ecdf-f-gemma-8.png) |
+|   P10   | ![](./3-figures/ecdf-public-gemma-a.png) | ![](./3-figures/ecdf-null-gemma-a.png) | ![](./3-figures/ecdf-random-gemma-a.png) | ![](./3-figures/ecdf-8-gemma-a.png) | ![](./3-figures/ecdf-a-gemma-a.png) | ![](./3-figures/ecdf-f-gemma-a.png) |
+|   P15   | ![](./3-figures/ecdf-public-gemma-f.png) | ![](./3-figures/ecdf-null-gemma-f.png) | ![](./3-figures/ecdf-random-gemma-f.png) | ![](./3-figures/ecdf-8-gemma-f.png) | ![](./3-figures/ecdf-a-gemma-f.png) | ![](./3-figures/ecdf-f-gemma-f.png) |
 
 ### 2.1 Did different preferences affect steering effectiveness?
 

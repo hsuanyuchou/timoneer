@@ -42,6 +42,9 @@ def load_data(input_files: list[Path], score_column: str) -> pd.DataFrame:
                 "opus8",
                 "opusa",
                 "opusf",
+                "gemma8",
+                "gemmaa",
+                "gemmaf",
             ],
         )
         df[score_column] = pd.to_numeric(df[score_column], errors="coerce")
@@ -121,12 +124,22 @@ if __name__ == "__main__":
         "input_files",
         nargs="+",
         type=Path,
-        help="epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf_{handle}.tsv",
+        help="epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf-gemma8-gemmaa-gemmaf_{handle}.tsv",
     )
     parser.add_argument(
         "--scorer",
         required=True,
-        choices=["haiku8", "haikua", "haikuf", "opus8", "opusa", "opusf"],
+        choices=[
+            "haiku8",
+            "haikua",
+            "haikuf",
+            "opus8",
+            "opusa",
+            "opusf",
+            "gemma8",
+            "gemmaa",
+            "gemmaf",
+        ],
     )
     parser.add_argument(
         "--title",
