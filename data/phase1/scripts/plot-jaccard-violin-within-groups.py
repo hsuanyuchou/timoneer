@@ -22,8 +22,16 @@ plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["text.latex.preamble"] = r"\usepackage{libertine}"
 
 
+def compute_jaccard(set1: set[str], set2: set[str]) -> float:
+    intersection = set1 & set2
+    union = set1 | set2
+    if len(union) == 0:
+        return 0.0
+    return len(intersection) / len(union)
+
+
 def compute_jaccard_group_overlap(input_files: list[str]) -> list[float]:
-    epoch_uris: dict[int, list[set[str]]] = defaultdict(list)
+    file_uris: dict[str, dict[int, set[str]]] = {}
 
     for file_path in input_files:
         df = pd.read_csv(
@@ -33,55 +41,43 @@ def compute_jaccard_group_overlap(input_files: list[str]) -> list[float]:
             dtype={"epoch": int, "timestamp": str, "feedContext": str, "uri": str},
         )
 
+        epoch_uris: dict[int, set[str]] = {}
         for epoch, group in df.groupby("epoch"):
             uris = set(group["uri"].dropna())
-            epoch_uris[epoch].append(uris)
+            epoch_uris[epoch] = uris
+
+        file_uris[file_path] = epoch_uris
+
+    all_epochs = set()
+    for epoch_uris in file_uris.values():
+        all_epochs.update(epoch_uris.keys())
 
     jaccard_values: list[float] = []
 
-    for epoch in sorted(epoch_uris.keys()):
-        uri_sets = epoch_uris[epoch]
-        if not uri_sets:
-            continue
-
-        intersection = set.intersection(*uri_sets)
-        union = set.union(*uri_sets)
-
-        if len(union) == 0:
-            jaccard_index = 0.0
-        else:
-            jaccard_index = len(intersection) / len(union)
-
-        jaccard_values.append(jaccard_index)
+    for epoch in sorted(all_epochs):
+        files = list(file_uris.keys())
+        for i in range(len(files)):
+            for j in range(i + 1, len(files)):
+                if epoch in file_uris[files[i]] and epoch in file_uris[files[j]]:
+                    jaccard = compute_jaccard(
+                        file_uris[files[i]][epoch], file_uris[files[j]][epoch]
+                    )
+                    jaccard_values.append(jaccard)
 
     return jaccard_values
 
 
 def plot_jaccard_violin(groups_data: dict[str, list[float]]) -> bytes:
-    plot_data_control = []
-    plot_data_split = []
-
-    control_values = groups_data.get("Control", [])
-    for value in control_values:
-        plot_data_control.append({"Group": "Control", "Jaccard Index": value})
+    plot_data = []
 
     for group_name, jaccard_values in groups_data.items():
-        if group_name == "Control":
-            continue
-
-        for value in control_values:
-            plot_data_split.append(
-                {"Group": group_name, "Jaccard Index": value, "Type": "Control"}
-            )
         for value in jaccard_values:
-            plot_data_split.append(
-                {"Group": group_name, "Jaccard Index": value, "Type": "Signal"}
-            )
+            plot_data.append({"Group": group_name, "Jaccard Index": value})
 
-    df_control = pd.DataFrame(plot_data_control)
-    df_split = pd.DataFrame(plot_data_split)
+    df = pd.DataFrame(plot_data)
 
-    group_order_split = [
+    group_order = [
+        "Control",
         "requestLess",
         "requestMore",
         "clickthroughItem",
@@ -96,123 +92,59 @@ def plot_jaccard_violin(groups_data: dict[str, list[float]]) -> bytes:
         "interactionShare",
     ]
 
-    group_order_split = [g for g in group_order_split if g in groups_data]
+    group_order = [g for g in group_order if g in groups_data]
 
     fig, ax = plt.subplots(figsize=(10, 5))
 
     colors = sns.color_palette("colorblind")
 
-    assert len(df_control) > 0
-    sns.violinplot(
-        data=df_control,
-        x="Group",
-        y="Jaccard Index",
-        order=["Control"],
-        cut=0,
-        inner="quart",
-        fill=False,
-        color=colors[0],
-        ax=ax,
-    )
-
-    df_split_shifted = df_split.copy()
-    df_split_shifted["Position"] = df_split_shifted["Group"].map(
-        {g: i + 1 for i, g in enumerate(group_order_split)}
-    )
-
-    sns.violinplot(
-        data=df_split,
-        x="Group",
-        y="Jaccard Index",
-        hue="Type",
-        order=group_order_split,
-        hue_order=["Control", "Signal"],
-        cut=0,
-        inner="quart",
-        fill=False,
-        split=True,
-        gap=0.5,
-        ax=ax,
-    )
-
-    group_order = ["Control"] + group_order_split
-
-    # Collections: first is Control (1 poly), then split violins (2 polys each)
-    collections = [c for c in ax.collections if hasattr(c, "get_paths")]
-
     color_indices = (
         [0]  # Control
-        + [1, 1]  # request*,
+        + [1, 1]  # request*
         + [2, 2, 2, 2]  # clickthrough*
         + [3]  # interactionSeen
         + [4, 4, 4, 4, 4]  # interaction*
     )
 
-    for i, group_name in enumerate(group_order_split):
-        left_idx = 1 + i * 2  # +1 to skip Control violin
-        right_idx = 1 + i * 2 + 1
+    sns.violinplot(
+        data=df,
+        x="Group",
+        y="Jaccard Index",
+        order=group_order,
+        cut=0,
+        inner="quart",
+        fill=False,
+        ax=ax,
+    )
 
-        if left_idx < len(collections):
-            collections[left_idx].set_edgecolor(colors[0])
-        if right_idx < len(collections):
-            color_idx = color_indices[i + 1]
-            collections[right_idx].set_edgecolor(colors[color_idx])
+    # Color each violin
+    collections = [c for c in ax.collections if hasattr(c, "get_paths")]
+    for i, group_name in enumerate(group_order):
+        if i < len(collections):
+            color_idx = color_indices[i]
+            collections[i].set_edgecolor(colors[color_idx])
 
+    # Color quartile lines
     lines = [line for line in ax.lines]
-
-    for j in range(3):
-        if j < len(lines):
-            lines[j].set_color(colors[0])
-    for i, group_name in enumerate(group_order_split):
-        line_start = 3 + i * 6  # +3 to skip Control lines
-        color_idx = color_indices[i + 1]
+    for i, group_name in enumerate(group_order):
+        line_start = i * 3
+        color_idx = color_indices[i]
 
         for j in range(3):
             line_idx = line_start + j
             if line_idx < len(lines):
-                lines[line_idx].set_color(colors[0])
-        for j in range(3, 6):
-            line_idx = line_start + j
-            if line_idx < len(lines):
                 lines[line_idx].set_color(colors[color_idx])
 
+    # Plot mean lines
     line_half_width = 0.075
-    control_mean = df_control["Jaccard Index"].mean()
-    ax.plot(
-        [0 - line_half_width, 0 + line_half_width],
-        [control_mean, control_mean],
-        color=colors[0],
-        linewidth=2,
-        linestyle="-",
-        zorder=10,
-    )
-    for i, group_name in enumerate(group_order_split):
-        position = i + 1  # +1 because Control is at position 0
-        color_idx = color_indices[i + 1]
-
-        control_data = df_split[
-            (df_split["Group"] == group_name) & (df_split["Type"] == "Control")
-        ]["Jaccard Index"]
-        signal_data = df_split[
-            (df_split["Group"] == group_name) & (df_split["Type"] == "Signal")
-        ]["Jaccard Index"]
-
-        if len(control_data) > 0:
-            control_mean = control_data.mean()
+    for i, group_name in enumerate(group_order):
+        group_data = df[df["Group"] == group_name]["Jaccard Index"]
+        if len(group_data) > 0:
+            group_mean = group_data.mean()
+            color_idx = color_indices[i]
             ax.plot(
-                [position - line_half_width, position + line_half_width],
-                [control_mean, control_mean],
-                color=colors[0],
-                linewidth=2,
-                linestyle="-",
-                zorder=10,
-            )
-
-        if len(signal_data) > 0:
-            signal_mean = signal_data.mean()
-            ax.plot(
-                [position - line_half_width, position + line_half_width],
-                [signal_mean, signal_mean],
+                [i - line_half_width, i + line_half_width],
+                [group_mean, group_mean],
                 color=colors[color_idx],
                 linewidth=2,
                 linestyle="-",
@@ -220,10 +152,10 @@ def plot_jaccard_violin(groups_data: dict[str, list[float]]) -> bytes:
             )
 
     legend_elements = [
-        Line2D([0], [0], color=colors[0], linewidth=2, linestyle="-", label="Mean"),
-        Line2D([0], [0], color=colors[0], linewidth=1, linestyle=":", label="Q3"),
-        Line2D([0], [0], color=colors[0], linewidth=1, linestyle="--", label="Median"),
-        Line2D([0], [0], color=colors[0], linewidth=1, linestyle=":", label="Q1"),
+        Line2D([0], [0], color="black", linewidth=2, linestyle="-", label="Mean"),
+        Line2D([0], [0], color="black", linewidth=1, linestyle=":", label="Q3"),
+        Line2D([0], [0], color="black", linewidth=1, linestyle="--", label="Median"),
+        Line2D([0], [0], color="black", linewidth=1, linestyle=":", label="Q1"),
     ]
     ax.legend(handles=legend_elements, loc="upper right", fontsize=12)
 
@@ -248,8 +180,8 @@ def plot_jaccard_violin(groups_data: dict[str, list[float]]) -> bytes:
 
     ax.set_xlabel("Signal Group", fontsize=16)
     ax.set_ylabel("Jaccard Index", fontsize=16)
-    ax.set_title("Within-Group Feed Overlap by Signal Type", fontsize=20)
-    ax.set_ylim(-0.05, 0.65)
+    ax.set_title("Within-Group Feed Overlap", fontsize=20)
+    ax.set_ylim(-0.05, 1.05)
     ax.tick_params(axis="both", labelsize=12)
     ax.grid(True, alpha=0.3, linewidth=0.5, axis="y")
 
@@ -283,21 +215,13 @@ def main():
         group_name = group_spec[0]
         input_files = group_spec[1:]
 
-        if len(input_files) < 2:
-            print(
-                f"ERROR: Group '{group_name}' needs at least 2 files for overlap computation",
-                file=sys.stderr,
-            )
-            sys.exit(1)
+        assert (
+            len(input_files) > 1
+        ), f"ERROR: Group '{group_name}' needs at least 2 files for overlap computation"
 
         jaccard_values = compute_jaccard_group_overlap(input_files)
 
-        if not jaccard_values:
-            print(
-                f"ERROR: No data found for group '{group_name}'",
-                file=sys.stderr,
-            )
-            sys.exit(1)
+        assert jaccard_values, f"ERROR: No data found for group '{group_name}'"
 
         groups_data[group_name] = jaccard_values
 
