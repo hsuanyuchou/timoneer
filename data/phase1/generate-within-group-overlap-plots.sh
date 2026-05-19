@@ -38,13 +38,12 @@ echo "=========================================="
 echo ""
 
 total_jobs=0
-success_count=0
+declare -a pids=()
+declare -a job_signals=()
 
 for signal in "${SIGNALS[@]}"; do
-  total_jobs=$((total_jobs + 1))
   signal_name="${SIGNAL_NAMES[${signal}]}"
 
-  # Collect all replica files for this signal
   input_files=()
   for replica in {0..4}; do
     file="${INTERIM_DIR}/epoch-timestamp-feedContext-uri_bot-${signal}-${replica}.taipei.hsuanyuchou.net.tsv"
@@ -53,25 +52,41 @@ for signal in "${SIGNALS[@]}"; do
     fi
   done
 
-  # Check if we have at least 2 replicas
   if [[ ${#input_files[@]} -lt 2 ]]; then
-    echo "  [SKIP ${total_jobs}/13] ${signal}: Need at least 2 replicas, found ${#input_files[@]}"
+    echo "  [SKIP] ${signal}: Need at least 2 replicas, found ${#input_files[@]}"
     continue
   fi
 
   output_file="${FIGURES_DIR}/jaccard-within-group-${signal}.png"
   title="Within-Group Overlap: ${signal_name}"
 
-  echo "  [${total_jobs}/13] ${signal}: Computing overlap for ${#input_files[@]} replicas..."
+  echo "  [START] ${signal}: Computing overlap for ${#input_files[@]} replicas..."
 
-  if "${SCRIPT_DIR}/scripts/plot-jaccard-group-overlap.py" \
-    "${input_files[@]}" \
-    --title "${title}" \
-    > "${output_file}"; then
+  (
+    if "${SCRIPT_DIR}/scripts/plot-jaccard-within-group-overlap.py" \
+      "${input_files[@]}" \
+      --title "${title}" \
+      > "${output_file}"; then
+      echo "  [DONE] ${signal}"
+    else
+      echo "  [FAIL] ${signal}: Script failed" >&2
+      exit 1
+    fi
+  ) &
+
+  pids+=($!)
+  job_signals+=("${signal}")
+  total_jobs=$((total_jobs + 1))
+done
+
+echo ""
+echo "Waiting for ${total_jobs} parallel jobs to complete..."
+echo ""
+
+success_count=0
+for i in "${!pids[@]}"; do
+  if wait "${pids[${i}]}"; then
     success_count=$((success_count + 1))
-    echo "  [DONE ${total_jobs}/13] ${signal}"
-  else
-    echo "  [FAIL ${total_jobs}/13] ${signal}: Script failed" >&2
   fi
 done
 
