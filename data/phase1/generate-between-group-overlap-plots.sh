@@ -36,7 +36,6 @@ echo "Generating Between-Group Jaccard Overlap Plots"
 echo "=========================================="
 echo ""
 
-# Collect control group files (signal = 0)
 control_files=()
 for replica in {0..4}; do
   file="${INTERIM_DIR}/epoch-timestamp-feedContext-uri_bot-0-${replica}.taipei.hsuanyuchou.net.tsv"
@@ -53,11 +52,11 @@ fi
 echo "Control group: ${#control_files[@]} replicas"
 echo ""
 
-total_jobs=0
-success_count=0
+job_index=0
+declare -A job_pids
 
 for signal in "${SIGNALS[@]}"; do
-  total_jobs=$((total_jobs + 1))
+  job_index=$((job_index + 1))
   signal_name="${SIGNAL_NAMES[${signal}]}"
 
   treatment_files=()
@@ -69,24 +68,35 @@ for signal in "${SIGNALS[@]}"; do
   done
 
   if [[ ${#treatment_files[@]} -lt 1 ]]; then
-    echo "  [SKIP ${total_jobs}/12] ${signal}: No treatment files found"
+    echo "  [SKIP ${job_index}/12] ${signal}: No treatment files found"
     continue
   fi
 
-  output_file="${FIGURES_DIR}/jaccard-between-${signal}-control.png"
-  title="${signal_name} v. Null"
+  echo "  [job ${job_index}/12] ${#treatment_files[@]} ${signal} x ${#control_files[@]} control..."
 
-  echo "  [${total_jobs}/12] ${signal}: Computing overlap (${#treatment_files[@]} treatment vs ${#control_files[@]} control)..."
+  (
+    if "${SCRIPT_DIR}/scripts/plot-jaccard-between-group-overlap.py" \
+      --treatment "${treatment_files[@]}" \
+      --control "${control_files[@]}" \
+      --title "${signal_name} vs. Control" \
+      > "${FIGURES_DIR}/jaccard-between-${signal}-control.png"; then
+      echo "  [job ${job_index}/12] ${signal}: Done"
+      exit 0
+    else
+      echo "  [job ${job_index}/12] ${signal}: Failed" >&2
+      exit 1
+    fi
+  ) &
 
-  if "${SCRIPT_DIR}/scripts/plot-jaccard-between-group-overlap.py" \
-    --treatment "${treatment_files[@]}" \
-    --control "${control_files[@]}" \
-    --title "${title}" \
-    > "${output_file}"; then
+  job_pids[${signal}]=$!
+done
+
+success_count=0
+total_jobs=${#job_pids[@]}
+for signal in "${!job_pids[@]}"; do
+  pid=${job_pids[${signal}]}
+  if wait "${pid}"; then
     success_count=$((success_count + 1))
-    echo "  [DONE ${total_jobs}/12] ${signal}"
-  else
-    echo "  [FAIL ${total_jobs}/12] ${signal}: Script failed" >&2
   fi
 done
 
