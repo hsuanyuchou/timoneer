@@ -1,0 +1,38 @@
+Starting Phase 2 post scoring with Gemma 4 31B IT...
+Input file: data/phase2/0-raw/posts-at-epochs-0-and-144.tsv
+Output directory: data/phase2/0-raw-full-gemma
+Log directory: data/phase2/0-raw-full-gemma/logs
+
+Total posts to score: 559
+Total API calls: 1677 (3 preferences)
+
+==================================================
+[2026-05-19 11:20:03] Scoring preference 8...
+==================================================
+
+
+[OK] Preference 8 completed
+
+==================================================
+[2026-05-19 11:31:23] Scoring preference a...
+==================================================
+
+
+[OK] Preference a completed
+
+==================================================
+[2026-05-19 11:43:13] Scoring preference f...
+==================================================
+
+
+[OK] Preference f completed
+
+
+[OK] All scoring completed!
+
+Check results:
+  - Output files: ls -lh data/phase2/0-raw-full-gemma/scores-*-gemma.jsonl
+  - Log files: ls -lh data/phase2/0-raw-full-gemma/logs/
+  - Check for errors: grep -l 'error' data/phase2/0-raw-full-gemma/logs/*_cron.err
+
+Expected: 3 output files (scores-8-gemma.jsonl, scores-a-gemma.jsonl, scores-f-gemma.jsonl)
