@@ -1,5 +1,7 @@
 # TODO
 
+- [currently] scoring Phase 2 (Epoch 0 and 144; 101 instances; against P8, 10, and 15) using Gemma 4
+- [ ] if Gemma results are close to the other two models, score all 144 epochs using Gemma
 - [ ] (1) Test the saturation hypothesis:
       Draw ECDF curves at time points before T=144 to
       see if full-feed alignment was still improving or had
@@ -15,7 +17,6 @@
 
 ## [ ] Analyze Phase 2 data
 
-- [ ] Score all 30 posts × 2 epochs × 3 preferences using a open weight LLM
 - [ ] calculate post-level overlap with Jaccard distance (intra group / inter group) over time
 - [ ] Statistical analysis:
   - Paired t-test: Δ alignment (T=144 - T=0) within each group
