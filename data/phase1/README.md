@@ -161,7 +161,7 @@ For the Temporal Metrics used in RQ1.2, same signal count, or same wall-clock ti
 | -------------------- | :-----------------------------------------------------: | :-----------------------------------------------: | :------------------------------------------------: |
 |                      | ![](./3-figures/jaccard-violin-self-overlap-delta1.png) | ![](./3-figures/jaccard-violin-within-groups.png) | ![](./3-figures/jaccard-violin-between-groups.png) |
 | Public               |        ![](./3-figures/jaccard-self-public.png)         |                                                   |                                                    |
-| Null                 |        ![](./3-figures/jaccard-self-bot-0-0.png)        |    ![](./3-figures/jaccard-within-group-0.png)    |                                                    |
+| Control              |        ![](./3-figures/jaccard-self-bot-0-0.png)        |    ![](./3-figures/jaccard-within-group-0.png)    |                                                    |
 | requestLess          |       ![](./3-figures/jaccard-self-bot-rL-0.png)        |   ![](./3-figures/jaccard-within-group-rL.png)    |  ![](./3-figures/jaccard-between-rL-control.png)   |
 | requestMore          |       ![](./3-figures/jaccard-self-bot-rM-0.png)        |   ![](./3-figures/jaccard-within-group-rM.png)    |  ![](./3-figures/jaccard-between-rM-control.png)   |
 | clickthroughItem     |       ![](./3-figures/jaccard-self-bot-cI-0.png)        |   ![](./3-figures/jaccard-within-group-cI.png)    |  ![](./3-figures/jaccard-between-cI-control.png)   |
