@@ -1,8 +1,20 @@
 # TODO
 
+- [ ] (1) Test the saturation hypothesis:
+      Draw ECDF curves at time points before T=144 to
+      see if full-feed alignment was still improving or had
+      plateaued. If plateaued, it would reject the hypothesis.
+      Otherwise, we will conduct longer experiments until it
+      plateaues.
+- [ ] (2) Analyze alignment vs. rank correlation:
+      Measure whether higher-aligned posts appear earlier in
+      feeds.
+- [ ] (3) Analyze alignment vs. feedContext relationship:
+      Determine which feedContext values correlate
+      with high alignment scores.
+
 ## [ ] Analyze Phase 2 data
 
-- [ ] plot full-feed alignment for 0-raw-full-opus
 - [ ] Score all 30 posts × 2 epochs × 3 preferences using a open weight LLM
 - [ ] calculate post-level overlap with Jaccard distance (intra group / inter group) over time
 - [ ] Statistical analysis:
