@@ -4,18 +4,29 @@
 # dependencies = [
 #   "matplotlib",
 #   "scipy",
+#   "seaborn",
 # ]
 # ///
 import argparse
 import json
 import sys
+from collections import Counter
 from typing import Dict
 
 import matplotlib
 import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
+import numpy as np
+import seaborn as sns
+from matplotlib.colors import LogNorm
+from mpl_toolkits.axes_grid1 import axes_size, make_axes_locatable
 from scipy.stats import kendalltau
 
 matplotlib.use("Agg")
+
+plt.rcParams["text.usetex"] = True
+plt.rcParams["font.family"] = "sans-serif"
+plt.rcParams["text.latex.preamble"] = r"\usepackage{libertine}"
 
 
 def load_scores(filepath: str) -> Dict[str, float]:
@@ -70,25 +81,52 @@ def main():
         file=sys.stderr,
     )
 
-    fig, ax = plt.subplots(figsize=(8, 8))
-    ax.scatter(x, y, alpha=0.5, s=10)
+    fig, ax = plt.subplots(figsize=(5, 5))
 
-    ax.plot([0, 1], [0, 1], "r--", alpha=0.3, linewidth=1)
+    points = list(zip(x, y))
+    point_counts = Counter(points)
+    counts = [point_counts[(xi, yi)] for xi, yi in zip(x, y)]
 
-    ax.set_xlabel(f"{args.model_a} Score", fontsize=16)
-    ax.set_ylabel(f"{args.model_b} Score", fontsize=16)
+    scatter = ax.scatter(
+        x,
+        y,
+        s=100,
+        c=counts,
+        cmap=sns.color_palette("crest", as_cmap=True),
+        norm=LogNorm(vmin=1, vmax=None),
+        edgecolors="k",
+        zorder=2,
+    )
+
+    ax.plot([0, 1], [0, 1], "k:", zorder=0)
+
+    ax.tick_params(axis="both", labelsize=16)
+    ax.set_xlabel(args.model_a, fontsize=16)
+    ax.set_ylabel(args.model_b, fontsize=16)
     ax.set_title(
-        f"{args.model_a} vs {args.model_b} ({args.preference})\n"
-        rf"$\tau={tau:.3f}$, $p={p_value:.2e}$, $n={len(common_uris)}$",
+        f"{args.model_a} vs. {args.model_b} ({args.preference})\n"
+        rf"$\tau$ = {tau:.3f}",
         fontsize=20,
     )
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+    ax.set_xlim(-0.025, 1.025)
+    ax.set_ylim(-0.025, 1.025)
+    ax.set_xticks([0, 1])
+    ax.set_yticks([0, 1])
     ax.set_aspect("equal")
-    ax.grid(True, alpha=0.3)
+
+    divider = make_axes_locatable(ax)
+    width = axes_size.AxesY(ax, aspect=1.0 / 20)
+    pad = axes_size.Fraction(0.5, width)
+    cax = divider.append_axes("right", size=width, pad=pad)
+
+    cbar = plt.colorbar(
+        scatter, cax=cax, format=ticker.FuncFormatter(lambda x, pos: f"{int(x)}")
+    )
+    cbar.ax.tick_params(labelsize=16)
+    cbar.set_label("Count", fontsize=16)
 
     plt.tight_layout()
-    plt.savefig(sys.stdout.buffer, format="png", dpi=150)
+    plt.savefig(sys.stdout.buffer, format="png", bbox_inches="tight", dpi=300)
     plt.close()
 
 
