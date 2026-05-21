@@ -314,15 +314,21 @@ for group_spec in "${groups[@]}"; do
   for scorer in "${gemma_scorers[@]}"; do
     pref_label="${scorer_labels[${scorer}]}"
     pref_code="${scorer: -1}"
-    output_file="${FIGURES_DIR}/ecdf-multi-epoch-${short_name}-gemma-${pref_code}.png"
-    title="${display_name}'s Feed Alignment with ${pref_label} Over Time"
+    title="${display_name}'s Feed Alignment with ${pref_label}"
 
     "${SCRIPT_DIR}/scripts/plot-ecdf-multi-epoch.py" \
       "${tsv_files[@]}" \
       --scorer "${scorer}" \
       --epochs "0,9,18,36,72,144" \
       --title "${title}" \
-      > "${output_file}"
+      > "${FIGURES_DIR}/ecdf-multi-epoch-${short_name}-gemma-${pref_code}.png"
+
+    "${SCRIPT_DIR}/scripts/plot-violin-multi-epoch.py" \
+      "${tsv_files[@]}" \
+      --scorer "${scorer}" \
+      --epochs "0,9,18,36,72,144" \
+      --title "${title}" \
+      > "${FIGURES_DIR}/violin-multi-epoch-${short_name}-gemma-${pref_code}.png"
   done
 done
 
