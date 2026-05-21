@@ -117,7 +117,7 @@ To assess whether alignment scores are robust across different LLMs, we compare 
 | Haiku vs. Gemma | ![](./3-figures/correlation-haiku-gemma-8.png) | ![](./3-figures/correlation-haiku-gemma-a.png) | ![](./3-figures/correlation-haiku-gemma-f.png) |
 | Opus vs. Gemma  | ![](./3-figures/correlation-opus-gemma-8.png)  | ![](./3-figures/correlation-opus-gemma-a.png)  | ![](./3-figures/correlation-opus-gemma-f.png)  |
 
-**Observations.** All model pairs show strong positive rank correlations ($\tau_b \ge 0.698$, $p \lt 10^{-88}$), indicating that different LLMs largely agree on post-preference alignment rankings. Within-family correlations (Haiku vs. Opus, both Claude models) are consistently highest ($\tau_b = 0.742$--$0.806$), while cross-family comparisons show slightly lower but still strong agreement: Haiku vs. Gemma ($\tau_b = 0.698$--$0.794$) and Opus vs. Gemma ($\tau_b = 0.719$--$0.827$). This validates that alignment score distributions (used in full-feed ECDF plots) reflect genuine content patterns rather than model-specific artifacts.
+**Observations.** All model pairs show strong positive rank correlations ($\tau_b \ge 0.698$, $p \lt 10^{-88}$), indicating that different LLMs largely agree on post-preference alignment rankings.
 
 ### 2.1 Did different preferences affect steering effectiveness?
 
