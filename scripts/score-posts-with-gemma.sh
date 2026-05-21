@@ -1,11 +1,11 @@
 #!/bin/bash
-# Score all unique posts at epochs 0 and 144 against all 3 preferences using Gemma 4 31B IT
+# Score all unique posts at epochs 0, 9, 18, 36, 72, 144 against all 3 preferences using Gemma 4 31B IT
 # Each preference runs sequentially (not parallel) to avoid overloading local vLLM server
-# Total: 559 posts × 3 preferences = 1,677 API calls
+# Total: 1,529 posts × 3 preferences = 4,587 API calls
 
 set -e
 
-INPUT_FILE="data/phase2/0-raw/posts-at-epochs-0-and-144.tsv"
+INPUT_FILE="data/phase2/0-raw/posts-at-epochs-0-9-18-36-72-144.tsv"
 OUTPUT_DIR="data/phase2/0-raw-full-gemma"
 LOG_DIR="${OUTPUT_DIR}/logs"
 
