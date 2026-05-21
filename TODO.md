@@ -1,10 +1,5 @@
 # TODO
 
-- [ ] Check Gemma results.
-      If Gemma results are close to the other two models,
-      score all 144 epochs using Gemma.
-      Otherwise,
-      see if enabling thinking mode helps.
 - [ ] (1) Test the saturation hypothesis:
       Draw ECDF curves at time points before T=144 to
       see if full-feed alignment was still improving or had
