@@ -107,6 +107,18 @@ Full-feed alignment measures the alignment score distribution across all posts i
 |   P10   | ![](./3-figures/ecdf-public-gemma-a.png) | ![](./3-figures/ecdf-null-gemma-a.png) | ![](./3-figures/ecdf-random-gemma-a.png) | ![](./3-figures/ecdf-8-gemma-a.png) | ![](./3-figures/ecdf-a-gemma-a.png) | ![](./3-figures/ecdf-f-gemma-a.png) |
 |   P15   | ![](./3-figures/ecdf-public-gemma-f.png) | ![](./3-figures/ecdf-null-gemma-f.png) | ![](./3-figures/ecdf-random-gemma-f.png) | ![](./3-figures/ecdf-8-gemma-f.png) | ![](./3-figures/ecdf-a-gemma-f.png) | ![](./3-figures/ecdf-f-gemma-f.png) |
 
+### Scorer agreement
+
+To assess whether alignment scores are robust across different LLMs, we compare scores between models using Kendall rank correlation coefficient $\tau_b$. The following plots show pairwise comparisons for posts scored by models with the three preferences:
+
+|                 |                       P8                       |                      P10                       |                      P15                       |
+| :-------------- | :--------------------------------------------: | :--------------------------------------------: | :--------------------------------------------: |
+| Haiku vs. Opus  | ![](./3-figures/correlation-haiku-opus-8.png)  | ![](./3-figures/correlation-haiku-opus-a.png)  | ![](./3-figures/correlation-haiku-opus-f.png)  |
+| Haiku vs. Gemma | ![](./3-figures/correlation-haiku-gemma-8.png) | ![](./3-figures/correlation-haiku-gemma-a.png) | ![](./3-figures/correlation-haiku-gemma-f.png) |
+| Opus vs. Gemma  | ![](./3-figures/correlation-opus-gemma-8.png)  | ![](./3-figures/correlation-opus-gemma-a.png)  | ![](./3-figures/correlation-opus-gemma-f.png)  |
+
+**Observations.** All model pairs show strong positive rank correlations ($\tau_b \ge 0.698$, $p \lt 10^{-88}$), indicating that different LLMs largely agree on post-preference alignment rankings. Within-family correlations (Haiku vs. Opus, both Claude models) are consistently highest ($\tau_b = 0.742$--$0.806$), while cross-family comparisons show slightly lower but still strong agreement: Haiku vs. Gemma ($\tau_b = 0.698$--$0.794$) and Opus vs. Gemma ($\tau_b = 0.719$--$0.827$). This validates that alignment score distributions (used in full-feed ECDF plots) reflect genuine content patterns rather than model-specific artifacts.
+
 ### 2.1 Did different preferences affect steering effectiveness?
 
 ### 2.2 Did signal types affect steering effectiveness?

@@ -299,6 +299,77 @@ echo "* Generated ${plot_count} ECDF plots (54 expected: 6 groups x 3 preference
 echo ""
 echo "#########################################################################"
 echo ""
+echo "* Step 6: Plotting score correlations between models..."
+echo ""
+
+declare -a comparisons=(
+  "haiku:opus:Haiku:Opus"
+  "haiku:gemma:Haiku:Gemma"
+  "opus:gemma:Opus:Gemma"
+)
+declare -a preferences=("8" "a" "f")
+declare -A pref_labels=(
+  ["8"]="P8"
+  ["a"]="P10"
+  ["f"]="P15"
+)
+
+for comparison in "${comparisons[@]}"; do
+  IFS=':' read -r model_a model_b label_a label_b <<< "${comparison}"
+
+  if [[ "${model_a}" == "haiku" ]]; then
+    scores_a_dir="${RAW_FULL_HAIKU_DIR}"
+  elif [[ "${model_a}" == "opus" ]]; then
+    scores_a_dir="${RAW_FULL_OPUS_DIR}"
+  elif [[ "${model_a}" == "gemma" ]]; then
+    scores_a_dir="${RAW_FULL_GEMMA_DIR}"
+  else
+    echo "  Error: Unknown model_a '${model_a}'"
+    continue
+  fi
+
+  if [[ "${model_b}" == "haiku" ]]; then
+    scores_b_dir="${RAW_FULL_HAIKU_DIR}"
+  elif [[ "${model_b}" == "opus" ]]; then
+    scores_b_dir="${RAW_FULL_OPUS_DIR}"
+  elif [[ "${model_b}" == "gemma" ]]; then
+    scores_b_dir="${RAW_FULL_GEMMA_DIR}"
+  else
+    echo "  Error: Unknown model_b '${model_b}'"
+    continue
+  fi
+
+  for pref in "${preferences[@]}"; do
+    pref_label="${pref_labels[${pref}]}"
+    scores_a="${scores_a_dir}/scores-${pref}-${model_a}.jsonl"
+    scores_b="${scores_b_dir}/scores-${pref}-${model_b}.jsonl"
+
+    if [[ ! -f "${scores_a}" ]]; then
+      echo "  Skipping ${label_a} vs ${label_b} for ${pref_label}: ${scores_a} not found"
+      continue
+    fi
+    if [[ ! -f "${scores_b}" ]]; then
+      echo "  Skipping ${label_a} vs ${label_b} for ${pref_label}: ${scores_b} not found"
+      continue
+    fi
+
+    echo "  Plotting ${label_a} vs ${label_b} for ${pref_label}..."
+    "${SCRIPT_DIR}/scripts/plot-score-correlation.py" \
+      "${scores_a}" \
+      "${scores_b}" \
+      --model-a "${label_a}" \
+      --model-b "${label_b}" \
+      --preference "${pref_label}" \
+      > "${FIGURES_DIR}/correlation-${model_a}-${model_b}-${pref}.png"
+  done
+done
+
+correlation_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "correlation-*.png" -type f | wc -l || true)
+echo ""
+echo "* Generated ${correlation_count} correlation plots (9 expected: 3 comparisons x 3 preferences) in ${FIGURES_DIR}/"
+echo ""
+echo "#########################################################################"
+echo ""
 
 cat <<SUMMARY
 ---------------------------------------
