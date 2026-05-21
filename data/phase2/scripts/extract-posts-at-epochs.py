@@ -12,7 +12,7 @@ from pathlib import Path
 
 EPOCH_0_START = "2026-04-27T06:48Z"
 EPOCH_INTERVAL_MINUTES = 10
-WINDOW_DURATION_MINUTES = 5
+WINDOW_DURATION_MINUTES = 6
 
 
 def parse_timestamp(ts_str):
