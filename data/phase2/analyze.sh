@@ -293,9 +293,46 @@ for group_spec in "${groups[@]}"; do
   done
 done
 
+echo ""
+echo "  Plotting multi-epoch Gemma ECDFs (epochs: 0, 9, 18, 36, 72, 144)..."
+echo ""
+
+declare -a gemma_scorers=("gemma8" "gemmaa" "gemmaf")
+
+for group_spec in "${groups[@]}"; do
+  IFS=':' read -r pattern short_name display_name <<< "${group_spec}"
+
+  mapfile -t tsv_files < <(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf-gemma8-gemmaa-gemmaf_${pattern}.tsv" -type f | sort || true)
+
+  if [[ ${#tsv_files[@]} -eq 0 ]]; then
+    echo "  Skipping ${display_name}: no matching files found"
+    continue
+  fi
+
+  echo "  Processing ${display_name} (${#tsv_files[@]} files)..."
+
+  for scorer in "${gemma_scorers[@]}"; do
+    pref_label="${scorer_labels[${scorer}]}"
+    pref_code="${scorer: -1}"
+    output_file="${FIGURES_DIR}/ecdf-multi-epoch-${short_name}-gemma-${pref_code}.png"
+    title="${display_name}'s Feed Alignment with ${pref_label} Over Time"
+
+    "${SCRIPT_DIR}/scripts/plot-ecdf-multi-epoch.py" \
+      "${tsv_files[@]}" \
+      --scorer "${scorer}" \
+      --epochs "0,9,18,36,72,144" \
+      --title "${title}" \
+      > "${output_file}"
+  done
+done
+
+multi_epoch_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "ecdf-multi-epoch-*.png" -type f | wc -l || true)
+echo ""
+echo "* Generated ${multi_epoch_count} multi-epoch ECDF plots (18 expected: 6 groups x 3 preferences) in ${FIGURES_DIR}/"
+
 plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "ecdf-*.png" -type f | wc -l || true)
 echo ""
-echo "* Generated ${plot_count} ECDF plots (54 expected: 6 groups x 3 preferences x 3 models) in ${FIGURES_DIR}/"
+echo "* Generated ${plot_count} ECDF plots (54 T=0 vs T=144 + 18 multi-epoch = 72 total expected) in ${FIGURES_DIR}/"
 echo ""
 echo "#########################################################################"
 echo ""

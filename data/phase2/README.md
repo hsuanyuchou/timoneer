@@ -107,6 +107,16 @@ Full-feed alignment measures the alignment score distribution across all posts i
 |   P10   | ![](./3-figures/ecdf-public-gemma-a.png) | ![](./3-figures/ecdf-null-gemma-a.png) | ![](./3-figures/ecdf-random-gemma-a.png) | ![](./3-figures/ecdf-8-gemma-a.png) | ![](./3-figures/ecdf-a-gemma-a.png) | ![](./3-figures/ecdf-f-gemma-a.png) |
 |   P15   | ![](./3-figures/ecdf-public-gemma-f.png) | ![](./3-figures/ecdf-null-gemma-f.png) | ![](./3-figures/ecdf-random-gemma-f.png) | ![](./3-figures/ecdf-8-gemma-f.png) | ![](./3-figures/ecdf-a-gemma-f.png) | ![](./3-figures/ecdf-f-gemma-f.png) |
 
+#### Temporal progression of full-feed alignment
+
+To understand whether full-feed alignment continues improving or plateaus before T=144, we plot ECDF curves at multiple time points (T=0, 9, 18, 36, 72, 144) using Gemma 4 scores. Color gradients from light to dark represent temporal progression from early to late epochs.
+
+| Gemma 4 |                        Public                        |                        Null                        |                        Random                        |                     Group 8                     |                    Group 10                     |                    Group 15                     |
+| :-----: | :--------------------------------------------------: | :------------------------------------------------: | :--------------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
+|   P8    | ![](./3-figures/ecdf-multi-epoch-public-gemma-8.png) | ![](./3-figures/ecdf-multi-epoch-null-gemma-8.png) | ![](./3-figures/ecdf-multi-epoch-random-gemma-8.png) | ![](./3-figures/ecdf-multi-epoch-8-gemma-8.png) | ![](./3-figures/ecdf-multi-epoch-a-gemma-8.png) | ![](./3-figures/ecdf-multi-epoch-f-gemma-8.png) |
+|   P10   | ![](./3-figures/ecdf-multi-epoch-public-gemma-a.png) | ![](./3-figures/ecdf-multi-epoch-null-gemma-a.png) | ![](./3-figures/ecdf-multi-epoch-random-gemma-a.png) | ![](./3-figures/ecdf-multi-epoch-8-gemma-a.png) | ![](./3-figures/ecdf-multi-epoch-a-gemma-a.png) | ![](./3-figures/ecdf-multi-epoch-f-gemma-a.png) |
+|   P15   | ![](./3-figures/ecdf-multi-epoch-public-gemma-f.png) | ![](./3-figures/ecdf-multi-epoch-null-gemma-f.png) | ![](./3-figures/ecdf-multi-epoch-random-gemma-f.png) | ![](./3-figures/ecdf-multi-epoch-8-gemma-f.png) | ![](./3-figures/ecdf-multi-epoch-a-gemma-f.png) | ![](./3-figures/ecdf-multi-epoch-f-gemma-f.png) |
+
 ### Scorer agreement
 
 To assess whether alignment scores are robust across different LLMs, we compare scores between models using Kendall rank correlation coefficient $\tau_b$. The following plots show pairwise comparisons for posts scored by models with the three preferences:
