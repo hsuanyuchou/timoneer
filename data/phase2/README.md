@@ -364,3 +364,13 @@ Respond with ONLY valid JSON, no other text.`
 |                   | clusterv3:628 |               |                  |
 |                   | clusterv3:632 | clusterv3:632 |                  |
 |                   |               |               | clusterv3:645    |
+
+## Appendix: Alignment Scores by feedContext
+
+The following plots show alignment distributions grouped by `feedContext` for each preference group and scoring model. Posts are deduplicated by (feedContext, URI) pairs. Violins are sorted by mean score and then post count.
+
+|       |                          Group 8                          |                         Group 10                          |                         Group 15                          |
+| ----- | :-------------------------------------------------------: | :-------------------------------------------------------: | :-------------------------------------------------------: |
+| Haiku | ![feedcontext-8-haiku](3-figures/feedcontext-8-haiku.png) | ![feedcontext-a-haiku](3-figures/feedcontext-a-haiku.png) | ![feedcontext-f-haiku](3-figures/feedcontext-f-haiku.png) |
+| Opus  |  ![feedcontext-8-opus](3-figures/feedcontext-8-opus.png)  |  ![feedcontext-a-opus](3-figures/feedcontext-a-opus.png)  |  ![feedcontext-f-opus](3-figures/feedcontext-f-opus.png)  |
+| Gemma | ![feedcontext-8-gemma](3-figures/feedcontext-8-gemma.png) | ![feedcontext-a-gemma](3-figures/feedcontext-a-gemma.png) | ![feedcontext-f-gemma](3-figures/feedcontext-f-gemma.png) |

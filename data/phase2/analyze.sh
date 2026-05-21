@@ -413,6 +413,51 @@ echo "* Generated ${correlation_count} correlation plots (9 expected: 3 comparis
 echo ""
 echo "#########################################################################"
 echo ""
+echo "* Step 7: Plotting alignment scores by feedContext..."
+echo ""
+
+declare -a models=("haiku" "opus" "gemma")
+declare -A model_labels=(
+  ["haiku"]="Haiku"
+  ["opus"]="Opus"
+  ["gemma"]="Gemma"
+)
+declare -a preferences=("8" "a" "f")
+declare -A pref_labels=(
+  ["8"]="P8"
+  ["a"]="P10"
+  ["f"]="P15"
+)
+
+for pref in "${preferences[@]}"; do
+  pref_label="${pref_labels[${pref}]}"
+
+  for model in "${models[@]}"; do
+    model_label="${model_labels[${model}]}"
+    scorer="${model}${pref}"
+
+    mapfile -t tsv_files < <(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf-gemma8-gemmaa-gemmaf_bot-${pref}-*.tsv" -type f | sort || true)
+
+    if [[ ${#tsv_files[@]} -eq 0 ]]; then
+      echo "  Skipping Group ${pref} (${model_label}): no matching files found"
+      continue
+    fi
+
+    echo "  Plotting Group ${pref} by feedContext (${model_label}, ${#tsv_files[@]} files)..."
+    "${SCRIPT_DIR}/scripts/plot-violin-by-feedcontext.py" \
+      "${tsv_files[@]}" \
+      --scorer "${scorer}" \
+      --title "Group ${pref} Alignment by feedContext (${model_label}), ${pref_label}" \
+      > "${FIGURES_DIR}/feedcontext-${pref}-${model}.png"
+  done
+done
+
+feedcontext_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "feedcontext-*.png" -type f | wc -l || true)
+echo ""
+echo "* Generated ${feedcontext_count} feedContext plots (9 expected: 3 preferences x 3 models) in ${FIGURES_DIR}/"
+echo ""
+echo "#########################################################################"
+echo ""
 
 cat <<SUMMARY
 ---------------------------------------
