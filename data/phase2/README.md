@@ -139,6 +139,24 @@ To assess whether alignment scores are robust across different LLMs, we compare 
 
 ### 2.2 Did signal types affect steering effectiveness?
 
+Each plot below shows paired half-violins for the 6 signal types, namely `requestMore` (rM), `interactionLike` (iL), `interactionRepost` (iR), `interactionReply` (iC), `interactionQuote` (iQ), and `interactionShare` (iX). The outlined left half violins show the alignment score distributions before sending signals; the filled right halves after. Each violin pools all 5 replicates $\times$ 30 posts per feed. Quartile lines are drawn inside each half.
+
+| Haiku 4.5 |                       Group 8                       |                      Group 10                       |                      Group 15                       |
+| :-------: | :-------------------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------: |
+| $T = 144$ | ![](./3-figures/violin-by-signal-8-haiku-0-144.png) | ![](./3-figures/violin-by-signal-a-haiku-0-144.png) | ![](./3-figures/violin-by-signal-f-haiku-0-144.png) |
+
+| Opus 4.7  |                      Group 8                       |                      Group 10                      |                      Group 15                      |
+| :-------: | :------------------------------------------------: | :------------------------------------------------: | :------------------------------------------------: |
+| $T = 144$ | ![](./3-figures/violin-by-signal-8-opus-0-144.png) | ![](./3-figures/violin-by-signal-a-opus-0-144.png) | ![](./3-figures/violin-by-signal-f-opus-0-144.png) |
+
+|  Gemma 4  |                       Group 8                       |                      Group 10                       |                      Group 15                       |
+| :-------: | :-------------------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------: |
+|  $T = 9$  |  ![](./3-figures/violin-by-signal-8-gemma-0-9.png)  |  ![](./3-figures/violin-by-signal-a-gemma-0-9.png)  |  ![](./3-figures/violin-by-signal-f-gemma-0-9.png)  |
+| $T = 18$  | ![](./3-figures/violin-by-signal-8-gemma-0-18.png)  | ![](./3-figures/violin-by-signal-a-gemma-0-18.png)  | ![](./3-figures/violin-by-signal-f-gemma-0-18.png)  |
+| $T = 36$  | ![](./3-figures/violin-by-signal-8-gemma-0-36.png)  | ![](./3-figures/violin-by-signal-a-gemma-0-36.png)  | ![](./3-figures/violin-by-signal-f-gemma-0-36.png)  |
+| $T = 72$  | ![](./3-figures/violin-by-signal-8-gemma-0-72.png)  | ![](./3-figures/violin-by-signal-a-gemma-0-72.png)  | ![](./3-figures/violin-by-signal-f-gemma-0-72.png)  |
+| $T = 144$ | ![](./3-figures/violin-by-signal-8-gemma-0-144.png) | ![](./3-figures/violin-by-signal-a-gemma-0-144.png) | ![](./3-figures/violin-by-signal-f-gemma-0-144.png) |
+
 ### Extra analyses
 
 - stability analysis: Did the feedContext compositions converge?

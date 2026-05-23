@@ -458,6 +458,85 @@ echo "* Generated ${feedcontext_count} feedContext plots (9 expected: 3 preferen
 echo ""
 echo "#########################################################################"
 echo ""
+echo "* Step 8: Plotting full-feed alignment by signal type (T=0 vs T=N)..."
+echo ""
+
+BY_SIGNAL_SCRIPT="${SCRIPT_DIR}/scripts/plot-violin-by-signal.py"
+
+declare -A by_signal_pref_label=(
+  ["8"]="Group 8"
+  ["a"]="Group 10"
+  ["f"]="Group 15"
+)
+declare -A by_signal_haiku_scorer=(["8"]="haiku8" ["a"]="haikua" ["f"]="haikuf")
+declare -A by_signal_opus_scorer=(["8"]="opus8"   ["a"]="opusa"  ["f"]="opusf")
+declare -A by_signal_gemma_scorer=(["8"]="gemma8" ["a"]="gemmaa" ["f"]="gemmaf")
+declare -a by_signal_signals=("rM" "iL" "iR" "iC" "iQ" "iX")
+declare -a by_signal_gemma_epoch_pairs=("0,9" "0,18" "0,36" "0,72" "0,144")
+
+build_by_signal_args() {
+  local pref="$1"
+  by_signal_args=()
+  local sig
+  for sig in "${by_signal_signals[@]}"; do
+    local files=()
+    mapfile -t files < <(find "${INTERIM_DIR}" -maxdepth 1 \
+      -name "epoch-timestamp-reqId-feedContext-uri-haiku8-haikua-haikuf-opus8-opusa-opusf-gemma8-gemmaa-gemmaf_bot-${pref}-${sig}-*.tsv" \
+      -type f | sort || true)
+    if [[ ${#files[@]} -eq 0 ]]; then
+      echo "  Warning: no files for pref=${pref} signal=${sig}, skipping" >&2
+      continue
+    fi
+    by_signal_args+=("--signal" "${sig}" "--files" "${files[@]}")
+  done
+}
+
+echo "  Haiku 4.5: T=0 vs T=144..."
+for pref in "8" "a" "f"; do
+  build_by_signal_args "${pref}"
+
+  "${BY_SIGNAL_SCRIPT}" \
+    --scorer "${by_signal_haiku_scorer[${pref}]}" \
+    --epochs "0,144" \
+    --title "${by_signal_pref_label[${pref}]} (Haiku 4.5)" \
+    "${by_signal_args[@]}" \
+    > "${FIGURES_DIR}/violin-by-signal-${pref}-haiku-0-144.png"
+done
+
+echo "  Opus 4.7: T=0 vs T=144..."
+for pref in "8" "a" "f"; do
+  build_by_signal_args "${pref}"
+
+  "${BY_SIGNAL_SCRIPT}" \
+    --scorer "${by_signal_opus_scorer[${pref}]}" \
+    --epochs "0,144" \
+    --title "${by_signal_pref_label[${pref}]} (Opus 4.7)" \
+    "${by_signal_args[@]}" \
+    > "${FIGURES_DIR}/violin-by-signal-${pref}-opus-0-144.png"
+done
+
+echo "  Gemma 4: epoch pairs..."
+for pref in "8" "a" "f"; do
+  build_by_signal_args "${pref}"
+
+  for epoch_pair in "${by_signal_gemma_epoch_pairs[@]}"; do
+    e0="${epoch_pair%%,*}"
+    e1="${epoch_pair##*,}"
+    "${BY_SIGNAL_SCRIPT}" \
+      --scorer "${by_signal_gemma_scorer[${pref}]}" \
+      --epochs "${epoch_pair}" \
+      --title "${by_signal_pref_label[${pref}]} (Gemma 4)" \
+      "${by_signal_args[@]}" \
+      > "${FIGURES_DIR}/violin-by-signal-${pref}-gemma-${e0}-${e1}.png"
+  done
+done
+
+by_signal_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "violin-by-signal-*.png" -type f | wc -l || true)
+echo ""
+echo "* Generated ${by_signal_count} by-signal violin plots (21 expected: 3 Haiku + 3 Opus + 15 Gemma) in ${FIGURES_DIR}/"
+echo ""
+echo "#########################################################################"
+echo ""
 
 cat <<SUMMARY
 ---------------------------------------
