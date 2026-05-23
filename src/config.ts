@@ -4,7 +4,7 @@ import * as path from 'path'
 import * as process from 'process'
 import * as winston from 'winston'
 
-import { KNOWN_SIGNALS, KNOWN_STRATEGIES, Signal, Strategy } from './constants'
+import { KNOWN_SIGNALS, Signal } from './constants'
 
 export function createLogger(filename: string) {
   return winston.createLogger({
@@ -23,7 +23,7 @@ export interface AccountConfig {
   handle: string
   password: string
   signal?: Signal
-  strategy?: Strategy
+  strategy?: string
   preference?: string
 }
 
@@ -36,12 +36,6 @@ function validateEnvConfig(envConfig: Record<string, string>): void {
     !KNOWN_SIGNALS.includes(envConfig.BOT_SIGNAL as Signal)
   )
     throw new Error(`Invalid BOT_SIGNAL="${envConfig.BOT_SIGNAL}"`)
-
-  if (
-    envConfig.BOT_STRATEGY &&
-    !KNOWN_STRATEGIES.includes(envConfig.BOT_STRATEGY as Strategy)
-  )
-    throw new Error(`Invalid BOT_STRATEGY="${envConfig.BOT_STRATEGY}"`)
 
   if (envConfig.BOT_STRATEGY === 'llm' && !envConfig.BOT_PREFERENCE)
     throw new Error('BOT_STRATEGY="llm" requires BOT_PREFERENCE')
@@ -57,9 +51,7 @@ function buildAccountConfig(
     handle: envConfig.BOT_HANDLE!,
     password: envConfig.BOT_PASSWORD!,
     ...(envConfig.BOT_SIGNAL && { signal: envConfig.BOT_SIGNAL as Signal }),
-    ...(envConfig.BOT_STRATEGY && {
-      strategy: envConfig.BOT_STRATEGY as Strategy,
-    }),
+    ...(envConfig.BOT_STRATEGY && { strategy: envConfig.BOT_STRATEGY }),
     ...(envConfig.BOT_PREFERENCE && { preference: envConfig.BOT_PREFERENCE }),
   }
 }

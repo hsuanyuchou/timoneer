@@ -71,17 +71,18 @@ export async function selectLLMTarget(
   }
 }
 
-export function selectFirstTPetsBlip2(
+export function selectFirstFeedContextMatched(
   feed: app.bsky.feed.defs.$defs.FeedViewPost[],
+  feedContext: string,
 ): TargetSelection | null {
-  console.log('🔍 Phase 1 mode: finding first t-pets-blip2 post...')
+  console.log(`🔍 Finding first post with feedContext="${feedContext}"...`)
 
-  const postIndex = feed.findIndex(
-    (item) => item.feedContext === 't-pets-blip2',
-  )
+  const postIndex = feed.findIndex((item) => item.feedContext === feedContext)
 
   if (postIndex === -1) {
-    console.log('⚠️ No t-pets-blip2 post found - skipping signal.')
+    console.log(
+      `⚠️ No post with feedContext="${feedContext}" found - skipping signal.`,
+    )
     return null
   }
 

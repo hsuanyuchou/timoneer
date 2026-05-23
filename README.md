@@ -20,13 +20,12 @@ BOT_PASSWORD="9ogo-4uk3-blue-4vls" # recommend using [app passwords](https://bsk
 ### Optional fields
 
 ```bash
-BOT_PREFERENCE="I want to see adorable pictures of pets, especially cats."
+BOT_SIGNAL="app.bsky.feed.defs#requestMore"  # leave empty to not send any signal
 
-BOT_SIGNAL="app.bsky.feed.defs#interactionSeen" # the signal to send
-BOT_SIGNAL_STRATEGY="both" # valid options including `requestLess`, `requestMore`, and `both`
+BOT_STRATEGY="t-pets-blip2"  # `random` or `llm`, otherwise, feedContext string to match, e.g., `t-pets-blip2`
+
+BOT_PREFERENCE="I want to see adorable pictures of pets, especially cats." # required when BOT_STRATEGY="llm"
 ```
-
-**Note:** If neither `BOT_SIGNAL` nor `BOT_SIGNAL_STRATEGY` is configured, the account acts as a control (observes only, sends no signals).
 
 ### Anthropic models on AWS Bedrock
 
@@ -34,8 +33,10 @@ If you want to use Anthropic models on AWS Bedrock for LLM-based post selection,
 
 ```bash
 AWS_BEARER_TOKEN_BEDROCK="xxxx"
-AWS_REGION="us-east-1" # or your preferred region
-ANTHROPIC_DEFAULT_HAIKU_MODEL="us.anthropic.claude-haiku-4-5-20251001-v1:0" # or your preferred model
+AWS_REGION="us-east-1"  # or your preferred region
+ANTHROPIC_DEFAULT_HAIKU_MODEL="us.anthropic.claude-haiku-4-5-20251001-v1:0"  # used by LLM post selection
+ANTHROPIC_DEFAULT_SONNET_MODEL="us.anthropic.claude-sonnet-4-6[1m]"          # optional override
+ANTHROPIC_DEFAULT_OPUS_MODEL="us.anthropic.claude-opus-4-7[1m]"              # optional override
 ```
 
 ## Quickstart

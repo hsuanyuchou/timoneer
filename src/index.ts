@@ -3,7 +3,7 @@ import { Client } from '@atproto/lex'
 import { getFeed, login, sendInteraction } from './api'
 import { AccountConfig, createLogger, loadAccountConfigs } from './config'
 import {
-  selectFirstTPetsBlip2,
+  selectFirstFeedContextMatched,
   selectLLMTarget,
   selectRandomTarget,
   TargetSelection,
@@ -77,12 +77,12 @@ async function fetchPrivateFeed(account: AccountConfig) {
 
     let target: TargetSelection | null = null
 
-    if (!account.strategy) {
-      target = selectFirstTPetsBlip2(feed)
-    } else if (account.strategy === 'random') {
+    if (account.strategy === 'random') {
       target = selectRandomTarget(feed)
     } else if (account.strategy === 'llm') {
       target = await selectLLMTarget(feed, account.preference!)
+    } else if (account.strategy) {
+      target = selectFirstFeedContextMatched(feed, account.strategy)
     }
 
     if (!target) {
