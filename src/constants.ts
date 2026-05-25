@@ -20,9 +20,9 @@ export const SIGNAL_MORE = 'app.bsky.feed.defs#requestMore'
 export const SIGNAL_LESS = 'app.bsky.feed.defs#requestLess'
 
 // export const FEED_GENERATOR_URI =
-//   'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot'
-// export const FEED_GENERATOR_DID = 'did:web:discover.bsky.app'
+//   'at://did:plc:fm45ownjqflehz4vcjvoqdqu/app.bsky.feed.generator/eno'
+// export const FEED_GENERATOR_DID = 'did:web:eno.colab.duke.edu'
 
 export const FEED_GENERATOR_URI =
-  'at://did:plc:fm45ownjqflehz4vcjvoqdqu/app.bsky.feed.generator/eno'
-export const FEED_GENERATOR_DID = 'did:web:eno.colab.duke.edu'
+  'at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot'
+export const FEED_GENERATOR_DID = 'did:web:discover.bsky.app'
