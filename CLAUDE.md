@@ -63,6 +63,23 @@ The `--importExt ""` option generates extension-less import statements (required
 
 **Note on TypeScript diagnostics:** The generated lexicon files trigger TypeScript diagnostic code 2345 errors during execution. This is suppressed in the `pnpm start` command using `--ignoreDiagnostics 2345`. This appears to be an active bug with the generated validators.
 
+**Run post-hoc scoring scripts:**
+
+```bash
+# Score individual posts against a preference (P8=8, P10=a, P15=f)
+ts-node --ignoreDiagnostics 2345 scripts/score-posts-with-haiku.ts --preference 8 data/phase2/0-raw/posts.tsv
+ts-node --ignoreDiagnostics 2345 scripts/score-posts-with-opus.ts --preference a data/phase2/0-raw/posts.tsv
+
+# Score full feeds (find best-aligned post per feed snapshot)
+ts-node --ignoreDiagnostics 2345 scripts/score-feeds-with-haiku.ts --preference f data/phase2/0-raw/feed-bot.jsonl
+ts-node --ignoreDiagnostics 2345 scripts/score-feeds-with-opus.ts --preference 8 data/phase2/0-raw/feed-bot.jsonl
+
+# Shell wrappers to score all bots in batch
+./scripts/score-all-with-haiku.sh
+./scripts/score-all-with-opus.sh
+./scripts/score-posts-with-gemma.sh
+```
+
 ## Configuration
 
 Account credentials are stored in `.env.account.*` files (e.g., `.env.account.alice`, `.env.account.bot0`). The bot automatically discovers and loads all `.env.account.*` files at runtime via `loadAccountConfigs()`.
@@ -72,35 +89,62 @@ Account credentials are stored in `.env.account.*` files (e.g., `.env.account.al
 - `BOT_PDS`: PDS server URL (e.g., `https://bsky.social`)
 - `BOT_HANDLE`: Account handle (e.g., `alice.bsky.social`)
 - `BOT_PASSWORD`: Account password
-- `BOT_SIGNAL`: (Optional) Interaction signal to send (e.g., `app.bsky.feed.defs#requestMore`). If no `BOT_SIGNAL` is configured, it is the control group and no signal is sent.
+
+**Optional fields:**
+
+- `BOT_SIGNAL`: Interaction signal to send (e.g., `app.bsky.feed.defs#requestMore`). Required if `BOT_STRATEGY` is set; if neither is set, the account is in the control group.
+- `BOT_STRATEGY`: Post selection strategy. Must be set if `BOT_SIGNAL` is set. Values:
+  - Any `feedContext` string (e.g., `t-pets-blip2`): target first post with that feedContext
+  - `random`: send signal to a uniformly random post
+  - `llm`: use LLM to pick the single best-aligned post
+  - `llm-top3`, `llm-top5`: use LLM to pick 3 or 5 best-aligned posts
+  - `llm-topN`: use LLM to pick all recommended posts (adaptive N)
+  - `llm-top-and-bottom`: use LLM for top-1 (`BOT_SIGNAL`) and bottom-1 (`requestLess`)
+- `BOT_PREFERENCE`: Natural language preference description. Required for any `llm-*` strategy.
+- `BOT_SEND_ALL_INTERACTIONSEEN`: Set to `true` to send `interactionSeen` to all 30 feed posts before targeted signals (simulates read receipts for feed freshness).
+
+**LLM credentials** are stored in `.env.aws.anthropic`:
+
+- `AWS_BEARER_TOKEN_BEDROCK`: AWS Bedrock bearer token
+- `CLAUDE_CODE_USE_BEDROCK`: Set to `true` to use Bedrock
+- `AWS_REGION`: AWS region (e.g., `us-east-1`)
+- `ANTHROPIC_DEFAULT_HAIKU_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, `ANTHROPIC_DEFAULT_OPUS_MODEL`: Model ID overrides
 
 ## Architecture
 
 **Core flow:**
 
 1. Load all account configs from `.env.account.*` files
-2. Fetch public Discover feed (unauthenticated)
+2. Fetch public Discover feed (unauthenticated) and log to `feed-public.jsonl`
 3. For each account:
    - Login via password session
-   - Fetch personalized Discover feed
-   - Log feed data to `feed-{handle}.jsonl`
-   - Select target post(s) and send signals:
-     - **Phase 1** (if `BOT_SIGNAL` is set):
-       - Finds first post matching hardcoded `feedContext` pattern
-       - Sends the configured signal
-     - **Control** (no `BOT_SIGNAL` configured):
-       - No signals sent, observation only
-   - Log interaction(s) to `interaction-{handle}.jsonl`
+   - Fetch personalized Discover feed (30 posts) and log to `feed-{handle}.jsonl`
+   - If `sendAllInteractionSeen`: queue `interactionSeen` for all 30 posts
+   - Based on strategy, select target post(s) and queue targeted signal(s)
+   - Send all queued interactions in a single `sendInteractions` API call
+   - Log interactions to `interaction-{handle}.jsonl`
 
 **Key modules:**
 
-- `src/api.ts`: ATProto operations: `login()`, `getFeed()`, `sendInteraction()`
-- `src/config.ts`: Account loading, `SignalStrategy` type definition, and Winston logger creation
-- `src/constants.ts`: Known interaction signals and feed URIs
-- `src/util.ts`: Post selection functions:
-  - `findTargetPost()`: Locate posts by feedContext pattern matching
-- `src/index.ts`: Main orchestration loop
+- `src/index.ts`: Main orchestration loop; `fetchPrivateFeed()` dispatches by strategy
+- `src/api.ts`: ATProto operations: `login()`, `getFeed()`, `sendInteractions()`
+- `src/config.ts`: Account loading via `loadAccountConfigs()`, AWS credential loading via `loadAwsCredentials()`, `AccountConfig` interface
+- `src/constants.ts`: `KNOWN_SIGNALS`, `WHATS_HOT_URI` / `FEED_GENERATOR_URI`, `FEED_GENERATOR_DID`
+- `src/selection.ts`: Post selection functions:
+  - `selectTargetByFeedContext()`: match first post by feedContext string
+  - `selectTargetAtRandom()`: uniform random selection
+  - `selectTargetByLLM()`: single best-aligned post via LLM
+  - `selectTopNTargetsByLLM()`: top-N aligned posts via LLM
+  - `selectTopAndBottomTargetsByLLM()`: best and worst aligned posts via LLM
+- `src/llm.ts`: LLM API calls via AWS Bedrock (Claude Haiku 4.5): `findTopPostByPreference()`, `findTopNPostsByPreference()`, `findTopAndBottomPostsByPreference()`
+- `src/prompts.ts`: LLM prompt templates: `promptForTop()`, `promptForTops()`, `promptForTopN()`, `promptForTopAndBottom()`
+- `src/logging.ts`: Winston-based JSONL loggers: `logFeed()`, `logPublicFeed()`, `logInteractions()`, `createLogger()`
 - `src/lexicons/`: ATProto lexicon TypeScript type definitions (auto-generated from `lexicons.json`)
+
+**scripts/ directory (post-hoc analysis):**
+- `scripts/score-posts-with-{haiku,opus}.ts`: Score individual posts from a TSV against a preference; outputs to `data/phase2/0-raw-extra/scores-{pref}-{model}.jsonl`. Resumable (skips already-scored URIs).
+- `scripts/score-feeds-with-{haiku,opus}.ts`: Score full feed snapshots from JSONL by finding the best-aligned post per snapshot; outputs to `data/phase2/0-raw-extra/interaction-{handle}-{pref}-{model}.jsonl`.
+- `scripts/score-posts-with-gemma.ts`: Same as haiku variant but using Gemma via OpenAI-compatible API.
 
 **Interaction signals:**
 All known signals are defined in `KNOWN_SIGNALS` constant. These include:
@@ -110,12 +154,11 @@ All known signals are defined in `KNOWN_SIGNALS` constant. These include:
 - Interaction signals: `interactionSeen`, `interactionLike`, `interactionRepost`, `interactionReply`, `interactionQuote`, `interactionShare`
 
 **Feed URI:**
-The bot fetches from `WHATS_HOT_URI` (Bluesky's Discover feed). To test with different feeds, modify this constant.
+The bot fetches from `WHATS_HOT_URI` (Bluesky's Discover feed). To test with different feeds, modify `FEED_GENERATOR_URI` and `FEED_GENERATOR_DID` in `src/constants.ts`.
 
 **Logging:**
 
-- All feed and interaction data is logged as JSONL (JSON Lines)
-- Logs use Winston with timestamps and are appended to files
+- All feed and interaction data is logged as JSONL (JSON Lines) using Winston
 - Feed logs: `feed-{handle}.jsonl` or `feed-public.jsonl`
 - Interaction logs: `interaction-{handle}.jsonl`
 
@@ -125,135 +168,51 @@ The bot fetches from `WHATS_HOT_URI` (Bluesky's Discover feed). To test with dif
 
 **Objective:** Characterize how Bluesky's Discover feed responds to each of the 12 known AT Protocol interaction signals.
 
-**Research Questions:**
+**Design:** 65 bot accounts (13 signal types × 5 replicates) + 1 public observer. 7-day run, 30-min feed intervals, targeting first `t-pets-blip2` post per feed. Between-subjects CRD.
 
-- RQ1: How do the 12 Bluesky-defined interaction signals affect the Bluesky Discover feed?
-  - RQ1a: Which signals cause statistically significant changes in feed composition?
-  - RQ1b: What is the magnitude/strength of personalization for each signal type?
-  - RQ1c: Can signals be grouped into families based on similar effects?
-  - RQ1d: Do certain signals prevent post reappearance (act as implicit "read receipts")?
+**Key results:** 10 of 12 signals produce statistically significant feed composition changes (p ≤ 0.01). 6 signals produce strong personalization (R = 1.00). `requestLess` eliminates target feedContext. No-effect signals: `clickthroughReposter`, `interactionSeen`.
 
-**Experimental Design:**
-
-- **Type:** Between-subjects, completely randomized design (CRD)
-- **Sample:** 65 bot accounts (13 signal types × 5 replicates per signal type) + 1 public observer
-- **Duration:** 7 days (337 feed snapshots per bot)
-- **Feed frequency:** Every 30 minutes (48 requests per day)
-- **Signal frequency:** 1 signal per feed request (1:1 ratio, 48 signals per day, 337 total signals)
-- **Signal targeting:** First pets-related post (`feedContext` = `t-pets-blip2`)
-- **Randomization:** Block randomization ensuring exactly 5 bots per signal type
-- **Public baseline:** 1 unauthenticated observer fetches "What's Hot" on same schedule (verified deterministic)
-
-**Rationale for 5 replicates:**
-
-- Exceeds technical minimum for ANOSIM (n≥3) for adequate statistical power
-- Meets minimum for Kruskal-Wallis Test
-- Provides buffer against account failures (if 1-2 fail, still have n=3-4)
-- Enables precise p-values via permutation testing
-- Negligible ecosystem impact (<0.001% of Bluesky userbase)
-
-**Signal types (13 total):**
-
-- Control (no signal)
-- `requestLess`, `requestMore`
-- `clickthroughItem`, `clickthroughAuthor`, `clickthroughReposter`, `clickthroughEmbed`
-- `interactionSeen`, `interactionLike`, `interactionRepost`, `interactionReply`, `interactionQuote`, `interactionShare`
-
-**Dependent Variables:**
-
-- **DV1:** Proportion of each `feedContext` in a feed (compositional/ratio scale)
-  - Type: Compositional data (proportions sum to 1.0)
-  - Distribution: NOT normally distributed (bounded, zero-inflated, right-skewed)
-  - **Statistical test:** ANOSIM with Bray-Curtis dissimilarity
-  - **Temporal analysis:** Compute R(t) at each time step t = 1, 2, ..., 144
-    - Shows personalization emergence (when does R(t) first increase?)
-    - Shows convergence (when does R(t) plateau?)
-    - Full temporal trajectory analyzed (no arbitrary warm-up exclusion)
-
-- **DV2:** Post Reappearance (binary/proportion)
-  - For each interacted post, did it reappear in subsequent feeds?
-  - Type: Binary categorical (per post), aggregated as proportion (per signal type)
-  - Distribution: Binomial
-  - **Statistical test:** Fisher's exact test on 13×2 contingency table
-
-**Secondary DVs (optional, not necessary for RQ1):**
-
-- DV3: Author diversity (Shannon diversity index)
-- DV4: Unique post count (feed novelty vs. repetition)
-- DV5: Content category distribution (requires manual coding/LLM classification)
-
-**Hypotheses (based on pilot data):**
-
-- H1: Strong signals (`requestMore`, `interactionLike`, `interactionRepost`, `interactionReply`, `interactionQuote`, `interactionShare`) produce feeds with significantly different feedContext distributions, higher cluster-based feedContext proportion, and presence of userAff feedContext
-- H2: No-effect signals (`interactionSeen`, `clickthroughReposter`) produce feeds indistinguishable from control
-- H3: Negative signal (`requestLess`) eliminates target feedContext from feeds
-
-**Error handling:**
-
-- Feed request failures: Log error and continue to next scheduled round (30-minute intervals provide natural recovery time)
-- No target post found: Throws error, caught by handler, logged and skipped
-
-**Design rationale:**
-
-- **Targeted signaling:** Always signals first pets-related post (not random)
-  - Aligns with project goal (preference steering)
-  - Pilot validation: Target feedContext became dominant
-  - Ecological validity: Mimics consistent user preference
-  - Ensures steady-state convergence (pilot showed 12 hrs / 25 signals)
-- Alternative rejected: Random post selection (may never reach steady state due to contradictory signals)
-
-**Complete design details:** See `PHASE1_DESIGN.md`
-
-**Results:** See `data/2026-04-17T03-43Z_test-all-12-known-signal-types/README.md` for pilot findings and `data/phase-1/results.md` for full analysis:
-
-- 10 of 12 signals produce statistically significant feed composition changes (p ≤ 0.01)
-- 6 signals produce strong personalization (R = 1.00, F > 100) with cluster-dominated feeds (53-54%)
-- `requestLess` eliminates target feedContext completely (100% consistency, n=5)
-- 2 signals have no observable effect: `clickthroughReposter`, `interactionSeen`
+**Full design:** `PHASE1_DESIGN.md`  
+**Full results:** `data/phase1/results.md`; analysis pipeline: `cd data/phase1 && ./analyze.sh`
 
 ### Phase 1.1: Accelerated Convergence Test
 
-**Objective:** Replicate Phase 1 findings with high-frequency signaling over a compressed timeline, testing whether personalization effects are robust to signal frequency.
+**Objective:** Replicate Phase 1 with 6× higher signal frequency (5-min intervals) over 12 hours to test robustness of personalization effects.
 
-**Research Questions:**
+**Design:** 39 bot accounts (13 signals × 3 replicates). Replica IDs 10-12 (no conflict with Phase 1's 0-4).
 
-- Primary RQ: Can Phase 1 personalization effects be replicated with high-frequency signaling over a compressed timeline?
-- RQ1.1a: Do strong personalization signals converge faster with 5-minute intervals vs. 30-minute intervals?
-- RQ1.1b: Does `clickthroughItem` reach complete separation (R=1.00) with faster signaling?
-- RQ1.1c: Are Phase 1 steady-state feedContext compositions replicable with n=3 replicas?
-- RQ1.1d: What is the temporal trajectory of R(t) under high-frequency signaling?
-- RQ1.1e: Do no-effect signals remain no-effect under high-frequency signaling?
+**Full design:** `PHASE1.1_DESIGN.md`  
+**Data:** `data/phase1.1/`
 
-**Experimental Design:**
+### Phase 1.2: Signal Effects on Fully Personalized Feeds (DRAFT)
 
-- **Type:** Between-subjects, completely randomized design (CRD)
-- **Sample:** 39 bot accounts (13 signal types × 3 replicates) + 1 public observer
-- **Duration:** 12 hours (144 feed snapshots per bot)
-- **Feed frequency:** Every 5 minutes (vs. 30 minutes in Phase 1)
-- **Signal frequency:** 1 signal per feed request (144 signals total, same as Phase 1)
-- **Signal targeting:** First pets-related post (`feedContext = t-pets-blip2`)
-- **Randomization:** Block randomization ensuring exactly 3 bots per signal type
-- **Replica IDs:** 10, 11, 12 (to avoid conflicts with Phase 1 accounts using 0-4)
+**Objective:** Test whether signals produce different effects when starting from a saturated feed (containing all 4 feedContext types: `t-*-blip2`, `nettop*`, `userAff`, `clusterv3:*`) vs. a fresh generic feed.
 
-**Key differences from Phase 1:**
+**Design:** Two-phase experiment — cultivation phase (3–5 hours with `requestMore`) to saturate feeds, then 7-day intervention phase matching Phase 1 protocol. 39 bot accounts, replica IDs 20-22.
 
-- **6× faster signaling:** 5-min intervals compress 3-day timeline into 12 hours
-- **Smaller sample:** n=3 per signal (vs. n=5) for rapid validation
-- **Same signal count:** 144 signals per bot enables direct comparison of steady-state compositions
-- **All signals included:** Tests whether no-effect signals remain no-effect under high-frequency signaling
+**Full design:** `PHASE1.2_DESIGN.md`
 
-**Hypotheses:**
+### Phase 2: LLM-Guided Preference Steering
 
-- H1.1a: Strong signals reach R=1.00 with cluster-dominated feeds, replicating Phase 1
-- H1.1b: Moderate signals reach R=1.00 (may require full 12 hours)
-- H1.1c: `clickthroughItem` may show stronger effect (R > 0.64) with faster signaling
-- H1.1d: `requestLess` eliminates target feedContext immediately (R=1.00, 0 appearances)
-- H1.1e: Convergence occurs faster in wall-clock time but similar in signal count
-- H1.1f: No-effect signals remain indistinguishable from control (R ≈ 0, p > 0.05)
+**Objective:** Determine whether LLM-guided signal targeting can steer feeds toward specific user preferences expressed in natural language.
 
-**Complete design details:** See `PHASE1.1_DESIGN.md`
+**Design:** 100 bot accounts (6 strong signal types × 3 preferences × 5 replicates + 5 random baseline + 5 control). 3 preferences (P8: quantum/ML/EU politics; P10: music/biking/meditation/architecture; P15: game dev + content exclusions). LLM selects most-aligned post per feed snapshot; signals sent immediately after.
 
-**Data location:** `data/phase-1.1/`
+**Key result:** LLM-guided `requestMore` achieves ~0.65 (P8), ~0.85 (P10), ~0.95 (P15) alignment at steady state over 144 timepoints.
+
+**Full design:** `PHASE2_DESIGN.md`  
+**Data:** `data/phase2/`; analysis pipeline: `cd data/phase2 && ./analyze.sh`
+
+### Phase 2.1: Push-Pull, Signal Density, and Adaptive Signaling
+
+**Objective:** Test whether (1) adding negative signals (`requestLess` on worst-aligned post) improves over positive-only, (2) sending multiple signals per fetch (top3, top5) improves convergence/ceiling, and (3) adaptive N (topN) outperforms fixed-N.
+
+**Design:** 100 bot accounts, 8 conditions × 3 preferences, 10-min feed intervals, 1 week (1008 timepoints). All conditions except `top1-no-seen` also send `interactionSeen` to all 30 posts for feed freshness. Shared control (n=5) and random rM (n=5) baseline groups across preferences.
+
+Account naming: `bot-{pref}-{signals}-{replica}` where `pref` is `0` (control/random), `8` (P8), `a` (P10), or `f` (P15), and `signals` encodes the exact interaction protocol (e.g., `iSrM3` = interactionSeen × 30 + requestMore × 3 top-LLM posts).
+
+**Full design:** `PHASE2.1_DESIGN.md`  
+**Data:** `data/phase2.1/`
 
 ## Data Directory
 
@@ -261,26 +220,19 @@ The `data/` directory contains experimental results:
 
 **Timestamped pilot experiments:** `data/YYYY-MM-DDTHH-MMZ_description/`
 
-- Each experiment directory includes feed and interaction JSONL logs
-- README.md describing methods and results
-- Plots visualizing feed composition over time
 - Notable experiments:
   - `2026-04-02T21-00Z_test-how-4-signal-types-changes-feed-makeup/`: Early 4-signal test
   - `2026-04-07T22-29Z_add-llm-classifier-in-place-of-feedContext-matching/`: LLM integration test
   - `2026-04-17T03-43Z_test-all-12-known-signal-types/`: Pilot study with 13 bots (1 per signal type)
 
-**Phase 1 Analysis:** `data/phase-1/`
+**Phase Analysis Pipelines:**
 
-- Complete analysis pipeline for Phase 1 experiments (65 bots + 1 public observer)
-- **Main entry point:** Run `cd data/phase-1 && ./analyze.sh` for automated analysis from raw JSONL to publication-ready results
-- Pipeline stages: `0-raw/` (JSONL logs) → `1-interim/` (TSV extracts) → `2-processed/` (statistical results + figures)
-- See `results.md` for full analysis and `README.md` for pipeline documentation
+- `data/phase1/`: Phase 1 results. Run `cd data/phase1 && ./analyze.sh` for full automated pipeline (JSONL → TSV → statistical results + figures).
+- `data/phase1.1/`: Phase 1.1 data and setup scripts.
+- `data/phase2/`: Phase 2 data. Same pipeline structure as Phase 1.
+- `data/phase2.1/`: Phase 2.1 data (in progress).
 
-**Phase 1.1 Analysis:** `data/phase-1.1/`
-
-- Accelerated convergence test (39 bots + 1 public observer)
-- Analysis pipeline adapted from Phase 1
-- Account creation and configuration scripts provided
+Pipeline stages: `0-raw/` (JSONL logs) → `1-interim/` (TSV extracts) → `2-processed/` (statistical results + figures)
 
 ## Development Best Practices
 
@@ -316,12 +268,6 @@ if (!condition3) {
 }
 // happy path at base indentation level
 ```
-
-**Benefits:**
-- Reduces indentation levels
-- Makes error conditions explicit and visible
-- Happy path remains at consistent indentation
-- Easier to add/remove conditions without refactoring
 
 **Python scripts:**
 
