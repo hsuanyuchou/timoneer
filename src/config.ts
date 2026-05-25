@@ -2,29 +2,18 @@ import * as dotenv from 'dotenv'
 import * as fs from 'fs'
 import * as path from 'path'
 import * as process from 'process'
-import * as winston from 'winston'
 
 import { KNOWN_SIGNALS, Signal } from './constants'
-
-export function createLogger(filename: string) {
-  return winston.createLogger({
-    level: 'info',
-    format: winston.format.combine(
-      winston.format.timestamp(),
-      winston.format.json(),
-    ),
-    transports: [new winston.transports.File({ filename })],
-  })
-}
 
 export interface AccountConfig {
   nickname: string
   pds: string
   handle: string
   password: string
-  signal?: Signal
-  strategy?: string
-  preference?: string
+  signal: Signal | ''
+  strategy: string
+  preference: string
+  sendAllInteractionSeen: boolean
 }
 
 function validateEnvConfig(envConfig: Record<string, string>): void {
@@ -37,8 +26,20 @@ function validateEnvConfig(envConfig: Record<string, string>): void {
   )
     throw new Error(`Invalid BOT_SIGNAL="${envConfig.BOT_SIGNAL}"`)
 
-  if (envConfig.BOT_STRATEGY === 'llm' && !envConfig.BOT_PREFERENCE)
-    throw new Error('BOT_STRATEGY="llm" requires BOT_PREFERENCE')
+  if (envConfig.BOT_SIGNAL && !envConfig.BOT_STRATEGY)
+    throw new Error(
+      `BOT_SIGNAL="${envConfig.BOT_SIGNAL}" requires BOT_STRATEGY`,
+    )
+
+  if (envConfig.BOT_STRATEGY && !envConfig.BOT_SIGNAL)
+    throw new Error(
+      `BOT_STRATEGY="${envConfig.BOT_STRATEGY}" requires BOT_SIGNAL`,
+    )
+
+  if (envConfig.BOT_STRATEGY?.startsWith('llm') && !envConfig.BOT_PREFERENCE)
+    throw new Error(
+      `BOT_STRATEGY="${envConfig.BOT_STRATEGY}" requires BOT_PREFERENCE`,
+    )
 }
 
 function buildAccountConfig(
@@ -50,9 +51,10 @@ function buildAccountConfig(
     pds: envConfig.BOT_PDS!,
     handle: envConfig.BOT_HANDLE!,
     password: envConfig.BOT_PASSWORD!,
-    ...(envConfig.BOT_SIGNAL && { signal: envConfig.BOT_SIGNAL as Signal }),
-    ...(envConfig.BOT_STRATEGY && { strategy: envConfig.BOT_STRATEGY }),
-    ...(envConfig.BOT_PREFERENCE && { preference: envConfig.BOT_PREFERENCE }),
+    signal: (envConfig.BOT_SIGNAL as Signal) ?? '',
+    strategy: envConfig.BOT_STRATEGY ?? '',
+    preference: envConfig.BOT_PREFERENCE ?? '',
+    sendAllInteractionSeen: envConfig.BOT_SEND_ALL_INTERACTIONSEEN === 'true',
   }
 }
 

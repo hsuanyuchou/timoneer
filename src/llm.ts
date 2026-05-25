@@ -2,6 +2,11 @@ import { AnthropicBedrock } from '@anthropic-ai/bedrock-sdk'
 
 import * as app from './lexicons/app'
 import { loadAwsCredentials } from './config'
+import {
+  buildTop1Prompt,
+  buildTopAndBottomPrompt,
+  buildTopNPrompt,
+} from './prompts'
 
 // Load AWS credentials from .env.aws.anthropic
 loadAwsCredentials()
@@ -14,6 +19,15 @@ export interface LLMRecommendation {
   signal: string
   reasoning: string
   alignmentScore?: number // 0.0-1.0, how well post aligns with preference
+}
+
+export interface LLMTopNRecommendations {
+  topPosts: LLMRecommendation[]
+}
+
+export interface LLMTopAndBottomRecommendation {
+  topPost: LLMRecommendation
+  bottomPost: LLMRecommendation
 }
 
 interface PostSummary {
@@ -70,92 +84,168 @@ function summarizePosts(
   })
 }
 
-export async function findMostRelevantPost(
+function parseJsonResponse(responseText: string): any {
+  let jsonText = responseText.trim()
+  if (jsonText.startsWith('```')) {
+    jsonText = jsonText.replace(/^```(?:json)?\s*\n?/, '')
+    jsonText = jsonText.replace(/\n?```\s*$/, '')
+  }
+  return JSON.parse(jsonText)
+}
+
+async function callLLM(prompt: string, maxTokens: number): Promise<any> {
+  console.log('🤖 LLM Prompt:', prompt)
+
+  const message = await client.messages.create({
+    model: 'us.anthropic.claude-haiku-4-5-20251001-v1:0',
+    messages: [{ role: 'user', content: prompt }],
+    max_tokens: maxTokens,
+  })
+
+  const contentBlock = message.content[0]
+  const responseText = contentBlock?.type === 'text' ? contentBlock.text : ''
+  console.log('🤖 LLM Response:', responseText)
+
+  return parseJsonResponse(responseText)
+}
+
+function parseSingleRecommendation(
+  entry: any,
+  feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
+  label: string,
+): LLMRecommendation {
+  const postIndex = entry?.postIndex
+
+  if (
+    typeof postIndex !== 'number' ||
+    postIndex < 0 ||
+    postIndex >= feedViewPosts.length
+  ) {
+    throw new Error(`Invalid postIndex in "${label}": ${JSON.stringify(entry)}`)
+  }
+
+  const post = feedViewPosts[postIndex]!
+
+  return {
+    postIndex,
+    postUri: post.post.uri,
+    signal: '',
+    reasoning: entry.reasoning || '',
+    alignmentScore:
+      typeof entry.alignmentScore === 'number'
+        ? entry.alignmentScore
+        : undefined,
+  }
+}
+
+export async function findTopPostByPreference(
   feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
   preference: string,
 ): Promise<LLMRecommendation> {
-  const summaries = summarizePosts(feedViewPosts)
-
-  const postsDescription = summaries.map((p) => JSON.stringify(p)).join('\n\n')
-
-  const prompt = `You are analyzing a social media feed to find the post most aligned with the user preference: "${preference}".
-
-Here are the posts:
-
-${postsDescription}
-
-Find the ONE post that is MOST aligned with the user preference "${preference}". Consider the post's text content, author, and any media.
-
-Respond with a JSON object containing:
-{
-  "postIndex": <number>,
-  "alignmentScore": <0.0-1.0>,
-  "reasoning": "<brief explanation>"
-}
-
-The alignmentScore should be:
-- 0.9-1.0 if the post is a perfect match
-- 0.7-0.9 if well aligned
-- 0.5-0.7 if moderately aligned
-- 0.3-0.5 if weakly aligned
-- 0.0-0.3 if poorly aligned (best of bad options)
-
-Respond with ONLY valid JSON, no other text.`
-
-  console.log('🤖 LLM Prompt:', prompt)
+  const postsDescription = summarizePosts(feedViewPosts)
+    .map((p) => JSON.stringify(p))
+    .join('\n\n')
+  const prompt = buildTop1Prompt(preference, postsDescription)
 
   try {
-    const message = await client.messages.create({
-      model: 'us.anthropic.claude-haiku-4-5-20251001-v1:0',
-      messages: [
-        {
-          role: 'user',
-          content: prompt,
-        },
-      ],
-      max_tokens: 200,
-    })
-
-    const contentBlock = message.content[0]
-    const responseText = contentBlock?.type === 'text' ? contentBlock.text : ''
-    console.log('🤖 LLM Response:', responseText)
-
-    // Parse the JSON response, stripping markdown code fences if present
-    // Some LLMs may wrap JSON in ```json ... ``` blocks despite instructions
-    let jsonText = responseText.trim()
-    if (jsonText.startsWith('```')) {
-      // Remove opening fence (```json or just ```)
-      jsonText = jsonText.replace(/^```(?:json)?\s*\n?/, '')
-      // Remove closing fence
-      jsonText = jsonText.replace(/\n?```\s*$/, '')
-    }
-    const parsed = JSON.parse(jsonText)
-    const postIndex = parsed.postIndex
-
-    if (
-      typeof postIndex !== 'number' ||
-      postIndex < 0 ||
-      postIndex >= feedViewPosts.length
-    ) {
-      throw new Error(`Invalid post index returned by LLM: ${responseText}`)
-    }
-
-    const targetPost = feedViewPosts[postIndex]
-    if (!targetPost) throw new Error(`No post found at index ${postIndex}`)
-
-    return {
-      postIndex: postIndex,
-      postUri: targetPost.post.uri,
-      signal: '', // Filled by caller
-      reasoning: parsed.reasoning || 'Selected by LLM as most aligned',
-      alignmentScore:
-        typeof parsed.alignmentScore === 'number'
-          ? parsed.alignmentScore
-          : undefined,
-    }
+    const parsed = await callLLM(prompt, 200)
+    return parseSingleRecommendation(parsed, feedViewPosts, 'postIndex')
   } catch (error) {
-    console.error('❌ Error using LLM to find relevant post:', error)
-    console.log('⚠️ Skipping signal for this round')
+    console.error('❌ Error using LLM to find top 1 post:', error)
+    throw error
+  }
+}
+
+export async function findTopNPostsByPreference(
+  feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
+  preference: string,
+  n: number,
+): Promise<LLMTopNRecommendations> {
+  const postsDescription = summarizePosts(feedViewPosts)
+    .map((p) => JSON.stringify(p))
+    .join('\n\n')
+  const prompt = buildTopNPrompt(preference, postsDescription, n)
+
+  try {
+    const parsed = await callLLM(prompt, 200 * n)
+
+    if (!Array.isArray(parsed.topPosts)) {
+      throw new Error(`Expected topPosts array, got: ${JSON.stringify(parsed)}`)
+    }
+
+    const seen = new Set<number>()
+    const topPosts: LLMRecommendation[] = []
+
+    for (const entry of parsed.topPosts) {
+      const postIndex = entry?.postIndex
+
+      if (
+        typeof postIndex !== 'number' ||
+        postIndex < 0 ||
+        postIndex >= feedViewPosts.length ||
+        seen.has(postIndex)
+      ) {
+        console.warn(`⚠️ Skipping invalid or duplicate postIndex: ${postIndex}`)
+        continue
+      }
+
+      seen.add(postIndex)
+      const post = feedViewPosts[postIndex]!
+      topPosts.push({
+        postIndex,
+        postUri: post.post.uri,
+        signal: '',
+        reasoning: entry.reasoning || '',
+        alignmentScore:
+          typeof entry.alignmentScore === 'number'
+            ? entry.alignmentScore
+            : undefined,
+      })
+    }
+
+    if (topPosts.length === 0) {
+      throw new Error('LLM returned no valid posts in topPosts')
+    }
+    if (topPosts.length < n) {
+      console.warn(`⚠️ LLM returned ${topPosts.length}/${n} valid posts`)
+    }
+
+    return { topPosts }
+  } catch (error) {
+    console.error(`❌ Error using LLM to find top-\${n} posts:`, error)
+    throw error
+  }
+}
+
+export async function findTopAndBottomPostsByPreference(
+  feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
+  preference: string,
+): Promise<LLMTopAndBottomRecommendation> {
+  const postsDescription = summarizePosts(feedViewPosts)
+    .map((p) => JSON.stringify(p))
+    .join('\n\n')
+  const prompt = buildTopAndBottomPrompt(preference, postsDescription)
+
+  try {
+    const parsed = await callLLM(prompt, 200 * 2)
+    const topPost = parseSingleRecommendation(
+      parsed.topPost,
+      feedViewPosts,
+      'topPost',
+    )
+    const bottomPost = parseSingleRecommendation(
+      parsed.bottomPost,
+      feedViewPosts,
+      'bottomPost',
+    )
+
+    if (topPost.postIndex === bottomPost.postIndex) {
+      throw new Error('LLM returned same postIndex for topPost and bottomPost')
+    }
+
+    return { topPost, bottomPost }
+  } catch (error) {
+    console.error('❌ Error using LLM to find top and bottom post:', error)
     throw error
   }
 }

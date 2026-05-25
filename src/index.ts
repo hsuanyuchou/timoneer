@@ -1,13 +1,42 @@
 import { Client } from '@atproto/lex'
 
-import { getFeed, login, sendInteraction } from './api'
-import { AccountConfig, createLogger, loadAccountConfigs } from './config'
+import { getFeed, login, sendInteractions } from './api'
+import { AccountConfig, loadAccountConfigs } from './config'
+import { Signal, SIGNAL_SEEN, SIGNAL_LESS } from './constants'
 import {
-  selectFirstFeedContextMatched,
-  selectLLMTarget,
-  selectRandomTarget,
+  EnrichedInteraction,
+  logFeed,
+  logInteractions,
+  logPublicFeed,
+} from './logging'
+import {
   TargetSelection,
+  selectTargetAtRandom,
+  selectTargetByFeedContext,
+  selectTargetByLLM,
+  selectTopNTargetsByLLM,
+  selectTopAndBottomTargetsByLLM,
 } from './selection'
+
+function queueInteractions(
+  queue: EnrichedInteraction[],
+  signal: Signal,
+  targets: TargetSelection[],
+) {
+  for (const target of targets) {
+    queue.push({
+      event: signal,
+      feedContext: target.post.feedContext ?? '',
+      item: target.post.post.uri,
+      reqId: target.post.reqId ?? '',
+      postIndex: target.postIndex,
+      ...(target.reasoning && { reasoning: target.reasoning }),
+      ...(target.alignmentScore !== undefined && {
+        alignmentScore: target.alignmentScore,
+      }),
+    })
+  }
+}
 
 async function fetchAndLogFeed(account: AccountConfig) {
   console.log(`🔐 Logging in as ${account.handle}...`)
@@ -15,51 +44,11 @@ async function fetchAndLogFeed(account: AccountConfig) {
   const session = await login(account)
   const client = new Client(session)
   const hydratedFeed = await getFeed(client)
-  const feedLogger = createLogger(`feed-${account.handle}.jsonl`)
 
-  feedLogger.info({ hydratedFeed: hydratedFeed })
+  logFeed(account.handle, hydratedFeed)
   console.log(`✅ Feed logged`)
 
   return { client, feed: hydratedFeed.feed }
-}
-
-async function sendAndLogSignal(
-  client: Client,
-  signal: string,
-  target: TargetSelection,
-  handle: string,
-) {
-  console.log(`📤 Sending ${signal}...`)
-
-  await sendInteraction(
-    client,
-    signal,
-    target.post.feedContext,
-    target.post.post.uri,
-    target.post.reqId,
-  )
-  console.log(`✅ Signal sent`)
-
-  const interactionLogger = createLogger(`interaction-${handle}.jsonl`)
-
-  const logEntry: Record<string, unknown> = {
-    event: signal,
-    feedContext: target.post.feedContext,
-    item: target.post.post.uri,
-    reqId: target.post.reqId,
-    postIndex: target.postIndex,
-  }
-
-  if (target.reasoning) {
-    logEntry.reasoning = target.reasoning
-  }
-
-  if (target.alignmentScore !== undefined) {
-    logEntry.alignmentScore = target.alignmentScore
-  }
-
-  interactionLogger.info(logEntry)
-  console.log(`✅ Interaction logged`)
 }
 
 async function fetchPrivateFeed(account: AccountConfig) {
@@ -67,29 +56,91 @@ async function fetchPrivateFeed(account: AccountConfig) {
     const { client, feed } = await fetchAndLogFeed(account)
 
     if (!feed || feed.length === 0) {
-      console.log('⚠️ Empty feed - skipping signal.')
+      console.log('⚠️ Empty feed - skipping signals.')
       return
     }
+
+    const queue: EnrichedInteraction[] = []
+
+    if (account.sendAllInteractionSeen) {
+      queueInteractions(
+        queue,
+        SIGNAL_SEEN,
+        feed.map((post, postIndex) => ({ post, postIndex })),
+      )
+    }
+
     if (!account.signal) {
       console.log('⚠️ No signal configured - control group.')
-      return
-    }
-
-    let target: TargetSelection | null = null
-
-    if (account.strategy === 'random') {
-      target = selectRandomTarget(feed)
+    } else if (account.strategy === 'random') {
+      const target = selectTargetAtRandom(feed)
+      if (target) queueInteractions(queue, account.signal, [target])
     } else if (account.strategy === 'llm') {
-      target = await selectLLMTarget(feed, account.preference!)
+      const target = await selectTargetByLLM(feed, account.preference)
+      if (target) queueInteractions(queue, account.signal, [target])
+    } else if (account.strategy === 'llm-top3') {
+      const result = await selectTopNTargetsByLLM(feed, account.preference, 3)
+      if (result) {
+        queueInteractions(
+          queue,
+          account.signal,
+          result.topPosts.map((rec) => ({
+            post: feed[rec.postIndex]!,
+            postIndex: rec.postIndex,
+            reasoning: rec.reasoning,
+            alignmentScore: rec.alignmentScore,
+          })),
+        )
+      }
+    } else if (account.strategy === 'llm-top5') {
+      const result = await selectTopNTargetsByLLM(feed, account.preference, 5)
+      if (result) {
+        queueInteractions(
+          queue,
+          account.signal,
+          result.topPosts.map((rec) => ({
+            post: feed[rec.postIndex]!,
+            postIndex: rec.postIndex,
+            reasoning: rec.reasoning,
+            alignmentScore: rec.alignmentScore,
+          })),
+        )
+      }
+    } else if (account.strategy === 'llm-top-and-bottom') {
+      const result = await selectTopAndBottomTargetsByLLM(
+        feed,
+        account.preference,
+      )
+      if (result) {
+        queueInteractions(queue, account.signal, [
+          {
+            post: feed[result.topPost.postIndex]!,
+            postIndex: result.topPost.postIndex,
+            reasoning: result.topPost.reasoning,
+            alignmentScore: result.topPost.alignmentScore,
+          },
+        ])
+        queueInteractions(queue, SIGNAL_LESS, [
+          {
+            post: feed[result.bottomPost.postIndex]!,
+            postIndex: result.bottomPost.postIndex,
+            reasoning: result.bottomPost.reasoning,
+            alignmentScore: result.bottomPost.alignmentScore,
+          },
+        ])
+      }
     } else if (account.strategy) {
-      target = selectFirstFeedContextMatched(feed, account.strategy)
+      const target = selectTargetByFeedContext(feed, account.strategy)
+      if (target) queueInteractions(queue, account.signal, [target])
     }
 
-    if (!target) {
-      return
-    }
+    if (queue.length === 0) return
 
-    await sendAndLogSignal(client, account.signal, target, account.handle)
+    console.log(`📤 Sending ${queue.length} interaction(s)...`)
+    await sendInteractions(client, queue)
+    console.log(`✅ Interactions sent`)
+
+    logInteractions(account.handle, queue)
   } catch (error) {
     console.error(`❌ Error fetching feed for ${account.handle}:`, error)
   }
@@ -102,9 +153,7 @@ async function fetchAllFeeds(accounts: AccountConfig[]) {
   try {
     const client_public = new Client('https://public.api.bsky.app')
     const hydratedFeed_public = await getFeed(client_public)
-    const feedLogger_public = createLogger('feed-public.jsonl')
-
-    feedLogger_public.info({ hydratedFeed: hydratedFeed_public })
+    logPublicFeed(hydratedFeed_public)
     console.log('✅ Public feed logged')
   } catch (error) {
     console.error('❌ Error fetching public feed:', error)

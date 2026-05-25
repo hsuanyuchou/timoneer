@@ -1,5 +1,11 @@
 import * as app from './lexicons/app'
-import { findMostRelevantPost, LLMRecommendation } from './llm'
+import {
+  findTopPostByPreference,
+  findTopNPostsByPreference,
+  findTopAndBottomPostsByPreference,
+  LLMTopNRecommendations,
+  LLMTopAndBottomRecommendation,
+} from './llm'
 
 export interface TargetSelection {
   post: app.bsky.feed.defs.$defs.FeedViewPost
@@ -8,7 +14,7 @@ export interface TargetSelection {
   alignmentScore?: number
 }
 
-export function selectRandomTarget(
+export function selectTargetAtRandom(
   feed: app.bsky.feed.defs.$defs.FeedViewPost[],
 ): TargetSelection | null {
   console.log('🎲 Random baseline mode: selecting random post...')
@@ -36,42 +42,7 @@ export function selectRandomTarget(
   }
 }
 
-export async function selectLLMTarget(
-  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
-  preference: string,
-): Promise<TargetSelection | null> {
-  console.log('🤖 LLM-guided mode: finding most aligned post...')
-
-  const recommendation = await findTargetPostByPreference(feed, preference)
-
-  if (!recommendation) {
-    console.log('⚠️ No recommendation from LLM - skipping signal.')
-    return null
-  }
-
-  const targetPost = feed[recommendation.postIndex]
-  if (!targetPost) {
-    console.error(
-      `⚠️ Post at index ${recommendation.postIndex} not found - skipping`,
-    )
-    return null
-  }
-
-  console.log(
-    `✅ Target post found: ${recommendation.postIndex} by @${targetPost.post.author.handle}`,
-  )
-
-  return {
-    post: targetPost,
-    postIndex: recommendation.postIndex,
-    ...(recommendation.reasoning && { reasoning: recommendation.reasoning }),
-    ...(recommendation.alignmentScore !== undefined && {
-      alignmentScore: recommendation.alignmentScore,
-    }),
-  }
-}
-
-export function selectFirstFeedContextMatched(
+export function selectTargetByFeedContext(
   feed: app.bsky.feed.defs.$defs.FeedViewPost[],
   feedContext: string,
 ): TargetSelection | null {
@@ -86,11 +57,7 @@ export function selectFirstFeedContextMatched(
     return null
   }
 
-  const targetPost = feed[postIndex]
-  if (!targetPost) {
-    console.error(`⚠️ Post at index ${postIndex} not found`)
-    return null
-  }
+  const targetPost = feed[postIndex]!
 
   console.log(`✅ Target post found by @${targetPost.post.author.handle}`)
 
@@ -100,43 +67,65 @@ export function selectFirstFeedContextMatched(
   }
 }
 
-export function findTargetPost(
-  feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
-  contextMatch: string,
-): app.bsky.feed.defs.$defs.FeedViewPost {
-  console.log(`🔍 Finding target post by feedContext match...`)
-
-  const targetPost = feedViewPosts.find((item) =>
-    item.feedContext?.includes(contextMatch),
-  )
-
-  if (!targetPost)
-    throw new Error(`No post found matching context: ${contextMatch}`)
-
-  console.log(`✅ Found target post`)
-
-  return targetPost
-}
-
-export async function findTargetPostByPreference(
-  feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
+export async function selectTargetByLLM(
+  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
   preference: string,
-): Promise<LLMRecommendation | null> {
-  console.log(`🤖 Using LLM to find post most relevant to preference...`)
+): Promise<TargetSelection | null> {
+  console.log('🤖 LLM-guided mode: finding most aligned post...')
 
   try {
-    const recommendation = await findMostRelevantPost(feedViewPosts, preference)
+    const recommendation = await findTopPostByPreference(feed, preference)
+    const targetPost = feed[recommendation.postIndex]!
 
-    const targetPost = feedViewPosts[recommendation.postIndex]
-    if (targetPost) {
-      console.log(
-        `✅ Selected post ${recommendation.postIndex} by @${targetPost.post.author.handle}`,
-      )
+    console.log(
+      `✅ Target post found: ${recommendation.postIndex} by @${targetPost.post.author.handle}`,
+    )
+
+    return {
+      post: targetPost,
+      postIndex: recommendation.postIndex,
+      ...(recommendation.reasoning && { reasoning: recommendation.reasoning }),
+      ...(recommendation.alignmentScore !== undefined && {
+        alignmentScore: recommendation.alignmentScore,
+      }),
     }
-
-    return recommendation
   } catch (error) {
     console.error('❌ LLM error:', error)
+    return null
+  }
+}
+
+export async function selectTopNTargetsByLLM(
+  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
+  preference: string,
+  n: number,
+): Promise<LLMTopNRecommendations | null> {
+  console.log(`🤖 LLM top-${n} mode: finding top posts...`)
+
+  try {
+    const result = await findTopNPostsByPreference(feed, preference, n)
+    console.log(`✅ Found ${result.topPosts.length}/${n} top posts`)
+    return result
+  } catch (error) {
+    console.error(`❌ LLM top ${n} error:`, error)
+    return null
+  }
+}
+
+export async function selectTopAndBottomTargetsByLLM(
+  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
+  preference: string,
+): Promise<LLMTopAndBottomRecommendation | null> {
+  console.log('🤖 LLM push-pull mode: finding top and bottom posts...')
+
+  try {
+    const result = await findTopAndBottomPostsByPreference(feed, preference)
+    console.log(
+      `✅ top=${result.topPost.postIndex} bottom=${result.bottomPost.postIndex}`,
+    )
+    return result
+  } catch (error) {
+    console.error('❌ LLM push-pull error:', error)
     return null
   }
 }

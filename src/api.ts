@@ -1,9 +1,9 @@
-import { AtUriString, Client } from '@atproto/lex'
+import { Client } from '@atproto/lex'
 import { PasswordSession } from '@atproto/lex-password-session'
 
 import * as app from './lexicons/app'
 import { AccountConfig } from './config'
-import { WHATS_HOT_URI } from './constants'
+import { FEED_GENERATOR_URI, FEED_GENERATOR_DID } from './constants'
 
 export async function login(config: AccountConfig): Promise<PasswordSession> {
   return PasswordSession.login({
@@ -15,40 +15,34 @@ export async function login(config: AccountConfig): Promise<PasswordSession> {
 
 export async function getFeed(client: Client) {
   const feed = await client.call(app.bsky.feed.getFeed, {
-    feed: WHATS_HOT_URI,
+    feed: FEED_GENERATOR_URI,
     limit: 30,
   })
 
   return feed
 }
 
-export async function sendInteraction(
+export async function sendInteractions(
   client: Client,
-  signal: string,
-  feedContext: string = '',
-  postUri: AtUriString,
-  reqId: string = '',
+  interactions: app.bsky.feed.defs.$defs.Interaction[],
 ) {
   try {
     const result = await client.xrpc(app.bsky.feed.sendInteractions, {
-      headers: { 'atproto-proxy': 'did:web:discover.bsky.app#bsky_fg' },
+      headers: { 'atproto-proxy': `${FEED_GENERATOR_DID}#bsky_fg` },
       body: {
-        feed: WHATS_HOT_URI,
-        interactions: [
-          {
-            event: signal,
-            feedContext: feedContext,
-            item: postUri,
-            reqId: reqId,
-          },
-        ],
+        feed: FEED_GENERATOR_URI,
+        interactions: interactions.map((i) => ({
+          event: i.event,
+          feedContext: i.feedContext ?? '',
+          item: i.item,
+          reqId: i.reqId ?? '',
+        })),
       },
     })
 
     return result
   } catch (error) {
-    console.error(`❌ Error sending interaction for post ${postUri}:`, error)
-
+    console.error(`❌ Error sending interaction(s):`, error)
     throw error
   }
 }

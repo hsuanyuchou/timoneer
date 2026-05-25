@@ -22,9 +22,11 @@ BOT_PASSWORD="9ogo-4uk3-blue-4vls" # recommend using [app passwords](https://bsk
 ```bash
 BOT_SIGNAL="app.bsky.feed.defs#requestMore"  # leave empty to not send any signal
 
-BOT_STRATEGY="t-pets-blip2"  # `random` or `llm`, otherwise, feedContext string to match, e.g., `t-pets-blip2`
+BOT_STRATEGY="llm"  # `random`, `llm`, `llm-top3`, `llm-top5`, `llm-top-and-bottom`, or any feedContext value
 
-BOT_PREFERENCE="I want to see adorable pictures of pets, especially cats." # required when BOT_STRATEGY="llm"
+BOT_PREFERENCE="I want to see adorable pictures of pets, especially cats."  # required when BOT_STRATEGY=llm*
+
+BOT_SEND_ALL_INTERACTIONSEEN="true"  # send interactionSeen to all posts fetched
 ```
 
 ### Anthropic models on AWS Bedrock
