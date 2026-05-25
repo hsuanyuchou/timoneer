@@ -98,16 +98,22 @@ export async function selectTargetByLLM(
 export async function selectTopNTargetsByLLM(
   feed: app.bsky.feed.defs.$defs.FeedViewPost[],
   preference: string,
-  n: number,
+  n?: number,
 ): Promise<LLMTopNRecommendations | null> {
-  console.log(`🤖 LLM top-${n} mode: finding top posts...`)
+  console.log(
+    n !== undefined
+      ? `🤖 LLM top-${n} mode: finding top posts...`
+      : '🤖 LLM topN mode: finding all recommended posts...',
+  )
 
   try {
     const result = await findTopNPostsByPreference(feed, preference, n)
-    console.log(`✅ Found ${result.topPosts.length}/${n} top posts`)
     return result
   } catch (error) {
-    console.error(`❌ LLM top ${n} error:`, error)
+    console.error(
+      n !== undefined ? `❌ LLM top-${n} error:` : '❌ LLM topN error:',
+      error,
+    )
     return null
   }
 }

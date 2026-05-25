@@ -3,9 +3,10 @@ import { AnthropicBedrock } from '@anthropic-ai/bedrock-sdk'
 import * as app from './lexicons/app'
 import { loadAwsCredentials } from './config'
 import {
-  buildTop1Prompt,
-  buildTopAndBottomPrompt,
-  buildTopNPrompt,
+  promptForTop,
+  promptForTopAndBottom,
+  promptForTops,
+  promptForTopN,
 } from './prompts'
 
 // Load AWS credentials from .env.aws.anthropic
@@ -145,7 +146,7 @@ export async function findTopPostByPreference(
   const postsDescription = summarizePosts(feedViewPosts)
     .map((p) => JSON.stringify(p))
     .join('\n\n')
-  const prompt = buildTop1Prompt(preference, postsDescription)
+  const prompt = promptForTop(preference, postsDescription)
 
   try {
     const parsed = await callLLM(prompt, 200)
@@ -159,15 +160,19 @@ export async function findTopPostByPreference(
 export async function findTopNPostsByPreference(
   feedViewPosts: app.bsky.feed.defs.$defs.FeedViewPost[],
   preference: string,
-  n: number,
+  n?: number,
 ): Promise<LLMTopNRecommendations> {
   const postsDescription = summarizePosts(feedViewPosts)
     .map((p) => JSON.stringify(p))
     .join('\n\n')
-  const prompt = buildTopNPrompt(preference, postsDescription, n)
+  const prompt =
+    n !== undefined
+      ? promptForTops(preference, postsDescription, n)
+      : promptForTopN(preference, postsDescription)
+  const maxTokens = n !== undefined ? 200 * n : 2000
 
   try {
-    const parsed = await callLLM(prompt, 200 * n)
+    const parsed = await callLLM(prompt, maxTokens)
 
     if (!Array.isArray(parsed.topPosts)) {
       throw new Error(`Expected topPosts array, got: ${JSON.stringify(parsed)}`)
@@ -204,15 +209,23 @@ export async function findTopNPostsByPreference(
     }
 
     if (topPosts.length === 0) {
-      throw new Error('LLM returned no valid posts in topPosts')
+      throw new Error('LLM returned no valid posts')
     }
-    if (topPosts.length < n) {
-      console.warn(`⚠️ LLM returned ${topPosts.length}/${n} valid posts`)
+
+    if (n !== undefined && topPosts.length < n) {
+      console.warn(`⚠️ LLM only returned ${topPosts.length}/${n} valid posts`)
+    } else if (n === undefined) {
+      console.log(`✅ topN: LLM recommended ${topPosts.length} post(s)`)
     }
 
     return { topPosts }
   } catch (error) {
-    console.error(`❌ Error using LLM to find top-\${n} posts:`, error)
+    console.error(
+      n !== undefined
+        ? `❌ Error using LLM to find top-${n} posts:`
+        : '❌ Error using LLM for topN selection:',
+      error,
+    )
     throw error
   }
 }
@@ -224,7 +237,7 @@ export async function findTopAndBottomPostsByPreference(
   const postsDescription = summarizePosts(feedViewPosts)
     .map((p) => JSON.stringify(p))
     .join('\n\n')
-  const prompt = buildTopAndBottomPrompt(preference, postsDescription)
+  const prompt = promptForTopAndBottom(preference, postsDescription)
 
   try {
     const parsed = await callLLM(prompt, 200 * 2)

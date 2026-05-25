@@ -22,7 +22,7 @@ BOT_PASSWORD="9ogo-4uk3-blue-4vls" # recommend using [app passwords](https://bsk
 ```bash
 BOT_SIGNAL="app.bsky.feed.defs#requestMore"  # leave empty to not send any signal
 
-BOT_STRATEGY="llm"  # `random`, `llm`, `llm-top3`, `llm-top5`, `llm-top-and-bottom`, or any feedContext value
+BOT_STRATEGY="llm"  # `random`, `llm`, `llm-top3`, `llm-top5`, `llm-topN`, `llm-top-and-bottom`, or any feedContext value
 
 BOT_PREFERENCE="I want to see adorable pictures of pets, especially cats."  # required when BOT_STRATEGY=llm*
 

@@ -106,6 +106,20 @@ async function fetchPrivateFeed(account: AccountConfig) {
           })),
         )
       }
+    } else if (account.strategy === 'llm-topN') {
+      const result = await selectTopNTargetsByLLM(feed, account.preference)
+      if (result) {
+        queueInteractions(
+          queue,
+          account.signal,
+          result.topPosts.map((rec) => ({
+            post: feed[rec.postIndex]!,
+            postIndex: rec.postIndex,
+            reasoning: rec.reasoning,
+            alignmentScore: rec.alignmentScore,
+          })),
+        )
+      }
     } else if (account.strategy === 'llm-top-and-bottom') {
       const result = await selectTopAndBottomTargetsByLLM(
         feed,
