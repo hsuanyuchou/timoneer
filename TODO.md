@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] Validate alignment scores with human annotators
+- [ ] Analyze my scoring vs. LLMs'
 
 ## Writing
 

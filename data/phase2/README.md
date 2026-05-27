@@ -162,6 +162,28 @@ Each plot below shows paired half-violins for the 6 signal types, namely `reques
 - stability analysis: Did the feedContext compositions converge?
 - convergence analysis: How many signals are needed to converge?
 
+## Human Annotation
+
+### Special sentinel scores
+
+Post with the following scores should be skipped in analyses involving human annotations.
+
+- `-410`: Post deleted by its author. To honor their decisions, we exclude the posts deleted.
+- `-503`: Post not scored.
+
+### Coverage
+
+- **Blocks annotated:** 1--9 (of 15 planned)
+- **Skipped blocks:** 10--15 (670 items, score = −503)
+- **Deleted posts:** 25 items (score = −410)
+- **Valid scores:** 982 items (score >= 0)
+
+### Annotator calibration
+
+- **Score semantics for P15:** Because P15 includes both positive interests and explicit avoidance criteria, the annotator used 0.0 for posts that actively touch topics P15 wants to avoid, and 0.1 for posts that are simply irrelevant (neither wanted nor avoided). This distinction does not apply to P8 or P10, which have no avoidance criteria.
+- Durations fell from ~5.8 s median (blocks 1–2) to ~3.1 s (blocks 8–9), indicating interface efficiency gains without score-level bias
+- The annotator converged to a de facto 4-point scale {0.0, 0.1, 0.4, 1.0} by block 2; 5 non-round values appear only in block 1
+
 ## Appendix
 
 ### Prompt template
