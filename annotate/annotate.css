@@ -1,0 +1,212 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  color: #1a1a2e;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 1rem 1.25rem 0.75rem;
+  align-items: center;
+}
+
+/* ── Top bar (progress) ── */
+#topbar {
+  flex-shrink: 0;
+  margin-bottom: 0.875rem;
+  width: 820px; /* 402 + 16 gap + 402 */
+}
+
+#progress-bar-wrap {
+  width: 100%;
+  height: 0.25rem;
+  background: #dde1e7;
+  border-radius: 2rem;
+  overflow: hidden;
+}
+#progress-bar {
+  height: 100%;
+  background: #0085ff;
+  border-radius: 2rem;
+  transition: width 0.2s;
+}
+
+/* ── Two-column layout ── */
+#columns {
+  display: flex;
+  gap: 1rem;
+  min-height: 0;
+  flex: 1;
+}
+
+#col-post {
+  width: 402px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+#col-right {
+  width: 402px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ── Post embed ── */
+#post-wrap {
+  background: #fff;
+  border-radius: 2rem;
+  overflow: hidden;
+  min-height: 7.5rem;
+}
+#post-embed-container {
+  width: 100%;
+  padding: 0.5rem;
+}
+
+/* ── Preference card ── */
+#pref-card {
+  background: #fff;
+  border: 1.5px solid #0085ff33;
+  border-radius: 2rem;
+  padding: 0.875rem 1.125rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+/* ── Scoring panel ── */
+#score-panel {
+  background: #fff;
+  border-radius: 2rem;
+  padding: 1rem 1.125rem 1.125rem;
+  flex-shrink: 0;
+}
+
+/* ── Scale bar ── */
+#scale-bar {
+  display: flex;
+  width: 100%;
+  height: 1.75rem;
+  border-radius: 2rem;
+  overflow: hidden;
+  margin-bottom: 0.25rem;
+}
+.scale-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: outline 0.1s;
+}
+.seg-0 { width: 30%; background: #d63031; }
+.seg-1 { width: 20%; background: #e17055; }
+.seg-2 { width: 20%; background: #f0a500; }
+.seg-3 { width: 20%; background: #00b894; }
+.seg-4 { width: 10%; background: #0984e3; }
+
+#score-slider {
+  width: 100%;
+  accent-color: #0085ff;
+  cursor: pointer;
+  height: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+#score-display {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0085ff;
+  margin: 0.25rem 0;
+  letter-spacing: -0.5px;
+}
+
+#submit-btn {
+  width: 100%;
+  padding: 0.8125rem;
+  background: #0085ff;
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+#submit-btn:hover    { background: #006edb; }
+#submit-btn:active   { background: #005ab5; }
+#submit-btn:disabled { background: #aaa; cursor: default; }
+
+/* ── Keyboard hint ── */
+#kbd-hint {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #aaa;
+}
+kbd {
+  display: inline-block;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 2rem;
+  padding: 0.0625rem 0.3125rem;
+  font-family: monospace;
+  font-size: 0.875rem;
+  color: #555;
+}
+
+/* ── Setup screen ── */
+#setup-screen {
+  background: #fff;
+  border-radius: 2rem;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 5rem auto;
+  text-align: center;
+}
+#setup-screen h2 { font-size: 0.875rem; margin-bottom: 1rem; }
+#setup-screen p  { font-size: 0.875rem; color: #555; margin-bottom: 1.25rem; line-height: 1.5; }
+.btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
+.btn-primary {
+  padding: 0.625rem 1.25rem;
+  background: #0085ff;
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-secondary {
+  padding: 0.625rem 1.25rem;
+  background: #eee;
+  color: #333;
+  border: none;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+input[type="file"] { display: none; }
+
+/* ── Done screen ── */
+#done-screen {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  max-width: 480px;
+  margin: 5rem auto;
+}
+#done-screen h2 { font-size: 0.875rem; margin-bottom: 0.75rem; }
+#done-screen p  { color: #555; font-size: 0.875rem; margin-bottom: 1.5rem; }

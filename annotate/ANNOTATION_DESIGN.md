@@ -28,14 +28,14 @@ The annotator uses the same ordinal scale given to the LLMs:
 | 0.3 – 0.5   | Weakly aligned     | Tangentially relevant                  |
 | 0.0 – 0.3   | Poorly aligned     | Little to no relevance                 |
 
-Scores are recorded as continuous values in [0, 1] using a slider.
+Scores are recorded as discrete values in {0.00, 0.01, …, 1.00} (101 steps) using a slider. Arrow keys move in steps of 0.10.
 
 ## Annotation Interface
 
 A local single-page HTML app renders each post as a full embedded Bluesky frame (including images, videos, and linked previews) so the annotator sees exactly what a real Bluesky user would see. The current preference text is shown at the top of every item. No LLM scores or reasoning are shown during annotation. After submission, the app advances to the next item and saves the score to a local JSON file.
 
 Rendered posts use the Bluesky embed URL pattern:
-`https://bsky.app/profile/{handle}/post/{rkey}`
+`https://embed.bsky.app/embed/{did}/app.bsky.feed.post/{rkey}?id={id}&ref_url=...&maxwidth=402`
 
 ## Annotation Procedure
 
@@ -80,20 +80,24 @@ Each group sees each preference exactly once (Latin square). No group appears in
 
 **Level 3 — Within-block order.** Each (group, preference) block is shuffled independently (15 shuffles). The shuffled order is generated once at session setup and persisted, making the session resumable.
 
-**Minimum re-exposure gap:** each post's second scoring occurs at least ~336 items after its first; third scoring at least ~336 items after the second.
+**Minimum re-exposure gap:** each group appears at blocks spaced 5 apart (e.g. G1 at blocks 1, 6, 11), so between any two appearances of the same group lie 4 full blocks of other groups — at least 447 items with 559 posts.
 
 ## Output Format
 
-Session state (shuffle results, progress) is saved to `annotation-session.json` on first launch and reloaded on resume:
+Session state (shuffle results, progress) is persisted in `localStorage` on every advance and reloaded automatically on page load:
 
 ```json
 {
-  "seed": 9789869866262,
+  "seed": "9789869866262",
+  "uris": ["at://...", ...],
   "groups": { "G1": ["at://...", ...], ... },
   "prefPermutation": ["8", "a", "f"],
-  "blockShuffles": { "1": [3, 0, 7, ...], ... }
+  "blocks": [{ "group": "G1", "pref": "8", "order": [3, 0, 7, ...] }, ...],
+  "progress": { "blockIdx": 0, "itemIdx": 0 }
 }
 ```
+
+`seed` is stored as a string to avoid BigInt precision loss in JSON. `blocks` is a flat array of 15 objects each carrying its group, preference, and within-block shuffled index order. `progress` tracks the next item to display and is updated after every submission.
 
 Each submitted annotation is appended to `annotations.jsonl`:
 
