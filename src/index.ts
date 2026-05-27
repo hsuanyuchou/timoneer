@@ -56,7 +56,7 @@ async function fetchPrivateFeed(account: AccountConfig) {
     const { client, feed } = await fetchAndLogFeed(account)
 
     if (!feed || feed.length === 0) {
-      console.log('⚠️ Empty feed - skipping signals.')
+      console.warn('⚠️ Empty feed - skipping signals.')
       return
     }
 
@@ -71,7 +71,7 @@ async function fetchPrivateFeed(account: AccountConfig) {
     }
 
     if (!account.signal) {
-      console.log('⚠️ No signal configured - control group.')
+      console.log('No signal configured - control group.')
     } else if (account.strategy === 'random') {
       const target = selectTargetAtRandom(feed)
       if (target) queueInteractions(queue, account.signal, [target])

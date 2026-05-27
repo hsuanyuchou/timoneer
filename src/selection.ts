@@ -20,17 +20,12 @@ export function selectTargetAtRandom(
   console.log('🎲 Random baseline mode: selecting random post...')
 
   if (feed.length === 0) {
-    console.log('⚠️ Feed is empty - skipping random signal')
+    console.warn('⚠️ Feed is empty - skipping random signal')
     return null
   }
 
   const randomIndex = Math.floor(Math.random() * feed.length)
   const randomPost = feed[randomIndex]
-
-  if (!randomPost) {
-    console.error(`⚠️ Random post at index ${randomIndex} not found`)
-    return null
-  }
 
   console.log(
     `🎲 Selected random post ${randomIndex} by @${randomPost.post.author.handle}`,
@@ -51,7 +46,7 @@ export function selectTargetByFeedContext(
   const postIndex = feed.findIndex((item) => item.feedContext === feedContext)
 
   if (postIndex === -1) {
-    console.log(
+    console.warn(
       `⚠️ No post with feedContext="${feedContext}" found - skipping signal.`,
     )
     return null
