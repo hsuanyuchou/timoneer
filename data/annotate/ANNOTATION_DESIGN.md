@@ -116,11 +116,3 @@ Each submitted annotation is appended to `annotations.jsonl`:
 `durationMs` is the elapsed time from when the item was displayed to when the score was submitted. This allows post-hoc detection of anomalous annotations (e.g., items scored suspiciously fast) and analysis of whether harder-to-judge posts (boundary scores, model-disagreement items) take longer.
 
 The file can be joined with the LLM score files on `(uri, preference)` for comparison.
-
-## Analysis Plan
-
-After annotation, compute:
-
-- **Kendall τ_b** (human vs. Haiku, Opus, and Gemma) per preference and overall — measures rank-order agreement; compare to existing inter-model τ_b (≥ 0.698) to place human agreement in context
-- **Mean absolute error** and **mean signed error** per model per preference — whether models are systematically biased high or low
-- **Confusion matrix** over ordinal bins (0–0.3, 0.3–0.5, 0.5–0.7, 0.7–0.9, 0.9–1.0) — whether agreement differs across P8 / P10 / P15
