@@ -99,9 +99,8 @@ def main():
         y,
         s=100,
         c=counts,
-        cmap=sns.color_palette("crest", as_cmap=True),
+        cmap=sns.color_palette("mako_r", as_cmap=True),
         norm=LogNorm(vmin=1, vmax=None),
-        edgecolors="k",
         zorder=2,
     )
 
