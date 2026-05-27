@@ -19,6 +19,8 @@ RAW_BEST_OPUS_DIR="${SCRIPT_DIR}/0-raw-best-opus"
 RAW_FULL_HAIKU_DIR="${SCRIPT_DIR}/0-raw-full-haiku"
 RAW_FULL_OPUS_DIR="${SCRIPT_DIR}/0-raw-full-opus"
 RAW_FULL_GEMMA_DIR="${SCRIPT_DIR}/0-raw-full-gemma"
+RAW_FULL_HYCHOU_DIR="${SCRIPT_DIR}/0-raw-full-hychou"
+HYCHOU_SCORES="${RAW_FULL_HYCHOU_DIR}/scores_epochs-0-144_8-a-f_hychou.jsonl"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
 FIGURES_DIR="${SCRIPT_DIR}/3-figures"
@@ -407,9 +409,50 @@ for comparison in "${comparisons[@]}"; do
   done
 done
 
+declare -a human_comparisons=(
+  "haiku:Haiku 4.5"
+  "opus:Opus 4.7"
+  "gemma:Gemma 4"
+)
+
+if [[ -f "${HYCHOU_SCORES}" ]]; then
+  echo "  Generating human vs. LLM correlation plots (9)..."
+  for comparison in "${human_comparisons[@]}"; do
+    IFS=':' read -r model label <<< "${comparison}"
+
+    if [[ "${model}" == "haiku" ]]; then
+      scores_dir="${RAW_FULL_HAIKU_DIR}"
+    elif [[ "${model}" == "opus" ]]; then
+      scores_dir="${RAW_FULL_OPUS_DIR}"
+    elif [[ "${model}" == "gemma" ]]; then
+      scores_dir="${RAW_FULL_GEMMA_DIR}"
+    fi
+
+    for pref in "${preferences[@]}"; do
+      pref_label="${pref_labels[${pref}]}"
+      llm_scores="${scores_dir}/scores-${pref}-${model}.jsonl"
+
+      if [[ ! -f "${llm_scores}" ]]; then
+        echo "  Skipping human vs ${label} for ${pref_label}: ${llm_scores} not found"
+        continue
+      fi
+
+      echo "  Plotting human vs ${label} for ${pref_label}..."
+      "${SCRIPT_DIR}/scripts/plot-human-llm-correlation.py" \
+        "${HYCHOU_SCORES}" \
+        "${llm_scores}" \
+        --preference "${pref}" \
+        --model "${label}" \
+        > "${FIGURES_DIR}/correlation-human-${model}-${pref}.png"
+    done
+  done
+else
+  echo "  Skipping human vs. LLM plots: ${HYCHOU_SCORES} not found"
+fi
+
 correlation_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "correlation-*.png" -type f | wc -l || true)
 echo ""
-echo "* Generated ${correlation_count} correlation plots (9 expected: 3 comparisons x 3 preferences) in ${FIGURES_DIR}/"
+echo "* Generated ${correlation_count} correlation plots (18 expected: 3 model-pairs + 3 human-vs-LLM x 3 preferences) in ${FIGURES_DIR}/"
 echo ""
 echo "#########################################################################"
 echo ""

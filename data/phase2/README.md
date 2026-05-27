@@ -184,6 +184,20 @@ Post with the following scores should be skipped in analyses involving human ann
 - Durations fell from ~5.8 s median (blocks 1–2) to ~3.1 s (blocks 8–9), indicating interface efficiency gains without score-level bias
 - The annotator converged to a de facto 4-point scale {0.0, 0.1, 0.4, 1.0} by block 2; 5 non-round values appear only in block 1
 
+### Human vs. LLM scorer agreement
+
+|                 |                       P8                       |                      P10                       |                      P15                       |
+| :-------------- | :--------------------------------------------: | :--------------------------------------------: | :--------------------------------------------: |
+| Human vs. Haiku | ![](./3-figures/correlation-human-haiku-8.png) | ![](./3-figures/correlation-human-haiku-a.png) | ![](./3-figures/correlation-human-haiku-f.png) |
+| Human vs. Opus  | ![](./3-figures/correlation-human-opus-8.png)  | ![](./3-figures/correlation-human-opus-a.png)  | ![](./3-figures/correlation-human-opus-f.png)  |
+| Human vs. Gemma | ![](./3-figures/correlation-human-gemma-8.png) | ![](./3-figures/correlation-human-gemma-a.png) | ![](./3-figures/correlation-human-gemma-f.png) |
+
+**Observations.**
+Human–LLM agreement is statistically significant ($p < 10^{-13}$) across all nine comparisons, but the strength varies considerably by preference. P8 and P15 yield moderate-to-strong agreement ($\tau_b$ = 0.62--0.74), while P10 is consistently the weakest ($\tau_b$ = 0.36--0.43) across all three models. Gemma 4 achieves the highest agreement with the human annotator on every preference. Haiku and Opus are comparable, with Opus edging ahead on P15. All human–LLM $\tau_b$ values fall below the inter-model floor of >= 0.698, which is expected given the human's de facto 4-point scale ({0.0, 0.1, 0.4, 1.0}) introducing heavy ties.
+
+**Implications.**
+The low agreement on P10 ("music, biking, meditation, architecture") likely reflects the preference's inherent ambiguity: these are lifestyle interests with fuzzy topical boundaries, making borderline posts harder to judge consistently. P8 and P15, by contrast, have more keyword-anchored criteria (specific research topics; explicit avoidance list), giving both human and LLMs clearer decision rules. The fact that Gemma tracks the human most closely, despite being the weakest inter-model correlator ($\tau_b$ >= 0.698 being the floor for Haiku–Opus), suggests its scoring tendency may be calibrated closer to a cautious human rater. The consistent positive correlation across all models and preferences supports the validity of LLM-based alignment scoring as a proxy for human judgment for P8 and P15; P10 warrants more caution.
+
 ## Appendix
 
 ### Prompt template
