@@ -1,11 +1,10 @@
 # TODO
 
-- [ ] Verify the papers mentioned by Claude when asked about whether ICWSM is suitable for this work
 - [ ] Validate alignment scores with human annotators
 
 ## Writing
 
-- [ ] paper/background.tex
+- [ ] write the Related Work Section in paper/background.tex
 - [ ] Justify alignment score [0, 1] scale choice in the Methods section
 - [ ] Draw a figure showing the Timoneer data pipeline
 
