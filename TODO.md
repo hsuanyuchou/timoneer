@@ -1,15 +1,16 @@
 # TODO
 
-- [ ] Analyze my scoring vs. LLMs'
-
 ## Writing
 
 - [ ] write the Related Work Section in paper/background.tex
+- [ ] Verify we are the first to audit a platform with a fully public/open interaction signal vocabulary (needed for "first work auditing the first platform with open signal vocab" claim)
 - [ ] Justify alignment score [0, 1] scale choice in the Methods section
+- [ ] In Phase 2 methods, present feedContext composition and LLM alignment score as complementary DVs: feedContext = platform-internal structural ground truth (which recommendation bucket changed); LLM score = preference-relevance from the user's perspective. Convergence of the two strengthens validity of both.
 - [ ] Draw a figure showing the Timoneer data pipeline
 
 ## Analyses
 
+- [ ] check overlap over time per feedContext categories to establish where personalization happens
 - [ ] Phase 2 statistical analysis
   - Paired t-test: Δ alignment (T=144 - T=0) within each group
   - ANOVA/Kruskal-Wallis: Compare Δ across LLM-guided vs Random vs Control
