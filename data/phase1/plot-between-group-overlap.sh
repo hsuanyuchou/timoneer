@@ -117,7 +117,7 @@ echo "Generating Violin Plot (All Groups vs Control)"
 echo "=========================================="
 echo ""
 
-"${SCRIPT_DIR}/scripts/plot-jaccard-violin-between-groups.py" \
+"${SCRIPT_DIR}/scripts/plot-jaccard-between-group-overlap-per-group.py" \
   --control "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-0-*.taipei.hsuanyuchou.net.tsv \
   --group "requestLess" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-rL-*.taipei.hsuanyuchou.net.tsv \
   --group "requestMore" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-rM-*.taipei.hsuanyuchou.net.tsv \

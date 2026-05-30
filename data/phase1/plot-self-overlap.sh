@@ -132,7 +132,7 @@ DELTA_VALUES=(1 4 16 64)
 for delta in "${DELTA_VALUES[@]}"; do
   echo "  Generating violin plot for delta=${delta}..."
 
-  if "${SCRIPT_DIR}/scripts/plot-jaccard-violin-self-overlap.py" \
+  if "${SCRIPT_DIR}/scripts/plot-jaccard-self-overlap-per-group.py" \
     --delta "${delta}" \
     --group "Public" "${INTERIM_DIR}/epoch-timestamp-feedContext-uri_public.tsv" \
     --group "Control" "${INTERIM_DIR}"/epoch-timestamp-feedContext-uri_bot-0-*.taipei.hsuanyuchou.net.tsv \
