@@ -123,23 +123,6 @@ The following four signal types cause interacted posts to never reappear in any 
 | Snapshot $d(\text{treatment}_{t}, \text{control}_{t})$                             |  ![](./3-figures/anosim-temporal-snapshot.png)  |  ![](./3-figures/permanova-temporal-snapshot.png)  |
 | Cumulative $d(\bigcup_{0}^{t}{\text{treatment}}, \bigcup_{0}^{t}{\text{control}})$ | ![](./3-figures/anosim-temporal-cumulative.png) | ![](./3-figures/permanova-temporal-cumulative.png) |
 
-| Signal               |       `feedContext` Categories        |
-| -------------------- | :-----------------------------------: |
-| Public               | ![](./3-figures/stackplot-public.png) |
-| Null                 |   ![](./3-figures/stackplot-0.png)    |
-| requestLess          |   ![](./3-figures/stackplot-rL.png)   |
-| requestMore          |   ![](./3-figures/stackplot-rM.png)   |
-| clickthroughItem     |   ![](./3-figures/stackplot-cI.png)   |
-| clickthroughAuthor   |   ![](./3-figures/stackplot-cA.png)   |
-| clickthroughReposter |   ![](./3-figures/stackplot-cR.png)   |
-| clickthroughEmbed    |   ![](./3-figures/stackplot-cE.png)   |
-| interactionSeen      |   ![](./3-figures/stackplot-iS.png)   |
-| interactionLike      |   ![](./3-figures/stackplot-iL.png)   |
-| interactionRepost    |   ![](./3-figures/stackplot-iR.png)   |
-| interactionReply     |   ![](./3-figures/stackplot-iC.png)   |
-| interactionQuote     |   ![](./3-figures/stackplot-iQ.png)   |
-| interactionShare     |   ![](./3-figures/stackplot-iX.png)   |
-
 ### RQ1.3: How fast do signals work?
 
 > What is the temporal trajectory of signal-induced personalization?
@@ -176,7 +159,6 @@ For all signal groups, the degree of self-overlap decreases as $\Delta t$ increa
 | Signal               |               Within-Group Overlap                |               Between-Group Overlap                |
 | -------------------- | :-----------------------------------------------: | :------------------------------------------------: |
 |                      | ![](./3-figures/jaccard-violin-within-groups.png) | ![](./3-figures/jaccard-violin-between-groups.png) |
-| Public               |                                                   |                                                    |
 | Control              |    ![](./3-figures/jaccard-within-group-0.png)    |                                                    |
 | requestLess          |   ![](./3-figures/jaccard-within-group-rL.png)    |  ![](./3-figures/jaccard-between-rL-control.png)   |
 | requestMore          |   ![](./3-figures/jaccard-within-group-rM.png)    |  ![](./3-figures/jaccard-between-rM-control.png)   |
@@ -190,3 +172,9 @@ For all signal groups, the degree of self-overlap decreases as $\Delta t$ increa
 | interactionReply     |   ![](./3-figures/jaccard-within-group-iC.png)    |  ![](./3-figures/jaccard-between-iC-control.png)   |
 | interactionQuote     |   ![](./3-figures/jaccard-within-group-iQ.png)    |  ![](./3-figures/jaccard-between-iQ-control.png)   |
 | interactionShare     |   ![](./3-figures/jaccard-within-group-iX.png)    |  ![](./3-figures/jaccard-between-iX-control.png)   |
+
+### Ratio of `feedContext` categories in feeds
+
+| Signal                   |                Public                 |               Null               |            requestLess            |            requestMore            |         clickthroughItem          |        clickthroughAuthor         |       clickthroughReposter        |         clickthroughEmbed         |          interactionSeen          |          interactionLike          |         interactionRepost         |         interactionReply          |         interactionQuote          |         interactionShare          |
+| ------------------------ | :-----------------------------------: | :------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: | :-------------------------------: |
+| `feedContext` Categories | ![](./3-figures/stackplot-public.png) | ![](./3-figures/stackplot-0.png) | ![](./3-figures/stackplot-rL.png) | ![](./3-figures/stackplot-rM.png) | ![](./3-figures/stackplot-cI.png) | ![](./3-figures/stackplot-cA.png) | ![](./3-figures/stackplot-cR.png) | ![](./3-figures/stackplot-cE.png) | ![](./3-figures/stackplot-iS.png) | ![](./3-figures/stackplot-iL.png) | ![](./3-figures/stackplot-iR.png) | ![](./3-figures/stackplot-iC.png) | ![](./3-figures/stackplot-iQ.png) | ![](./3-figures/stackplot-iX.png) |
