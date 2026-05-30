@@ -155,35 +155,19 @@ For the Temporal Metrics used in RQ1.2, same signal count, or same wall-clock ti
 
 ## Appendix
 
-### Self-overlap
+### Self-overlap of feeds, $J(F_{s_i}[t], F_{s_i}[t-\Delta t])$
 
-| Signal Group         |                Self Overlap                |
-| -------------------- | :----------------------------------------: |
-| Public               |  ![](./3-figures/jaccard-self-public.png)  |
-| Control              | ![](./3-figures/jaccard-self-bot-0-0.png)  |
-| requestLess          | ![](./3-figures/jaccard-self-bot-rL-0.png) |
-| requestMore          | ![](./3-figures/jaccard-self-bot-rM-0.png) |
-| clickthroughItem     | ![](./3-figures/jaccard-self-bot-cI-0.png) |
-| clickthroughAuthor   | ![](./3-figures/jaccard-self-bot-cA-0.png) |
-| clickthroughReposter | ![](./3-figures/jaccard-self-bot-cR-0.png) |
-| clickthroughEmbed    | ![](./3-figures/jaccard-self-bot-cE-0.png) |
-| interactionSeen      | ![](./3-figures/jaccard-self-bot-iS-0.png) |
-| interactionLike      | ![](./3-figures/jaccard-self-bot-iL-0.png) |
-| interactionRepost    | ![](./3-figures/jaccard-self-bot-iR-0.png) |
-| interactionReply     | ![](./3-figures/jaccard-self-bot-iC-0.png) |
-| interactionQuote     | ![](./3-figures/jaccard-self-bot-iQ-0.png) |
-| interactionShare     | ![](./3-figures/jaccard-self-bot-iX-0.png) |
+| Signal Group $s$ |                  Public                  |                  Control                  |                requestLess                 |                requestMore                 |              clickthroughItem              |             clickthroughAuthor             |            clickthroughReposter            |             clickthroughEmbed              |              interactionSeen               |              interactionLike               |             interactionRepost              |              interactionReply              |              interactionQuote              |              interactionShare              |
+| ---------------- | :--------------------------------------: | :---------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: | :----------------------------------------: |
+| $(t, J)$         | ![](./3-figures/jaccard-self-public.png) | ![](./3-figures/jaccard-self-bot-0-0.png) | ![](./3-figures/jaccard-self-bot-rL-0.png) | ![](./3-figures/jaccard-self-bot-rM-0.png) | ![](./3-figures/jaccard-self-bot-cI-0.png) | ![](./3-figures/jaccard-self-bot-cA-0.png) | ![](./3-figures/jaccard-self-bot-cR-0.png) | ![](./3-figures/jaccard-self-bot-cE-0.png) | ![](./3-figures/jaccard-self-bot-iS-0.png) | ![](./3-figures/jaccard-self-bot-iL-0.png) | ![](./3-figures/jaccard-self-bot-iR-0.png) | ![](./3-figures/jaccard-self-bot-iC-0.png) | ![](./3-figures/jaccard-self-bot-iQ-0.png) | ![](./3-figures/jaccard-self-bot-iX-0.png) |
 
-| $\delta t$ |                       Self Overlap                       |
-| ---------: | :------------------------------------------------------: |
-|          1 | ![](./3-figures/jaccard-violin-self-overlap-delta1.png)  |
-|          4 | ![](./3-figures/jaccard-violin-self-overlap-delta4.png)  |
-|         16 | ![](./3-figures/jaccard-violin-self-overlap-delta16.png) |
-|         64 | ![](./3-figures/jaccard-violin-self-overlap-delta64.png) |
+| Delay $\Delta t$ |                            1                            |                            4                            |                            16                            |                            64                            |
+| ---------------- | :-----------------------------------------------------: | :-----------------------------------------------------: | :------------------------------------------------------: | :------------------------------------------------------: |
+| $(s, J)$         | ![](./3-figures/jaccard-violin-self-overlap-delta1.png) | ![](./3-figures/jaccard-violin-self-overlap-delta4.png) | ![](./3-figures/jaccard-violin-self-overlap-delta16.png) | ![](./3-figures/jaccard-violin-self-overlap-delta64.png) |
 
 **Observations**.
-Self-overlap at $\delta t = 1$ (the Jaccard Index of unique posts between feed $t$ and feed $t - 1$) ranges between 0.320 and 0.454.
-For all signal groups, the degree of self-overlap decreases as $\delta t$ increases.
+Self-overlap of feeds at $\Delta t = 1$ ranges between 0.320 and 0.454.
+For all signal groups, the degree of self-overlap decreases as $\Delta t$ increases.
 
 ### Post-level Feed Overlap
 
