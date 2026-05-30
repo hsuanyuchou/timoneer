@@ -99,34 +99,30 @@ def plot_jaccard_violin(groups_data: dict[str, list[float]], delta_t: int) -> by
         + [4, 4, 4, 4, 4]  # interaction*
     )
 
+    group_palette = {
+        group_name: colors[color_indices[i]] for i, group_name in enumerate(group_order)
+    }
+
     sns.violinplot(
         data=df,
         x="Group",
         y="Jaccard Index",
         order=group_order,
+        palette=group_palette,
+        hue="Group",
         cut=0,
         inner="quart",
         fill=False,
         ax=ax,
+        legend=False,
     )
 
-    collections = [c for c in ax.collections if hasattr(c, "get_paths")]
-
-    for i, group_name in enumerate(group_order):
-        if i < len(collections) and i < len(color_indices):
-            color_idx = color_indices[i]
-            collections[i].set_edgecolor(colors[color_idx])
-
-    lines = [line for line in ax.lines]
-
-    for i, group_name in enumerate(group_order):
-        line_start = i * 3
-        if i < len(color_indices):
-            color_idx = color_indices[i]
-            for j in range(3):
-                line_idx = line_start + j
-                if line_idx < len(lines):
-                    lines[line_idx].set_color(colors[color_idx])
+    for line in ax.lines:
+        x_data = line.get_xdata()
+        if len(x_data) > 0:
+            x_pos = int(round(float(x_data[0])))
+            if 0 <= x_pos < len(group_order):
+                line.set_color(colors[color_indices[x_pos]])
 
     line_half_width = 0.3
     for i, group_name in enumerate(group_order):
