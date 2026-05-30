@@ -150,4 +150,9 @@ if __name__ == "__main__":
         results_dict[delta_t] = compute_self_overlap(df, delta_t)
 
     assert results_dict, "No results computed"
+
+    for delta_t in sorted(results_dict.keys()):
+        mean = results_dict[delta_t]["jaccard_index"].mean()
+        print(f"Δt = {delta_t}\tmean = {mean:.4f}", file=sys.stderr)
+
     plot_self_overlap(results_dict, delta_t_labels, args.title)
