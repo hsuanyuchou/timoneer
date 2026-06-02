@@ -2,7 +2,8 @@
 
 ## Writing
 
-- [ ] write the Related Work Section in paper/background.tex
+- [on-going] write the Related Work Section in paper/background.tex
+  - [ ] check the snowballing log
 - [ ] Verify we are the first to audit a platform with a fully public/open interaction signal vocabulary (needed for "first work auditing the first platform with open signal vocab" claim)
 - [ ] Justify alignment score [0, 1] scale choice in the Methods section
 - [ ] In Phase 2 methods, present feedContext composition and LLM alignment score as complementary DVs: feedContext = platform-internal structural ground truth (which recommendation bucket changed); LLM score = preference-relevance from the user's perspective. Convergence of the two strengthens validity of both.
@@ -10,7 +11,19 @@
 
 ## Analyses
 
-- [ ] check overlap over time per feedContext categories to establish where personalization happens
+- [ ] one more human annotator to have inter-human tau as a baseline for human--llm and inter-llm
+- [on-going] check overlap over time per feedContext categories to establish where personalization happens
+- [ ] Phase 2.1 analysis for Phase 3 design
+  - [ ] Replication check — does top1-no-seen replicate Phase 2 steady-state scores? (~0.65 P8, ~0.85 P10, ~0.95 P15)
+  - [ ] RQ2.1a — does top-and-bottom achieve higher steady-state alignment than top1?
+  - [ ] RQ2.2b — does top3/top5 raise the steady-state ceiling for P8?
+  - [ ] RQ2.3a — does topN outperform the best fixed-N condition at steady state?
+- [ ] Phase 2.1 analysis
+  - [ ] RQ2.1b — is the push-pull benefit preference-dependent (stronger for P15)?
+  - [ ] RQ2.2a — does top3/top5 produce faster convergence than top1?
+  - [ ] RQ2.2c — dose-response: is the gain from top3→top5 smaller than top1→top3?
+  - [ ] RQ2.3b — how does the distribution of N per fetch evolve as the feed personalizes?
+  - [ ] RQ2.3c — does topN converge faster than top1 specifically for P8?
 - [ ] Phase 2 statistical analysis
   - Paired t-test: Δ alignment (T=144 - T=0) within each group
   - ANOVA/Kruskal-Wallis: Compare Δ across LLM-guided vs Random vs Control
