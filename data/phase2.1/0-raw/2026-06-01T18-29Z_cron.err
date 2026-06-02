@@ -1,0 +1,62 @@
+⚠️ Empty feed - skipping signals.
+❌ Error sending interaction(s): XrpcFetchError: Unexpected fetchHandler() error: fetch failed
+    at /home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:222:13
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:221:22)
+    at async xrpc (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async sendInteractions (/home/hychou/tmnr-phase2.1/src/api.ts:30:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:154:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'InternalServerError',
+  method: Procedure {
+    nsid: 'app.bsky.feed.sendInteractions',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: undefined,
+    type: 'procedure'
+  },
+  success: false,
+  [cause]: [TypeError: fetch failed] {
+    [cause]: SocketError: other side closed
+        at TLSSocket.onHttpSocketEnd (node:internal/deps/undici/undici:7700:26)
+        at TLSSocket.emit (node:events:520:35)
+        at TLSSocket.emit (node:domain:489:12)
+        at endReadableNT (node:internal/streams/readable:1729:12)
+        at processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: [Object]
+    }
+  }
+}
+❌ Error fetching feed for bot-a-iSrMN-2.taipei.hsuanyuchou.net: XrpcFetchError: Unexpected fetchHandler() error: fetch failed
+    at /home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:222:13
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:221:22)
+    at async xrpc (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async sendInteractions (/home/hychou/tmnr-phase2.1/src/api.ts:30:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:154:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'InternalServerError',
+  method: Procedure {
+    nsid: 'app.bsky.feed.sendInteractions',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: undefined,
+    type: 'procedure'
+  },
+  success: false,
+  [cause]: [TypeError: fetch failed] {
+    [cause]: SocketError: other side closed
+        at TLSSocket.onHttpSocketEnd (node:internal/deps/undici/undici:7700:26)
+        at TLSSocket.emit (node:events:520:35)
+        at TLSSocket.emit (node:domain:489:12)
+        at endReadableNT (node:internal/streams/readable:1729:12)
+        at processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: [Object]
+    }
+  }
+}
+⚠️ Empty feed - skipping signals.

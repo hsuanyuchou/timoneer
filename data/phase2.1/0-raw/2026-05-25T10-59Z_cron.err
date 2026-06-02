@@ -1,0 +1,134 @@
+❌ Error fetching feed for bot-8-iSrM5-3.taipei.hsuanyuchou.net: XrpcResponseError: Failed to perform upstream request
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/tmnr-phase2.1/src/api.ts:17:16)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:46:24)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'InternalServerError',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '78',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Mon, 25 May 2026 11:00:20 GMT',
+      etag: 'W/"4e-kIc2NdY5z0YkB8B+Dn1kr+RgjOM"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'InternalServerError',
+      message: 'Failed to perform upstream request'
+    }
+  }
+}
+❌ Error fetching feed for bot-8-iSrM5-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream service unreachable
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/tmnr-phase2.1/src/api.ts:17:16)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:46:24)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '68',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Mon, 25 May 2026 11:00:20 GMT',
+      etag: 'W/"44-AJX0etNgxpDCFPcvTwgVOxfw5aw"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'UpstreamFailure',
+      message: 'Upstream service unreachable'
+    }
+  }
+}
+❌ Error using LLM to find top 1 post: SyntaxError: Unterminated string in JSON at position 724 (line 4 column 678)
+    at JSON.parse (<anonymous>)
+    at parseJsonResponse (/home/hychou/tmnr-phase2.1/src/llm.ts:94:15)
+    at callLLM (/home/hychou/tmnr-phase2.1/src/llm.ts:110:10)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async findTopPostByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:152:20)
+    at async selectTargetByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:77:28)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:79:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)
+❌ LLM error: SyntaxError: Unterminated string in JSON at position 724 (line 4 column 678)
+    at JSON.parse (<anonymous>)
+    at parseJsonResponse (/home/hychou/tmnr-phase2.1/src/llm.ts:94:15)
+    at callLLM (/home/hychou/tmnr-phase2.1/src/llm.ts:110:10)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async findTopPostByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:152:20)
+    at async selectTargetByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:77:28)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:79:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)
+❌ Error using LLM for topN selection: Error: LLM returned no valid posts
+    at findTopNPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:212:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async selectTopNTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:110:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:110:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)
+❌ LLM topN error: Error: LLM returned no valid posts
+    at findTopNPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:212:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async selectTopNTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:110:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:110:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)

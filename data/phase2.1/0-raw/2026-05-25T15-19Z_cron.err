@@ -1,0 +1,16 @@
+⚠️ Skipping invalid or duplicate postIndex: 4
+⚠️ LLM only returned 4/5 valid posts
+❌ Error using LLM for topN selection: Error: LLM returned no valid posts
+    at findTopNPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:212:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async selectTopNTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:110:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:110:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)
+❌ LLM topN error: Error: LLM returned no valid posts
+    at findTopNPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:212:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async selectTopNTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:110:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:110:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)

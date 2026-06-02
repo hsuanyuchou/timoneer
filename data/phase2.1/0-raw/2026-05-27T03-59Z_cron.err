@@ -1,0 +1,33 @@
+❌ Error using LLM to find top and bottom post: Error: LLM returned same postIndex for topPost and bottomPost
+    at findTopAndBottomPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:256:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async selectTopAndBottomTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:123:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:124:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)
+❌ LLM push-pull error: Error: LLM returned same postIndex for topPost and bottomPost
+    at findTopAndBottomPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:256:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async selectTopAndBottomTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:123:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:124:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)
+⚠️ Empty feed - skipping signals.
+⚠️ Skipping invalid or duplicate postIndex: 27
+⚠️ Skipping invalid or duplicate postIndex: 27
+⚠️ Skipping invalid or duplicate postIndex: 27
+⚠️ LLM only returned 2/5 valid posts
+❌ Error using LLM to find top and bottom post: Error: LLM returned same postIndex for topPost and bottomPost
+    at findTopAndBottomPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:256:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async selectTopAndBottomTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:123:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:124:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)
+❌ LLM push-pull error: Error: LLM returned same postIndex for topPost and bottomPost
+    at findTopAndBottomPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:256:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async selectTopAndBottomTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:123:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:124:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3)

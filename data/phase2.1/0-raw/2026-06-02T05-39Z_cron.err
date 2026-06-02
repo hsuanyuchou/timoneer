@@ -1,0 +1,100 @@
+⚠️ Empty feed - skipping signals.
+❌ Error sending interaction(s): XrpcResponseError: Upstream service unreachable
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async sendInteractions (/home/hychou/tmnr-phase2.1/src/api.ts:30:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:154:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'app.bsky.feed.sendInteractions',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: undefined,
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '68',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Tue, 02 Jun 2026 05:44:09 GMT',
+      etag: 'W/"44-AJX0etNgxpDCFPcvTwgVOxfw5aw"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.sendInteractions'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'UpstreamFailure',
+      message: 'Upstream service unreachable'
+    }
+  }
+}
+❌ Error fetching feed for bot-f-iSrMN-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream service unreachable
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async sendInteractions (/home/hychou/tmnr-phase2.1/src/api.ts:30:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:154:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'app.bsky.feed.sendInteractions',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: undefined,
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '68',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Tue, 02 Jun 2026 05:44:09 GMT',
+      etag: 'W/"44-AJX0etNgxpDCFPcvTwgVOxfw5aw"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.sendInteractions'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'UpstreamFailure',
+      message: 'Upstream service unreachable'
+    }
+  }
+}
+⚠️ Empty feed - skipping signals.

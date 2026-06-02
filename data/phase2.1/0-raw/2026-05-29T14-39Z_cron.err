@@ -1,0 +1,32 @@
+❌ Error fetching public feed: XrpcFetchError: Unexpected fetchHandler() error: fetch failed
+    at /home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:222:13
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:221:22)
+    at async xrpc (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/home/hychou/tmnr-phase2.1/src/api.ts:17:16)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:169:33)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'InternalServerError',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  [cause]: [TypeError: fetch failed] {
+    [cause]: AggregateError
+        at internalConnectMultiple (node:net:1142:49)
+        at internalConnectMultiple (node:net:1218:5)
+        at Timeout.internalConnectMultipleTimeout (node:net:1750:5)
+        at listOnTimeout (node:internal/timers:607:11)
+        at processTimers (node:internal/timers:541:7) {
+      code: 'ETIMEDOUT',
+      [errors]: [Array]
+    }
+  }
+}
+⚠️ LLM only returned 1/3 valid posts
+⚠️ LLM only returned 2/5 valid posts

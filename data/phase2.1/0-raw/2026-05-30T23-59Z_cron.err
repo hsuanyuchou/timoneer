@@ -1,0 +1,1814 @@
+⚠️ Empty feed - skipping signals.
+❌ Error sending interaction(s): XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async sendInteractions (/home/hychou/tmnr-phase2.1/src/api.ts:30:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:154:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'app.bsky.feed.sendInteractions',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: undefined,
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.sendInteractions'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrM3-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async sendInteractions (/home/hychou/tmnr-phase2.1/src/api.ts:30:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:154:5)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'app.bsky.feed.sendInteractions',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: undefined,
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.sendInteractions'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrM3-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrM3-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrM5-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrM5-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrM5-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrM5-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrM5-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMN-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMN-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMN-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMN-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMN-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMrL-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMrL-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMrL-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMrL-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-a-iSrMrL-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-00rM-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-00rM-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-00rM-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-00rM-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-00rM-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM3-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM3-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM3-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM3-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM3-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM5-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM5-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM5-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM5-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrM5-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMN-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMN-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMN-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMN-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMN-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMrL-0.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMrL-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMrL-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMrL-3.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}
+❌ Error fetching feed for bot-f-iSrMrL-4.taipei.hsuanyuchou.net: XrpcResponseError: Upstream server responded with a 502 error
+    at XrpcResponse.fromFetchResponse (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async PasswordSession.login (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@atproto+lex-password-session@0.0.11/node_modules/@atproto/lex-password-session/src/password-session.ts:570:22)
+    at async fetchAndLogFeed (/home/hychou/tmnr-phase2.1/src/index.ts:44:19)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:56:30)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  error: 'UpstreamFailure',
+  method: Procedure {
+    nsid: 'com.atproto.server.createSession',
+    parameters: ParamsSchema { shape: {}, type: 'params' },
+    input: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'AccountTakedown', 'AuthFactorTokenRequired' ],
+    type: 'procedure'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'alt-svc': 'h3=":443"; ma=2592000',
+      server: 'Caddy',
+      date: 'Sun, 31 May 2026 00:01:30 GMT',
+      'content-length': '0'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/com.atproto.server.createSession'
+  },
+  payload: undefined
+}

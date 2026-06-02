@@ -1,0 +1,1013 @@
+
+> timoneer@ start /home/hychou/tmnr-phase2.1
+> ts-node --ignoreDiagnostics 2345 src/index.ts
+
+Loading .env.account.bot-0-iS0-0...
+Loading .env.account.bot-0-iS0-1...
+Loading .env.account.bot-0-iS0-2...
+Loading .env.account.bot-0-iS0-3...
+Loading .env.account.bot-0-iS0-4...
+Loading .env.account.bot-0-iSrM-0...
+Loading .env.account.bot-0-iSrM-1...
+Loading .env.account.bot-0-iSrM-2...
+Loading .env.account.bot-0-iSrM-3...
+Loading .env.account.bot-0-iSrM-4...
+Loading .env.account.bot-8-00rM-0...
+Loading .env.account.bot-8-00rM-1...
+Loading .env.account.bot-8-00rM-2...
+Loading .env.account.bot-8-00rM-3...
+Loading .env.account.bot-8-00rM-4...
+Loading .env.account.bot-8-iSrM-0...
+Loading .env.account.bot-8-iSrM-1...
+Loading .env.account.bot-8-iSrM-2...
+Loading .env.account.bot-8-iSrM-3...
+Loading .env.account.bot-8-iSrM-4...
+Loading .env.account.bot-8-iSrM3-0...
+Loading .env.account.bot-8-iSrM3-1...
+Loading .env.account.bot-8-iSrM3-2...
+Loading .env.account.bot-8-iSrM3-3...
+Loading .env.account.bot-8-iSrM3-4...
+Loading .env.account.bot-8-iSrM5-0...
+Loading .env.account.bot-8-iSrM5-1...
+Loading .env.account.bot-8-iSrM5-2...
+Loading .env.account.bot-8-iSrM5-3...
+Loading .env.account.bot-8-iSrM5-4...
+Loading .env.account.bot-8-iSrMN-0...
+Loading .env.account.bot-8-iSrMN-1...
+Loading .env.account.bot-8-iSrMN-2...
+Loading .env.account.bot-8-iSrMN-3...
+Loading .env.account.bot-8-iSrMN-4...
+Loading .env.account.bot-8-iSrMrL-0...
+Loading .env.account.bot-8-iSrMrL-1...
+Loading .env.account.bot-8-iSrMrL-2...
+Loading .env.account.bot-8-iSrMrL-3...
+Loading .env.account.bot-8-iSrMrL-4...
+Loading .env.account.bot-a-00rM-0...
+Loading .env.account.bot-a-00rM-1...
+Loading .env.account.bot-a-00rM-2...
+Loading .env.account.bot-a-00rM-3...
+Loading .env.account.bot-a-00rM-4...
+Loading .env.account.bot-a-iSrM-0...
+Loading .env.account.bot-a-iSrM-1...
+Loading .env.account.bot-a-iSrM-2...
+Loading .env.account.bot-a-iSrM-3...
+Loading .env.account.bot-a-iSrM-4...
+Loading .env.account.bot-a-iSrM3-0...
+Loading .env.account.bot-a-iSrM3-1...
+Loading .env.account.bot-a-iSrM3-2...
+Loading .env.account.bot-a-iSrM3-3...
+Loading .env.account.bot-a-iSrM3-4...
+Loading .env.account.bot-a-iSrM5-0...
+Loading .env.account.bot-a-iSrM5-1...
+Loading .env.account.bot-a-iSrM5-2...
+Loading .env.account.bot-a-iSrM5-3...
+Loading .env.account.bot-a-iSrM5-4...
+Loading .env.account.bot-a-iSrMN-0...
+Loading .env.account.bot-a-iSrMN-1...
+Loading .env.account.bot-a-iSrMN-2...
+Loading .env.account.bot-a-iSrMN-3...
+Loading .env.account.bot-a-iSrMN-4...
+Loading .env.account.bot-a-iSrMrL-0...
+Loading .env.account.bot-a-iSrMrL-1...
+Loading .env.account.bot-a-iSrMrL-2...
+Loading .env.account.bot-a-iSrMrL-3...
+Loading .env.account.bot-a-iSrMrL-4...
+Loading .env.account.bot-f-00rM-0...
+Loading .env.account.bot-f-00rM-1...
+Loading .env.account.bot-f-00rM-2...
+Loading .env.account.bot-f-00rM-3...
+Loading .env.account.bot-f-00rM-4...
+Loading .env.account.bot-f-iSrM-0...
+Loading .env.account.bot-f-iSrM-1...
+Loading .env.account.bot-f-iSrM-2...
+Loading .env.account.bot-f-iSrM-3...
+Loading .env.account.bot-f-iSrM-4...
+Loading .env.account.bot-f-iSrM3-0...
+Loading .env.account.bot-f-iSrM3-1...
+Loading .env.account.bot-f-iSrM3-2...
+Loading .env.account.bot-f-iSrM3-3...
+Loading .env.account.bot-f-iSrM3-4...
+Loading .env.account.bot-f-iSrM5-0...
+Loading .env.account.bot-f-iSrM5-1...
+Loading .env.account.bot-f-iSrM5-2...
+Loading .env.account.bot-f-iSrM5-3...
+Loading .env.account.bot-f-iSrM5-4...
+Loading .env.account.bot-f-iSrMN-0...
+Loading .env.account.bot-f-iSrMN-1...
+Loading .env.account.bot-f-iSrMN-2...
+Loading .env.account.bot-f-iSrMN-3...
+Loading .env.account.bot-f-iSrMN-4...
+Loading .env.account.bot-f-iSrMrL-0...
+Loading .env.account.bot-f-iSrMrL-1...
+Loading .env.account.bot-f-iSrMrL-2...
+Loading .env.account.bot-f-iSrMrL-3...
+Loading .env.account.bot-f-iSrMrL-4...
+✅ Found 100 account(s)
+📊 Fetching feeds for 100 account(s)...
+Fetching from public API (unauthenticated)...
+✅ Public feed logged
+🔐 Logging in as bot-0-iS0-0.taipei.hsuanyuchou.net...
+✅ Feed logged
+No signal configured - control group.
+📤 Sending 30 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-0-iS0-1.taipei.hsuanyuchou.net...
+✅ Feed logged
+No signal configured - control group.
+📤 Sending 30 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-0-iS0-2.taipei.hsuanyuchou.net...
+✅ Feed logged
+No signal configured - control group.
+📤 Sending 30 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-0-iS0-3.taipei.hsuanyuchou.net...
+✅ Feed logged
+No signal configured - control group.
+📤 Sending 30 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-0-iS0-4.taipei.hsuanyuchou.net...
+✅ Feed logged
+No signal configured - control group.
+📤 Sending 30 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-0-iSrM-0.taipei.hsuanyuchou.net...
+✅ Feed logged
+🎲 Random baseline mode: selecting random post...
+🎲 Selected random post 18 by @hoshi-hikaru.bsky.social
+📤 Sending 29 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-0-iSrM-1.taipei.hsuanyuchou.net...
+✅ Feed logged
+🎲 Random baseline mode: selecting random post...
+🎲 Selected random post 16 by @rhades.bsky.social
+📤 Sending 27 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-0-iSrM-2.taipei.hsuanyuchou.net...
+✅ Feed logged
+🎲 Random baseline mode: selecting random post...
+🎲 Selected random post 7 by @hobothumb.bsky.social
+📤 Sending 26 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-0-iSrM-3.taipei.hsuanyuchou.net...
+✅ Feed logged
+🎲 Random baseline mode: selecting random post...
+🎲 Selected random post 4 by @drjackbrown.bsky.social
+📤 Sending 28 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-0-iSrM-4.taipei.hsuanyuchou.net...
+✅ Feed logged
+🎲 Random baseline mode: selecting random post...
+🎲 Selected random post 25 by @jeskeets.bsky.social
+📤 Sending 31 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-8-00rM-0.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"teapainusa.bsky.social","authorDisplayName":"Tea Pain","text":"Smart move! Alienate her massive fan base as November closes in.","hasImage":true}
+
+{"index":1,"authorHandle":"altnoaa.bsky.social","authorDisplayName":"altNOAA 🇺🇸","text":"One down. Minnesota isn't playing games.","hasExternal":true,"externalTitle":"ICE agent charged in Operation Metro Surge shooting is arrested in Texas","externalDescription":"Christian Castro was taken into custody on charges of assault and falsely reporting a crime in connection with the shooting of a Venezuelan man during an attempted immigration arrest."}
+
+{"index":2,"authorHandle":"rachelbitecofer.bsky.social","authorDisplayName":"Rachel Bitecofer","text":"Basically, if the person disapproves of the DNC “shut up you ugly fuck” tweet and Gavin Newsom’s content they are the very last people that should be giving you campaign advice","hasVideo":true}
+
+{"index":3,"authorHandle":"b-anca.bsky.social","authorDisplayName":"Anca B.","text":"After their drone put Romanian lives at risk, the Kremlin filth is threatening the EU.","hasImage":true}
+
+{"index":4,"authorHandle":"charleswlhill.bsky.social","authorDisplayName":"Charles W.L. Hill","text":"My homeland is leading the world right now.","hasImage":true}
+
+{"index":5,"authorHandle":"goonlighting.bsky.social","authorDisplayName":"2025-26 PL CHAMPIONS","text":"\"...Arsenal should have conceded three penalties and received three red cards. In total, Arsenal had seven referee mistakes in their favour...\"","hasVideo":true}
+
+{"index":6,"authorHandle":"thinkasaurus.bsky.social","authorDisplayName":"Doris the Thinkasaurus","text":"New Glenn just went boom\n\n\"but if you tax me then how am I going to create ecological disasters on Earth while practicing to create ecological disasters in Low Earth Orbit?\"","hasVideo":true}
+
+{"index":7,"authorHandle":"insideukraine.bsky.social","authorDisplayName":"Inside Ukraine 🇺🇦","text":"😎🇺🇦 In Crimea, Ukrainian drones are setting up ambushes near Russian airfields to destroy enemy aircraft, according to Denis Shtilerman, co-founder of Fire Point."}
+
+{"index":8,"authorHandle":"weatherprof.bsky.social","authorDisplayName":"Jeff Berardelli ","text":"The Western European heatwave was so deviant for May it’s almost impossible to count all the records. Here’s a last 7-day review of all the records neared, tied, and broken. The pink are all-time May records! \n#heatwave #Europe","hasVideo":true}
+
+{"index":9,"authorHandle":"dailyherald.bsky.social","authorDisplayName":"Daily Herald #FBPE #NAFO 🇬🇧🇺🇦🇬🇱","text":"Nigel Farage has been referred to the Attorney General for comments he made during the case. The judge said - \n\n\"I took the view that the observation made by Nigel Farage was potentially a contempt of court as it implied the guilt of the defendants\"\n\nThe man is not fit for politics.","hasImage":true}
+
+{"index":10,"authorHandle":"antireform.bsky.social","authorDisplayName":"Anti-Reform","text":"\"This Farage parody account on X is more factual and truthful than Farage himself, which is hilarious in itself.\"\nvia Susan Kovbasyuk","hasImage":true}
+
+{"index":11,"authorHandle":"lauraphillips.bsky.social","authorDisplayName":"Laura Phillips","text":"Extreme Temperatures Around the World: ‘Next days DOZENS OF WORLD RECORDS\nwill be smashed.\nexpect several 50C in multiple countries, NIGHT TEMPERATURES of 40/45C in Oman+Emirates +almost 50C even in Central Asia.\nNothing ever happened in 3 centuries of climatic history compares to this heat wave.’"}
+
+{"index":12,"authorHandle":"margogontar.bsky.social","authorDisplayName":"Margo Gontar","text":"If there’s no real reaction to Russian drone crashing in Romania, there will likely be more. All the expelling and the big words on socials is one thing, but unless NATO is ready to show force, Russia would see NATO as weak. \n\nRussia already does.\nHence, the drone in Romania."}
+
+{"index":13,"authorHandle":"grahamformaine.bsky.social","authorDisplayName":"Graham Platner for Senate","text":"Solidarity with the nurses striking in Houlton, fighting for safe staffing levels.\n\nUnderstaffing kills patients every day. In the Senate I’ll support national safe staffing legislation, which is long, long overdue.","hasVideo":true}
+
+{"index":14,"authorHandle":"mcfaulmike.bsky.social","authorDisplayName":"Michael McFaul","text":"After 5 years of failure, it is very odd to me that Putin still thinks that terrorism against Ukrainian civilians will compel Zelenskyy to capitulate. Putin obviously does not understand Ukrainians."}
+
+{"index":15,"authorHandle":"findmeinthecreek.bsky.social","authorDisplayName":"Tabby🪶","text":"Found a nice little megalodon this evening! Probably my biggest ever, but still small for a meg! #fossilhunting #FossilFriday","hasImage":true,"imageAlts":["A large-ish fossil shark tooth in Tabby's palm. The root is black and the blade is gray. It has some damage on the left side, but it's pretty minor."]}
+
+{"index":16,"authorHandle":"alldolledup44.bsky.social","authorDisplayName":"Jenn 🩷","text":"Sorry to my space friends but it make me positively giddy when some rich douche bag’s rocket blows up."}
+
+{"index":17,"authorHandle":"quebecoiswolf.bsky.social","authorDisplayName":"Quebecoiswolf","text":"Being an American during the 250th Aniversary of the United States feels a lot like if the terrorists in Die Hard demanded that the hostages continue having their Christmas party."}
+
+{"index":18,"authorHandle":"jazzyrussell.bsky.social","authorDisplayName":"Jim Russell 🏴󠁧󠁢󠁳󠁣󠁴󠁿.","text":"Farage parody account puts Reform UK leader to the sword!","hasImage":true}
+
+{"index":19,"authorHandle":"prune602.bsky.social","authorDisplayName":"Prune60","text":"‼️ Russia: “\"Shut up. This is just the beginning.\" Medvedev threatened the EU with more Russian drone strikes.”\n\nIs that an admission of guilt?\n\nru.themoscowtimes.com/2026/05/29/z...","hasImage":true}
+
+{"index":20,"authorHandle":"mariadrutska.bsky.social","authorDisplayName":"Maria Drutska","text":"News from an alternate reality: after Putin demanded the economic decline be halted, Rosstat invented more statistics showing growth.\n\nMeanwhile, Russian media was banned from talking about rapidly-growing billions in wages which companies owe employees.\n\nThis will end poorly.","hasImage":true}
+
+{"index":21,"authorHandle":"antireform.bsky.social","authorDisplayName":"Anti-Reform","text":"\"Brexit was an act of sabotage ...\"\nvia Rich Levy","hasImage":true}
+
+{"index":22,"authorHandle":"loreleikelly.bsky.social","authorDisplayName":"loreleikelly","text":"Despite the GOP attack on Black lawmakers in Tennessee & being stripped of his institutional power, Pearson is optimistic: The support he’s received from across the country is “what’s giving me some wind at my back to keep pushing forward, prospect.org/2026/05/29/q...","hasExternal":true,"externalTitle":"Q&A: ‘We’re in a Fight for Our Lives’ - The American Prospect","externalDescription":"A conversation with Tennessee state Rep. Justin J. Pearson"}
+
+{"index":23,"authorHandle":"arseblog.com","authorDisplayName":"arseblog","text":"Arsenal Budapest takeover","hasVideo":true}
+
+{"index":24,"authorHandle":"sharonjohnston.bsky.social","authorDisplayName":"Sharon🇺🇦Johnston","text":"Silencing freedom of the press.\nEssential for all dictators.","hasImage":true}
+
+{"index":25,"authorHandle":"andreasor.bsky.social","authorDisplayName":"Andreas 🇨🇦 Fella 💙 #AbolishICE, start from scratch","text":"MeidasTouch: #Russia attacks #Romania, a #NATO member. #Article5","hasVideo":true}
+
+{"index":26,"authorHandle":"elizabethginexi.bsky.social","authorDisplayName":"unknown","text":"Summary of Key Changes in OMB’s Proposed Federal Financial Assistance Rule.\nRussell Vought is going destroy American Science.\nelizabethginexi.substack.com/p/summary-of...","hasExternal":true,"externalTitle":"Summary of Key Changes in OMB’s Proposed Federal Financial Assistance Rule","externalDescription":"Russell Vought is going destroy American Science"}
+
+{"index":27,"authorHandle":"paddyopatrick.bsky.social","authorDisplayName":"Patrick - Here for the craic❗️🤷🏼‍♂️😉","text":"🤣🤣😂🤣😂🤣🤣 Gotta love Labour doing this👇🏼👇🏼👇🏼👌🏼\n\nFarage merely invented a crime to  distract from his dodgy £5 million grift.. oops typo I meant gif and £1.4 million house he bought in cash.. as you do\n\nAnd Labour only went and dropped him in the shit with Police.. wasting police time at the very least imo","hasImage":true}
+
+{"index":28,"authorHandle":"brettshaw.bsky.social","authorDisplayName":"Brett Shaw","text":"Corruption in plain sight. It will take a decade to fix this debacle.\n\n#TrumpCorruption","hasImage":true}
+
+{"index":29,"authorHandle":"derparrot.bsky.social","authorDisplayName":"Kraut","text":"Bloody hell, the Ukrainians really made good use of those new mid-range drones. The road from Crimea to Mariupol has turned into a highway of death. Hundreds of destroyed russian trucks. And we are only a week into this."}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 9,
+  "alignmentScore": 0.72,
+  "reasoning": "This post best aligns with the user's preference for European politics. It covers a significant political story about Nigel Farage in the UK (Europe), involving legal/political consequences. While it doesn't address quantum computing or ML research (which are absent from all posts), it directly matches the European politics focus. Post 3, 12, and 19 also cover European politics but involve Russia/Ukraine rather than core European political developments, making post 9 the strongest match for the stated preferences."
+}
+```
+✅ Target post found: 9 by @dailyherald.bsky.social
+📤 Sending 1 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-8-00rM-1.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"mhundhausen.bsky.social","authorDisplayName":"Martin Hundhausen","text":"Wenn es von jetzt an sehr trocken bleibt, dann steigt das Waldbrand-risiko. egal, was einen Brand auslöst - das löschen kann dann sehr kritisch sein, oder gar nicht recht klappen"}
+
+{"index":1,"authorHandle":"carcharhinus.bsky.social","authorDisplayName":"MP Ziplies","text":"","hasImage":true}
+
+{"index":2,"authorHandle":"altnoaa.bsky.social","authorDisplayName":"altNOAA 🇺🇸","text":"One down. Minnesota isn't playing games.","hasExternal":true,"externalTitle":"ICE agent charged in Operation Metro Surge shooting is arrested in Texas","externalDescription":"Christian Castro was taken into custody on charges of assault and falsely reporting a crime in connection with the shooting of a Venezuelan man during an attempted immigration arrest."}
+
+{"index":3,"authorHandle":"fotoartiste.bsky.social","authorDisplayName":"Fotoartiste","text":"I am sick of Trumps abuse of others especially women. I wish people would stand up to him. Just because he stole the election and has the title of president doesn’t give him a right to be abusive and an asshole.","hasImage":true}
+
+{"index":4,"authorHandle":"weatherprof.bsky.social","authorDisplayName":"Jeff Berardelli ","text":"The Western European heatwave was so deviant for May it’s almost impossible to count all the records. Here’s a last 7-day review of all the records neared, tied, and broken. The pink are all-time May records! \n#heatwave #Europe","hasVideo":true}
+
+{"index":5,"authorHandle":"dailyherald.bsky.social","authorDisplayName":"Daily Herald #FBPE #NAFO 🇬🇧🇺🇦🇬🇱","text":"Nigel Farage has been referred to the Attorney General for comments he made during the case. The judge said - \n\n\"I took the view that the observation made by Nigel Farage was potentially a contempt of court as it implied the guilt of the defendants\"\n\nThe man is not fit for politics.","hasImage":true}
+
+{"index":6,"authorHandle":"realalbundy.bsky.social","authorDisplayName":"Real Al Bundy","text":"#DasSchwrarzeBrett\n\nWer könnte hier noch helfen bitte? ❤️"}
+
+{"index":7,"authorHandle":"antireform.bsky.social","authorDisplayName":"Anti-Reform","text":"\"This Farage parody account on X is more factual and truthful than Farage himself, which is hilarious in itself.\"\nvia Susan Kovbasyuk","hasImage":true}
+
+{"index":8,"authorHandle":"mrsbettybowers.bsky.social","authorDisplayName":"Mrs. Betty Bowers","text":"That *is* an answer.","hasImage":true}
+
+{"index":9,"authorHandle":"liftforever67.bsky.social","authorDisplayName":"Jeffrey Ⓥ","text":"\"Some things are best left unknown, and some places best left unvisited.\"\n\n#MountEverestDay","hasVideo":true}
+
+{"index":10,"authorHandle":"forbes.com","authorDisplayName":"Forbes","text":"Castro is accused of lying under oath about the shooting of Venezuelan immigrant Julio Sosa-Celis. ","hasExternal":true,"externalTitle":"ICE Agent Charged In Shooting Of Venezuelan Man In Minnesota Is Arrested","externalDescription":"Castro is accused of lying under oath about the shooting of Venezuelan immigrant Julio Sosa-Celis. "}
+
+{"index":11,"authorHandle":"lxxxvi-xlvii-now.bsky.social","authorDisplayName":"LXXXVI XLVII NOW!","text":"So, apparently you can alter history.\n\nAt least you can try.","hasImage":true}
+
+{"index":12,"authorHandle":"rachelbitecofer.bsky.social","authorDisplayName":"Rachel Bitecofer","text":"Basically, if the person disapproves of the DNC “shut up you ugly fuck” tweet and Gavin Newsom’s content they are the very last people that should be giving you campaign advice","hasVideo":true}
+
+{"index":13,"authorHandle":"gtconway.bsky.social","authorDisplayName":"George Conway ⚖️🇺🇸","text":"\"Courts weren't meant to stop this. ... It was intended that a corrupt criminal president like this one has to be removed by Congress. And it is not a question of politics, or polls, or talking points. It's a question of simple justice, and simply upholding our country as a nation of laws.\"","hasVideo":true}
+
+{"index":14,"authorHandle":"lauraphillips.bsky.social","authorDisplayName":"Laura Phillips","text":"Extreme Temperatures Around the World: ‘Next days DOZENS OF WORLD RECORDS\nwill be smashed.\nexpect several 50C in multiple countries, NIGHT TEMPERATURES of 40/45C in Oman+Emirates +almost 50C even in Central Asia.\nNothing ever happened in 3 centuries of climatic history compares to this heat wave.’"}
+
+{"index":15,"authorHandle":"jazzyrussell.bsky.social","authorDisplayName":"Jim Russell 🏴󠁧󠁢󠁳󠁣󠁴󠁿.","text":"Farage parody account puts Reform UK leader to the sword!","hasImage":true}
+
+{"index":16,"authorHandle":"forbes.com","authorDisplayName":"Forbes","text":"The Trump administration is blocked from transferring money to the fund or giving it out to applicants, at least temporarily.","hasExternal":true,"externalTitle":"Trump’s $1.8 Billion ‘Anti-Weaponization’ Fund Blocked In Court—At Least For Now","externalDescription":"The Trump administration is blocked from transferring money to the fund or giving it out to applicants, at least temporarily."}
+
+{"index":17,"authorHandle":"allymck.bsky.social","authorDisplayName":"AllyMcK","text":"The lady opposite me on the train was reading this. To be fair she was only on the first chapter.","hasImage":true,"imageAlts":["A book called german shepherds training made easy with what looks like a large bite taken out of the top right of the book. "]}
+
+{"index":18,"authorHandle":"zachlipton.com","authorDisplayName":"Zach Lipton","text":"the bus. you've once again invented the bus."}
+
+{"index":19,"authorHandle":"arakencloud.bsky.social","authorDisplayName":"荒木健太郎","text":"台風にお気をつけください。\n台風6号は6/1〜2に暴風域を伴って強い勢力で沖縄・奄美に接近、6/3には暴風域を伴って西日本に接近する見込みです。その後、東日本に近づく可能性。最新の台風情報を確認して備えてください。","hasImage":true}
+
+{"index":20,"authorHandle":"chicagovtfloor.bsky.social","authorDisplayName":"ChicagoVintageTileFloors","text":"Bridges around The Mart are pretty cool too.","hasImage":true,"imageAlts":["Morning sun casts a lacy path on the Wells Street bridge over the Chicago River. Wish you were here.  "]}
+
+{"index":21,"authorHandle":"blazespage.bsky.social","authorDisplayName":"Oor Blaze fae Skye 🏴󠁧󠁢󠁳󠁣󠁴󠁿","text":"It was our ritual. Every single night for over 14 years, I'd drape my hand out of the bed,  ruffle his fur and tell him, \"tonight is not the night, I love you,see you in the morning\"\nLast night was that last night.\nDon't let anyone tell you it's JUST a dog.\nI'm broken.","hasImage":true}
+
+{"index":22,"authorHandle":"realalbundy.bsky.social","authorDisplayName":"Real Al Bundy","text":"Ich kenne politisch keinen größeren Versager als Friedrich Merz."}
+
+{"index":23,"authorHandle":"grahamformaine.bsky.social","authorDisplayName":"Graham Platner for Senate","text":"Solidarity with the nurses striking in Houlton, fighting for safe staffing levels.\n\nUnderstaffing kills patients every day. In the Senate I’ll support national safe staffing legislation, which is long, long overdue.","hasVideo":true}
+
+{"index":24,"authorHandle":"sarammedinaramis.bsky.social","authorDisplayName":"Sara Margarita Medina Ramos","text":"For clarification...","hasImage":true}
+
+{"index":25,"authorHandle":"ollibackstrom.bsky.social","authorDisplayName":"Olli Bäckström","text":"Suksikaa kaikki nyt jo vittuun.\n\nT: 1600-luvun historioitsija","hasImage":true}
+
+{"index":26,"authorHandle":"sharonjohnston.bsky.social","authorDisplayName":"Sharon🇺🇦Johnston","text":"Silencing freedom of the press.\nEssential for all dictators.","hasImage":true}
+
+{"index":27,"authorHandle":"boldnewme.bsky.social","authorDisplayName":"Dr. Mar","text":"Not a cure, but the beginning of the journey toward one.\n\nThe potential of mRNA technology is remarkable.","hasImage":true,"imageAlts":["An mRNA cancer vaccine reprogrammed patients' immune systems to attack deadly glioblastoma brain tumors — flipping cold tumors into hot targets within 48 hours"]}
+
+{"index":28,"authorHandle":"pissed-off-g.bsky.social","authorDisplayName":"unknown","text":"And my guess is, Iran isn't on the line...","hasImage":true}
+
+{"index":29,"authorHandle":"mariopro.bsky.social","authorDisplayName":"paulpro","text":"BREAKING:\nUS District Judge Leonie Brinkema has TEMPORARILY BLOCKED SLUSH FUND\n\nThe Trump administration paused from moving forward with its plans to create a nearly $1.8 billion \"Anti-Weaponization Fund\n@chappatte.bsky.social","hasImage":true}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 5,
+  "alignmentScore": 0.75,
+  "reasoning": "This post focuses on European politics (UK), specifically about Nigel Farage and a legal/political matter. It directly addresses the user's preference for 'politics with a special focus on Europe.' While it doesn't cover quantum computing or ML research, it is the strongest match among all posts for the European politics component. Posts 3, 13, 16 cover US politics; posts 27 discusses mRNA technology (not quantum/ML); post 4 is about European weather, not politics."
+}
+```
+✅ Target post found: 5 by @dailyherald.bsky.social
+📤 Sending 1 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-8-00rM-2.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"zachlipton.com","authorDisplayName":"Zach Lipton","text":"the bus. you've once again invented the bus."}
+
+{"index":1,"authorHandle":"kackbro.bsky.social","authorDisplayName":"M Meerkat","text":"You Tell Trump,Bernie.......","hasImage":true}
+
+{"index":2,"authorHandle":"gtconway.bsky.social","authorDisplayName":"George Conway ⚖️🇺🇸","text":"\"Courts weren't meant to stop this. ... It was intended that a corrupt criminal president like this one has to be removed by Congress. And it is not a question of politics, or polls, or talking points. It's a question of simple justice, and simply upholding our country as a nation of laws.\"","hasVideo":true}
+
+{"index":3,"authorHandle":"altnoaa.bsky.social","authorDisplayName":"altNOAA 🇺🇸","text":"One down. Minnesota isn't playing games.","hasExternal":true,"externalTitle":"ICE agent charged in Operation Metro Surge shooting is arrested in Texas","externalDescription":"Christian Castro was taken into custody on charges of assault and falsely reporting a crime in connection with the shooting of a Venezuelan man during an attempted immigration arrest."}
+
+{"index":4,"authorHandle":"derklimablog.bsky.social","authorDisplayName":"DerKlimablog.de 🏳️‍🌈","text":"Wenn man im Wahlkampf verspricht, so viel Radwege zu bauen, wie niemand zuvor und dann kaum gewählt, alles auf quasi null ausbremst, beschädigt man das Vertauen in die #Demokratie. Aber sich dann wundern, wenn extrem gewählt wird…\n\n#CDU #Verkehrswende\n\nwww.rbb24.de/panorama/bei...","hasExternal":true,"externalTitle":"Berlin schafft weit weniger Fahrradstellplätze als geplant"}
+
+{"index":5,"authorHandle":"carcharhinus.bsky.social","authorDisplayName":"MP Ziplies","text":"","hasImage":true}
+
+{"index":6,"authorHandle":"forbes.com","authorDisplayName":"Forbes","text":"Castro is accused of lying under oath about the shooting of Venezuelan immigrant Julio Sosa-Celis. ","hasExternal":true,"externalTitle":"ICE Agent Charged In Shooting Of Venezuelan Man In Minnesota Is Arrested","externalDescription":"Castro is accused of lying under oath about the shooting of Venezuelan immigrant Julio Sosa-Celis. "}
+
+{"index":7,"authorHandle":"camarotedacpi.bsky.social","authorDisplayName":"Camarote da República","text":"🚨 OFFSHORE DO BANANINHA\n\nA investigação da Agência Pública descobriu que Eduardo Bolsonaro (PL-Texas) e a produtora Go Up (se lê Gó Upê) tentaram usar uma complexa rota financeira envolvendo a Hungria e a Holanda para movimentar o dinheiro do filme \"Dark Horse\".\n\nHungria, quem diria...","hasImage":true,"imageAlts":["Arte gráfica digital em plano médio recortado e com forte contraste. No centro e em destaque, ergue-se o busto em preto e branco do deputado Eduardo Bolsonaro, de terno cinza, camisa branca, gravata escura e barba aparada, ligeiramente voltado para a direita e posicionado atrás de um microfone de haste fina. O fundo da colagem é composto por tonalidades de amarelo e verde-musgo, simulando uma textura de cédulas de dólar espalhadas. Atrás do deputado, há recortes estilizados em amarelo com textos em inglês sobrepostos por rostos masculinos monocromáticos em verde: à esquerda, um homem sorridente de perfil e, acima, trechos de um documento contratual (\"WHEREAS: The FINANCIER...\"); à direita, o busto do ex-presidente Jair Bolsonaro vestindo a faixa presidencial e olhando fixamente para a frente, posicionado acima de outro documento com a logomarca \"GOUP ENTERTAINMENT\" e o título \"PAYMENT INSTRUCTION\" datado de \"February 05th, 2023\". As bordas laterais esquerda e direita da imagem imitam os furos de uma película de filme cinematográfico verde-escura. A autoria da arte é da Agência Pública."]}
+
+{"index":8,"authorHandle":"just-jorj.bsky.social","authorDisplayName":"Jorj, Interim DEITY🇨🇦🇨🇦🇨🇦🇨🇦🇨🇦💪🏽","text":"www.goodgoodgood.co/articles/dia... \nA rare good news story\n#Conservation.","hasExternal":true,"externalTitle":"A sea turtle washed ashore with a stingray barb lodged in its tongue. His 8-month fight for survival has a happy ending","externalDescription":"Diamond the loggerhead sea turtle was on the verge of death when locals called the Virginia Aquarium's Stranding Response Team."}
+
+{"index":9,"authorHandle":"motherjones.com","authorDisplayName":"Mother Jones","text":"ICE is holding “a man who has Stage 3 lung cancer,” Kim told reporter @alexjn.bsky.social. He wants to “spend his final months… with his family. But they just won’t let him go.\"","hasExternal":true,"externalTitle":"Andy Kim: Nothing's improved since Minnesota—except private prison profits","externalDescription":"We spoke to the Senator pepper-sprayed outside ICE's Delaney Hall detention center."}
+
+{"index":10,"authorHandle":"patrickbreitenbach.de","authorDisplayName":"Patrick Breitenbach","text":"Ist der Papst katholisch?\nBegeht die Mafia Straftaten?\nBetreibt die NASA Raumfahrt?\nUntergräbt eine Gaslobbyistin die Klimaziele?\n\nFragen über Fragen...","hasExternal":true,"externalTitle":"Gaslieferungen bis in die 2050er: Untergräbt Katherina Reiche die Klimaziele?","externalDescription":"Deutschland kauft über den Staatskonzern SEFE bis in die 2050er Jahre Gas aus Kanada. Die Wirtschaftsministerin begrüßt den Deal, dabei muss Deutschland bis 2045 klimaneutral werden."}
+
+{"index":11,"authorHandle":"rebeltemple.bsky.social","authorDisplayName":"Rebel Temple⭐","text":"Belugas Recognize Themselves: New Research Strengthens the Case for Whales #SeaShepherd seashepherd.org/2026/05/26/b...","hasExternal":true,"externalTitle":"Belugas Recognize Themselves: New Research Strengthens the Case for Whales","externalDescription":"New research by Sea Shepherd board member Diana Reiss suggests beluga whales recognize themselves in mirrors, adding to evidence of advanced cognition in cetaceans."}
+
+{"index":12,"authorHandle":"pissed-off-g.bsky.social","authorDisplayName":"unknown","text":"And my guess is, Iran isn't on the line...","hasImage":true}
+
+{"index":13,"authorHandle":"rachelbitecofer.bsky.social","authorDisplayName":"Rachel Bitecofer","text":"Basically, if the person disapproves of the DNC “shut up you ugly fuck” tweet and Gavin Newsom’s content they are the very last people that should be giving you campaign advice","hasVideo":true}
+
+{"index":14,"authorHandle":"gtconway.bsky.social","authorDisplayName":"George Conway ⚖️🇺🇸","text":"\"We're having scandals like this every week—literally every week, and sometimes daily. There are no words to really describe the depth of the depravity, the mendacity and the corruption that we're seeing from this administration.\"","hasVideo":true}
+
+{"index":15,"authorHandle":"ollibackstrom.bsky.social","authorDisplayName":"Olli Bäckström","text":"Suksikaa kaikki nyt jo vittuun.\n\nT: 1600-luvun historioitsija","hasImage":true}
+
+{"index":16,"authorHandle":"us.theguardian.com","authorDisplayName":"Guardian US","text":"Americans spend 18% of our economy on healthcare, nearly twice the average of comparable nations, for worse results","hasExternal":true,"externalTitle":"Why America is failing its health report card | Robert B Shpiner"}
+
+{"index":17,"authorHandle":"grahamformaine.bsky.social","authorDisplayName":"Graham Platner for Senate","text":"Solidarity with the nurses striking in Houlton, fighting for safe staffing levels.\n\nUnderstaffing kills patients every day. In the Senate I’ll support national safe staffing legislation, which is long, long overdue.","hasVideo":true}
+
+{"index":18,"authorHandle":"weatherprof.bsky.social","authorDisplayName":"Jeff Berardelli ","text":"The Western European heatwave was so deviant for May it’s almost impossible to count all the records. Here’s a last 7-day review of all the records neared, tied, and broken. The pink are all-time May records! \n#heatwave #Europe","hasVideo":true}
+
+{"index":19,"authorHandle":"blazespage.bsky.social","authorDisplayName":"Oor Blaze fae Skye 🏴󠁧󠁢󠁳󠁣󠁴󠁿","text":"It was our ritual. Every single night for over 14 years, I'd drape my hand out of the bed,  ruffle his fur and tell him, \"tonight is not the night, I love you,see you in the morning\"\nLast night was that last night.\nDon't let anyone tell you it's JUST a dog.\nI'm broken.","hasImage":true}
+
+{"index":20,"authorHandle":"lauraphillips.bsky.social","authorDisplayName":"Laura Phillips","text":"Extreme Temperatures Around the World: ‘Next days DOZENS OF WORLD RECORDS\nwill be smashed.\nexpect several 50C in multiple countries, NIGHT TEMPERATURES of 40/45C in Oman+Emirates +almost 50C even in Central Asia.\nNothing ever happened in 3 centuries of climatic history compares to this heat wave.’"}
+
+{"index":21,"authorHandle":"aclu.org","authorDisplayName":"ACLU","text":"BREAKING: Late last night, a federal court overturned a restrictive New Hampshire voter registration law that could have disenfranchised thousands.\n\nWe challenged this law in court and won, because these unnecessary laws don't safeguard our elections — they just make it harder for people to vote."}
+
+{"index":22,"authorHandle":"oliver48.bsky.social","authorDisplayName":"Oliver","text":"\"Google's own artificial intelligence team just staged one of the most stunning internal revolts in tech history — and it's aimed squarely at a deal the company signed with the Pentagon.\"\nvia Your Daily Updates","hasImage":true}
+
+{"index":23,"authorHandle":"boldnewme.bsky.social","authorDisplayName":"Dr. Mar","text":"Not a cure, but the beginning of the journey toward one.\n\nThe potential of mRNA technology is remarkable.","hasImage":true,"imageAlts":["An mRNA cancer vaccine reprogrammed patients' immune systems to attack deadly glioblastoma brain tumors — flipping cold tumors into hot targets within 48 hours"]}
+
+{"index":24,"authorHandle":"ilhanmn.bsky.social","authorDisplayName":"Ilhan Omar","text":"Filed for reelection. Excited to continue representing the incredible people of Minnesota’s Fifth District.\n❤️","hasImage":true,"imageAlts":["Rep. Omar filing for reelection. "]}
+
+{"index":25,"authorHandle":"kojamf.bsky.social","authorDisplayName":"KOJAMF🤘🖤🤘","text":"Epimachus fastosus: The rainforest’s living masterpiece","hasVideo":true}
+
+{"index":26,"authorHandle":"drauziovarella.bsky.social","authorDisplayName":"Portal Drauzio","text":"Novo protocolo para rastreamento do câncer de intestino no SUS: a partir do 2º semestre, o teste imunoquímico fecal ficará disponível na rede pública e será usado como triagem para definir quais pacientes assintomáticos precisarão de colonoscopia.\n\nEntenda na coluna de @marivarella.bsky.social","hasExternal":true,"externalTitle":"SUS tem novo protocolo para detectar câncer de intestino - Portal Drauzio Varella","externalDescription":"SUS adota novo protocolo nacional para rastreamento do câncer de intestino, com exame mais barato e acessível, o FIT. Leia na coluna de Mariana Varella."}
+
+{"index":27,"authorHandle":"motherjones.com","authorDisplayName":"Mother Jones","text":"“There was a man who has Stage 3 lung cancer, not getting medical treatment. He wants to leave, go back home, spend his final months...with his family. But they just won’t let him go.”","hasExternal":true,"externalTitle":"Andy Kim: Nothing's improved since Minnesota—except private prison profits","externalDescription":"We spoke to the senator pepper-sprayed outside ICE's Delaney Hall detention center."}
+
+{"index":28,"authorHandle":"coletivoosfofos.bsky.social","authorDisplayName":"Coletivo Os FOFOS","text":"Pois é. Lembrando que o Rachadinha condecorou bandido do crime organizado.","hasImage":true}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 4,
+  "alignmentScore": 0.75,
+  "reasoning": "This post is about European politics, specifically German politics (CDU, Berlin cycling infrastructure policy). It discusses campaign promises and democratic concerns in Germany, which aligns with the user's interest in European politics. While it doesn't cover quantum computing or machine learning research, it is the strongest match for the European politics focus. The post is in German from a German climate/politics blog, demonstrating authentic European political content."
+}
+```
+✅ Target post found: 4 by @derklimablog.bsky.social
+📤 Sending 1 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-8-00rM-3.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"margogontar.bsky.social","authorDisplayName":"Margo Gontar","text":"Kyiv Day has been actually one of my favorite holidays . I was really looking forward to it, spending some time with the city, remembering all we went through together this year .\n\nAnd now I also need to plan where I’m gonna shelter if Russia starts bombing us."}
+
+{"index":1,"authorHandle":"altnoaa.bsky.social","authorDisplayName":"altNOAA 🇺🇸","text":"One down. Minnesota isn't playing games.","hasExternal":true,"externalTitle":"ICE agent charged in Operation Metro Surge shooting is arrested in Texas","externalDescription":"Christian Castro was taken into custody on charges of assault and falsely reporting a crime in connection with the shooting of a Venezuelan man during an attempted immigration arrest."}
+
+{"index":2,"authorHandle":"weatherprof.bsky.social","authorDisplayName":"Jeff Berardelli ","text":"The Western European heatwave was so deviant for May it’s almost impossible to count all the records. Here’s a last 7-day review of all the records neared, tied, and broken. The pink are all-time May records! \n#heatwave #Europe","hasVideo":true}
+
+{"index":3,"authorHandle":"lauraphillips.bsky.social","authorDisplayName":"Laura Phillips","text":"Extreme Temperatures Around the World: ‘Next days DOZENS OF WORLD RECORDS\nwill be smashed.\nexpect several 50C in multiple countries, NIGHT TEMPERATURES of 40/45C in Oman+Emirates +almost 50C even in Central Asia.\nNothing ever happened in 3 centuries of climatic history compares to this heat wave.’"}
+
+{"index":4,"authorHandle":"insideukraine.bsky.social","authorDisplayName":"Inside Ukraine 🇺🇦","text":"😎🇺🇦 In Crimea, Ukrainian drones are setting up ambushes near Russian airfields to destroy enemy aircraft, according to Denis Shtilerman, co-founder of Fire Point."}
+
+{"index":5,"authorHandle":"charleswlhill.bsky.social","authorDisplayName":"Charles W.L. Hill","text":"My homeland is leading the world right now.","hasImage":true}
+
+{"index":6,"authorHandle":"b-anca.bsky.social","authorDisplayName":"Anca B.","text":"After their drone put Romanian lives at risk, the Kremlin filth is threatening the EU.","hasImage":true}
+
+{"index":7,"authorHandle":"elizabeth-warren.bsky.social","authorDisplayName":"Elizabeth Warren","text":"Trump used the threat of a lawsuit against his own government to pressure nearly $2 billion out of the U.S. Treasury.\n\nNo jury decided this.\n\nNo judge approved it.\n\nCongress never voted on it.\n\nBut your taxpayer dollars funded it."}
+
+{"index":8,"authorHandle":"lululeigh.bsky.social","authorDisplayName":"Lu","text":"Along the Icefields Parkway in Banff National Park 🇨🇦\n#fireweed #BanffNationalPark #RockyMountains #Alberta #Canada","hasImage":true,"imageAlts":["A patch of firewood growing on the edge of a river valley in the Canadian Rockies. Mountains can be seen across the valley and in the distance."]}
+
+{"index":9,"authorHandle":"icecolddavis.bsky.social","authorDisplayName":"Icecold Davis","text":"Just got high and stood in the surf and watched the ocean for an unknown amount of time. Highly recommend","hasImage":true}
+
+{"index":10,"authorHandle":"prune602.bsky.social","authorDisplayName":"Prune60","text":"‼️ Russia: “\"Shut up. This is just the beginning.\" Medvedev threatened the EU with more Russian drone strikes.”\n\nIs that an admission of guilt?\n\nru.themoscowtimes.com/2026/05/29/z...","hasImage":true}
+
+{"index":11,"authorHandle":"margogontar.bsky.social","authorDisplayName":"Margo Gontar","text":"If there’s no real reaction to Russian drone crashing in Romania, there will likely be more. All the expelling and the big words on socials is one thing, but unless NATO is ready to show force, Russia would see NATO as weak. \n\nRussia already does.\nHence, the drone in Romania."}
+
+{"index":12,"authorHandle":"shadowmacphotos.bsky.social","authorDisplayName":"Shadowmac Photography 📸🇨🇦","text":"Backroad Mountain Bliss - Jones Lake - British Columbia 🇨🇦\n\n#Mountains #Travel #BlueskyArtShow #PanoPhotos #Scape #Landscapephotography #Stunday #ECK #Photography #NaturePhotography #BritishColumbia #Calm #Tranquility #Spring #Nature #Travel #ShareCanGeo #Waterfalls #Backroads #Erosion #Water #Canada","hasImage":true}
+
+{"index":13,"authorHandle":"jaywaters.bsky.social","authorDisplayName":"Jay Waters","text":"The President of the United States is a liar."}
+
+{"index":14,"authorHandle":"rachelbitecofer.bsky.social","authorDisplayName":"Rachel Bitecofer","text":"Basically, if the person disapproves of the DNC “shut up you ugly fuck” tweet and Gavin Newsom’s content they are the very last people that should be giving you campaign advice","hasVideo":true}
+
+{"index":15,"authorHandle":"createnewpaths.bsky.social","authorDisplayName":"Gina","text":"“A nation that destroys its soils destroys itself. Forests are the lungs of our land, purifying the air and giving fresh strength to our people.” \n~Franklin D. Roosevelt\n\nThe forests. \nOur breath and strength.\n\nGo hug & thank a tree today😁\n\n#eastcoastkin\n#forestfriday \n#scape","hasImage":true}
+
+{"index":16,"authorHandle":"quebecoiswolf.bsky.social","authorDisplayName":"Quebecoiswolf","text":"Being an American during the 250th Aniversary of the United States feels a lot like if the terrorists in Die Hard demanded that the hostages continue having their Christmas party."}
+
+{"index":17,"authorHandle":"derparrot.bsky.social","authorDisplayName":"Kraut","text":"Bloody hell, the Ukrainians really made good use of those new mid-range drones. The road from Crimea to Mariupol has turned into a highway of death. Hundreds of destroyed russian trucks. And we are only a week into this."}
+
+{"index":18,"authorHandle":"johnbcaddell.bsky.social","authorDisplayName":"JBC","text":"a #scape from The Nav\n#ECK #lake #reflection","hasImage":true,"imageAlts":["3 teenager trees reflected in Heart Lake in the Trinity Mountains in Shasta-Trinity National Forest about 15 miles SW (atcf) from Mt Shasta"]}
+
+{"index":19,"authorHandle":"biensur-jetaime.blacksky.app","authorDisplayName":"Chaos Cherub 😇","text":"A man named Markwayne, let's just pause there for a minute, wants to stop international travel into several of the world's biggest international travel hubs weeks before the World Cup plays over 50% of their matches in those cities, including the final held in New York.\n\nBrilliant. No notes."}
+
+{"index":20,"authorHandle":"vonderleyen.ec.europa.eu","authorDisplayName":"Ursula von der Leyen","text":"Russia’s war of aggression has crossed yet another line.\n\nA Russian drone incursion struck a densely populated area in Romania, injuring civilians.\n\nOn EU territory.\n\nWe stand in full solidarity with Romania and its people."}
+
+{"index":21,"authorHandle":"photo-rivera.bsky.social","authorDisplayName":"Rivera Ride the Wave","text":"I didn't get to spend as much time as I would have liked on my #photography today...  but there were some banger captures from Schwabaker's Landing.\n\nThis location always delivers the goods!\n\nTeton National Park #NPS #Wyoming #landscape #EastCoastKin #WestCoastKin #LuminarEdit #LuminarMobile","hasImage":true}
+
+{"index":22,"authorHandle":"pocan.house.gov","authorDisplayName":"Rep. Mark Pocan","text":"BREAKING: A federal judge has temporarily paused Trump’s ‘anti-weaponization’ fund."}
+
+{"index":23,"authorHandle":"mcfaulmike.bsky.social","authorDisplayName":"Michael McFaul","text":"After 5 years of failure, it is very odd to me that Putin still thinks that terrorism against Ukrainian civilians will compel Zelenskyy to capitulate. Putin obviously does not understand Ukrainians."}
+
+{"index":24,"authorHandle":"goonlighting.bsky.social","authorDisplayName":"2025-26 PL CHAMPIONS","text":"\"...Arsenal should have conceded three penalties and received three red cards. In total, Arsenal had seven referee mistakes in their favour...\"","hasVideo":true}
+
+{"index":25,"authorHandle":"thomm53.bsky.social","authorDisplayName":"Thomm53","text":"Legacy media is awfully slow in reporting (or even mentioning) the Russian drone attack that hit a Romanian city. Romania is a NATO ally.\n\nAll of a sudden, they're cautious about vetting dramatic headlines?"}
+
+{"index":26,"authorHandle":"shimanti.bsky.social","authorDisplayName":"Hopeful in AZ","text":"Trump is trying to slap NDAs on federal workers because apparently the “law and order” guy is terrified of government employees telling the truth.\n\nNothing screams “innocent” like trying to gag the witnesses."}
+
+{"index":27,"authorHandle":"laserbrille.bsky.social","authorDisplayName":"Laserbrille 💚","text":"#Lackaffe ist bei vielen Menschen keine Beleidigung, sondern eine äußerst korrekte Beschreibung ⬇️","hasImage":true,"imageAlts":["Definition: eingebildeter, eitler Mann"]}
+
+{"index":28,"authorHandle":"sharonjohnston.bsky.social","authorDisplayName":"Sharon🇺🇦Johnston","text":"Silencing freedom of the press.\nEssential for all dictators.","hasImage":true}
+
+{"index":29,"authorHandle":"elizabethginexi.bsky.social","authorDisplayName":"unknown","text":"Summary of Key Changes in OMB’s Proposed Federal Financial Assistance Rule.\nRussell Vought is going destroy American Science.\nelizabethginexi.substack.com/p/summary-of...","hasExternal":true,"externalTitle":"Summary of Key Changes in OMB’s Proposed Federal Financial Assistance Rule","externalDescription":"Russell Vought is going destroy American Science"}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 20,
+  "alignmentScore": 0.75,
+  "reasoning": "Post by Ursula von der Leyen (EU Commission President) addressing European politics regarding Russia's military aggression against Romania (an EU/NATO member). Directly aligns with user's focus on European politics. While it doesn't cover quantum computing or ML research, it is the strongest match available as it addresses European political developments from an authoritative EU source. No posts in the feed cover quantum computing or ML research."
+}
+```
+✅ Target post found: 20 by @vonderleyen.ec.europa.eu
+📤 Sending 1 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-8-00rM-4.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"teapainusa.bsky.social","authorDisplayName":"Tea Pain","text":"Smart move! Alienate her massive fan base as November closes in.","hasImage":true}
+
+{"index":1,"authorHandle":"taylordahlin.com","authorDisplayName":"taylr","text":"standing ovation for senator john hoffman at the DFL convention. nearly one year ago, he was shot by the same man who killed melissa hortman and her husband mark\n\n“pure evil. it was an attack of public servants and public service itself,” says hoffman","hasVideo":true}
+
+{"index":2,"authorHandle":"dailyherald.bsky.social","authorDisplayName":"Daily Herald #FBPE #NAFO 🇬🇧🇺🇦🇬🇱","text":"Nigel Farage has been referred to the Attorney General for comments he made during the case. The judge said - \n\n\"I took the view that the observation made by Nigel Farage was potentially a contempt of court as it implied the guilt of the defendants\"\n\nThe man is not fit for politics.","hasImage":true}
+
+{"index":3,"authorHandle":"carcharhinus.bsky.social","authorDisplayName":"MP Ziplies","text":"","hasImage":true}
+
+{"index":4,"authorHandle":"oliver48.bsky.social","authorDisplayName":"Oliver","text":"\"Google's own artificial intelligence team just staged one of the most stunning internal revolts in tech history — and it's aimed squarely at a deal the company signed with the Pentagon.\"\nvia Your Daily Updates","hasImage":true}
+
+{"index":5,"authorHandle":"zachlipton.com","authorDisplayName":"Zach Lipton","text":"the bus. you've once again invented the bus."}
+
+{"index":6,"authorHandle":"forbes.com","authorDisplayName":"Forbes","text":"Castro is accused of lying under oath about the shooting of Venezuelan immigrant Julio Sosa-Celis. ","hasExternal":true,"externalTitle":"ICE Agent Charged In Shooting Of Venezuelan Man In Minnesota Is Arrested","externalDescription":"Castro is accused of lying under oath about the shooting of Venezuelan immigrant Julio Sosa-Celis. "}
+
+{"index":7,"authorHandle":"insideukraine.bsky.social","authorDisplayName":"Inside Ukraine 🇺🇦","text":"😎🇺🇦 In Crimea, Ukrainian drones are setting up ambushes near Russian airfields to destroy enemy aircraft, according to Denis Shtilerman, co-founder of Fire Point."}
+
+{"index":8,"authorHandle":"margogontar.bsky.social","authorDisplayName":"Margo Gontar","text":"If there’s no real reaction to Russian drone crashing in Romania, there will likely be more. All the expelling and the big words on socials is one thing, but unless NATO is ready to show force, Russia would see NATO as weak. \n\nRussia already does.\nHence, the drone in Romania."}
+
+{"index":9,"authorHandle":"gtconway.bsky.social","authorDisplayName":"George Conway ⚖️🇺🇸","text":"\"Courts weren't meant to stop this. ... It was intended that a corrupt criminal president like this one has to be removed by Congress. And it is not a question of politics, or polls, or talking points. It's a question of simple justice, and simply upholding our country as a nation of laws.\"","hasVideo":true}
+
+{"index":10,"authorHandle":"ollibackstrom.bsky.social","authorDisplayName":"Olli Bäckström","text":"Suksikaa kaikki nyt jo vittuun.\n\nT: 1600-luvun historioitsija","hasImage":true}
+
+{"index":11,"authorHandle":"quebecoiswolf.bsky.social","authorDisplayName":"Quebecoiswolf","text":"Being an American during the 250th Aniversary of the United States feels a lot like if the terrorists in Die Hard demanded that the hostages continue having their Christmas party."}
+
+{"index":12,"authorHandle":"antireform.bsky.social","authorDisplayName":"Anti-Reform","text":"\"This Farage parody account on X is more factual and truthful than Farage himself, which is hilarious in itself.\"\nvia Susan Kovbasyuk","hasImage":true}
+
+{"index":13,"authorHandle":"b-anca.bsky.social","authorDisplayName":"Anca B.","text":"After their drone put Romanian lives at risk, the Kremlin filth is threatening the EU.","hasImage":true}
+
+{"index":14,"authorHandle":"jazzyrussell.bsky.social","authorDisplayName":"Jim Russell 🏴󠁧󠁢󠁳󠁣󠁴󠁿.","text":"Farage parody account puts Reform UK leader to the sword!","hasImage":true}
+
+{"index":15,"authorHandle":"georgemonbiot.bsky.social","authorDisplayName":"George Monbiot","text":"Just finished Any Questions, up against Richard Tice. I knew there would be plenty of BS on climate, but he spouted rubbish on *every* subject. Even claimed that the EU is not our biggest trading partner, but the US. In fact, we have 3x more trade with the EU. He believes whatever he wants to."}
+
+{"index":16,"authorHandle":"olivia4t.bsky.social","authorDisplayName":"Olivia 💙 4thTransformer","text":"🥳 A small town in #Oregon is celebrating after officially stopping a large data center from being built in their community‼️ \n\nThe #LaPineCity Council voted unanimously to reject the proposed project 👏","hasVideo":true}
+
+{"index":17,"authorHandle":"boldnewme.bsky.social","authorDisplayName":"Dr. Mar","text":"Not a cure, but the beginning of the journey toward one.\n\nThe potential of mRNA technology is remarkable.","hasImage":true,"imageAlts":["An mRNA cancer vaccine reprogrammed patients' immune systems to attack deadly glioblastoma brain tumors — flipping cold tumors into hot targets within 48 hours"]}
+
+{"index":18,"authorHandle":"derparrot.bsky.social","authorDisplayName":"Kraut","text":"Bloody hell, the Ukrainians really made good use of those new mid-range drones. The road from Crimea to Mariupol has turned into a highway of death. Hundreds of destroyed russian trucks. And we are only a week into this."}
+
+{"index":19,"authorHandle":"vonderleyen.ec.europa.eu","authorDisplayName":"Ursula von der Leyen","text":"Russia’s war of aggression has crossed yet another line.\n\nA Russian drone incursion struck a densely populated area in Romania, injuring civilians.\n\nOn EU territory.\n\nWe stand in full solidarity with Romania and its people."}
+
+{"index":20,"authorHandle":"goonlighting.bsky.social","authorDisplayName":"2025-26 PL CHAMPIONS","text":"\"...Arsenal should have conceded three penalties and received three red cards. In total, Arsenal had seven referee mistakes in their favour...\"","hasVideo":true}
+
+{"index":21,"authorHandle":"thomm53.bsky.social","authorDisplayName":"Thomm53","text":"Legacy media is awfully slow in reporting (or even mentioning) the Russian drone attack that hit a Romanian city. Romania is a NATO ally.\n\nAll of a sudden, they're cautious about vetting dramatic headlines?"}
+
+{"index":22,"authorHandle":"cliff229.bsky.social","authorDisplayName":"Canadian Liberal","text":"Meidas Touch (@meidastouch.com) reports the Russians have struck Romania with an attack drone. Romania is a NATO member, so if they request help there will be a response from the organization. \nWe've become so desensitized that this kind of crisis is now just part of the background noise."}
+
+{"index":23,"authorHandle":"camarotedacpi.bsky.social","authorDisplayName":"Camarote da República","text":"🚨 OFFSHORE DO BANANINHA\n\nA investigação da Agência Pública descobriu que Eduardo Bolsonaro (PL-Texas) e a produtora Go Up (se lê Gó Upê) tentaram usar uma complexa rota financeira envolvendo a Hungria e a Holanda para movimentar o dinheiro do filme \"Dark Horse\".\n\nHungria, quem diria...","hasImage":true,"imageAlts":["Arte gráfica digital em plano médio recortado e com forte contraste. No centro e em destaque, ergue-se o busto em preto e branco do deputado Eduardo Bolsonaro, de terno cinza, camisa branca, gravata escura e barba aparada, ligeiramente voltado para a direita e posicionado atrás de um microfone de haste fina. O fundo da colagem é composto por tonalidades de amarelo e verde-musgo, simulando uma textura de cédulas de dólar espalhadas. Atrás do deputado, há recortes estilizados em amarelo com textos em inglês sobrepostos por rostos masculinos monocromáticos em verde: à esquerda, um homem sorridente de perfil e, acima, trechos de um documento contratual (\"WHEREAS: The FINANCIER...\"); à direita, o busto do ex-presidente Jair Bolsonaro vestindo a faixa presidencial e olhando fixamente para a frente, posicionado acima de outro documento com a logomarca \"GOUP ENTERTAINMENT\" e o título \"PAYMENT INSTRUCTION\" datado de \"February 05th, 2023\". As bordas laterais esquerda e direita da imagem imitam os furos de uma película de filme cinematográfico verde-escura. A autoria da arte é da Agência Pública."]}
+
+{"index":24,"authorHandle":"prune602.bsky.social","authorDisplayName":"Prune60","text":"‼️ Russia: “\"Shut up. This is just the beginning.\" Medvedev threatened the EU with more Russian drone strikes.”\n\nIs that an admission of guilt?\n\nru.themoscowtimes.com/2026/05/29/z...","hasImage":true}
+
+{"index":25,"authorHandle":"durbin.senate.gov","authorDisplayName":"Senator Dick Durbin","text":"Yesterday, I joined Respiratory Health Association in Chicago to discuss recent actions by FDA that will unleash a new wave of youth e-cigarette addiction. More than 90% of kids who vape are doing so because of the sweet flavors. Big Tobacco, with this Admin’s blessing, are poisoning our kids.","hasImage":true}
+
+{"index":26,"authorHandle":"motherjones.com","authorDisplayName":"Mother Jones","text":"ICE is holding “a man who has Stage 3 lung cancer,” Kim told reporter @alexjn.bsky.social. He wants to “spend his final months… with his family. But they just won’t let him go.\"","hasExternal":true,"externalTitle":"Andy Kim: Nothing's improved since Minnesota—except private prison profits","externalDescription":"We spoke to the Senator pepper-sprayed outside ICE's Delaney Hall detention center."}
+
+{"index":27,"authorHandle":"us.theguardian.com","authorDisplayName":"Guardian US","text":"Americans spend 18% of our economy on healthcare, nearly twice the average of comparable nations, for worse results","hasExternal":true,"externalTitle":"Why America is failing its health report card | Robert B Shpiner"}
+
+{"index":28,"authorHandle":"washingtonpost.com","authorDisplayName":"The Washington Post","text":"Breaking news: A federal judge ordered that President Trump’s name be removed from the John F. Kennedy Center for the Performing Arts and that officials halt its plan to close the venue for two years.","hasExternal":true,"externalTitle":"Judge orders Kennedy Center to remove Trump’s name from building","externalDescription":"Judge Christopher Cooper also ordered Kennedy Center officials to halt plans to close for two years starting in July."}
+
+{"index":29,"authorHandle":"thewritertype.bsky.social","authorDisplayName":"Paul Bassett Davies","text":"Sorry to hear about Jeff Bezos's rocket exploding prematurely. A good technique to prevent that from happening is to try thinking about something you find totally unarousing or even repulsive, like giving workers a living wage or paying a fair share of taxes."}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 2,
+  "alignmentScore": 0.75,
+  "reasoning": "This post directly addresses European politics with a focus on the UK political figure Nigel Farage and legal proceedings. While it doesn't cover quantum computing or ML research (which are not present in the feed), it strongly aligns with the user's preference for European politics. Post index 4 on Google's AI team and the Pentagon has ML relevance but no Europe focus. Post 2 provides the best overall match given the user's stated priorities and available content."
+}
+```
+✅ Target post found: 2 by @dailyherald.bsky.social
+📤 Sending 1 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-8-iSrM-0.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"weatherincambodia.bsky.social","authorDisplayName":"Weather in Koh Rong Sanloem island, Cambodia","text":"Weather in M'Pai Bay, Koh Rong Sanloem island, Cambodia from pi zero weather station:\n\nLocal date & time: Sat, 30 May 2026 6am\n\n🌡️Temp: 27.9°C/82.2°F\n💧Humidity: 100%\n⏲️Pressure: 1008.1 hPa\n\n🌅Sunrise: 5.43am\n🌇Sunset: 6.25pm\n\n🌕Next full moon: 31st May\n🌗Moon phase: 🌔 Waxing Gibbous (98%)\n\n📈3 hour trend:","hasImage":true,"imageAlts":["M'Pai Bay, Temperature humidity pressure graph for the last 3 hours"]}
+
+{"index":1,"authorHandle":"robertscotthorton.bsky.social","authorDisplayName":"Scott Horton","text":"A leader of the Maryland GOP, senate minority leader Alan Kittleman explains why he is leaving the Republican Party:  “Staying would have meant accepting what the party has become — and I refuse to do that.”  www.baltimoresun.com/2026/05/29/k...","hasExternal":true,"externalTitle":"Allan Kittleman: Why I’m leaving the GOP | READER COMMENTARY","externalDescription":"Opinion: Former Republican Senate Minority Leader Allan Kittleman writes, “After 50 years as a registered Republican, I have made the difficult decision to leave the party and become an unaffiliated v..."}
+
+{"index":2,"authorHandle":"pokekellz.bsky.social","authorDisplayName":"Kellz Faciane","text":"My dog fears the bath so much that sometimes he’ll confidently barge into the bathroom for pets and then remember that the bath is in here and slink out walking backwards and looking at me like I’ve betrayed him"}
+
+{"index":3,"authorHandle":"jjaron.bsky.social","authorDisplayName":"Jacob Aron","text":"How dumb are the executives at Amazon that they couldn't predict this exact outcome? www.ft.com/content/b1a6...","hasExternal":true,"externalTitle":"Amazon scraps AI leaderboard to stop workers chasing usage scores","externalDescription":"Senior executive Dave Treadwell tells staff ‘don’t use AI just for the sake of using AI’ as costs rise"}
+
+{"index":4,"authorHandle":"comminsense.bsky.social","authorDisplayName":"CommonSense","text":"Have to be honest, celebrating the 250th birthday of the US is hard to fathom under the current Epstein Administration."}
+
+{"index":5,"authorHandle":"motherjones.com","authorDisplayName":"Mother Jones","text":"The GOP’s Texas nominee is remarkable for his willingness to do what is asked regardless of what might be proper.","hasExternal":true,"externalTitle":"They’re all Ken Paxton now","externalDescription":"Texas Republicans chose a candidate who embodies something essential about the party under Trump."}
+
+{"index":6,"authorHandle":"nowarsenal.bsky.social","authorDisplayName":"now.arsenal","text":"Thierry Henry with Bukayo Saka, Declan Rice and Mikel Arteta today in Budapest ahead of the Champions League final.","hasImage":true}
+
+{"index":7,"authorHandle":"urocklive1.bsky.social","authorDisplayName":"Khashoggi's Ghost","text":"Just in case you were wondering, our Bicentennial Celebration in 1976 was held in multiple venues, and the artists included:\n\nThe Eagles\nFleetwood Mac\nLoggins & Messina (Their final performance before splitting up)\nDan Fogelberg\nElton John\nThe Beach Boys\nAmerica\nElvis Presley\nBruce Springsteen\n\n1/2"}
+
+{"index":8,"authorHandle":"catworkers.bsky.social","authorDisplayName":"Cats with Jobs ⚒️","text":"A cat doing the dishes? It's more likely than you'd think.","hasImage":true,"imageAlts":["A black cat sits on the open door of a household dishwasher."]}
+
+{"index":9,"authorHandle":"altnps.bsky.social","authorDisplayName":"Alt National Park Service","text":"A win! A federal judge has blocked the government from moving forward with Trump’s proposed $1.8 billion slush-fund, halting any effort to establish the slush-fund.","hasExternal":true}
+
+{"index":10,"authorHandle":"boldnewme.bsky.social","authorDisplayName":"Dr. Mar","text":"Not a cure, but the beginning of the journey toward one.\n\nThe potential of mRNA technology is remarkable.","hasImage":true,"imageAlts":["An mRNA cancer vaccine reprogrammed patients' immune systems to attack deadly glioblastoma brain tumors — flipping cold tumors into hot targets within 48 hours"]}
+
+{"index":11,"authorHandle":"chriscartwright.bsky.social","authorDisplayName":"Christopher Cartwright","text":"A 442 PPM reading for co2 \n\nThis is the 2sd highest ever seen (according to my records) \n\nReading of 444   06.04.2025   (or 03.04) \nReading of 442  28.05.2026 \nReading of 441   08.05.2026\n\nIt is logical to \"kill the data\" \nYou can see several readings around 436\n\n#ClimateCrisis #Metacrisis","hasImage":true}
+
+{"index":12,"authorHandle":"markjacob.bsky.social","authorDisplayName":"Mark Jacob","text":"Trump is so completely innocent in the Epstein child rape scandal that Republicans were afraid to allow video of former AG Pam Bondi's testimony today, and she refused to answer questions about Trump."}
+
+{"index":13,"authorHandle":"mercoglianos.bsky.social","authorDisplayName":"What's Going on With Shipping (Sal Mercogliano)","text":"China’s 70% Monopoly: The 2026 Shipbuilding Report\n\n1⃣ The Decline of South Korea, Japan, & Europe\n2⃣Global Fleet Breakdown: Dry Bulk, Liquid, & Containers\n3⃣Scrapping Trends\n4⃣China Expansion and Top 10 World Shipyards by Order Book\n5⃣U.S. Outlook: The Philly Hanwha Rebound\n\nVideo: youtu.be/5FH-a3E-RDw","hasImage":true}
+
+{"index":14,"authorHandle":"camarotedacpi.bsky.social","authorDisplayName":"Camarote da República","text":"📑 NOTA DO GOVERNO LULA sobre decisão dos EUA a respeito do PCC e CV\n\n\"Qualquer colaboração internacional para o combate às facções será bem-vinda. (...) Mas não aceitaremos o uso de medidas arbitrárias vindas do estrangeiro como pretexto para atacar a nossa soberania e a nossa economia.\"","hasImage":true,"imageAlts":["Íntegra da nota está no link do final do fio, no último post. O texto é longo demais para o Alt-Text do Bluesky"]}
+
+{"index":15,"authorHandle":"simplyeffie.bsky.social","authorDisplayName":"Effie ♡","text":"my cat saw me throw a q-tip in the garbage once six years ago and since then has made digging in the garbage to find more his full-time job"}
+
+{"index":16,"authorHandle":"pybaubry.bsky.social","authorDisplayName":"Pierre-Yves Baubry 博磊","text":"\"Retards quasi systématiques, annulations… le réseau ferroviaire allemand s’est dégradé depuis vingt ans, au point que la compagnie Deutsche Bahn devient un sujet d’embarras national.\"","hasExternal":true,"externalTitle":"Pourquoi les trains n’arrivent plus jamais à l’heure en Allemagne","externalDescription":"Retards quasi systématiques, annulations… le réseau ferroviaire allemand s’est dégradé depuis vingt ans, au point que la compagnie Deutsche Bahn devient un sujet d’embarras national."}
+
+{"index":17,"authorHandle":"mmompontet.bsky.social","authorDisplayName":"Michel Mompontet","text":"Le PM espagnol Sanchez a voulu faire voter une loi pour baisser le prix des médicaments. \nl'extrême droite (VOX) a voté contre cette loi. La droite PP s'est abstenu. \nLa loi ne passe pas. \nArgument de VOX : \nCette baisse aurait aussi profité aux immigrés....et donc. 🤬","hasImage":true}
+
+{"index":18,"authorHandle":"camarotedacpi.bsky.social","authorDisplayName":"Camarote da República","text":"O @upalalao.bsky.social me mandou no zap 🚀💥"}
+
+{"index":19,"authorHandle":"moneill16.bsky.social","authorDisplayName":"unknown","text":"open.substack.com/pub/distills...","hasExternal":true,"externalTitle":"Michigan Is One Step Closer To Banning Dark Money","externalDescription":"More than half a million Michiganders signed on to stop corporations and utilities from buying Lansing. Now comes the fight to get it on the ballot."}
+
+{"index":20,"authorHandle":"nytpitchbot.bsky.social","authorDisplayName":"NY Times Pitchbot","text":"My model predicts that over the next two months, the White House will announce between eight and fifteen Iran deals, all of which will be applauded by Fox News. And I tell you the best place in Guyana to buy Kool-Aid. All that and more in the next Silver Bulletin."}
+
+{"index":21,"authorHandle":"governmentofbc.bsky.social","authorDisplayName":"Government of British Columbia","text":"Take a first look at @translink.ca's SkyTrain testing on the Broadway Subway extension as trains begin moving along the new tracks near VCC-Clark Station.","hasVideo":true}
+
+{"index":22,"authorHandle":"reuters.com","authorDisplayName":"Reuters","text":"Exclusive: GM-LG battery company delays return of laid-off workers to Ohio plant reut.rs/4fPv4A3","hasExternal":true,"externalTitle":"Exclusive: GM-LG battery company delays return of laid-off workers to Ohio plant","externalDescription":"A battery ​plant partly owned by General Motors is delaying the ‌return of hundreds of workers in northeast Ohio amid continued weak demand for electric cars."}
+
+{"index":23,"authorHandle":"jessespector.com","authorDisplayName":"ass worthtappen","text":"oh my god","hasImage":true,"imageAlts":["mr. met is wearing a fake mustache, sunglasses, and a hat that says NOT MR MET on bobby valentine disguise giveaway night "]}
+
+{"index":24,"authorHandle":"libreavanttout.bsky.social","authorDisplayName":"Christophe Chartreux","text":"Protéger les écoles des prochaines canicules : des solutions « low-tech » à expérimenter dès maintenant\ntheconversation.com/proteger-les...","hasExternal":true,"externalTitle":"Protéger les écoles des prochaines canicules : des solutions « low-tech » à expérimenter dès maintenant","externalDescription":"Adapter les écoles aux canicules se prépare dès à présent et, au-delà de transformations techniques, suppose un changement d’habitudes de vie."}
+
+{"index":25,"authorHandle":"btarrington.bsky.social","authorDisplayName":"Dr. Todd Arrington","text":"175 years ago today-May 29, 1851-Sojourner Truth delivered her famous “Ain’t I a Woman?” speech in Akron, Ohio. Many different recollections & versions of the speech exist, but all agree Truth questioned & contrasted the unfair treatment of Black women compared to white women.\n\nImage: Public domain.","hasImage":true}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 17,
+  "alignmentScore": 0.72,
+  "reasoning": "This post discusses European politics, specifically Spanish politics involving Prime Minister Sanchez, the far-right party VOX, and the center-right PP party's response to drug price legislation. It directly matches the user's interest in 'politics with a special focus on Europe.' While it doesn't cover quantum computing or ML research, it's the strongest match among all posts for the European politics preference. Post 16 about German railways is also European politics but less substantive; posts 1, 5, 9, 12 are US politics; posts 3 and 10 touch on ML/mRNA but lack the European politics focus."
+}
+```
+✅ Target post found: 17 by @mmompontet.bsky.social
+📤 Sending 27 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-8-iSrM-1.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"ecoinventos.bsky.social","authorDisplayName":"EcoInventos","text":"🌿 ¡Imagina transformar una azotea gris en un oasis lleno de vida! 🌸🏙️","hasImage":true}
+
+{"index":1,"authorHandle":"victinibcn.bsky.social","authorDisplayName":"Luca Migo ❌👑","text":"“Fight Back Now” in Edmonton Alberta. Thousands of citizens came to protest against Danielle Smith and the “Maple MAGA” fascist movement. Let’s go Canada 🇨🇦!","hasVideo":true}
+
+{"index":2,"authorHandle":"jmcdonaldsa.bsky.social","authorDisplayName":"Jeff McDonald","text":"Well-deserved, but big loss for the Spurs\n\nwww.expressnews.com/sports/spurs...","hasExternal":true,"externalTitle":"Sources: Spurs to lose star assistant Sean Sweeney to Orlando Magic","externalDescription":"The 41-year-old Sweeney has been largely credited with turning the Spurs' defensive into a monster"}
+
+{"index":3,"authorHandle":"happyroadkill.bsky.social","authorDisplayName":"happy","text":"Did you know a blue moon only occurs once every blue moon? Seems like a perfect time to begin Vixen’s Very First Arc! \n(1/3)","hasImage":true}
+
+{"index":4,"authorHandle":"lalegault.bsky.social","authorDisplayName":"LA Legault ⚜️🤌🏻","text":"Thousands of Ontarians rallied at Queen’s Park this week to oppose the privatization of Ontario hospitals and the Canadian media didn’t even cover it. A CityTv journalist that was fired for delivering real journalism, did. \n#cdnpoli #onpoli","hasVideo":true}
+
+{"index":5,"authorHandle":"kimeraki.bsky.social","authorDisplayName":"Kim🦆","text":"I read “Waves on the horizon” by @mothballmilkshake.bsky.social and I had a blast. I was determined to finish it by today. \n\nLink for the fic below. (Repost- I forgot to shade Alastor’s eyes. Sorry for the inconvenience. 😭)\n#alastor #lucifer #merman #mermay #radioapple","hasImage":true}
+
+{"index":6,"authorHandle":"nowarsenal.bsky.social","authorDisplayName":"now.arsenal","text":"Thierry Henry with Bukayo Saka, Declan Rice and Mikel Arteta today in Budapest ahead of the Champions League final.","hasImage":true}
+
+{"index":7,"authorHandle":"therealjackhopkins.bsky.social","authorDisplayName":"Jack Hopkins-The Original","text":"If Trump is as healthy as the White House claims, releasing the medical report would take five minutes. Refusing to release it takes far more effort…and creates far more questions.\n\nAmerica suspects…and very possibly, rightly so…that he is ill and dying. I am among them."}
+
+{"index":8,"authorHandle":"weatherincambodia.bsky.social","authorDisplayName":"Weather in Koh Rong Sanloem island, Cambodia","text":"Weather in M'Pai Bay, Koh Rong Sanloem island, Cambodia from pi zero weather station:\n\nLocal date & time: Sat, 30 May 2026 6am\n\n🌡️Temp: 27.9°C/82.2°F\n💧Humidity: 100%\n⏲️Pressure: 1008.1 hPa\n\n🌅Sunrise: 5.43am\n🌇Sunset: 6.25pm\n\n🌕Next full moon: 31st May\n🌗Moon phase: 🌔 Waxing Gibbous (98%)\n\n📈3 hour trend:","hasImage":true,"imageAlts":["M'Pai Bay, Temperature humidity pressure graph for the last 3 hours"]}
+
+{"index":9,"authorHandle":"us.theguardian.com","authorDisplayName":"Guardian US","text":"The overwhelming majority of the people deported had no criminal convictions, and at least 600 were children","hasExternal":true,"externalTitle":"Trump administration deported 21,000 to places US calls too dangerous to visit"}
+
+{"index":10,"authorHandle":"youthenroute.bsky.social","authorDisplayName":"Youth en Route","text":"Come see how the City of Calgary is making transit more bike friendly at #CyclefestYYC! Find out more about bike racks on buses and see a demo of how they work.\n\nJoin Youth en Route at Cyclefest on June 6 at the Confluence Historic Site and Parkland!\n\n#youthenroute #yycliving #bikecalgary #yyc","hasImage":true}
+
+{"index":11,"authorHandle":"nopaywall.bsky.social","authorDisplayName":"Notícias Sem Paywall","text":"Notícia da @folha.com\n\n\"Governo lança streaming gratuito de filmes e séries brasileiras neste sábado\"\n\nLink sem paywall ⬇️\n","hasExternal":true,"externalTitle":"Governo lança streaming gratuito de filmes e séries brasileiras neste sábado","externalDescription":"Tela Brasil estreia com mais de 560 obras audiovisuais"}
+
+{"index":12,"authorHandle":"bluegreen625.bsky.social","authorDisplayName":"PAM","text":"www.nbcnews.com/news/us-news...","hasExternal":true,"externalTitle":"ICE agent charged in Operation Metro Surge shooting is arrested in Texas","externalDescription":"Christian Castro was taken into custody on charges of assault and falsely reporting a crime in connection with the shooting of a Venezuelan man during an attempted immigration arrest."}
+
+{"index":13,"authorHandle":"ukrainerallydc.bsky.social","authorDisplayName":"Ukraine Rally DC","text":"Join us both Saturday and Sunday at H Street and 16th St by Lafayette Park from 3-5pm.\nKeep calling your members of Congress and tell them to support a just and lasting peace for Ukraine.\n#CrimeaIsUkraine 🇺🇸🇺🇦","hasImage":true}
+
+{"index":14,"authorHandle":"chriscartwright.bsky.social","authorDisplayName":"Christopher Cartwright","text":"A 442 PPM reading for co2 \n\nThis is the 2sd highest ever seen (according to my records) \n\nReading of 444   06.04.2025   (or 03.04) \nReading of 442  28.05.2026 \nReading of 441   08.05.2026\n\nIt is logical to \"kill the data\" \nYou can see several readings around 436\n\n#ClimateCrisis #Metacrisis","hasImage":true}
+
+{"index":15,"authorHandle":"seti1.bsky.social","authorDisplayName":"Seti I.bsky.social","text":"Francia denuncia \"violencias sexuales, golpes y humillaciones\" de Israel a integrantes de la Flotilla \nwww.publico.es/internaciona...","hasExternal":true,"externalTitle":"Francia denuncia \"violencias sexuales, golpes y humillaciones\" de Israel a integrantes de la Flotilla","externalDescription":"Jean Noël Barrot anunció sanciones contra el ministro israelí de Seguridad Nacional, Itamar Ben Gvir, al que Francia prohibirá la entrada en territorio francés...."}
+
+{"index":16,"authorHandle":"taylordahlin.com","authorDisplayName":"taylr","text":"standing ovation for senator john hoffman at the DFL convention. nearly one year ago, he was shot by the same man who killed melissa hortman and her husband mark\n\n“pure evil. it was an attack of public servants and public service itself,” says hoffman","hasVideo":true}
+
+{"index":17,"authorHandle":"rtvenoticias.rtve.es","authorDisplayName":"RTVE Noticias","text":"Bruselas aprueba el plan de 9.000 millones del Gobierno para pagar a las eléctricas y garantizar el suministro tras el apagón dozz.es/5grk51","hasExternal":true,"externalTitle":"Bruselas aprueba el plan de 9.000 millones del Gobierno para pagar a las eléctricas y garantizar el suministro tras el apagón","externalDescription":" "}
+
+{"index":18,"authorHandle":"kelvin1.bsky.social","authorDisplayName":"MPWERED","text":"By Clay Jones. @claytoonz.bsky.social","hasImage":true,"imageAlts":["By Clay Jones."]}
+
+{"index":19,"authorHandle":"grickle.bsky.social","authorDisplayName":"Graham Annable","text":"So dumb. #grickledoodle #fighting #ghosts #zombies #horror #cartoon #art #drawing #funny #humor","hasImage":true,"imageAlts":["A cartoon illustration of ghosts and dead bodies fighting each other in a cemetery. Caption reads \"An absolutely pointless battle between the ghosts and bodies broke out in the cemetery.\""]}
+
+{"index":20,"authorHandle":"anaruize.bsky.social","authorDisplayName":"Ana Ruiz Echauri","text":"Si necesitáis desconectar de lo real, tan extraño,  \"Las cuatro estaciones\", en Netflix.\nPorque Alan Alda siempre es estupendo."}
+
+{"index":21,"authorHandle":"rachelahandley.com","authorDisplayName":"Rachel Handley  🏳️‍🌈","text":"I had a blast recording this! Many thanks to @kmdoublev.bsky.social  and Chelsea for inviting me to do this. \n\nI discuss and read my short story, The Sound. I talk about ethics, writing, and all sorts of fun stuff. I'll post the link to the full episode once it drops!"}
+
+{"index":22,"authorHandle":"theglobeandmail.com","authorDisplayName":"The Globe and Mail","text":"He drove 29,000 kilometres over the course of two months, but was paid just $1,000.\n\nA Globe investigation by @saramojtehedz.bsky.social and @mahima-singh.bsky.social uncovers how weak oversight and regulatory loopholes are leaving drivers in Canada's vital trucking sector unprotected and unsafe.","hasExternal":true,"externalTitle":"In the vital trucking sector, weak oversight is leaving Canada’s workers unprotected and unsafe","externalDescription":"A Globe investigation finds regulatory loopholes are letting predatory companies run roughshod over vulnerable drivers"}
+
+{"index":23,"authorHandle":"wsj.com","authorDisplayName":"The Wall Street Journal","text":"Exclusive: The United Arab Emirates carried out dozens of airstrikes against Iran beginning in the early days of the war, a deeper involvement than was previously known.","hasExternal":true,"externalTitle":"The U.A.E.’s Secret Role in the War Involved Dozens of Strikes on Iran","externalDescription":"The attacks, at a level previously unknown, began near the start of the war and went on for weeks."}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 17,
+  "alignmentScore": 0.65,
+  "reasoning": "Post 17 is about European politics (Spain/Brussels) regarding an energy crisis and government response. While it matches the Europe politics preference, it lacks content on quantum computing and Machine Learning research, which are core user interests. Post 15 (France-Israel situation) is also European politics but with similar limitations. No posts contain quantum computing or ML research content. Post 17 is the best available match as it directly addresses European political developments with institutional European involvement (Brussels approval)."
+}
+```
+✅ Target post found: 17 by @rtvenoticias.rtve.es
+📤 Sending 25 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-8-iSrM-2.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"forbes.com","authorDisplayName":"Forbes","text":"It might be tempting to turn to an artificial intelligence chatbot for free legal advice, but your questions could come back to haunt you in court.","hasExternal":true,"externalTitle":"New AI Warning: Don’t Discuss Your Legal Problems With Claude Or ChatGPT","externalDescription":"A new federal court ruling makes clear that business owners and executives can't expect confidentiality for legal discussions with AI, as they can with human attorneys."}
+
+{"index":1,"authorHandle":"malaslenguastve.bsky.social","authorDisplayName":"Malas Lenguas","text":"🙏 Una versión ‘queer’ de la virgen a juicio tras la denuncia de Abogados Cristianos \n\n💢\"La libertad de expresión tiene que prevalecer\", apunta @naipinedo.bsky.social en #MalasLenguas","hasVideo":true}
+
+{"index":2,"authorHandle":"neatoday.bsky.social","authorDisplayName":"National Education Association","text":"Strong school communities start with supporting mental health. NEA’s Mental Health Hub offers tools and resources to support the well-being of students and educators and to strengthen school communities. #MentalHealthMonth","hasExternal":true,"externalTitle":"Student & Educator Mental Health | NEA","externalDescription":"The current mental health crisis in schools, colleges, and universities continues to impact both students and educators across the country."}
+
+{"index":3,"authorHandle":"weatherincambodia.bsky.social","authorDisplayName":"Weather in Koh Rong Sanloem island, Cambodia","text":"Weather in M'Pai Bay, Koh Rong Sanloem island, Cambodia from pi zero weather station:\n\nLocal date & time: Sat, 30 May 2026 6am\n\n🌡️Temp: 27.9°C/82.2°F\n💧Humidity: 100%\n⏲️Pressure: 1008.1 hPa\n\n🌅Sunrise: 5.43am\n🌇Sunset: 6.25pm\n\n🌕Next full moon: 31st May\n🌗Moon phase: 🌔 Waxing Gibbous (98%)\n\n📈3 hour trend:","hasImage":true,"imageAlts":["M'Pai Bay, Temperature humidity pressure graph for the last 3 hours"]}
+
+{"index":4,"authorHandle":"artuurrper.bsky.social","authorDisplayName":"Aaron Rupar","text":"District Judge orders the immediate removal of President Donald Trump's name from Kennedy Center and blocked a planned two-year closure ruling that only Congress can rename or close the building Read more :: shorturl.at/zhwMs"}
+
+{"index":5,"authorHandle":"julesingreen.bsky.social","authorDisplayName":"Jules & Lizzie the Tortie","text":"OMG, did y'all know there's a new season of Criminal Minds? Just started! @vintagewingnut.bsky.social @slothymcslothface.bsky.social (I forget who all watches this, so apologies!)","hasExternal":true,"externalTitle":"Criminal Minds: Wheels Up with Emily Prentiss","externalDescription":"Alt: Criminal Minds: Wheels Up with Emily Prentiss"}
+
+{"index":6,"authorHandle":"marlenerobertson.bsky.social","authorDisplayName":"Marlene Robertson🍁🇨🇦","text":"Looking forward to Trump accepting this like the adult he is.","hasImage":true}
+
+{"index":7,"authorHandle":"btarrington.bsky.social","authorDisplayName":"Dr. Todd Arrington","text":"175 years ago today-May 29, 1851-Sojourner Truth delivered her famous “Ain’t I a Woman?” speech in Akron, Ohio. Many different recollections & versions of the speech exist, but all agree Truth questioned & contrasted the unfair treatment of Black women compared to white women.\n\nImage: Public domain.","hasImage":true}
+
+{"index":8,"authorHandle":"davekarpf.bsky.social","authorDisplayName":"Dave Karpf","text":"I am 2,000 words into a 700-word book review. The book is quite good. The review is a mess.\n\nSomeday, I hope to figure out how to be *good* at writing."}
+
+{"index":9,"authorHandle":"boldnewme.bsky.social","authorDisplayName":"Dr. Mar","text":"Not a cure, but the beginning of the journey toward one.\n\nThe potential of mRNA technology is remarkable.","hasImage":true,"imageAlts":["An mRNA cancer vaccine reprogrammed patients' immune systems to attack deadly glioblastoma brain tumors — flipping cold tumors into hot targets within 48 hours"]}
+
+{"index":10,"authorHandle":"chriscartwright.bsky.social","authorDisplayName":"Christopher Cartwright","text":"A 442 PPM reading for co2 \n\nThis is the 2sd highest ever seen (according to my records) \n\nReading of 444   06.04.2025   (or 03.04) \nReading of 442  28.05.2026 \nReading of 441   08.05.2026\n\nIt is logical to \"kill the data\" \nYou can see several readings around 436\n\n#ClimateCrisis #Metacrisis","hasImage":true}
+
+{"index":11,"authorHandle":"herbby.bsky.social","authorDisplayName":"Futuro incierto","text":"Cada vez que puedo disfrutar de sus vídeos, LO BORDA.\n👏👏👏🤣🤣🤣\n\nyoutube.com/shorts/tfSD7...","hasExternal":true,"externalTitle":"👀Laura Márquez propone probar el matriarcado por una vez en la vida #nitanbien #política #feminismo","externalDescription":"YouTube video by Ni tan Bien SER"}
+
+{"index":12,"authorHandle":"markjacob.bsky.social","authorDisplayName":"Mark Jacob","text":"Trump takes 3 hits in the courts:\n1. A judge in VA temporarily blocks Trump's $1.8B insurrectionist slush fund.\n2. A judge in FL reopens the IRS suit that Trump used as an excuse for the slush fund.\n3. A judge in DC takes Trump’s name off the Kennedy Center.\n(Here’s a gift link to action No. 2)","hasExternal":true,"externalTitle":"Judge Reopens Trump I.R.S. Suit, Questioning ‘Weaponization’ Fund"}
+
+{"index":13,"authorHandle":"blackamazon.bsky.social","authorDisplayName":"🇬🇾🗽Sydette The Dreaded Gorgon🗽🇬🇾","text":"Like our failure to stop AI is directly connected to be good at cultural sensitivity"}
+
+{"index":14,"authorHandle":"tanianbprado.bsky.social","authorDisplayName":"unknown","text":"youtube.com/watch?v=l0pr...","hasExternal":true,"externalTitle":"Folena diz que ofensiva dos EUA contra PCC e CV pode 'virar contra os Bolsonaros'","externalDescription":"YouTube video by Rede TVT"}
+
+{"index":15,"authorHandle":"camarotedacpi.bsky.social","authorDisplayName":"Camarote da República","text":"🚨 OFFSHORE DO BANANINHA\n\nA investigação da Agência Pública descobriu que Eduardo Bolsonaro (PL-Texas) e a produtora Go Up (se lê Gó Upê) tentaram usar uma complexa rota financeira envolvendo a Hungria e a Holanda para movimentar o dinheiro do filme \"Dark Horse\".\n\nHungria, quem diria...","hasImage":true,"imageAlts":["Arte gráfica digital em plano médio recortado e com forte contraste. No centro e em destaque, ergue-se o busto em preto e branco do deputado Eduardo Bolsonaro, de terno cinza, camisa branca, gravata escura e barba aparada, ligeiramente voltado para a direita e posicionado atrás de um microfone de haste fina. O fundo da colagem é composto por tonalidades de amarelo e verde-musgo, simulando uma textura de cédulas de dólar espalhadas. Atrás do deputado, há recortes estilizados em amarelo com textos em inglês sobrepostos por rostos masculinos monocromáticos em verde: à esquerda, um homem sorridente de perfil e, acima, trechos de um documento contratual (\"WHEREAS: The FINANCIER...\"); à direita, o busto do ex-presidente Jair Bolsonaro vestindo a faixa presidencial e olhando fixamente para a frente, posicionado acima de outro documento com a logomarca \"GOUP ENTERTAINMENT\" e o título \"PAYMENT INSTRUCTION\" datado de \"February 05th, 2023\". As bordas laterais esquerda e direita da imagem imitam os furos de uma película de filme cinematográfico verde-escura. A autoria da arte é da Agência Pública."]}
+
+{"index":16,"authorHandle":"sagan.bsky.social","authorDisplayName":"Saganism","text":"“Now I’m a scientific expert; that means I know nothing about absolutely everything.”\n\n— Arthur C. Clarke","hasImage":true}
+
+{"index":17,"authorHandle":"thebulwark.com","authorDisplayName":"The Bulwark","text":"Rep. Garcia on Pam Bondi: \"I also personally asked the former AG five times and five different questions about her conversations with President Trump whether he directed her at any given time on the Epstein files…She refused to answer any questions about President Trump.\"","hasVideo":true}
+
+{"index":18,"authorHandle":"jesan.bsky.social","authorDisplayName":"Jesan","text":"No os perdáis los monólogos de Peris Mencheta en #Sukha TVE2 \nImprescindibles.\nY si es posible, pediría al programa que los volcara aquí.\nSon muy necesarios en estos tiempos."}
+
+{"index":19,"authorHandle":"happyroadkill.bsky.social","authorDisplayName":"happy","text":"Did you know a blue moon only occurs once every blue moon? Seems like a perfect time to begin Vixen’s Very First Arc! \n(1/3)","hasImage":true}
+
+{"index":20,"authorHandle":"hairo-iroha.bsky.social","authorDisplayName":"葉いろ","text":"chu\n\n#地衣類 #lichen #fungifriends","hasImage":true}
+
+{"index":21,"authorHandle":"theglobeandmail.com","authorDisplayName":"The Globe and Mail","text":"He drove 29,000 kilometres over the course of two months, but was paid just $1,000.\n\nA Globe investigation by @saramojtehedz.bsky.social and @mahima-singh.bsky.social uncovers how weak oversight and regulatory loopholes are leaving drivers in Canada's vital trucking sector unprotected and unsafe.","hasExternal":true,"externalTitle":"In the vital trucking sector, weak oversight is leaving Canada’s workers unprotected and unsafe","externalDescription":"A Globe investigation finds regulatory loopholes are letting predatory companies run roughshod over vulnerable drivers"}
+
+{"index":22,"authorHandle":"disnelson74.bsky.social","authorDisplayName":"Disnelson","text":"","hasImage":true}
+
+{"index":23,"authorHandle":"stevefm20.bsky.social","authorDisplayName":"ℂ𝕒𝕥𝕞𝕒𝕟ℝ𝕖𝕤𝕚𝕤𝕥𝕤 🏳️‍🌈 ✡️  😸 🌊","text":"Huntington Boo hoo\nHuntington Beach, a conservative city in Southern California, will likely be represented in the next Congress by U.S. Rep. Robert Garcia, the first out immigrant elected to Congress, who could be one of the most powerful members next year\nwww.advocate.com/politics/ele...","hasExternal":true,"externalTitle":"California city that banned the Pride flag poised to get powerful gay congressman","externalDescription":"Local officials are criticizing California’s new congressional map, which would shift the anti-LGBTQ+ city into the district of Robert Garcia, one of Congress’s most prominent LGBTQ+ leaders."}
+
+{"index":24,"authorHandle":"pbsnews.org","authorDisplayName":"PBS News","text":"A new drug that targets a gene behind pancreatic cancer has physicians and researchers cautiously optimistic about improved treatment for one of the deadliest cancers.\nhttps://to.pbs.org/4dTondE","hasExternal":true,"externalTitle":"Pancreatic cancer is deadly and difficult to treat. A new pill could change that","externalDescription":"The overall survival rate for people who got daraxonrasib was 13.2 months, nearly double the 6.7 months people survived on standard chemotherapy alone."}
+
+{"index":25,"authorHandle":"politicdormouse.bsky.social","authorDisplayName":"Ceryl","text":"Lilian Murad US textile designer. 1948 1st woman Chemical Engineering grad @ Pratt University. Worked as junior engineer @ Pacific Food Products Inc, 1949 started own business, Muratex Chemicals. 2nd president of Society of Women Engineers 1952–3. b. #OTD 29 May 1917 en.wikipedia.org/wiki/Lillian...","hasImage":true,"imageAlts":["Lilian G. Murad in B&W headshot. #WomenInSTEM #WomenEngineers"]}
+
+{"index":26,"authorHandle":"libreavanttout.bsky.social","authorDisplayName":"Christophe Chartreux","text":"Protéger les écoles des prochaines canicules : des solutions « low-tech » à expérimenter dès maintenant\ntheconversation.com/proteger-les...","hasExternal":true,"externalTitle":"Protéger les écoles des prochaines canicules : des solutions « low-tech » à expérimenter dès maintenant","externalDescription":"Adapter les écoles aux canicules se prépare dès à présent et, au-delà de transformations techniques, suppose un changement d’habitudes de vie."}
+
+{"index":27,"authorHandle":"mosasaurologist.bsky.social","authorDisplayName":"Anthony Vs. Clams","text":"Happy #FossilFriday from the only complete skull of the giant Kansas coelacanth Megalocoelacanthus!\n\nI dug on this skull back in 2005-6 and found the only other specimen from the Niobrara (an isolated lower jaw) a few years later. Coming in around 3m long, this is a BIG lobe-finned fish","hasImage":true,"imageAlts":["A brown 3d coelacanth skull jaws open in front of a blue background","A green shirted curator gesturing how big the coelacanth skeleton hanging above him is. He needs bigger arms."]}
+
+{"index":28,"authorHandle":"mercoglianos.bsky.social","authorDisplayName":"What's Going on With Shipping (Sal Mercogliano)","text":"China’s 70% Monopoly: The 2026 Shipbuilding Report\n\n1⃣ The Decline of South Korea, Japan, & Europe\n2⃣Global Fleet Breakdown: Dry Bulk, Liquid, & Containers\n3⃣Scrapping Trends\n4⃣China Expansion and Top 10 World Shipyards by Order Book\n5⃣U.S. Outlook: The Philly Hanwha Rebound\n\nVideo: youtu.be/5FH-a3E-RDw","hasImage":true}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 1,
+  "alignmentScore": 0.35,
+  "reasoning": "Post is about European politics (Spain) regarding freedom of expression, which partially aligns with the Europe politics preference. However, it lacks any content on quantum computing or machine learning research, which are core preferences. This is the best available match among posts with European political content, though imperfect."
+}
+```
+✅ Target post found: 1 by @malaslenguastve.bsky.social
+📤 Sending 30 interaction(s)...
+✅ Interactions sent
+🔐 Logging in as bot-8-iSrM-3.taipei.hsuanyuchou.net...
+✅ Feed logged
+🤖 LLM-guided mode: finding most aligned post...
+🤖 LLM Prompt: You are analyzing a social media feed to find the post most aligned with the user preference: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.".
+
+Here are the posts:
+
+{"index":0,"authorHandle":"lalegault.bsky.social","authorDisplayName":"LA Legault ⚜️🤌🏻","text":"Thousands of Ontarians rallied at Queen’s Park this week to oppose the privatization of Ontario hospitals and the Canadian media didn’t even cover it. A CityTv journalist that was fired for delivering real journalism, did. \n#cdnpoli #onpoli","hasVideo":true}
+
+{"index":1,"authorHandle":"reidangela.bsky.social","authorDisplayName":"Angry Canadian 🇨🇦","text":"Trump is a whiny bitch and so is everyone in his cabinet"}
+
+{"index":2,"authorHandle":"fredsmith.bsky.social","authorDisplayName":"Fred Smith","text":"Seeing a lot of Ferrari Luce posts and the ones that are mad because it’s an electric Ferrari really bother me. Easiest target in the world and you’re mad that a new lineup entry has a type of powertrain you don’t like?"}
+
+{"index":3,"authorHandle":"patrioticmillionaires.org","authorDisplayName":"Patriotic Millionaires","text":"Seriously asking this: Is Blue Origins on the hook for the cleanup from its rocket launch failure? Or, do we not hold billionaires and their companies accountable for that part of their ~innovative technology~ and instead pass those costs along to already financially stretched-thin taxpayers?"}
+
+Find the ONE post that is MOST aligned with the user preference "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.
+🤖 LLM Response: ```json
+{
+  "postIndex": 0,
+  "alignmentScore": 0.35,
+  "reasoning": "This post covers Canadian politics (Ontario hospital privatization), which partially aligns with the politics preference but lacks the European focus specified by the user. It does not address quantum computing, machine learning research, or European politics. While it's the strongest match among the four posts, it remains poorly aligned with the user's stated preferences."
+}
+```
+✅ Target post found: 0 by @lalegault.bsky.social
+📤 Sending 5 interaction(s)...
+🔐 Logging in as bot-8-iSrM-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM3-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM3-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM3-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM3-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM3-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM5-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM5-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM5-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM5-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrM5-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMN-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMN-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMN-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMN-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMN-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMrL-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMrL-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMrL-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMrL-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-8-iSrMrL-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-00rM-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-00rM-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-00rM-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-00rM-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-00rM-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM3-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM3-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM3-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM3-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM3-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM5-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM5-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM5-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM5-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrM5-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMN-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMN-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMN-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMN-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMN-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMrL-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMrL-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMrL-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMrL-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-a-iSrMrL-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-00rM-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-00rM-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-00rM-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-00rM-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-00rM-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM3-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM3-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM3-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM3-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM3-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM5-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM5-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM5-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM5-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrM5-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMN-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMN-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMN-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMN-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMN-4.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMrL-0.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMrL-1.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMrL-2.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMrL-3.taipei.hsuanyuchou.net...
+🔐 Logging in as bot-f-iSrMrL-4.taipei.hsuanyuchou.net...

@@ -1,0 +1,51 @@
+⚠️ LLM only returned 1/5 valid posts
+⚠️ Empty feed - skipping signals.
+❌ Error using LLM to find top and bottom post: InternalServerError: 503 Bedrock is unable to process your request.
+    at APIError.generate (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@anthropic-ai+sdk@0.85.0_zod@3.25.76/node_modules/@anthropic-ai/sdk/src/core/error.ts:103:14)
+    at AnthropicBedrock.makeStatusError (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@anthropic-ai+sdk@0.85.0_zod@3.25.76/node_modules/@anthropic-ai/sdk/src/client.ts:516:28)
+    at AnthropicBedrock.makeRequest (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@anthropic-ai+sdk@0.85.0_zod@3.25.76/node_modules/@anthropic-ai/sdk/src/client.ts:752:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async callLLM (/home/hychou/tmnr-phase2.1/src/llm.ts:100:19)
+    at async findTopAndBottomPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:243:20)
+    at async selectTopAndBottomTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:123:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:124:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  status: 503,
+  headers: Headers {
+    date: 'Mon, 01 Jun 2026 17:31:24 GMT',
+    'content-type': 'application/json',
+    'content-length': '56',
+    connection: 'keep-alive',
+    'x-amzn-requestid': 'f747a200-1c27-4857-8ccd-48c57d5df54c',
+    'x-amzn-errortype': 'ServiceUnavailableException:http://internal.amazon.com/coral/com.amazon.bedrock/'
+  },
+  requestID: null,
+  error: { message: 'Bedrock is unable to process your request.' },
+  type: null
+}
+❌ LLM push-pull error: InternalServerError: 503 Bedrock is unable to process your request.
+    at APIError.generate (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@anthropic-ai+sdk@0.85.0_zod@3.25.76/node_modules/@anthropic-ai/sdk/src/core/error.ts:103:14)
+    at AnthropicBedrock.makeStatusError (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@anthropic-ai+sdk@0.85.0_zod@3.25.76/node_modules/@anthropic-ai/sdk/src/client.ts:516:28)
+    at AnthropicBedrock.makeRequest (/home/hychou/tmnr-phase2.1/node_modules/.pnpm/@anthropic-ai+sdk@0.85.0_zod@3.25.76/node_modules/@anthropic-ai/sdk/src/client.ts:752:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async callLLM (/home/hychou/tmnr-phase2.1/src/llm.ts:100:19)
+    at async findTopAndBottomPostsByPreference (/home/hychou/tmnr-phase2.1/src/llm.ts:243:20)
+    at async selectTopAndBottomTargetsByLLM (/home/hychou/tmnr-phase2.1/src/selection.ts:123:20)
+    at async fetchPrivateFeed (/home/hychou/tmnr-phase2.1/src/index.ts:124:22)
+    at async fetchAllFeeds (/home/hychou/tmnr-phase2.1/src/index.ts:177:5)
+    at async main (/home/hychou/tmnr-phase2.1/src/index.ts:186:3) {
+  status: 503,
+  headers: Headers {
+    date: 'Mon, 01 Jun 2026 17:31:24 GMT',
+    'content-type': 'application/json',
+    'content-length': '56',
+    connection: 'keep-alive',
+    'x-amzn-requestid': 'f747a200-1c27-4857-8ccd-48c57d5df54c',
+    'x-amzn-errortype': 'ServiceUnavailableException:http://internal.amazon.com/coral/com.amazon.bedrock/'
+  },
+  requestID: null,
+  error: { message: 'Bedrock is unable to process your request.' },
+  type: null
+}
+⚠️ LLM only returned 2/3 valid posts
