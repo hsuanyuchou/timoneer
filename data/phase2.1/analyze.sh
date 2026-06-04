@@ -96,8 +96,45 @@ for cond in 00rM iSrM iSrMrL iSrM3 iSrM5 iSrMN; do
   done
 done
 
-violin_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "violin-*.png" -type f | wc -l || true)
+traj_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "best-of-feed-over-time-*.png" -type f | wc -l || true)
 echo ""
-echo "* Generated ${violin_count} violin plots (18 expected: 6 conditions × 3 preferences) in ${FIGURES_DIR}/"
+echo "* Generated ${traj_count} trajectory plots (18 expected: 6 conditions × 3 preferences) in ${FIGURES_DIR}/"
+echo ""
+echo "#########################################################################"
+echo ""
+echo "* Step 3: Plotting violins comparing signal strategies..."
+echo ""
+
+declare -A PREF_FULLNAMES=(
+  ["8"]="P8"
+  ["a"]="P10"
+  ["f"]="P15"
+)
+
+for pref in 8 a f; do
+  pref_label="${PREF_FULLNAMES[${pref}]}"
+
+  echo "    Plotting ${pref_label}..."
+
+  "${SCRIPT_DIR}/scripts/plot-violin-best-of-feed-by-condition.py" \
+    --title "Best-of-feed Alignment (${pref_label})" \
+    --condition "00rM" \
+      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-00rM-"*.tsv \
+    --condition "iSrM" \
+      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrM-"*.tsv \
+    --condition "iSrMrL" \
+      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrMrL-"*.tsv \
+    --condition "iSrM3" \
+      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrM3-"*.tsv \
+    --condition "iSrM5" \
+      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrM5-"*.tsv \
+    --condition "iSrMN" \
+      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrMN-"*.tsv \
+    > "${FIGURES_DIR}/violin-best-of-feed-by-condition-${pref}.png"
+done
+
+violin_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "violin-best-of-feed-by-condition-*.png" -type f | wc -l || true)
+echo ""
+echo "* Generated ${violin_count} violin plots (3 expected: P8, P10, P15) in ${FIGURES_DIR}/"
 echo ""
 echo "#########################################################################"
