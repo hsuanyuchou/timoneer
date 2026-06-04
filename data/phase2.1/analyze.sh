@@ -7,31 +7,28 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 
 ################################################################################
 
-# Configuration
 KEEP_AFTER="2026-05-25T08:39:00Z"   # Keep feeds after this timestamp
 KEEP_BEFORE="2026-06-01T08:49:00Z"  # Keep feeds before this timestamp
-# MAX_EPOCH=1008  # used in later steps
+MAX_EPOCH=1008                      # 6 x 24H x 7D = 1008
+
+################################################################################
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
+FIGURES_DIR="${SCRIPT_DIR}/3-figures"
 
-# Create directories if they don't exist
 mkdir -p "${INTERIM_DIR}"
 mkdir -p "${PROCESSED_DIR}"
+mkdir -p "${FIGURES_DIR}"
 
 cat <<HEADER
----------------------------------------
-    Phase 2.1 Data Processing
----------------------------------------
-Raw data:       ${RAW_DIR}
-Interim data:   ${INTERIM_DIR}
-Processed data: ${PROCESSED_DIR}
-
+################################################################################
+                               Phase 2.1 Analysis
+################################################################################
 HEADER
 
-echo "#########################################################################"
 echo ""
 echo "* Step 1: Extracting (epoch, timestamp, alignmentScore, reqId, feedContext, uri, postIndex)..."
 echo ""
@@ -64,5 +61,43 @@ done
 tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_*.tsv" -type f | wc -l || true)
 echo ""
 echo "* Generated ${tsv_count} TSV files (90 expected: 100 bots minus 10 control/random)"
+echo ""
+echo "#########################################################################"
+echo ""
+echo "* Step 2: Plotting best-of-feed alignment trajectories..."
+echo ""
+
+declare -A COND_LABELS=(
+  ["00rM"]="rM top1, no iS"
+  ["iSrM"]="rM top1"
+  ["iSrMrL"]="rM top1 + rL btm1"
+  ["iSrM3"]="rM top3"
+  ["iSrM5"]="rM top5"
+  ["iSrMN"]="rM topN"
+)
+declare -A PREF_LABELS=(
+  ["8"]="P8"
+  ["a"]="P10"
+  ["f"]="P15"
+)
+
+for cond in 00rM iSrM iSrMrL iSrM3 iSrM5 iSrMN; do
+  for pref in 8 a f; do
+    pref_label="${PREF_LABELS[${pref}]}"
+    cond_label="${COND_LABELS[${cond}]}"
+
+    echo "    Plotting ${pref_label} ${cond_label}..."
+
+    "${SCRIPT_DIR}/scripts/plot-best-of-feed-alignment-over-time.py" \
+      --max-epoch "${MAX_EPOCH}" \
+      --title "Best-of-Feed Alignment ${pref_label} (${cond_label})" \
+      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-${cond}-"*.tsv \
+      > "${FIGURES_DIR}/best-of-feed-over-time-${pref}-${cond}.png"
+  done
+done
+
+violin_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "violin-*.png" -type f | wc -l || true)
+echo ""
+echo "* Generated ${violin_count} violin plots (18 expected: 6 conditions × 3 preferences) in ${FIGURES_DIR}/"
 echo ""
 echo "#########################################################################"
