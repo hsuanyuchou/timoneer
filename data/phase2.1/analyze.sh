@@ -28,9 +28,39 @@ cat <<HEADER
                                Phase 2.1 Analysis
 ################################################################################
 HEADER
+echo ""
+echo "* Step 1.1: Extracting feeds..."
+echo ""
+
+for f in "${RAW_DIR}"/feed-*.jsonl; do
+  if [[ ! -f "${f}" ]]; then
+    continue
+  fi
+
+  filename="$(basename "${f}")"
+  identifier="${filename#feed-}"
+  identifier="${identifier%.taipei.hsuanyuchou.net.jsonl}"
+  identifier="${identifier%.jsonl}"
+
+  echo "  Processing ${identifier}..."
+
+  "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-reqId-feedContext-uri-from-feeds.py" \
+    --t0 "${KEEP_AFTER}" \
+    --tn "${KEEP_BEFORE}" \
+    "${f}" \
+    > "${INTERIM_DIR}/epoch-timestamp-reqId-feedContext-uri_${identifier}.tsv"
+done
+
+tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-reqId-feedContext-uri_*.tsv" -type f | wc -l || true)
+(( tsv_count == 101 )) || { 
+  echo "ERROR: expected 101 feed TSV files, got ${tsv_count}";
+  exit 1; 
+}
 
 echo ""
-echo "* Step 1: Extracting (epoch, timestamp, alignmentScore, reqId, feedContext, uri, postIndex)..."
+echo "#########################################################################"
+echo ""
+echo "* Step 1.2: Extracting interactions..."
 echo ""
 
 for f in "${RAW_DIR}"/interaction-*.jsonl; do
@@ -39,17 +69,15 @@ for f in "${RAW_DIR}"/interaction-*.jsonl; do
   fi
 
   filename="$(basename "${f}")"
-  echo "  Processing ${filename}..."
-
-  # Strip "interaction-" prefix and ".taipei.hsuanyuchou.net.jsonl" suffix
   identifier="${filename#interaction-}"
   identifier="${identifier%.taipei.hsuanyuchou.net.jsonl}"
 
-  # Skip control and random-rM bots — no LLM, no alignmentScore
   if [[ "${identifier}" == bot-0-iS0-* ]] || [[ "${identifier}" == bot-0-iSrM-* ]]; then
-    echo "    Skipping (no LLM signals)..."
+    echo "  Skipping ${identifier} (no LLM signals)..."
     continue
   fi
+
+  echo "  Processing ${identifier}..."
 
   "${SCRIPT_DIR}/scripts/extract-epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex-from-interactions.py" \
     --t0 "${KEEP_AFTER}" \
@@ -59,8 +87,11 @@ for f in "${RAW_DIR}"/interaction-*.jsonl; do
 done
 
 tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_*.tsv" -type f | wc -l || true)
-echo ""
-echo "* Generated ${tsv_count} TSV files (90 expected: 100 bots minus 10 control/random)"
+(( tsv_count == 90 )) || {
+  echo "ERROR: expected 90 interaction TSV files, got ${tsv_count}";
+  exit 1;
+}
+
 echo ""
 echo "#########################################################################"
 echo ""
@@ -97,12 +128,15 @@ for cond in 00rM iSrM iSrMrL iSrM3 iSrM5 iSrMN; do
 done
 
 traj_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "best-of-feed-over-time-*.png" -type f | wc -l || true)
-echo ""
-echo "* Generated ${traj_count} trajectory plots (18 expected: 6 conditions × 3 preferences) in ${FIGURES_DIR}/"
+(( traj_count == 18 )) || {
+  echo "ERROR: expected 18 trajectory plots, got ${traj_count}";
+  exit 1;
+}
+
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 3: Plotting violins comparing signal strategies..."
+echo "* Step 4: Plotting violins comparing signal strategies..."
 echo ""
 
 declare -A PREF_FULLNAMES=(
@@ -134,7 +168,10 @@ for pref in 8 a f; do
 done
 
 violin_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "violin-best-of-feed-by-condition-*.png" -type f | wc -l || true)
-echo ""
-echo "* Generated ${violin_count} violin plots (3 expected: P8, P10, P15) in ${FIGURES_DIR}/"
+(( violin_count == 3 )) || {
+  echo "ERROR: expected 3 violin plots, got ${violin_count}";
+  exit 1;
+}
+
 echo ""
 echo "#########################################################################"
