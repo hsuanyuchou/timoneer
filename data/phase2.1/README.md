@@ -13,3 +13,20 @@ Best-of-feed alignment measures the alignment score of the single most-aligned p
 | P8  | ![](./3-figures/best-of-feed-over-time-8-00rM.png) | ![](./3-figures/best-of-feed-over-time-8-iSrM.png) | ![](./3-figures/best-of-feed-over-time-8-iSrMrL.png) | ![](./3-figures/best-of-feed-over-time-8-iSrM3.png) | ![](./3-figures/best-of-feed-over-time-8-iSrM5.png) | ![](./3-figures/best-of-feed-over-time-8-iSrMN.png) |
 | P10 | ![](./3-figures/best-of-feed-over-time-a-00rM.png) | ![](./3-figures/best-of-feed-over-time-a-iSrM.png) | ![](./3-figures/best-of-feed-over-time-a-iSrMrL.png) | ![](./3-figures/best-of-feed-over-time-a-iSrM3.png) | ![](./3-figures/best-of-feed-over-time-a-iSrM5.png) | ![](./3-figures/best-of-feed-over-time-a-iSrMN.png) |
 | P15 | ![](./3-figures/best-of-feed-over-time-f-00rM.png) | ![](./3-figures/best-of-feed-over-time-f-iSrM.png) | ![](./3-figures/best-of-feed-over-time-f-iSrMrL.png) | ![](./3-figures/best-of-feed-over-time-f-iSrM3.png) | ![](./3-figures/best-of-feed-over-time-f-iSrM5.png) | ![](./3-figures/best-of-feed-over-time-f-iSrMN.png) |
+
+## Full-feed alignment (post hoc)
+
+## Appendix
+
+### Categories of `feedContext` values
+
+We observed 294 unique `feedContext` values in Phase 2.1.
+
+- `clusterv3:*` (210): `clusterv3:0`, `clusterv3:1`, ..., `clusterv3:648`
+- `ner:*` (5): `ner:los_angeles`, `ner:nba`, `ner:nfl`, `ner:seattle`, `ner:soccer`
+- `nettop` (1)
+- `t-*-blip2*` (75): `t-art-blip2`, `t-art-blip2-ranked`, `t-art-blip2-ranked-unfiltered`, `t-art-blip2-tf`, ..., `t-tv-blip2-tf`
+- `ub:*` (2): `ub:mppxdk7xeyui2t`, `ub:mppxdwwb73zljm`
+- `userAff` (1)
+
+### Distribution of `feedContext` values
