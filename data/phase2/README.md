@@ -211,6 +211,12 @@ Critically, which preference is being scored matters far more than which LLM is 
 **Implications.**
 The low agreement on P10 ("music, biking, meditation, architecture") likely reflects the preference's inherent ambiguity: these are lifestyle interests with fuzzy topical boundaries, making borderline posts harder to judge consistently. P8 and P15, by contrast, have more keyword-anchored criteria (specific research topics; explicit avoidance list), giving both human and LLMs clearer decision rules. The fact that Gemma tracks the human most closely, despite being the weakest inter-model correlator ($\tau_b \ge 0.698$ being the floor for Haiku--Opus), suggests its scoring tendency may be calibrated closer to a cautious human rater. The consistent positive correlation across all models and preferences supports the validity of LLM-based alignment scoring as a proxy for human judgment for P8 and P15; P10 warrants more caution.
 
+### Inter-annotator agreement
+
+|                      All                      |                       P8                        |                       P10                       |                       P15                       |
+| :-------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
+| ![](./3-figures/correlation-hychou-jinyu.png) | ![](./3-figures/correlation-hychou-jinyu-8.png) | ![](./3-figures/correlation-hychou-jinyu-a.png) | ![](./3-figures/correlation-hychou-jinyu-f.png) |
+
 ## Appendix
 
 ### Prompt template

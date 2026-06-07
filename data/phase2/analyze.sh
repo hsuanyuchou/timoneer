@@ -20,7 +20,9 @@ RAW_FULL_HAIKU_DIR="${SCRIPT_DIR}/0-raw-full-haiku"
 RAW_FULL_OPUS_DIR="${SCRIPT_DIR}/0-raw-full-opus"
 RAW_FULL_GEMMA_DIR="${SCRIPT_DIR}/0-raw-full-gemma"
 RAW_FULL_HYCHOU_DIR="${SCRIPT_DIR}/0-raw-full-hychou"
+RAW_FULL_JINYU_DIR="${SCRIPT_DIR}/0-raw-full-jinyu"
 HYCHOU_SCORES="${RAW_FULL_HYCHOU_DIR}/scores_epochs-0-144_8-a-f_hychou.jsonl"
+JINYU_SCORES="${RAW_FULL_JINYU_DIR}/scores_epochs-0-144_8-a-f_jinyu.jsonl"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
 FIGURES_DIR="${SCRIPT_DIR}/3-figures"
@@ -448,6 +450,28 @@ if [[ -f "${HYCHOU_SCORES}" ]]; then
   done
 else
   echo "  Skipping human vs. LLM plots: ${HYCHOU_SCORES} not found"
+fi
+
+if [[ -f "${HYCHOU_SCORES}" ]] && [[ -f "${JINYU_SCORES}" ]]; then
+  echo "  Generating inter-human correlation plots (4: 3 preferences + overall)..."
+
+  for pref in "${preferences[@]}"; do
+    pref_label="${pref_labels[${pref}]}"
+    echo "  Plotting hychou vs jinyu for ${pref_label}..."
+    "${SCRIPT_DIR}/scripts/plot-inter-human-correlation.py" \
+      "${HYCHOU_SCORES}" \
+      "${JINYU_SCORES}" \
+      --preference "${pref}" \
+      > "${FIGURES_DIR}/correlation-hychou-jinyu-${pref}.png"
+  done
+
+  echo "  Plotting hychou vs jinyu overall..."
+  "${SCRIPT_DIR}/scripts/plot-inter-human-correlation.py" \
+    "${HYCHOU_SCORES}" \
+    "${JINYU_SCORES}" \
+    > "${FIGURES_DIR}/correlation-hychou-jinyu.png"
+else
+  echo "  Skipping inter-human plots: hychou or jinyu scores not found"
 fi
 
 correlation_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "correlation-*.png" -type f | wc -l || true)

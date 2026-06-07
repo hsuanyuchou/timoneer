@@ -1,0 +1,125 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#   "matplotlib",
+#   "scipy",
+#   "seaborn",
+# ]
+# ///
+import argparse
+import json
+import sys
+from collections import Counter
+
+import matplotlib
+import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
+import seaborn as sns
+from matplotlib.colors import LogNorm
+from mpl_toolkits.axes_grid1 import axes_size, make_axes_locatable
+from scipy.stats import kendalltau
+
+matplotlib.use("Agg")
+
+plt.rcParams["text.usetex"] = True
+plt.rcParams["font.family"] = "sans-serif"
+plt.rcParams["text.latex.preamble"] = r"\usepackage{libertine}"
+
+
+def load_human_scores(
+    filepath: str, preference: str | None
+) -> dict[str, float]:
+    scores = {}
+    with open(filepath) as f:
+        for line in f:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if preference is not None and r.get("preference") != preference:
+                continue
+            if r.get("block", 0) > 9:
+                continue
+            if r.get("score", -1) < 0:
+                continue
+            scores[r["uri"]] = r["score"]
+    return scores
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("hychou_scores", help="hychou human annotation JSONL file")
+    parser.add_argument("jinyu_scores", help="jinyu human annotation JSONL file")
+    parser.add_argument(
+        "--preference",
+        default=None,
+        help="Preference key (8, a, or f); omit for overall correlation",
+    )
+    args = parser.parse_args()
+
+    hychou = load_human_scores(args.hychou_scores, args.preference)
+    jinyu = load_human_scores(args.jinyu_scores, args.preference)
+
+    common = set(hychou.keys()) & set(jinyu.keys())
+    assert common, "No common URIs found"
+
+    x = [hychou[uri] for uri in common]
+    y = [jinyu[uri] for uri in common]
+
+    tau, p_value = kendalltau(x, y)
+    pref_label = {"8": "P8", "a": "P10", "f": "P15"}.get(
+        args.preference, args.preference or "All"
+    )
+    print(
+        f"hychou vs jinyu ({pref_label}): tau={tau:.3f}, p={p_value:.2e}, n={len(common)}",
+        file=sys.stderr,
+    )
+
+    fig, ax = plt.subplots(figsize=(5, 5))
+
+    point_counts = Counter(zip(x, y))
+    counts = [point_counts[(xi, yi)] for xi, yi in zip(x, y)]
+
+    scatter = ax.scatter(
+        x,
+        y,
+        s=100,
+        c=counts,
+        cmap=sns.color_palette("mako_r", as_cmap=True),
+        norm=LogNorm(vmin=1, vmax=None),
+        zorder=2,
+    )
+
+    ax.plot([0, 1], [0, 1], "k:", zorder=0)
+
+    ax.tick_params(axis="both", labelsize=16)
+    ax.set_xlabel("hychou", fontsize=16)
+    ax.set_ylabel("jinyu", fontsize=16)
+    ax.set_title(
+        f"hychou vs. jinyu ({pref_label})\n" rf"$\tau_b$ = {tau:.3f}",
+        fontsize=20,
+    )
+    ax.set_xlim(-0.025, 1.025)
+    ax.set_ylim(-0.025, 1.025)
+    ax.set_xticks([0, 1])
+    ax.set_yticks([0, 1])
+    ax.set_aspect("equal")
+
+    divider = make_axes_locatable(ax)
+    width = axes_size.AxesY(ax, aspect=1.0 / 20)
+    pad = axes_size.Fraction(0.5, width)
+    cax = divider.append_axes("right", size=width, pad=pad)
+
+    cbar = plt.colorbar(
+        scatter, cax=cax, format=ticker.FuncFormatter(lambda x, pos: f"{int(x)}")
+    )
+    cbar.ax.tick_params(labelsize=16)
+    cbar.set_label("Count", fontsize=16)
+
+    plt.tight_layout()
+    plt.savefig(sys.stdout.buffer, format="png", bbox_inches="tight", dpi=300)
+    plt.close()
+
+
+if __name__ == "__main__":
+    main()
