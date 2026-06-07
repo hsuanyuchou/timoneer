@@ -213,7 +213,7 @@ The low agreement on P10 ("music, biking, meditation, architecture") likely refl
 
 ### Inter-annotator agreement
 
-|                      All                      |                       P8                        |                       P10                       |                       P15                       |
+|   All ($\tau_b$=0.619, p=2.66e-122, n=982)    |     P8 ($\tau_b$=0.528, p=7.61e-31, n=323)      |     P10 ($\tau_b$=0.619, p=6.90e-31, n=327)     |     P15 ($\tau_b$=0.720, p=4.96e-56, n=332)     |
 | :-------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
 | ![](./3-figures/correlation-hychou-jinyu.png) | ![](./3-figures/correlation-hychou-jinyu-8.png) | ![](./3-figures/correlation-hychou-jinyu-a.png) | ![](./3-figures/correlation-hychou-jinyu-f.png) |
 

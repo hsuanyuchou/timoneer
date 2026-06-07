@@ -12,7 +12,6 @@ import json
 import sys
 from collections import Counter
 
-import matplotlib
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 import seaborn as sns
@@ -20,56 +19,51 @@ from matplotlib.colors import LogNorm
 from mpl_toolkits.axes_grid1 import axes_size, make_axes_locatable
 from scipy.stats import kendalltau
 
-matplotlib.use("Agg")
-
-plt.rcParams["text.usetex"] = True
-plt.rcParams["font.family"] = "sans-serif"
-plt.rcParams["text.latex.preamble"] = r"\usepackage{libertine}"
-
 
 def load_human_scores(
     filepath: str, preference: str | None
-) -> dict[str, float]:
+) -> dict[tuple[str, str], float]:
     scores = {}
     with open(filepath) as f:
         for line in f:
             if not line.strip():
                 continue
             r = json.loads(line)
-            if preference is not None and r.get("preference") != preference:
+            pref = r["preference"]
+            if preference is not None and pref != preference:
                 continue
-            if r.get("block", 0) > 9:
+            if r["score"] < 0:
                 continue
-            if r.get("score", -1) < 0:
-                continue
-            scores[r["uri"]] = r["score"]
+            scores[(r["uri"], pref)] = r["score"]
     return scores
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("hychou_scores", help="hychou human annotation JSONL file")
-    parser.add_argument("jinyu_scores", help="jinyu human annotation JSONL file")
+    parser.add_argument("scores_hychou", help="scores_hychou.jsonl")
+    parser.add_argument("scores_jinyu", help="scores_jinyu.jsonl")
     parser.add_argument(
         "--preference",
+        choices=["8", "a", "f"],
         default=None,
         help="Preference key (8, a, or f); omit for overall correlation",
     )
     args = parser.parse_args()
 
-    hychou = load_human_scores(args.hychou_scores, args.preference)
-    jinyu = load_human_scores(args.jinyu_scores, args.preference)
+    hychou = load_human_scores(args.scores_hychou, args.preference)
+    jinyu = load_human_scores(args.scores_jinyu, args.preference)
 
     common = set(hychou.keys()) & set(jinyu.keys())
-    assert common, "No common URIs found"
+    assert common, "No common (URI, preference) pairs found"
 
-    x = [hychou[uri] for uri in common]
-    y = [jinyu[uri] for uri in common]
+    x = [hychou[key] for key in common]
+    y = [jinyu[key] for key in common]
 
     tau, p_value = kendalltau(x, y)
-    pref_label = {"8": "P8", "a": "P10", "f": "P15"}.get(
-        args.preference, args.preference or "All"
-    )
+    if args.preference is None:
+        pref_label = "All"
+    else:
+        pref_label = {"8": "P8", "a": "P10", "f": "P15"}.get(args.preference)
     print(
         f"hychou vs jinyu ({pref_label}): tau={tau:.3f}, p={p_value:.2e}, n={len(common)}",
         file=sys.stderr,
