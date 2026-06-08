@@ -1,7 +1,5 @@
 # TODO
 
-- [ ] Inter human agreement analysis
-- [ ] if to recycle Phase 2.1 bots or use new bots for Phase 3
 - [ ] how to justify the tau_b values?
 - [ ] related work section: papers seeds
 - [on-going] Phase 2.1 full feed scoring
@@ -17,7 +15,6 @@
 
 ## Analyses
 
-- [on-going] one more human annotator to have inter-human tau as a baseline for human--llm and inter-llm
 - [on-going] check overlap over time per feedContext categories to establish where personalization happens
 - [ ] Phase 2.1 analysis blockers for Phase 3 design
   - [ ] Replication check — does top1-no-seen replicate Phase 2 steady-state scores? (~0.65 P8, ~0.85 P10, ~0.95 P15)
