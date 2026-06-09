@@ -346,7 +346,7 @@ echo "* Generated ${plot_count} ECDF plots (54 T=0 vs T=144 + 18 multi-epoch = 7
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 6: Plotting score correlations between models..."
+echo "* Step 6.1: Plotting score correlations between models..."
 echo ""
 
 declare -a comparisons=(
@@ -411,14 +411,30 @@ for comparison in "${comparisons[@]}"; do
   done
 done
 
+echo ""
+echo "* Step 6.2: Plotting score correlations between humans and models..."
+echo ""
+
 declare -a human_comparisons=(
   "haiku:Haiku 4.5"
   "opus:Opus 4.7"
   "gemma:Gemma 4"
 )
 
-if [[ -f "${HYCHOU_SCORES}" ]]; then
-  echo "  Generating human vs. LLM correlation plots (9)..."
+declare -a humans=(
+  "hychou:${HYCHOU_SCORES}"
+  "jinyu:${JINYU_SCORES}"
+)
+
+for name_path in "${humans[@]}"; do
+  IFS=':' read -r human_name path_to_scores <<< "${name_path}"
+
+  if [[ ! -f "${path_to_scores}" ]]; then
+    echo "  Skipping ${human_name} vs. LLM plots: ${path_to_scores} not found"
+    continue
+  fi
+
+  echo "  Generating ${human_name} vs. LLM correlation plots (9)..."
   for comparison in "${human_comparisons[@]}"; do
     IFS=':' read -r model label <<< "${comparison}"
 
@@ -435,22 +451,24 @@ if [[ -f "${HYCHOU_SCORES}" ]]; then
       llm_scores="${scores_dir}/scores-${pref}-${model}.jsonl"
 
       if [[ ! -f "${llm_scores}" ]]; then
-        echo "  Skipping human vs ${label} for ${pref_label}: ${llm_scores} not found"
+        echo "  Skipping ${human_name} vs ${label} for ${pref_label}: ${llm_scores} not found"
         continue
       fi
 
-      echo "  Plotting human vs ${label} for ${pref_label}..."
+      echo "  Plotting ${human_name} vs ${label} for ${pref_label}..."
       "${SCRIPT_DIR}/scripts/plot-human-llm-correlation.py" \
-        "${HYCHOU_SCORES}" \
+        "${path_to_scores}" \
         "${llm_scores}" \
         --preference "${pref}" \
         --model "${label}" \
-        > "${FIGURES_DIR}/correlation-human-${model}-${pref}.png"
+        > "${FIGURES_DIR}/correlation-${human_name}-${model}-${pref}.png"
     done
   done
-else
-  echo "  Skipping human vs. LLM plots: ${HYCHOU_SCORES} not found"
-fi
+done
+
+echo ""
+echo "* Step 6.3: Plotting score correlations between humans..."
+echo ""
 
 if [[ -f "${HYCHOU_SCORES}" ]] && [[ -f "${JINYU_SCORES}" ]]; then
   echo "  Generating inter-human correlation plots (4: 3 preferences + overall)..."

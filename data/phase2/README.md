@@ -192,11 +192,11 @@ Post with the following scores should be skipped in analyses involving human ann
 | Human vs. Opus  | ![](./3-figures/correlation-human-opus-8.png)  | ![](./3-figures/correlation-human-opus-a.png)  | ![](./3-figures/correlation-human-opus-f.png)  |
 | Human vs. Gemma | ![](./3-figures/correlation-human-gemma-8.png) | ![](./3-figures/correlation-human-gemma-a.png) | ![](./3-figures/correlation-human-gemma-f.png) |
 
-| Model     | P8 $\tau_b$ | P10 $\tau_b$ | P15 $\tau_b$ |
-| :-------- | ----------: | -----------: | -----------: |
-| Haiku 4.5 |       0.643 |        0.397 |        0.624 |
-| Opus 4.7  |       0.629 |        0.415 |        0.674 |
-| Gemma 4   |       0.728 |        0.479 |        0.681 |
+| Tau-b |        P8 |       P10 |       P15 |
+| :---- | --------: | --------: | --------: |
+| Haiku |     0.643 |     0.397 |     0.624 |
+| Opus  |     0.629 |     0.415 |     0.674 |
+| Gemma | **0.728** | **0.479** | **0.681** |
 
 All $p < 10^{-16}$, $n \approx 323$--$332$ per cell.
 
@@ -210,6 +210,25 @@ Critically, which preference is being scored matters far more than which LLM is 
 
 **Implications.**
 The low agreement on P10 ("music, biking, meditation, architecture") likely reflects the preference's inherent ambiguity: these are lifestyle interests with fuzzy topical boundaries, making borderline posts harder to judge consistently. P8 and P15, by contrast, have more keyword-anchored criteria (specific research topics; explicit avoidance list), giving both human and LLMs clearer decision rules. The fact that Gemma tracks the human most closely, despite being the weakest inter-model correlator ($\tau_b \ge 0.698$ being the floor for Haiku--Opus), suggests its scoring tendency may be calibrated closer to a cautious human rater. The consistent positive correlation across all models and preferences supports the validity of LLM-based alignment scoring as a proxy for human judgment for P8 and P15; P10 warrants more caution.
+
+### Jinyu vs. LLM scorer agreement
+
+|       |                       P8                       |                      P10                       |                      P15                       |
+| :---- | :--------------------------------------------: | :--------------------------------------------: | :--------------------------------------------: |
+| Haiku | ![](./3-figures/correlation-jinyu-haiku-8.png) | ![](./3-figures/correlation-jinyu-haiku-a.png) | ![](./3-figures/correlation-jinyu-haiku-f.png) |
+| Opus  | ![](./3-figures/correlation-jinyu-opus-8.png)  | ![](./3-figures/correlation-jinyu-opus-a.png)  | ![](./3-figures/correlation-jinyu-opus-f.png)  |
+| Gemma | ![](./3-figures/correlation-jinyu-gemma-8.png) | ![](./3-figures/correlation-jinyu-gemma-a.png) | ![](./3-figures/correlation-jinyu-gemma-f.png) |
+
+| Tau-b |        P8 |       P10 |       P15 |
+| :---- | --------: | --------: | --------: |
+| Haiku | **0.462** |     0.286 |     0.609 |
+| Opus  |     0.394 |     0.273 |     0.660 |
+| Gemma |     0.452 | **0.390** | **0.663** |
+
+All $p < 10^{-7}$, $n \approx 323$--$332$ per cell.
+
+**Observations.**
+Jinyu's agreement with LLMs follows the same preference-ordering as hychou's: P10 is consistently the weakest across all three models, and P15 the strongest. However, Jinyu's Tab-b values are uniformly lower than hychou's for P8 and P10, although the P15 values are closer. The model-ranking is also different: Hiaku is slightly ahead on P8 for Jinyu, whereas Gemma leads in all three for hychou.
 
 ### Inter-annotator agreement
 
