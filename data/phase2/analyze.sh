@@ -422,12 +422,12 @@ declare -a human_comparisons=(
 )
 
 declare -a humans=(
-  "hychou:${HYCHOU_SCORES}"
-  "jinyu:${JINYU_SCORES}"
+  "hychou:${HYCHOU_SCORES}:Annotater H"
+  "jinyu:${JINYU_SCORES}:Annotater J"
 )
 
 for name_path in "${humans[@]}"; do
-  IFS=':' read -r human_name path_to_scores <<< "${name_path}"
+  IFS=':' read -r human_name path_to_scores annotater_code <<< "${name_path}"
 
   if [[ ! -f "${path_to_scores}" ]]; then
     echo "  Skipping ${human_name} vs. LLM plots: ${path_to_scores} not found"
@@ -461,6 +461,7 @@ for name_path in "${humans[@]}"; do
         "${llm_scores}" \
         --preference "${pref}" \
         --model "${label}" \
+        --annotater-code "${annotater_code}" \
         > "${FIGURES_DIR}/correlation-${human_name}-${model}-${pref}.png"
     done
   done
@@ -480,6 +481,8 @@ if [[ -f "${HYCHOU_SCORES}" ]] && [[ -f "${JINYU_SCORES}" ]]; then
       "${HYCHOU_SCORES}" \
       "${JINYU_SCORES}" \
       --preference "${pref}" \
+      --annotater-code-x "Annotater H" \
+      --annotater-code-y "Annotater J" \
       > "${FIGURES_DIR}/correlation-hychou-jinyu-${pref}.png"
   done
 
@@ -487,6 +490,8 @@ if [[ -f "${HYCHOU_SCORES}" ]] && [[ -f "${JINYU_SCORES}" ]]; then
   "${SCRIPT_DIR}/scripts/plot-inter-human-correlation.py" \
     "${HYCHOU_SCORES}" \
     "${JINYU_SCORES}" \
+    --annotater-code-x "Annotater H" \
+    --annotater-code-y "Annotater J" \
     > "${FIGURES_DIR}/correlation-hychou-jinyu.png"
 else
   echo "  Skipping inter-human plots: hychou or jinyu scores not found"

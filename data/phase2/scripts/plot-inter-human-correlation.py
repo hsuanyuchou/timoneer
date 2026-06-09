@@ -48,6 +48,8 @@ def main():
         default=None,
         help="Preference key (8, a, or f); omit for overall correlation",
     )
+    parser.add_argument("--annotater-code-x", required=True, help="E.g., Annotater H")
+    parser.add_argument("--annotater-code-y", required=True, help="E.g., Annotater J")
     args = parser.parse_args()
 
     hychou = load_human_scores(args.scores_hychou, args.preference)
@@ -65,7 +67,7 @@ def main():
     else:
         pref_label = {"8": "P8", "a": "P10", "f": "P15"}.get(args.preference)
     print(
-        f"hychou vs jinyu ({pref_label}): tau={tau:.3f}, p={p_value:.2e}, n={len(common)}",
+        f"{args.annotater_code_x} vs {args.annotater_code_y} ({pref_label}): tau={tau:.3f}, p={p_value:.2e}, n={len(common)}",
         file=sys.stderr,
     )
 
@@ -87,10 +89,10 @@ def main():
     ax.plot([0, 1], [0, 1], "k:", zorder=0)
 
     ax.tick_params(axis="both", labelsize=16)
-    ax.set_xlabel("hychou", fontsize=16)
-    ax.set_ylabel("jinyu", fontsize=16)
+    ax.set_xlabel(args.annotater_code_x, fontsize=16)
+    ax.set_ylabel(args.annotater_code_y, fontsize=16)
     ax.set_title(
-        f"hychou vs. jinyu ({pref_label})\n" rf"$\tau_b$ = {tau:.3f}",
+        f"{args.annotater_code_x} vs. {args.annotater_code_y} ({pref_label})\n" rf"$\tau_b$ = {tau:.3f}",
         fontsize=20,
     )
     ax.set_xlim(-0.025, 1.025)

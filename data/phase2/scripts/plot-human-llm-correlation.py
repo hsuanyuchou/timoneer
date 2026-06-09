@@ -70,6 +70,9 @@ def main():
     parser.add_argument(
         "--model", required=True, help="LLM model name (e.g., Haiku 4.5)"
     )
+    parser.add_argument(
+        "--annotater-code", required=True, help="E.g., Annotater H"
+    )
     args = parser.parse_args()
 
     human = load_human_scores(args.human_scores, args.preference)
@@ -86,7 +89,7 @@ def main():
         args.preference, args.preference
     )
     print(
-        f"Human vs {args.model} ({pref_label}): tau={tau:.3f}, p={p_value:.2e}, n={len(common)}",
+        f"{args.annotater_code} vs {args.model} ({pref_label}): tau={tau:.3f}, p={p_value:.2e}, n={len(common)}",
         file=sys.stderr,
     )
 
@@ -108,10 +111,10 @@ def main():
     ax.plot([0, 1], [0, 1], "k:", zorder=0)
 
     ax.tick_params(axis="both", labelsize=16)
-    ax.set_xlabel("Human", fontsize=16)
+    ax.set_xlabel(args.annotater_code, fontsize=16)
     ax.set_ylabel(args.model, fontsize=16)
     ax.set_title(
-        f"Human vs. {args.model} ({pref_label})\n" rf"$\tau_b$ = {tau:.3f}",
+        f"{args.annotater_code} vs. {args.model} ({pref_label})\n" rf"$\tau_b$ = {tau:.3f}",
         fontsize=20,
     )
     ax.set_xlim(-0.025, 1.025)

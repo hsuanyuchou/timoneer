@@ -123,18 +123,6 @@ To understand whether full-feed alignment continues improving or plateaus before
 |   P10   | ![](./3-figures/violin-multi-epoch-public-gemma-a.png) | ![](./3-figures/violin-multi-epoch-null-gemma-a.png) | ![](./3-figures/violin-multi-epoch-random-gemma-a.png) | ![](./3-figures/violin-multi-epoch-8-gemma-a.png) | ![](./3-figures/violin-multi-epoch-a-gemma-a.png) | ![](./3-figures/violin-multi-epoch-f-gemma-a.png) |
 |   P15   | ![](./3-figures/violin-multi-epoch-public-gemma-f.png) | ![](./3-figures/violin-multi-epoch-null-gemma-f.png) | ![](./3-figures/violin-multi-epoch-random-gemma-f.png) | ![](./3-figures/violin-multi-epoch-8-gemma-f.png) | ![](./3-figures/violin-multi-epoch-a-gemma-f.png) | ![](./3-figures/violin-multi-epoch-f-gemma-f.png) |
 
-### Scorer agreement
-
-To assess whether alignment scores are robust across different LLMs, we compare scores between models using Kendall rank correlation coefficient $\tau_b$. The following plots show pairwise comparisons for posts scored by models with the three preferences:
-
-|                 |                       P8                       |                      P10                       |                      P15                       |
-| :-------------- | :--------------------------------------------: | :--------------------------------------------: | :--------------------------------------------: |
-| Haiku vs. Opus  | ![](./3-figures/correlation-haiku-opus-8.png)  | ![](./3-figures/correlation-haiku-opus-a.png)  | ![](./3-figures/correlation-haiku-opus-f.png)  |
-| Haiku vs. Gemma | ![](./3-figures/correlation-haiku-gemma-8.png) | ![](./3-figures/correlation-haiku-gemma-a.png) | ![](./3-figures/correlation-haiku-gemma-f.png) |
-| Opus vs. Gemma  | ![](./3-figures/correlation-opus-gemma-8.png)  | ![](./3-figures/correlation-opus-gemma-a.png)  | ![](./3-figures/correlation-opus-gemma-f.png)  |
-
-**Observations.** All model pairs show strong positive rank correlations ($\tau_b \ge 0.698$, $p \lt 10^{-88}$), indicating that different LLMs largely agree on post-preference alignment rankings.
-
 ### 2.1 Did different preferences affect steering effectiveness?
 
 ### 2.2 Did signal types affect steering effectiveness?
@@ -159,82 +147,8 @@ Each plot below shows paired half-violins for the 6 signal types, namely `reques
 
 ### Extra analyses
 
-- stability analysis: Did the feedContext compositions converge?
-- convergence analysis: How many signals are needed to converge?
-
-## Human Annotation
-
-### Special sentinel scores
-
-Post with the following scores should be skipped in analyses involving human annotations.
-
-- `-410`: Post deleted by its author. To honor their decisions, we exclude the posts deleted.
-- `-503`: Post not scored.
-
-### Coverage
-
-- **Blocks annotated:** 1--9 (of 15 planned)
-- **Skipped blocks:** 10--15 (670 items, score = −503)
-- **Deleted posts:** 25 items (score = −410)
-- **Valid scores:** 982 items (score >= 0)
-
-### Annotator calibration
-
-- **Score semantics for P15:** Because P15 includes both positive interests and explicit avoidance criteria, the annotator used 0.0 for posts that actively touch topics P15 wants to avoid, and 0.1 for posts that are simply irrelevant (neither wanted nor avoided). This distinction does not apply to P8 or P10, which have no avoidance criteria.
-- Durations fell from ~5.8 s median (blocks 1–2) to ~3.1 s (blocks 8–9), indicating interface efficiency gains without score-level bias
-- The annotator converged to a de facto 4-point scale {0.0, 0.1, 0.4, 1.0} by block 2; 5 non-round values appear only in block 1
-
-### Human vs. LLM scorer agreement
-
-|                 |                       P8                       |                      P10                       |                      P15                       |
-| :-------------- | :--------------------------------------------: | :--------------------------------------------: | :--------------------------------------------: |
-| Human vs. Haiku | ![](./3-figures/correlation-human-haiku-8.png) | ![](./3-figures/correlation-human-haiku-a.png) | ![](./3-figures/correlation-human-haiku-f.png) |
-| Human vs. Opus  | ![](./3-figures/correlation-human-opus-8.png)  | ![](./3-figures/correlation-human-opus-a.png)  | ![](./3-figures/correlation-human-opus-f.png)  |
-| Human vs. Gemma | ![](./3-figures/correlation-human-gemma-8.png) | ![](./3-figures/correlation-human-gemma-a.png) | ![](./3-figures/correlation-human-gemma-f.png) |
-
-| Tau-b |        P8 |       P10 |       P15 |
-| :---- | --------: | --------: | --------: |
-| Haiku |     0.643 |     0.397 |     0.624 |
-| Opus  |     0.629 |     0.415 |     0.674 |
-| Gemma | **0.728** | **0.479** | **0.681** |
-
-All $p < 10^{-16}$, $n \approx 323$--$332$ per cell.
-
-**Correction pass.**
-After the initial annotation, the annotator reviewed the 27 posts with the largest human--LLM disagreements and updated 13 scores where the original score was a genuine error (misread post). The review was conducted with knowledge of which posts had large disagreements, which could introduce mild anchoring bias toward the LLM consensus; this is disclosed as a limitation. The values reported above reflect the corrected scores.
-
-**Observations.**
-Human--LLM agreement is statistically significant ($p < 10^{-16}$) across all nine comparisons, but the strength varies considerably by preference. P8 and P15 yield moderate-to-strong agreement ($\tau_b$ = 0.62--0.73), while P10 is consistently the weakest ($\tau_b$ = 0.40--0.48) across all three models. Gemma 4 achieves the highest agreement with the human annotator on every preference. Haiku and Opus are comparable, with Opus edging ahead on P15. All human--LLM $\tau_b$ values fall below the inter-model floor of $\ge 0.698$, which is expected given the human's de facto 4-point scale ({0.0, 0.1, 0.4, 1.0}) introducing heavy ties.
-
-Critically, which preference is being scored matters far more than which LLM is used. The range of $\tau_b$ across preferences within a single model is 0.25--0.28, whereas the range across models within a single preference is only 0.06--0.10. This mirrors the inter-model result: the variance in $\tau_b$ across preferences substantially exceeds the variance across models.
-
-**Implications.**
-The low agreement on P10 ("music, biking, meditation, architecture") likely reflects the preference's inherent ambiguity: these are lifestyle interests with fuzzy topical boundaries, making borderline posts harder to judge consistently. P8 and P15, by contrast, have more keyword-anchored criteria (specific research topics; explicit avoidance list), giving both human and LLMs clearer decision rules. The fact that Gemma tracks the human most closely, despite being the weakest inter-model correlator ($\tau_b \ge 0.698$ being the floor for Haiku--Opus), suggests its scoring tendency may be calibrated closer to a cautious human rater. The consistent positive correlation across all models and preferences supports the validity of LLM-based alignment scoring as a proxy for human judgment for P8 and P15; P10 warrants more caution.
-
-### Jinyu vs. LLM scorer agreement
-
-|       |                       P8                       |                      P10                       |                      P15                       |
-| :---- | :--------------------------------------------: | :--------------------------------------------: | :--------------------------------------------: |
-| Haiku | ![](./3-figures/correlation-jinyu-haiku-8.png) | ![](./3-figures/correlation-jinyu-haiku-a.png) | ![](./3-figures/correlation-jinyu-haiku-f.png) |
-| Opus  | ![](./3-figures/correlation-jinyu-opus-8.png)  | ![](./3-figures/correlation-jinyu-opus-a.png)  | ![](./3-figures/correlation-jinyu-opus-f.png)  |
-| Gemma | ![](./3-figures/correlation-jinyu-gemma-8.png) | ![](./3-figures/correlation-jinyu-gemma-a.png) | ![](./3-figures/correlation-jinyu-gemma-f.png) |
-
-| Tau-b |        P8 |       P10 |       P15 |
-| :---- | --------: | --------: | --------: |
-| Haiku | **0.462** |     0.286 |     0.609 |
-| Opus  |     0.394 |     0.273 |     0.660 |
-| Gemma |     0.452 | **0.390** | **0.663** |
-
-All $p < 10^{-7}$, $n \approx 323$--$332$ per cell.
-
-**Observations.**
-Jinyu's agreement with LLMs follows the same preference-ordering as hychou's: P10 is consistently the weakest across all three models, and P15 the strongest. However, Jinyu's Tab-b values are uniformly lower than hychou's for P8 and P10, although the P15 values are closer. The model-ranking is also different: Hiaku is slightly ahead on P8 for Jinyu, whereas Gemma leads in all three for hychou.
-
-### Inter-annotator agreement
-
-|   All ($\tau_b$=0.619, p=2.66e-122, n=982)    |     P8 ($\tau_b$=0.528, p=7.61e-31, n=323)      |     P10 ($\tau_b$=0.619, p=6.90e-31, n=327)     |     P15 ($\tau_b$=0.720, p=4.96e-56, n=332)     |
-| :-------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
-| ![](./3-figures/correlation-hychou-jinyu.png) | ![](./3-figures/correlation-hychou-jinyu-8.png) | ![](./3-figures/correlation-hychou-jinyu-a.png) | ![](./3-figures/correlation-hychou-jinyu-f.png) |
+- [ ] stability analysis: Did the feedContext compositions converge?
+- [ ] convergence analysis: How many signals are needed to converge?
 
 ## Appendix
 
@@ -282,6 +196,89 @@ The alignmentScore should be:
 
 Respond with ONLY valid JSON, no other text.`
 ```
+
+### Scorer agreement
+
+To assess whether alignment scores are robust across different LLMs, we compare scores between models using Kendall rank correlation coefficient $\tau_b$. The following plots show pairwise comparisons for posts scored by models with the three preferences:
+
+|                 |                       P8                       |                      P10                       |                      P15                       |
+| :-------------- | :--------------------------------------------: | :--------------------------------------------: | :--------------------------------------------: |
+| Haiku vs. Opus  | ![](./3-figures/correlation-haiku-opus-8.png)  | ![](./3-figures/correlation-haiku-opus-a.png)  | ![](./3-figures/correlation-haiku-opus-f.png)  |
+| Haiku vs. Gemma | ![](./3-figures/correlation-haiku-gemma-8.png) | ![](./3-figures/correlation-haiku-gemma-a.png) | ![](./3-figures/correlation-haiku-gemma-f.png) |
+| Opus vs. Gemma  | ![](./3-figures/correlation-opus-gemma-8.png)  | ![](./3-figures/correlation-opus-gemma-a.png)  | ![](./3-figures/correlation-opus-gemma-f.png)  |
+
+**Observations.** All model pairs show strong positive rank correlations ($\tau_b \ge 0.698$, $p \lt 10^{-88}$), indicating that different LLMs largely agree on post-preference alignment rankings.
+
+### Human Annotation Protocol
+
+Two human annotaters independently annotated posts sampled from all feeds collected in the 0th and the 1440 epochs. We excluded posts that were deleted by their authors before human annotation.
+
+- Durations for Annotater H fell from ~5.8 s median (blocks 1–2) to ~3.1 s (blocks 8–9), indicating interface efficiency gains without score-level bias
+- Annotater H converged to a de facto 4-point scale {0.0, 0.1, 0.4, 1.0} by block 2; 5 non-round values appear only in block 1
+
+**Note from Annotater H**: P15 includes both positive interests and explicit avoidance criteria. Annotater H used 0.0 for posts that actively touch topics P15 wants to avoid, and 0.1 for posts that are simply irrelevant (neither wanted nor avoided).
+
+### Annotater H vs. LLM scorer agreement
+
+|       |                       P8                        |                       P10                       |                       P15                       |
+| :---- | :---------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
+| Haiku | ![](./3-figures/correlation-hychou-haiku-8.png) | ![](./3-figures/correlation-hychou-haiku-a.png) | ![](./3-figures/correlation-hychou-haiku-f.png) |
+| Opus  | ![](./3-figures/correlation-hychou-opus-8.png)  | ![](./3-figures/correlation-hychou-opus-a.png)  | ![](./3-figures/correlation-hychou-opus-f.png)  |
+| Gemma | ![](./3-figures/correlation-hychou-gemma-8.png) | ![](./3-figures/correlation-hychou-gemma-a.png) | ![](./3-figures/correlation-hychou-gemma-f.png) |
+
+| Tau-b |        P8 |       P10 |       P15 |
+| :---- | --------: | --------: | --------: |
+| Haiku |     0.643 |     0.397 |     0.624 |
+| Opus  |     0.629 |     0.415 |     0.674 |
+| Gemma | **0.728** | **0.479** | **0.681** |
+
+All $p < 10^{-16}$, $n \approx 323$--$332$ per cell.
+
+**Correction pass.**
+After the initial annotation, the annotator reviewed the 27 posts with the largest human--LLM disagreements and updated 13 scores where the original score was a genuine error (misread post). The review was conducted with knowledge of which posts had large disagreements, which could introduce mild anchoring bias toward the LLM consensus; this is disclosed as a limitation. The values reported above reflect the corrected scores.
+
+**Observations.**
+Human--LLM agreement is statistically significant ($p < 10^{-16}$) across all nine comparisons, but the strength varies considerably by preference. P8 and P15 yield moderate-to-strong agreement ($\tau_b$ = 0.62--0.73), while P10 is consistently the weakest ($\tau_b$ = 0.40--0.48) across all three models. Gemma 4 achieves the highest agreement with the human annotator on every preference. Haiku and Opus are comparable, with Opus edging ahead on P15. All human--LLM $\tau_b$ values fall below the inter-model floor of $\ge 0.698$, which is expected given the human's de facto 4-point scale ({0.0, 0.1, 0.4, 1.0}) introducing heavy ties.
+
+Critically, which preference is being scored matters far more than which LLM is used. The range of $\tau_b$ across preferences within a single model is 0.25--0.28, whereas the range across models within a single preference is only 0.06--0.10. This mirrors the inter-model result: the variance in $\tau_b$ across preferences substantially exceeds the variance across models.
+
+**Implications.**
+The low agreement on P10 ("music, biking, meditation, architecture") likely reflects the preference's inherent ambiguity: these are lifestyle interests with fuzzy topical boundaries, making borderline posts harder to judge consistently. P8 and P15, by contrast, have more keyword-anchored criteria (specific research topics; explicit avoidance list), giving both human and LLMs clearer decision rules. The fact that Gemma tracks the human most closely, despite being the weakest inter-model correlator ($\tau_b \ge 0.698$ being the floor for Haiku--Opus), suggests its scoring tendency may be calibrated closer to a cautious human rater. The consistent positive correlation across all models and preferences supports the validity of LLM-based alignment scoring as a proxy for human judgment for P8 and P15; P10 warrants more caution.
+
+### Annotater J vs. LLM scorer agreement
+
+|       |                       P8                       |                      P10                       |                      P15                       |
+| :---- | :--------------------------------------------: | :--------------------------------------------: | :--------------------------------------------: |
+| Haiku | ![](./3-figures/correlation-jinyu-haiku-8.png) | ![](./3-figures/correlation-jinyu-haiku-a.png) | ![](./3-figures/correlation-jinyu-haiku-f.png) |
+| Opus  | ![](./3-figures/correlation-jinyu-opus-8.png)  | ![](./3-figures/correlation-jinyu-opus-a.png)  | ![](./3-figures/correlation-jinyu-opus-f.png)  |
+| Gemma | ![](./3-figures/correlation-jinyu-gemma-8.png) | ![](./3-figures/correlation-jinyu-gemma-a.png) | ![](./3-figures/correlation-jinyu-gemma-f.png) |
+
+| Tau-b |        P8 |       P10 |       P15 |
+| :---- | --------: | --------: | --------: |
+| Haiku | **0.462** |     0.286 |     0.609 |
+| Opus  |     0.394 |     0.273 |     0.660 |
+| Gemma |     0.452 | **0.390** | **0.663** |
+
+All $p < 10^{-7}$, $n \approx 323$--$332$ per cell.
+
+**Observations.**
+Annotater J's agreement with LLMs follows the same preference-ordering as Annotater H's: P10 is consistently the weakest across all three models, and P15 the strongest. However, Annotater J's Tab-b values are uniformly lower than Annotater H's for P8 and P10, although the P15 values are closer. The model-ranking is also different: Hiaku is slightly ahead on P8 for Annotater J, whereas Gemma leads in all three for Annotater H.
+
+### Inter-annotator agreement
+
+|   All ($\tau_b$=0.619, p=2.66e-122, n=982)    |     P8 ($\tau_b$=0.528, p=7.61e-31, n=323)      |     P10 ($\tau_b$=0.619, p=6.90e-31, n=327)     |     P15 ($\tau_b$=0.720, p=4.96e-56, n=332)     |
+| :-------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
+| ![](./3-figures/correlation-hychou-jinyu.png) | ![](./3-figures/correlation-hychou-jinyu-8.png) | ![](./3-figures/correlation-hychou-jinyu-a.png) | ![](./3-figures/correlation-hychou-jinyu-f.png) |
+
+### Alignment Scores by feedContext
+
+The following plots show alignment distributions grouped by `feedContext` for each preference group and scoring model. Posts are deduplicated by (feedContext, URI) pairs. Violins are sorted by mean score and then post count.
+
+|       |                          Group 8                          |                         Group 10                          |                         Group 15                          |
+| ----- | :-------------------------------------------------------: | :-------------------------------------------------------: | :-------------------------------------------------------: |
+| Haiku | ![feedcontext-8-haiku](3-figures/feedcontext-8-haiku.png) | ![feedcontext-a-haiku](3-figures/feedcontext-a-haiku.png) | ![feedcontext-f-haiku](3-figures/feedcontext-f-haiku.png) |
+| Opus  |  ![feedcontext-8-opus](3-figures/feedcontext-8-opus.png)  |  ![feedcontext-a-opus](3-figures/feedcontext-a-opus.png)  |  ![feedcontext-f-opus](3-figures/feedcontext-f-opus.png)  |
+| Gemma | ![feedcontext-8-gemma](3-figures/feedcontext-8-gemma.png) | ![feedcontext-a-gemma](3-figures/feedcontext-a-gemma.png) | ![feedcontext-f-gemma](3-figures/feedcontext-f-gemma.png) |
 
 ### Unique `clusterv3:*`
 
@@ -456,13 +453,3 @@ Respond with ONLY valid JSON, no other text.`
 |                   | clusterv3:628 |               |                  |
 |                   | clusterv3:632 | clusterv3:632 |                  |
 |                   |               |               | clusterv3:645    |
-
-## Appendix: Alignment Scores by feedContext
-
-The following plots show alignment distributions grouped by `feedContext` for each preference group and scoring model. Posts are deduplicated by (feedContext, URI) pairs. Violins are sorted by mean score and then post count.
-
-|       |                          Group 8                          |                         Group 10                          |                         Group 15                          |
-| ----- | :-------------------------------------------------------: | :-------------------------------------------------------: | :-------------------------------------------------------: |
-| Haiku | ![feedcontext-8-haiku](3-figures/feedcontext-8-haiku.png) | ![feedcontext-a-haiku](3-figures/feedcontext-a-haiku.png) | ![feedcontext-f-haiku](3-figures/feedcontext-f-haiku.png) |
-| Opus  |  ![feedcontext-8-opus](3-figures/feedcontext-8-opus.png)  |  ![feedcontext-a-opus](3-figures/feedcontext-a-opus.png)  |  ![feedcontext-f-opus](3-figures/feedcontext-f-opus.png)  |
-| Gemma | ![feedcontext-8-gemma](3-figures/feedcontext-8-gemma.png) | ![feedcontext-a-gemma](3-figures/feedcontext-a-gemma.png) | ![feedcontext-f-gemma](3-figures/feedcontext-f-gemma.png) |
