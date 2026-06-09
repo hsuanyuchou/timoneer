@@ -36,7 +36,8 @@ def load_human_scores(filepath: str, preference: str) -> dict[str, float]:
             r = json.loads(line)
             if r.get("preference") != preference:
                 continue
-            if r.get("block", 0) > 9:
+            # skip posts not scored by all human annotaters
+            if r["block"] > 9:
                 continue
             if r.get("score", -1) < 0:
                 continue
