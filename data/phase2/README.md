@@ -220,19 +220,13 @@ Two human annotaters independently annotated posts sampled from all feeds collec
 
 ### Annotater H vs. LLM scorer agreement
 
-|       |                       P8                        |                       P10                       |                       P15                       |
-| :---- | :---------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
-| Haiku | ![](./3-figures/correlation-hychou-haiku-8.png) | ![](./3-figures/correlation-hychou-haiku-a.png) | ![](./3-figures/correlation-hychou-haiku-f.png) |
-| Opus  | ![](./3-figures/correlation-hychou-opus-8.png)  | ![](./3-figures/correlation-hychou-opus-a.png)  | ![](./3-figures/correlation-hychou-opus-f.png)  |
-| Gemma | ![](./3-figures/correlation-hychou-gemma-8.png) | ![](./3-figures/correlation-hychou-gemma-a.png) | ![](./3-figures/correlation-hychou-gemma-f.png) |
+| Tau-b |                                                      P8 |                                                     P10 |                                                     P15 |
+| :---- | ------------------------------------------------------: | ------------------------------------------------------: | ------------------------------------------------------: |
+| Haiku |     [0.643](./3-figures/correlation-hychou-haiku-8.png) |     [0.397](./3-figures/correlation-hychou-haiku-a.png) |     [0.624](./3-figures/correlation-hychou-haiku-f.png) |
+| Opus  |      [0.629](./3-figures/correlation-hychou-opus-8.png) |      [0.415](./3-figures/correlation-hychou-opus-a.png) |      [0.674](./3-figures/correlation-hychou-opus-f.png) |
+| Gemma | [**0.728**](./3-figures/correlation-hychou-gemma-8.png) | [**0.479**](./3-figures/correlation-hychou-gemma-a.png) | [**0.681**](./3-figures/correlation-hychou-gemma-f.png) |
 
-| Tau-b |        P8 |       P10 |       P15 |
-| :---- | --------: | --------: | --------: |
-| Haiku |     0.643 |     0.397 |     0.624 |
-| Opus  |     0.629 |     0.415 |     0.674 |
-| Gemma | **0.728** | **0.479** | **0.681** |
-
-All $p < 10^{-16}$, $n \approx 323$--$332$ per cell.
+All $p < 10^{-16}$.
 
 **Correction pass.**
 After the initial annotation, the annotator reviewed the 27 posts with the largest human--LLM disagreements and updated 13 scores where the original score was a genuine error (misread post). The review was conducted with knowledge of which posts had large disagreements, which could introduce mild anchoring bias toward the LLM consensus; this is disclosed as a limitation. The values reported above reflect the corrected scores.
@@ -247,28 +241,24 @@ The low agreement on P10 ("music, biking, meditation, architecture") likely refl
 
 ### Annotater J vs. LLM scorer agreement
 
-|       |                       P8                       |                      P10                       |                      P15                       |
-| :---- | :--------------------------------------------: | :--------------------------------------------: | :--------------------------------------------: |
-| Haiku | ![](./3-figures/correlation-jinyu-haiku-8.png) | ![](./3-figures/correlation-jinyu-haiku-a.png) | ![](./3-figures/correlation-jinyu-haiku-f.png) |
-| Opus  | ![](./3-figures/correlation-jinyu-opus-8.png)  | ![](./3-figures/correlation-jinyu-opus-a.png)  | ![](./3-figures/correlation-jinyu-opus-f.png)  |
-| Gemma | ![](./3-figures/correlation-jinyu-gemma-8.png) | ![](./3-figures/correlation-jinyu-gemma-a.png) | ![](./3-figures/correlation-jinyu-gemma-f.png) |
+| Tau-b |                                                     P8 |                                                    P10 |                                                    P15 |
+| :---- | -----------------------------------------------------: | -----------------------------------------------------: | -----------------------------------------------------: |
+| Haiku | [**0.462**](./3-figures/correlation-jinyu-haiku-8.png) |     [0.286](./3-figures/correlation-jinyu-haiku-a.png) |     [0.609](./3-figures/correlation-jinyu-haiku-f.png) |
+| Opus  |      [0.394](./3-figures/correlation-jinyu-opus-8.png) |      [0.273](./3-figures/correlation-jinyu-opus-a.png) |      [0.660](./3-figures/correlation-jinyu-opus-f.png) |
+| Gemma |     [0.452](./3-figures/correlation-jinyu-gemma-8.png) | [**0.390**](./3-figures/correlation-jinyu-gemma-a.png) | [**0.663**](./3-figures/correlation-jinyu-gemma-f.png) |
 
-| Tau-b |        P8 |       P10 |       P15 |
-| :---- | --------: | --------: | --------: |
-| Haiku | **0.462** |     0.286 |     0.609 |
-| Opus  |     0.394 |     0.273 |     0.660 |
-| Gemma |     0.452 | **0.390** | **0.663** |
-
-All $p < 10^{-7}$, $n \approx 323$--$332$ per cell.
+All $p < 10^{-7}$.
 
 **Observations.**
 Annotater J's agreement with LLMs follows the same preference-ordering as Annotater H's: P10 is consistently the weakest across all three models, and P15 the strongest. However, Annotater J's Tab-b values are uniformly lower than Annotater H's for P8 and P10, although the P15 values are closer. The model-ranking is also different: Hiaku is slightly ahead on P8 for Annotater J, whereas Gemma leads in all three for Annotater H.
 
 ### Inter-annotator agreement
 
-|   All ($\tau_b$=0.619, p=2.66e-122, n=982)    |     P8 ($\tau_b$=0.528, p=7.61e-31, n=323)      |     P10 ($\tau_b$=0.619, p=6.90e-31, n=327)     |     P15 ($\tau_b$=0.720, p=4.96e-56, n=332)     |
-| :-------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
-| ![](./3-figures/correlation-hychou-jinyu.png) | ![](./3-figures/correlation-hychou-jinyu-8.png) | ![](./3-figures/correlation-hychou-jinyu-a.png) | ![](./3-figures/correlation-hychou-jinyu-f.png) |
+|       |                        All                        |                         P8                          |                         P10                         |                         P15                         |
+| ----- | :-----------------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------: |
+| Tau-b | [0.619](./3-figures/correlation-hychou-jinyu.png) | [0.528](./3-figures/correlation-hychou-jinyu-8.png) | [0.619](./3-figures/correlation-hychou-jinyu-a.png) | [0.720](./3-figures/correlation-hychou-jinyu-f.png) |
+| p     |                     2.66e-122                     |                      7.61e-31                       |                      6.90e-31                       |                      4.96e-56                       |
+| n     |                        982                        |                         323                         |                         327                         |                         332                         |
 
 ### Alignment Scores by feedContext
 
