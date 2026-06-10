@@ -20,18 +20,21 @@ import seaborn as sns
 CONDITION_ORDER = [
     ("0", "0"),
     ("0", "rM"),
+    #
     ("8", "rM"),
     ("8", "iL"),
     ("8", "iR"),
     ("8", "iC"),
     ("8", "iQ"),
     ("8", "iX"),
+    #
     ("a", "rM"),
     ("a", "iL"),
     ("a", "iR"),
     ("a", "iC"),
     ("a", "iQ"),
     ("a", "iX"),
+    #
     ("f", "rM"),
     ("f", "iL"),
     ("f", "iR"),
@@ -40,49 +43,44 @@ CONDITION_ORDER = [
     ("f", "iX"),
 ]
 
+_T_PREFIX_ORDER = [
+    (1, "t-news"),
+    (2, "t-photography"),
+    (3, "t-sports"),
+    (4, "t-books"),
+    (5, "t-nature"),
+    (6, "t-art"),
+    (7, "t-pets"),
+    #
+    (81, "t-politics"),
+    (82, "t-science"),
+    (83, "t-tech"),
+    #
+    (101, "t-music"),
+    #
+    (151, "t-gaming"),
+    (152, "t-dev"),
+    (153, "t-fanart"),
+]
+
 
 def categorize_fc(fc: str) -> tuple:
-    if fc == "nettop":
-        return (0, fc)
-    if fc == "userAff":
-        return (1, fc)
-    if fc.startswith("t-art"):  # in public feeds
-        return (2.001, fc)
-    if fc.startswith("t-books"):
-        return (2.002, fc)
-    if fc.startswith("t-nature"):
-        return (2.003, fc)
-    if fc.startswith("t-news"):
-        return (2.004, fc)
-    if fc.startswith("t-pets"):
-        return (2.005, fc)
-    if fc.startswith("t-photography"):
-        return (2.006, fc)
-    if fc.startswith("t-sports"):
-        return (2.007, fc)
-    if fc.startswith("t-politics"):  # high for P8
-        return (2.081, fc)
-    if fc.startswith("t-science"):
-        return (2.082, fc)
-    if fc.startswith("t-tech"):
-        return (2.083, fc)
-    if fc.startswith("t-music"):  # high for P10
-        return (2.101, fc)
-    if fc.startswith("t-gaming"):  # high for P15
-        return (2.151, fc)
-    if fc.startswith("t-dev"):
-        return (2.152, fc)
-    if fc.startswith("t-fanart"):
-        return (2.153, fc)
+    if fc.startswith("nettop"):
+        return (0, 0, fc)
+    if fc.startswith("userAff"):
+        return (1, 0, fc)
     if fc.startswith("t-"):
-        return (2.999, fc)
+        for rank, prefix in _T_PREFIX_ORDER:
+            if fc.startswith(prefix):
+                return (2, rank, fc)
+        return (2, 999, fc)
     if fc.startswith("ner:"):
-        return (3, fc)
+        return (3, 0, fc)
     if fc.startswith("ub:"):
-        return (4, fc)
+        return (4, 0, fc)
     if fc.startswith("clusterv3:"):
-        return (5, int(fc.split(":")[1]))
-    return (-1, fc)
+        return (5, int(fc.split(":")[1]), fc)
+    return (-1, 0, fc)
 
 
 def category_of(fc: str) -> str:
@@ -90,13 +88,13 @@ def category_of(fc: str) -> str:
         return "clusterv3"
     if fc.startswith("ner:"):
         return "ner"
-    if fc == "nettop":
+    if fc.startswith("nettop"):
         return "nettop"
     if fc.startswith("t-"):
         return "t-*-blip2*"
     if fc.startswith("ub:"):
         return "ub"
-    if fc == "userAff":
+    if fc.startswith("userAff"):
         return "userAff"
     return "other"
 
