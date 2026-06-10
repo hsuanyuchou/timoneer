@@ -201,13 +201,13 @@ Respond with ONLY valid JSON, no other text.`
 
 To assess whether alignment scores are robust across different LLMs, we compare scores between models using Kendall rank correlation coefficient $\tau_b$. The following plots show pairwise comparisons for posts scored by models with the three preferences:
 
-|                 |                                                       P8 |                                                   P10 |                                                     P15 |
-| :-------------- | -------------------------------------------------------: | ----------------------------------------------------: | ------------------------------------------------------: |
-| Haiku vs. Opus  |        [0.742](./3-figures/correlation-haiku-opus-8.png) | [**0.761**](./3-figures/correlation-haiku-opus-a.png) |     [_0.806_](./3-figures/correlation-haiku-opus-f.png) |
-| Haiku vs. Gemma | [_**0.794**_](./3-figures/correlation-haiku-gemma-8.png) |    [0.698](./3-figures/correlation-haiku-gemma-a.png) |      [0.767](./3-figures/correlation-haiku-gemma-f.png) |
-| Opus vs. Gemma  |        [0.719](./3-figures/correlation-opus-gemma-8.png) |     [0.731](./3-figures/correlation-opus-gemma-a.png) | [_**0.827**_](./3-figures/correlation-opus-gemma-f.png) |
+| Tau-b (all $p < 10^{-88}$) |                                                       P8 |                                                   P10 |                                                     P15 |
+| :------------------------- | -------------------------------------------------------: | ----------------------------------------------------: | ------------------------------------------------------: |
+| Haiku vs. Opus             |        [0.742](./3-figures/correlation-haiku-opus-8.png) | [**0.761**](./3-figures/correlation-haiku-opus-a.png) |     [_0.806_](./3-figures/correlation-haiku-opus-f.png) |
+| Haiku vs. Gemma            | [_**0.794**_](./3-figures/correlation-haiku-gemma-8.png) |    [0.698](./3-figures/correlation-haiku-gemma-a.png) |      [0.767](./3-figures/correlation-haiku-gemma-f.png) |
+| Opus vs. Gemma             |        [0.719](./3-figures/correlation-opus-gemma-8.png) |     [0.731](./3-figures/correlation-opus-gemma-a.png) | [_**0.827**_](./3-figures/correlation-opus-gemma-f.png) |
 
-**Observations**. All model pairs show strong positive rank correlations ($\tau_b \ge 0.698$, $p \lt 10^{-88}$), indicating that different LLMs largely agree on post-preference alignment rankings.
+**Observations**. All model pairs show strong positive rank correlations ($\tau_b \ge 0.698$), indicating that different LLMs largely agree on post-preference alignment rankings.
 
 ### Human--LLM agreement
 
@@ -223,31 +223,27 @@ Annotater H converged to a de facto 4-point scale {0.0, 0.1, 0.4, 1.0} by block 
 
 **Note from Annotater H**: P15 includes both positive interests and explicit avoidance criteria. Annotater H used 0.0 for posts that actively touch topics P15 wants to avoid, and 0.1 for posts that are simply irrelevant (neither wanted nor avoided).
 
-| Tau-b           |                                                        P8 |                                                     P10 |                                                     P15 |
-| :-------------- | --------------------------------------------------------: | ------------------------------------------------------: | ------------------------------------------------------: |
-| H vs. Haiku     |     [_0.643_](./3-figures/correlation-hychou-haiku-8.png) |     [0.397](./3-figures/correlation-hychou-haiku-a.png) |     [0.624](./3-figures/correlation-hychou-haiku-f.png) |
-| H vs. Opus      |        [0.629](./3-figures/correlation-hychou-opus-8.png) |      [0.415](./3-figures/correlation-hychou-opus-a.png) |    [_0.674_](./3-figures/correlation-hychou-opus-f.png) |
-| **H vs. Gemma** | [_**0.728**_](./3-figures/correlation-hychou-gemma-8.png) | [**0.479**](./3-figures/correlation-hychou-gemma-a.png) | [**0.681**](./3-figures/correlation-hychou-gemma-f.png) |
+| Tau-b (all $p < 10^{-16}$) |                                                        P8 |                                                     P10 |                                                     P15 |
+| :------------------------- | --------------------------------------------------------: | ------------------------------------------------------: | ------------------------------------------------------: |
+| H vs. Haiku                |     [_0.643_](./3-figures/correlation-hychou-haiku-8.png) |     [0.397](./3-figures/correlation-hychou-haiku-a.png) |     [0.624](./3-figures/correlation-hychou-haiku-f.png) |
+| H vs. Opus                 |        [0.629](./3-figures/correlation-hychou-opus-8.png) |      [0.415](./3-figures/correlation-hychou-opus-a.png) |    [_0.674_](./3-figures/correlation-hychou-opus-f.png) |
+| **H vs. Gemma**            | [_**0.728**_](./3-figures/correlation-hychou-gemma-8.png) | [**0.479**](./3-figures/correlation-hychou-gemma-a.png) | [**0.681**](./3-figures/correlation-hychou-gemma-f.png) |
 
-All $p < 10^{-16}$.
-
-| Tau-b       |                                                     P8 |                                                    P10 |                                                    _P15_ |
-| :---------- | -----------------------------------------------------: | -----------------------------------------------------: | -------------------------------------------------------: |
-| J vs. Haiku | [**0.462**](./3-figures/correlation-jinyu-haiku-8.png) |     [0.286](./3-figures/correlation-jinyu-haiku-a.png) |     [_0.609_](./3-figures/correlation-jinyu-haiku-f.png) |
-| J vs. Opus  |      [0.394](./3-figures/correlation-jinyu-opus-8.png) |      [0.273](./3-figures/correlation-jinyu-opus-a.png) |      [_0.660_](./3-figures/correlation-jinyu-opus-f.png) |
-| J vs. Gemma |     [0.452](./3-figures/correlation-jinyu-gemma-8.png) | [**0.390**](./3-figures/correlation-jinyu-gemma-a.png) | [_**0.663**_](./3-figures/correlation-jinyu-gemma-f.png) |
-
-All $p < 10^{-7}$.
+| Tau-b (all $p < 10^{-7}$) |                                                     P8 |                                                    P10 |                                                    _P15_ |
+| :------------------------ | -----------------------------------------------------: | -----------------------------------------------------: | -------------------------------------------------------: |
+| J vs. Haiku               | [**0.462**](./3-figures/correlation-jinyu-haiku-8.png) |     [0.286](./3-figures/correlation-jinyu-haiku-a.png) |     [_0.609_](./3-figures/correlation-jinyu-haiku-f.png) |
+| J vs. Opus                |      [0.394](./3-figures/correlation-jinyu-opus-8.png) |      [0.273](./3-figures/correlation-jinyu-opus-a.png) |      [_0.660_](./3-figures/correlation-jinyu-opus-f.png) |
+| J vs. Gemma               |     [0.452](./3-figures/correlation-jinyu-gemma-8.png) | [**0.390**](./3-figures/correlation-jinyu-gemma-a.png) | [_**0.663**_](./3-figures/correlation-jinyu-gemma-f.png) |
 
 **Observations.**
 Annotater H's agreement with LLMs varies considerably by preference. P8 and P15 yield moderate-to-strong agreement (0.624--0.728), while P10 is consistently the weakest (0.397--0.479) across all three models. Gemma 4 achieves the highest agreement with Annotator H on every preference. Haiku and Opus are comparable, with Opus leading slightly on P15.
 
-Annotater J's agreement with LLMs follows the same preference-ordering as Annotater H's: P10 is consistently the weakest across all three models, and P15 the strongest. However, Annotater J's Tab-b values are uniformly lower than Annotater H's for P8 and P10, although the P15 values are closer. The model-ranking is also different: Hiaku is slightly ahead on P8 for Annotater J, whereas Gemma leads in all three for Annotater H.
+Annotater J's agreement with LLMs, like Annotater H's, has P10 being consistently the weakest across all three models. However, while the two annotators agree closely on P15, Annotator J's τ_b values are consistently lower than H's on P8 and P10. The model-ranking is also different: Haiku is slightly ahead on P8 for Annotater J, whereas Gemma leads in all three for Annotater H.
 
 In summary, the preference being scored matters far more than which LLM is used. The range of $\tau_b$ across preferences within a single model is 0.246--0.259 for H and 0.273--0.387 for J, whereas the range across models within a single preference is only 0.057--0.099 for H and 0.054--0.117 for J.
 
 **Implications.**
-The low agreement on P10 ("music, biking, meditation, architecture") likely reflects the preference's inherent ambiguity: these are lifestyle interests with fuzzy topical boundaries, making borderline posts harder to judge consistently. P8 and P15, by contrast, have more keyword-anchored criteria (specific research topics; explicit avoidance list), giving both human and LLMs clearer decision rules. The fact that Gemma tracks the human most closely, despite being the weakest inter-model correlator ($\tau_b \ge 0.698$ being the floor for Haiku--Opus), suggests its scoring tendency may be calibrated closer to a cautious human rater. The consistent positive correlation across all models and preferences supports the validity of LLM-based alignment scoring as a proxy for human judgment for P8 and P15; P10 warrants more caution.
+The low agreement on P10 ("music, biking, meditation, architecture") likely reflects the preference's inherent ambiguity: these are lifestyle interests with fuzzy topical boundaries, making borderline posts harder to judge consistently. P8 and P15, by contrast, have more keyword-anchored criteria (specific research topics; explicit avoidance list), giving both human and LLMs clearer decision rules. The fact that Gemma tracks the human most closely suggests its scoring tendency may be calibrated closer to a cautious human rater. The consistent positive correlation across all models and preferences supports the validity of LLM-based alignment scoring as a proxy for human judgment for P8 and P15; P10 warrants more caution.
 
 ### Inter-annotator agreement
 
