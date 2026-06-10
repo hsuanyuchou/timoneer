@@ -209,19 +209,19 @@ To assess whether alignment scores are robust across different LLMs, we compare 
 
 **Observations**. All model pairs show strong positive rank correlations ($\tau_b \ge 0.698$, $p \lt 10^{-88}$), indicating that different LLMs largely agree on post-preference alignment rankings.
 
-### Human Annotation Protocol
+### Human--LLM agreement
 
+**Human Annotation Protocol**.
 Two human annotaters independently annotated posts sampled from all feeds collected in the 0th and the 1440 epochs. We excluded posts that were deleted by their authors before human annotation.
-
-- Durations for Annotater H fell from ~5.8 s median (blocks 1–2) to ~3.1 s (blocks 8–9), indicating interface efficiency gains without score-level bias
-- Annotater H converged to a de facto 4-point scale {0.0, 0.1, 0.4, 1.0} by block 2; 5 non-round values appear only in block 1
-
-**Note from Annotater H**: P15 includes both positive interests and explicit avoidance criteria. Annotater H used 0.0 for posts that actively touch topics P15 wants to avoid, and 0.1 for posts that are simply irrelevant (neither wanted nor avoided).
 
 **Correction pass.**
 After the initial annotation, Annotator H reviewed the 27 posts with the largest human--LLM disagreements and updated 13 scores where the original score was a genuine error (misread post). The review was conducted with knowledge of which posts had large disagreements, which could introduce mild anchoring bias toward the LLM consensus; this is disclosed as a limitation. The values reported reflect the corrected scores.
 
-### Human--LLM agreement
+**Observations**.
+Durations for Annotater H fell from ~5.8 s median (blocks 1–2) to ~3.1 s (blocks 8–9), indicating interface efficiency gains without score-level bias.
+Annotater H converged to a de facto 4-point scale {0.0, 0.1, 0.4, 1.0} by block 2; 5 non-round values appear only in block 1.
+
+**Note from Annotater H**: P15 includes both positive interests and explicit avoidance criteria. Annotater H used 0.0 for posts that actively touch topics P15 wants to avoid, and 0.1 for posts that are simply irrelevant (neither wanted nor avoided).
 
 | Tau-b           |                                                        P8 |                                                     P10 |                                                     P15 |
 | :-------------- | --------------------------------------------------------: | ------------------------------------------------------: | ------------------------------------------------------: |
