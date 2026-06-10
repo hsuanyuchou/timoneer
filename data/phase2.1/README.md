@@ -30,3 +30,10 @@ We observed 294 unique `feedContext` values in Phase 2.1.
 - `userAff` (1)
 
 ### Distribution of `feedContext` values
+
+![](./3-figures/feedContext-heatmap.png)
+
+The heatmap above shows the distribution of `feedContext` values for all 101 instances. Each column is an instance. The darker the cell is, the higher the fraction of posts from that account carrying the given feedContext value.
+
+<!-- stackplot (epoch, feedContext category) for each account-->
+<!-- stackplot (epoch, feedContext) for each feedContext category for each account-->
