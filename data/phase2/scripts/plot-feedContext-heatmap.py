@@ -17,31 +17,14 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
-CONDITION_ORDER = [
-    ("0", "0"),
-    ("0", "rM"),
-    #
-    ("8", "rM"),
-    ("8", "iL"),
-    ("8", "iR"),
-    ("8", "iC"),
-    ("8", "iQ"),
-    ("8", "iX"),
-    #
-    ("a", "rM"),
-    ("a", "iL"),
-    ("a", "iR"),
-    ("a", "iC"),
-    ("a", "iQ"),
-    ("a", "iX"),
-    #
-    ("f", "rM"),
-    ("f", "iL"),
-    ("f", "iR"),
-    ("f", "iC"),
-    ("f", "iQ"),
-    ("f", "iX"),
+_PREF_COND_ORDER = [
+    ("0", ["0", "rM"]),
+    ("8", ["rM", "iL", "iR", "iC", "iQ", "iX"]),
+    ("a", ["rM", "iL", "iR", "iC", "iQ", "iX"]),
+    ("f", ["rM", "iL", "iR", "iC", "iQ", "iX"]),
 ]
+
+CONDITION_ORDER = [(pref, cond) for pref, conds in _PREF_COND_ORDER for cond in conds]
 
 _T_PREFIX_ORDER = [
     (1, "t-news"),
@@ -163,20 +146,41 @@ def main():
             col_order.append(c)
     matrix = matrix[col_order]
 
-    print(f"Matrix shape: {matrix.shape}  (feedContexts × accounts)", file=sys.stderr)
+    print(f"Matrix shape: {matrix.shape}  (feedContexts x accounts)", file=sys.stderr)
 
-    # Compute horizontal separator positions (between feedContext categories)
-    categories = [category_of(fc) for fc in matrix.index]
-    h_lines = [
+    # Compute horizontal separator positions.
+    # Dark lines: between feedContext categories.
+    # Light lines: between different topics within the t-*-blip2* block.
+    fc_list = list(matrix.index)
+    categories = [category_of(fc) for fc in fc_list]
+    h_lines_dark = [
         i for i in range(1, len(categories)) if categories[i] != categories[i - 1]
     ]
+    h_lines_light = [
+        i
+        for i in range(1, len(fc_list))
+        if (fc_list[i].startswith("t-") and fc_list[i - 1].startswith("t-"))
+        and fc_list[i].split("-")[1] != fc_list[i - 1].split("-")[1]
+    ]
 
-    # Compute vertical separator positions (after public, then every 5 bots)
-    v_lines = []
+    # Compute vertical separator positions.
+    # Dark lines: pref-group boundaries (public → bots, and between prefs).
+    # Light lines: condition boundaries within a pref group (every 5 columns).
+    v_lines_dark = []
+    v_lines_light = []
     if "public" in col_order:
-        v_lines.append(1)
+        v_lines_dark.append(1)
+    prev_pref = None
+    for i, col in enumerate(col_order):
+        if col == "public":
+            continue
+        pref = col.split("-")[0]
+        if prev_pref is not None and pref != prev_pref:
+            v_lines_dark.append(i)
+        prev_pref = pref
     for i in range(6, len(col_order), 5):
-        v_lines.append(i)
+        if i not in v_lines_dark:
+            v_lines_light.append(i)
 
     n_rows, n_cols = matrix.shape
     cell_size = 0.04  # inches per cell — equal for both axes → square cells
@@ -208,10 +212,14 @@ def main():
     )
     cbar.set_label("feedContext distribution per account", fontsize=11)
 
-    for y in h_lines:
-        ax.axhline(y - 0.5, color="k", linewidth=1.2)
-    for x in v_lines:
-        ax.axvline(x - 0.5, color="k", linewidth=1.2)
+    for y in h_lines_light:
+        ax.axhline(y - 0.5, color="0.6", linewidth=0.4)
+    for x in v_lines_light:
+        ax.axvline(x - 0.5, color="0.6", linewidth=0.4)
+    for y in h_lines_dark:
+        ax.axhline(y - 0.5, color="k", linewidth=0.4)
+    for x in v_lines_dark:
+        ax.axvline(x - 0.5, color="k", linewidth=0.4)
 
     ax.set_xticks(range(n_cols))
     ax.set_xticklabels(matrix.columns)

@@ -17,44 +17,83 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
-CONDITION_ORDER = [
-    ("0", "iS0"),
-    ("0", "iSrM"),
-    ("8", "00rM"),
-    ("8", "iSrM"),
-    ("8", "iSrMrL"),
-    ("8", "iSrM3"),
-    ("8", "iSrM5"),
-    ("8", "iSrMN"),
-    ("a", "00rM"),
-    ("a", "iSrM"),
-    ("a", "iSrMrL"),
-    ("a", "iSrM3"),
-    ("a", "iSrM5"),
-    ("a", "iSrMN"),
-    ("f", "00rM"),
-    ("f", "iSrM"),
-    ("f", "iSrMrL"),
-    ("f", "iSrM3"),
-    ("f", "iSrM5"),
-    ("f", "iSrMN"),
+_PREF_COND_ORDER = [
+    ("0", ["iS0", "iSrM"]),
+    ("8", ["00rM", "iSrM", "iSrM3", "iSrM5", "iSrMN", "iSrMrL"]),
+    ("a", ["00rM", "iSrM", "iSrM3", "iSrM5", "iSrMN", "iSrMrL"]),
+    ("f", ["00rM", "iSrM", "iSrM3", "iSrM5", "iSrMN", "iSrMrL"]),
+]
+
+_REPLICA_ORDER: dict[tuple[str, str], list[int]] = {
+    ("0", "iS0"): [3, 0, 2, 4, 1],
+    ("0", "iSrM"): [0, 3, 2, 1, 4],
+    ("8", "00rM"): [2, 4, 3, 0, 1],
+    ("8", "iSrM"): [3, 4, 0, 1, 2],
+    ("8", "iSrM3"): [0, 2, 4, 3, 1],
+    ("8", "iSrM5"): [0, 1, 4, 2, 3],
+    ("8", "iSrMN"): [3, 4, 2, 0, 1],
+    ("8", "iSrMrL"): [0, 3, 4, 1, 2],
+    ("a", "00rM"): [0, 4, 1, 2, 3],
+    ("a", "iSrM"): [0, 1, 3, 2, 4],
+    ("a", "iSrM3"): [2, 0, 3, 1, 4],
+    ("a", "iSrM5"): [0, 1, 2, 3, 4],
+    ("a", "iSrMN"): [2, 1, 0, 3, 4],
+    ("a", "iSrMrL"): [2, 4, 0, 3, 1],
+    ("f", "00rM"): [1, 3, 2, 4, 0],
+    ("f", "iSrM"): [0, 2, 4, 1, 3],
+    ("f", "iSrM3"): [1, 0, 2, 3, 4],
+    ("f", "iSrM5"): [1, 0, 2, 3, 4],
+    ("f", "iSrMN"): [1, 3, 0, 2, 4],
+    ("f", "iSrMrL"): [4, 1, 2, 3, 0],
+}
+
+ACCOUNT_ORDER = [
+    (pref, cond, replica)
+    for pref, conds in _PREF_COND_ORDER
+    for cond in conds
+    for replica in _REPLICA_ORDER.get((pref, cond), range(5))
+]
+
+_T_PREFIX_ORDER = [
+    (1, "t-news"),
+    (2, "t-photography"),
+    (3, "t-sports"),
+    (4, "t-books"),
+    (5, "t-nature"),
+    (6, "t-art"),
+    (7, "t-pets"),
+    #
+    (81, "t-politics"),
+    (82, "t-science"),
+    (83, "t-tech"),
+    #
+    (101, "t-music"),
+    (102, "t-fitness"),
+    #
+    (151, "t-gaming"),
+    (152, "t-dev"),
+    (153, "t-fanart"),
+    (154, "t-furry"),
 ]
 
 
 def categorize_fc(fc: str) -> tuple:
-    if fc == "nettop":
-        return (0, fc)
-    if fc == "userAff":
-        return (1, fc)
+    if fc.startswith("nettop"):
+        return (0, 0, fc)
+    if fc.startswith("userAff"):
+        return (1, 0, fc)
     if fc.startswith("t-"):
-        return (2, fc)
-    if fc.startswith("clusterv3:"):
-        return (3, int(fc.split(":")[1]))
+        for rank, prefix in _T_PREFIX_ORDER:
+            if fc.startswith(prefix):
+                return (2, rank, fc)
+        return (2, 999, fc)
     if fc.startswith("ner:"):
-        return (4, fc)
+        return (3, 0, fc)
     if fc.startswith("ub:"):
-        return (5, fc)
-    return (6, fc)
+        return (4, 0, fc)
+    if fc.startswith("clusterv3:"):
+        return (5, int(fc.split(":")[1]), fc)
+    return (-1, 0, fc)
 
 
 def category_of(fc: str) -> str:
@@ -62,13 +101,13 @@ def category_of(fc: str) -> str:
         return "clusterv3"
     if fc.startswith("ner:"):
         return "ner"
-    if fc == "nettop":
+    if fc.startswith("nettop"):
         return "nettop"
     if fc.startswith("t-"):
         return "t-*-blip2*"
     if fc.startswith("ub:"):
         return "ub"
-    if fc == "userAff":
+    if fc.startswith("userAff"):
         return "userAff"
     return "other"
 
@@ -122,15 +161,14 @@ def main():
     sorted_fc = sorted(matrix.index, key=categorize_fc)
     matrix = matrix.loc[sorted_fc]
 
-    # Sort account columns: public first, then by CONDITION_ORDER × replicas 0-4
+    # Sort account columns: public first, then by CONDITION_ORDER
     col_order = []
     if "public" in matrix.columns:
         col_order.append("public")
-    for pref, cond in CONDITION_ORDER:
-        for replica in range(5):
-            label = f"{pref}-{cond}-{replica}"
-            if label in matrix.columns:
-                col_order.append(label)
+    for pref, cond, replica in ACCOUNT_ORDER:
+        label = f"{pref}-{cond}-{replica}"
+        if label in matrix.columns:
+            col_order.append(label)
     for c in matrix.columns:
         if c not in col_order:
             col_order.append(c)
@@ -138,18 +176,38 @@ def main():
 
     print(f"Matrix shape: {matrix.shape}  (feedContexts × accounts)", file=sys.stderr)
 
-    # Compute horizontal separator positions (between feedContext categories)
-    categories = [category_of(fc) for fc in matrix.index]
-    h_lines = [
+    # Compute horizontal separator positions.
+    # Dark lines: between feedContext categories.
+    # Light lines: between different topics within the t-*-blip2* block.
+    fc_list = list(matrix.index)
+    categories = [category_of(fc) for fc in fc_list]
+    h_lines_dark = [
         i for i in range(1, len(categories)) if categories[i] != categories[i - 1]
     ]
+    h_lines_light = [
+        i
+        for i in range(1, len(fc_list))
+        if (fc_list[i].startswith("t-") and fc_list[i - 1].startswith("t-"))
+        and fc_list[i].split("-")[1] != fc_list[i - 1].split("-")[1]
+    ]
 
-    # Compute vertical separator positions (after public, then every 5 bots)
-    v_lines = []
+    # Compute vertical separator positions.
+    # Dark lines: pref-group boundaries (public → bots, and between prefs).
+    # Light lines: condition boundaries within a pref group (every 5 columns).
+    v_lines_dark, v_lines_light = [], []
     if "public" in col_order:
-        v_lines.append(1)
+        v_lines_dark.append(1)
+    prev_pref = None
+    for i, col in enumerate(col_order):
+        if col == "public":
+            continue
+        pref = col.split("-")[0]
+        if prev_pref is not None and pref != prev_pref:
+            v_lines_dark.append(i)
+        prev_pref = pref
     for i in range(6, len(col_order), 5):
-        v_lines.append(i)
+        if i not in v_lines_dark:
+            v_lines_light.append(i)
 
     n_rows, n_cols = matrix.shape
     cell_size = 0.07  # inches per cell — equal for both axes → square cells
@@ -157,7 +215,7 @@ def main():
     fig_w = n_cols * cell_size + 3
     fig, ax = plt.subplots(figsize=(fig_w, fig_h))
 
-    cmap = sns.color_palette("mako_r", as_cmap=True)
+    cmap = sns.color_palette("crest", as_cmap=True)
     cmap.set_under("white")
 
     data = matrix.values
@@ -181,10 +239,14 @@ def main():
     )
     cbar.set_label("feedContext distribution per account", fontsize=11)
 
-    for y in h_lines:
-        ax.axhline(y - 0.5, color="k", linewidth=1.2)
-    for x in v_lines:
-        ax.axvline(x - 0.5, color="k", linewidth=1.2)
+    for y in h_lines_light:
+        ax.axhline(y - 0.5, color="0.7", linewidth=0.7)
+    for x in v_lines_light:
+        ax.axvline(x - 0.5, color="0.7", linewidth=0.7)
+    for y in h_lines_dark:
+        ax.axhline(y - 0.5, color="k", linewidth=0.7)
+    for x in v_lines_dark:
+        ax.axvline(x - 0.5, color="k", linewidth=0.7)
 
     ax.set_xticks(range(n_cols))
     ax.set_xticklabels(matrix.columns)
