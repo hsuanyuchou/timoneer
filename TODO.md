@@ -1,8 +1,8 @@
 # TODO
 
-- [ ] how to justify the tau_b values?
+- [ ] analyze Phase 2.1 full-feed scores
+- [ ] why P8 < P10 < P15 for inter-human but P10 < P8, P15 for human-LLMs?
 - [ ] related work section: papers seeds
-- [on-going] Phase 2.1 full feed scoring
 
 ## Writing
 
