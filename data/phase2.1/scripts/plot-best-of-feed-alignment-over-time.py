@@ -80,26 +80,23 @@ def plot_line(df: pd.DataFrame, title: str = None, max_epoch: int = None):
 
     fig, ax = plt.subplots(figsize=(8, 4))
 
-    ax.scatter(
-        agg["epoch"],
-        agg["mean"],
-        color=palette[0],
-        s=4,
-        label="Mean",
-        zorder=10,
-    )
+    early = agg[agg["epoch"] <= 100]
+    late = agg[agg["epoch"] > 100]
+    ax.plot(early["epoch"] + 1, early["mean"], color=palette[0], linewidth=1.5)
+    ax.scatter(late["epoch"] + 1, late["mean"], color=palette[0], s=4)
 
+    ax.set_xscale("log")
     ax.set_yticks([0, 0.3, 0.5, 0.7, 0.9, 1])
     ax.set_ylim(0, 1)
-    ax.set_xlim(0, max_epoch if max_epoch is not None else agg["epoch"].max())
+    x_max = (max_epoch if max_epoch is not None else agg["epoch"].max()) + 1
+    ax.set_xlim(1, x_max)
     ax.grid(True, alpha=0.3, linewidth=0.5, axis="y")
     ax.tick_params(axis="both", labelsize=16)
     ax.set_xlabel(r"Epoch (\# of signals sent)", fontsize=16)
-    ax.set_ylabel("Alignment Score", fontsize=16)
+    ax.set_ylabel("Mean Alignment Score", fontsize=16)
     if title is None:
         title = rf"Alignment Score over Epoch (\(n = {n_bots}\))"
     ax.set_title(title, fontsize=20)
-    ax.legend(loc="lower right", fontsize=14)
 
     plt.tight_layout()
     plt.savefig(sys.stdout.buffer, format="png", bbox_inches="tight", dpi=300)

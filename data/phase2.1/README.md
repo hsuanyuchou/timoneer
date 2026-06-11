@@ -18,8 +18,6 @@ Best-of-feed alignment measures the alignment score of the single most-aligned p
 
 Full-feed alignment measures the alignment score distribution across all posts in each feed, scored post hoc by Gemma 4. Each plot shows ECDFs at T=0, 144 (1 day), 288 (2 days), and 1008 (7 days), with lighter color for earlier and darker for later.
 
-<!-- Full-feed condition-comparison ECDF — analogous to Step 4 but for full-feed: all 6 conditions overlaid on one ECDF at T=1008, one plot per preference (3 plots). This is the key figure for RQ 2.2 on full-feed alignment. -->
-
 ### Mean full-feed alignment over time
 
 |         |                          P8                          |                         P10                          |                         P15                          |

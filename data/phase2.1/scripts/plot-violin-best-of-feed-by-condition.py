@@ -105,7 +105,7 @@ def plot(data: pd.DataFrame, condition_order: list[str], title: str):
     from matplotlib.lines import Line2D
 
     mean_line = Line2D([0], [0], color="black", linewidth=2, linestyle="-")
-    ax.legend(handles=[mean_line], labels=["Mean"], fontsize=11, loc="upper left")
+    ax.legend(handles=[mean_line], labels=["Mean"], fontsize=11, loc="lower right")
 
     ax.set_title(title, fontsize=14)
     fig.tight_layout()
