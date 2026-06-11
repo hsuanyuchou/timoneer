@@ -16,7 +16,7 @@ Best-of-feed alignment measures the alignment score of the single most-aligned p
 
 ## Full-feed alignment (post hoc)
 
-Full-feed alignment measures the alignment score distribution across all posts in each feed, scored post hoc by Gemma 4. Each plot shows ECDFs at T=0 and T=1008, with lighter color for earlier and darker for later.
+Full-feed alignment measures the alignment score distribution across all posts in each feed, scored post hoc by Gemma 4. Each plot shows ECDFs at T=0, 144 (1 day), 288 (2 days), and 1008 (7 days), with lighter color for earlier and darker for later.
 
 | Gemma 4 |                     00rM                     |                     iSrM                     |                     iSrM3                     |                     iSrM5                     |                     iSrMN                     |                     iSrMrL                     |
 | :-----: | :------------------------------------------: | :------------------------------------------: | :-------------------------------------------: | :-------------------------------------------: | :-------------------------------------------: | :--------------------------------------------: |
@@ -25,6 +25,10 @@ Full-feed alignment measures the alignment score distribution across all posts i
 |   P15   | ![](./3-figures/ecdf-multi-epoch-f-00rM.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM3.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM5.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrMN.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrMrL.png) |
 
 ## Appendix
+
+## How many `rM` do `iSrMN` accounts send?
+
+Over the 7 days, Group `8-iSrMN` sent 3.98 `rM` signals per epoch, Group `10-iSrMN` 6.42, and Group `15-iSrMN` 4.67.
 
 ### Categories of `feedContext` values
 

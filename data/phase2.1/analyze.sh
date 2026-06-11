@@ -118,10 +118,10 @@ echo ""
 declare -A COND_LABELS=(
   ["00rM"]="rM top1, no iS"
   ["iSrM"]="rM top1"
-  ["iSrMrL"]="rM top1 + rL btm1"
   ["iSrM3"]="rM top3"
   ["iSrM5"]="rM top5"
   ["iSrMN"]="rM topN"
+  ["iSrMrL"]="rM top1 + rL btm1"
 )
 declare -A PREF_LABELS=(
   ["8"]="P8"
@@ -129,7 +129,7 @@ declare -A PREF_LABELS=(
   ["f"]="P15"
 )
 
-for cond in 00rM iSrM iSrMrL iSrM3 iSrM5 iSrMN; do
+for cond in 00rM iSrM iSrM3 iSrM5 iSrMN iSrMrL; do
   for pref in 8 a f; do
     pref_label="${PREF_LABELS[${pref}]}"
     cond_label="${COND_LABELS[${cond}]}"
@@ -153,7 +153,7 @@ traj_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "best-of-feed-over-time-*.p
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 4: Plotting violins comparing signal strategies..."
+echo "* Step 3: Plotting violins comparing signal strategies..."
 echo ""
 
 declare -A PREF_FULLNAMES=(
@@ -173,14 +173,14 @@ for pref in 8 a f; do
       "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-00rM-"*.tsv \
     --condition "iSrM" \
       "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrM-"*.tsv \
-    --condition "iSrMrL" \
-      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrMrL-"*.tsv \
     --condition "iSrM3" \
       "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrM3-"*.tsv \
     --condition "iSrM5" \
       "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrM5-"*.tsv \
     --condition "iSrMN" \
       "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrMN-"*.tsv \
+    --condition "iSrMrL" \
+      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrMrL-"*.tsv \
     > "${FIGURES_DIR}/violin-best-of-feed-by-condition-${pref}.png"
 done
 
@@ -193,7 +193,7 @@ violin_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "violin-best-of-feed-by-c
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 3: Plotting full-feed alignment ECDFs (Gemma, T=0 vs T=1008)..."
+echo "* Step 4: Plotting full-feed alignment ECDFs (Gemma, T=0 vs T=1008)..."
 echo ""
 
 declare -A SCORER=(
@@ -202,7 +202,7 @@ declare -A SCORER=(
   ["f"]="gemmaf"
 )
 
-for cond in 00rM iSrM iSrMrL iSrM3 iSrM5 iSrMN; do
+for cond in 00rM iSrM iSrM3 iSrM5 iSrMN iSrMrL; do
   for pref in 8 a f; do
     pref_label="${PREF_LABELS[${pref}]}"
     cond_label="${COND_LABELS[${cond}]}"
