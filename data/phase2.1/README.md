@@ -8,21 +8,31 @@ Best-of-feed alignment measures the alignment score of the single most-aligned p
 | :-----------------------------------------------------: | :-----------------------------------------------------: | :-----------------------------------------------------: |
 | ![](./3-figures/violin-best-of-feed-by-condition-8.png) | ![](./3-figures/violin-best-of-feed-by-condition-a.png) | ![](./3-figures/violin-best-of-feed-by-condition-f.png) |
 
-|     |                        00rM                        |                        iSrM                        |                        iSrM3                        |                        iSrM5                        |                        iSrMN                        |                        iSrMrL                        |
-| --- | :------------------------------------------------: | :------------------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------: | :--------------------------------------------------: |
-| P8  | ![](./3-figures/best-of-feed-over-time-8-00rM.png) | ![](./3-figures/best-of-feed-over-time-8-iSrM.png) | ![](./3-figures/best-of-feed-over-time-8-iSrM3.png) | ![](./3-figures/best-of-feed-over-time-8-iSrM5.png) | ![](./3-figures/best-of-feed-over-time-8-iSrMN.png) | ![](./3-figures/best-of-feed-over-time-8-iSrMrL.png) |
-| P10 | ![](./3-figures/best-of-feed-over-time-a-00rM.png) | ![](./3-figures/best-of-feed-over-time-a-iSrM.png) | ![](./3-figures/best-of-feed-over-time-a-iSrM3.png) | ![](./3-figures/best-of-feed-over-time-a-iSrM5.png) | ![](./3-figures/best-of-feed-over-time-a-iSrMN.png) | ![](./3-figures/best-of-feed-over-time-a-iSrMrL.png) |
-| P15 | ![](./3-figures/best-of-feed-over-time-f-00rM.png) | ![](./3-figures/best-of-feed-over-time-f-iSrM.png) | ![](./3-figures/best-of-feed-over-time-f-iSrM3.png) | ![](./3-figures/best-of-feed-over-time-f-iSrM5.png) | ![](./3-figures/best-of-feed-over-time-f-iSrMN.png) | ![](./3-figures/best-of-feed-over-time-f-iSrMrL.png) |
+|     |                        00rM                        |                        iSrMrL                        |                        iSrM                        |                        iSrM3                        |                        iSrM5                        |                        iSrMN                        |
+| --- | :------------------------------------------------: | :--------------------------------------------------: | :------------------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------: | :-------------------------------------------------: |
+| P8  | ![](./3-figures/best-of-feed-over-time-8-00rM.png) | ![](./3-figures/best-of-feed-over-time-8-iSrMrL.png) | ![](./3-figures/best-of-feed-over-time-8-iSrM.png) | ![](./3-figures/best-of-feed-over-time-8-iSrM3.png) | ![](./3-figures/best-of-feed-over-time-8-iSrM5.png) | ![](./3-figures/best-of-feed-over-time-8-iSrMN.png) |
+| P10 | ![](./3-figures/best-of-feed-over-time-a-00rM.png) | ![](./3-figures/best-of-feed-over-time-a-iSrMrL.png) | ![](./3-figures/best-of-feed-over-time-a-iSrM.png) | ![](./3-figures/best-of-feed-over-time-a-iSrM3.png) | ![](./3-figures/best-of-feed-over-time-a-iSrM5.png) | ![](./3-figures/best-of-feed-over-time-a-iSrMN.png) |
+| P15 | ![](./3-figures/best-of-feed-over-time-f-00rM.png) | ![](./3-figures/best-of-feed-over-time-f-iSrMrL.png) | ![](./3-figures/best-of-feed-over-time-f-iSrM.png) | ![](./3-figures/best-of-feed-over-time-f-iSrM3.png) | ![](./3-figures/best-of-feed-over-time-f-iSrM5.png) | ![](./3-figures/best-of-feed-over-time-f-iSrMN.png) |
 
 ## Full-feed alignment (post hoc)
 
 Full-feed alignment measures the alignment score distribution across all posts in each feed, scored post hoc by Gemma 4. Each plot shows ECDFs at T=0, 144 (1 day), 288 (2 days), and 1008 (7 days), with lighter color for earlier and darker for later.
 
-| Gemma 4 |                     00rM                     |                     iSrM                     |                     iSrM3                     |                     iSrM5                     |                     iSrMN                     |                     iSrMrL                     |
-| :-----: | :------------------------------------------: | :------------------------------------------: | :-------------------------------------------: | :-------------------------------------------: | :-------------------------------------------: | :--------------------------------------------: |
-|   P8    | ![](./3-figures/ecdf-multi-epoch-8-00rM.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrM.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrM3.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrM5.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrMN.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrMrL.png) |
-|   P10   | ![](./3-figures/ecdf-multi-epoch-a-00rM.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrM.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrM3.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrM5.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrMN.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrMrL.png) |
-|   P15   | ![](./3-figures/ecdf-multi-epoch-f-00rM.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM3.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM5.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrMN.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrMrL.png) |
+<!-- Full-feed condition-comparison ECDF — analogous to Step 4 but for full-feed: all 6 conditions overlaid on one ECDF at T=1008, one plot per preference (3 plots). This is the key figure for RQ 2.2 on full-feed alignment. -->
+
+### Mean full-feed alignment over time
+
+|         |                          P8                          |                         P10                          |                         P15                          |
+| ------- | :--------------------------------------------------: | :--------------------------------------------------: | :--------------------------------------------------: |
+| Gemma 4 | ![](./3-figures/full-feed-alignment-over-time-8.png) | ![](./3-figures/full-feed-alignment-over-time-a.png) | ![](./3-figures/full-feed-alignment-over-time-f.png) |
+
+### Full-feed alignment ECDF by condition
+
+| Gemma 4 |                     00rM                     |                     iSrMrL                     |                     iSrM                     |                     iSrM3                     |                     iSrM5                     |                     iSrMN                     |
+| :-----: | :------------------------------------------: | :--------------------------------------------: | :------------------------------------------: | :-------------------------------------------: | :-------------------------------------------: | :-------------------------------------------: |
+|   P8    | ![](./3-figures/ecdf-multi-epoch-8-00rM.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrMrL.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrM.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrM3.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrM5.png) | ![](./3-figures/ecdf-multi-epoch-8-iSrMN.png) |
+|   P10   | ![](./3-figures/ecdf-multi-epoch-a-00rM.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrMrL.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrM.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrM3.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrM5.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrMN.png) |
+|   P15   | ![](./3-figures/ecdf-multi-epoch-f-00rM.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrMrL.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM3.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM5.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrMN.png) |
 
 ## Appendix
 

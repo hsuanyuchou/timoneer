@@ -117,11 +117,11 @@ echo ""
 
 declare -A COND_LABELS=(
   ["00rM"]="rM top1, no iS"
+  ["iSrMrL"]="rM top1 + rL btm1"
   ["iSrM"]="rM top1"
   ["iSrM3"]="rM top3"
   ["iSrM5"]="rM top5"
   ["iSrMN"]="rM topN"
-  ["iSrMrL"]="rM top1 + rL btm1"
 )
 declare -A PREF_LABELS=(
   ["8"]="P8"
@@ -129,7 +129,7 @@ declare -A PREF_LABELS=(
   ["f"]="P15"
 )
 
-for cond in 00rM iSrM iSrM3 iSrM5 iSrMN iSrMrL; do
+for cond in 00rM iSrMrL iSrM iSrM3 iSrM5 iSrMN; do
   for pref in 8 a f; do
     pref_label="${PREF_LABELS[${pref}]}"
     cond_label="${COND_LABELS[${cond}]}"
@@ -171,6 +171,8 @@ for pref in 8 a f; do
     --title "Best-of-feed Alignment (${pref_label})" \
     --condition "00rM" \
       "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-00rM-"*.tsv \
+    --condition "iSrMrL" \
+      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrMrL-"*.tsv \
     --condition "iSrM" \
       "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrM-"*.tsv \
     --condition "iSrM3" \
@@ -179,8 +181,6 @@ for pref in 8 a f; do
       "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrM5-"*.tsv \
     --condition "iSrMN" \
       "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrMN-"*.tsv \
-    --condition "iSrMrL" \
-      "${INTERIM_DIR}/epoch-timestamp-alignmentScore-reqId-feedContext-uri-postIndex_bot-${pref}-iSrMrL-"*.tsv \
     > "${FIGURES_DIR}/violin-best-of-feed-by-condition-${pref}.png"
 done
 
@@ -202,7 +202,7 @@ declare -A SCORER=(
   ["f"]="gemmaf"
 )
 
-for cond in 00rM iSrM iSrM3 iSrM5 iSrMN iSrMrL; do
+for cond in 00rM iSrMrL iSrM iSrM3 iSrM5 iSrMN; do
   for pref in 8 a f; do
     pref_label="${PREF_LABELS[${pref}]}"
     cond_label="${COND_LABELS[${cond}]}"
@@ -224,6 +224,49 @@ done
 ecdf_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "ecdf-multi-epoch-*.png" -type f | wc -l || true)
 (( ecdf_count == 18 )) || {
   echo "ERROR: expected 18 ECDF plots, got ${ecdf_count}";
+  exit 1;
+}
+
+echo ""
+echo "#########################################################################"
+echo ""
+echo "* Step 5: Plotting mean full-feed alignment over epoch by condition..."
+echo ""
+
+declare -A SCORER=(
+  ["8"]="gemma8"
+  ["a"]="gemmaa"
+  ["f"]="gemmaf"
+)
+
+for pref in 8 a f; do
+  pref_label="${PREF_LABELS[${pref}]}"
+  scorer="${SCORER[${pref}]}"
+
+  echo "    Plotting ${pref_label}..."
+
+  "${SCRIPT_DIR}/scripts/plot-full-feed-alignment-over-time.py" \
+    --scorer "${scorer}" \
+    --max-epoch "${MAX_EPOCH}" \
+    --title "Full-Feed Alignment Over Time (${pref_label})" \
+    --condition "00rM" \
+      "${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_bot-"${pref}"-00rM-*.tsv \
+    --condition "iSrMrL" \
+      "${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_bot-"${pref}"-iSrMrL-*.tsv \
+    --condition "iSrM" \
+      "${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_bot-"${pref}"-iSrM-*.tsv \
+    --condition "iSrM3" \
+      "${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_bot-"${pref}"-iSrM3-*.tsv \
+    --condition "iSrM5" \
+      "${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_bot-"${pref}"-iSrM5-*.tsv \
+    --condition "iSrMN" \
+      "${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_bot-"${pref}"-iSrMN-*.tsv \
+    > "${FIGURES_DIR}/full-feed-alignment-over-time-${pref}.png"
+done
+
+traj_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "full-feed-alignment-over-time-*.png" -type f | wc -l || true)
+(( traj_count == 3 )) || {
+  echo "ERROR: expected 3 trajectory plots, got ${traj_count}";
   exit 1;
 }
 
