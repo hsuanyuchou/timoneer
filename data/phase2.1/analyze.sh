@@ -192,3 +192,40 @@ violin_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "violin-best-of-feed-by-c
 
 echo ""
 echo "#########################################################################"
+echo ""
+echo "* Step 3: Plotting full-feed alignment ECDFs (Gemma, T=0 vs T=1008)..."
+echo ""
+
+declare -A SCORER=(
+  ["8"]="gemma8"
+  ["a"]="gemmaa"
+  ["f"]="gemmaf"
+)
+
+for cond in 00rM iSrM iSrMrL iSrM3 iSrM5 iSrMN; do
+  for pref in 8 a f; do
+    pref_label="${PREF_LABELS[${pref}]}"
+    cond_label="${COND_LABELS[${cond}]}"
+    scorer="${SCORER[${pref}]}"
+
+    echo "    Plotting ${pref_label} ${cond_label}..."
+
+    "${SCRIPT_DIR}/scripts/plot-ecdf-multi-epoch.py" \
+      --scorer "${scorer}" \
+      --epochs "0,144,288,1008" \
+      --window-size 1 \
+      --max-epoch "${MAX_EPOCH}" \
+      --title "Full-Feed Alignment ${pref_label} (${cond_label})" \
+      "${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_bot-"${pref}"-"${cond}"-*.tsv \
+      > "${FIGURES_DIR}/ecdf-multi-epoch-${pref}-${cond}.png"
+  done
+done
+
+ecdf_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "ecdf-multi-epoch-*.png" -type f | wc -l || true)
+(( ecdf_count == 18 )) || {
+  echo "ERROR: expected 18 ECDF plots, got ${ecdf_count}";
+  exit 1;
+}
+
+echo ""
+echo "#########################################################################"
