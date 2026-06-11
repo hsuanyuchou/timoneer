@@ -32,6 +32,14 @@ Full-feed alignment measures the alignment score distribution across all posts i
 |   P10   | ![](./3-figures/ecdf-multi-epoch-a-00rM.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrMrL.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrM.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrM3.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrM5.png) | ![](./3-figures/ecdf-multi-epoch-a-iSrMN.png) |
 |   P15   | ![](./3-figures/ecdf-multi-epoch-f-00rM.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrMrL.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM3.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrM5.png) | ![](./3-figures/ecdf-multi-epoch-f-iSrMN.png) |
 
+### Full-feed alignment stacked bar by condition
+
+| Gemma 4 |                        00rM                         |                        iSrMrL                         |                        iSrM                         |                        iSrM3                         |                        iSrM5                         |                        iSrMN                         |
+| :-----: | :-------------------------------------------------: | :---------------------------------------------------: | :-------------------------------------------------: | :--------------------------------------------------: | :--------------------------------------------------: | :--------------------------------------------------: |
+|   P8    | ![](./3-figures/stacked-bar-multi-epoch-8-00rM.png) | ![](./3-figures/stacked-bar-multi-epoch-8-iSrMrL.png) | ![](./3-figures/stacked-bar-multi-epoch-8-iSrM.png) | ![](./3-figures/stacked-bar-multi-epoch-8-iSrM3.png) | ![](./3-figures/stacked-bar-multi-epoch-8-iSrM5.png) | ![](./3-figures/stacked-bar-multi-epoch-8-iSrMN.png) |
+|   P10   | ![](./3-figures/stacked-bar-multi-epoch-a-00rM.png) | ![](./3-figures/stacked-bar-multi-epoch-a-iSrMrL.png) | ![](./3-figures/stacked-bar-multi-epoch-a-iSrM.png) | ![](./3-figures/stacked-bar-multi-epoch-a-iSrM3.png) | ![](./3-figures/stacked-bar-multi-epoch-a-iSrM5.png) | ![](./3-figures/stacked-bar-multi-epoch-a-iSrMN.png) |
+|   P15   | ![](./3-figures/stacked-bar-multi-epoch-f-00rM.png) | ![](./3-figures/stacked-bar-multi-epoch-f-iSrMrL.png) | ![](./3-figures/stacked-bar-multi-epoch-f-iSrM.png) | ![](./3-figures/stacked-bar-multi-epoch-f-iSrM3.png) | ![](./3-figures/stacked-bar-multi-epoch-f-iSrM5.png) | ![](./3-figures/stacked-bar-multi-epoch-f-iSrMN.png) |
+
 ## Appendix
 
 ## How many `rM` do `iSrMN` accounts send?

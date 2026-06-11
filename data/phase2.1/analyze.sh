@@ -193,7 +193,7 @@ violin_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "violin-best-of-feed-by-c
 echo ""
 echo "#########################################################################"
 echo ""
-echo "* Step 4: Plotting full-feed alignment ECDFs (Gemma, T=0 vs T=1008)..."
+echo "* Step 4.1: Plotting full-feed alignment ECDFs..."
 echo ""
 
 declare -A SCORER=(
@@ -213,8 +213,6 @@ for cond in 00rM iSrMrL iSrM iSrM3 iSrM5 iSrMN; do
     "${SCRIPT_DIR}/scripts/plot-ecdf-multi-epoch.py" \
       --scorer "${scorer}" \
       --epochs "0,144,288,1008" \
-      --window-size 1 \
-      --max-epoch "${MAX_EPOCH}" \
       --title "Full-Feed Alignment ${pref_label} (${cond_label})" \
       "${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_bot-"${pref}"-"${cond}"-*.tsv \
       > "${FIGURES_DIR}/ecdf-multi-epoch-${pref}-${cond}.png"
@@ -224,6 +222,35 @@ done
 ecdf_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "ecdf-multi-epoch-*.png" -type f | wc -l || true)
 (( ecdf_count == 18 )) || {
   echo "ERROR: expected 18 ECDF plots, got ${ecdf_count}";
+  exit 1;
+}
+
+echo ""
+echo "#########################################################################"
+echo ""
+echo "* Step 4.2: Plotting full-feed alignment stacked bar charts..."
+echo ""
+
+for cond in 00rM iSrMrL iSrM iSrM3 iSrM5 iSrMN; do
+  for pref in 8 a f; do
+    pref_label="${PREF_LABELS[${pref}]}"
+    cond_label="${COND_LABELS[${cond}]}"
+    scorer="${SCORER[${pref}]}"
+
+    echo "    Plotting ${pref_label} ${cond_label}..."
+
+    "${SCRIPT_DIR}/scripts/plot-stacked-bar-multi-epoch.py" \
+      --scorer "${scorer}" \
+      --epochs "0,9,18,36,72,144,288,1008" \
+      --title "Full-Feed Alignment ${pref_label} (${cond_label})" \
+      "${INTERIM_DIR}"/epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_bot-"${pref}"-"${cond}"-*.tsv \
+      > "${FIGURES_DIR}/stacked-bar-multi-epoch-${pref}-${cond}.png"
+  done
+done
+
+stacked_bar_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "stacked-bar-multi-epoch-*.png" -type f | wc -l || true)
+(( stacked_bar_count == 18 )) || {
+  echo "ERROR: expected 18 stacked bar plots, got ${stacked_bar_count}";
   exit 1;
 }
 

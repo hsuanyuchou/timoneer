@@ -52,6 +52,14 @@ def load_data(input_files: list[Path], score_column: str) -> pd.DataFrame:
     return combined_df
 
 
+def epoch_to_label(e: int) -> str:
+    hours = e * 10 / 60
+    if hours < 24:
+        return f"{int(hours)}H" if hours % 1 == 0 else f"{hours}H"
+    days = hours / 24
+    return f"{int(days)}D" if days % 1 == 0 else f"{days}D"
+
+
 def compute_ecdf(scores: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     scores_clean = scores[~np.isnan(scores)]
     scores_sorted = np.sort(scores_clean)
@@ -65,8 +73,6 @@ def plot_ecdf_multi_epoch(
     df: pd.DataFrame,
     score_column: str,
     target_epochs: list[int],
-    window_size: int,
-    max_epoch: int,
     title: str,
 ):
     cmap = sns.color_palette("crest", as_cmap=True)
@@ -76,18 +82,11 @@ def plot_ecdf_multi_epoch(
     color_max = max(sorted_targets)
 
     for t in sorted_targets:
-        t_lo = t
-        t_hi = min(max_epoch, t + window_size - 1)
-        df_window = df[(df["epoch"] >= t_lo) & (df["epoch"] <= t_hi)]
+        df_window = df[df["epoch"] == t]
         scores, cdf = compute_ecdf(df_window[score_column].values)
         mean_score = df_window[score_column].mean()
 
-        if window_size == 1:
-            label = r"\(T = {}\) (mean: {:.3f})".format(t, mean_score)
-        else:
-            label = r"\(T = {}$--${}".format(t_lo, t_hi) + r"\) (mean: {:.3f})".format(
-                mean_score
-            )
+        label = r"{} ({}) (mean: {:.3f})".format(t, epoch_to_label(t), mean_score)
 
         color_position = t / color_max if color_max > 0 else 0
         ax.step(scores, cdf, where="post", label=label, color=cmap(color_position))
@@ -124,18 +123,6 @@ if __name__ == "__main__":
         type=str,
         help="Epochs to plot (e.g. --epochs 0,1008)",
     )
-    parser.add_argument(
-        "--window-size",
-        type=int,
-        default=1,
-        help="Number of consecutive epochs to aggregate per curve (default: 1, no windowing)",
-    )
-    parser.add_argument(
-        "--max-epoch",
-        type=int,
-        default=1008,
-        help="Maximum epoch number, used to clamp window upper bound (default: 1008)",
-    )
     parser.add_argument("--title", type=str, default="")
 
     args = parser.parse_args()
@@ -143,6 +130,4 @@ if __name__ == "__main__":
     target_epochs = [int(e.strip()) for e in args.epochs.split(",")]
 
     df = load_data(args.input_files, args.scorer)
-    plot_ecdf_multi_epoch(
-        df, args.scorer, target_epochs, args.window_size, args.max_epoch, args.title
-    )
+    plot_ecdf_multi_epoch(df, args.scorer, target_epochs, args.title)
