@@ -95,6 +95,23 @@ tsv_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-alignmentSc
 echo ""
 echo "#########################################################################"
 echo ""
+echo "* Step 1.3: Joining Gemma scores to feed TSVs..."
+echo ""
+
+"${SCRIPT_DIR}/scripts/join-scores-to-feeds.py" \
+  --feeds-dir "${INTERIM_DIR}" \
+  --gemma-scores-dir "${SCRIPT_DIR}/0-raw-full-gemma" \
+  --output-dir "${INTERIM_DIR}"
+
+joined_count=$(find "${INTERIM_DIR}" -maxdepth 1 -name "epoch-timestamp-reqId-feedContext-uri-gemma8-gemmaa-gemmaf_*.tsv" -type f | wc -l || true)
+(( joined_count == 101 )) || {
+  echo "ERROR: expected 101 joined TSV files, got ${joined_count}";
+  exit 1;
+}
+
+echo ""
+echo "#########################################################################"
+echo ""
 echo "* Step 2: Plotting best-of-feed alignment trajectories..."
 echo ""
 
