@@ -1,0 +1,28 @@
+#########################################################################
+
+Step 1: Generate to-be-scored URIs from 1-interim/feed*.tsv
+
+Using existing URIs file: data/phase2.1/1-interim/uris-to-be-scored.tsv
+
+Total URIs to score: 183662
+Total API calls (max): 550986 (3 preferences)
+
+#########################################################################
+
+Step 2: Score all 3 preferences in parallel
+
+==================================================
+[2026-06-10 19:58:27] Launching preference 8 in background...
+==================================================
+==================================================
+[2026-06-10 19:58:27] Launching preference a in background...
+==================================================
+==================================================
+[2026-06-10 19:58:27] Launching preference f in background...
+==================================================
+
+All 3 preference jobs launched. Waiting for completion...
+
+#########################################################################
+
+ERROR: 3 of 3 preference job(s) failed. Check log files for details.

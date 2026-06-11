@@ -1,0 +1,35 @@
+#########################################################################
+
+Step 1: Generate to-be-scored URIs from 1-interim/feed*.tsv
+
+Using existing URIs file: data/phase2.1/1-interim/uris-to-be-scored.tsv
+
+Total URIs to score: 183662
+Total API calls (max): 550986 (3 preferences)
+
+#########################################################################
+
+Step 2: Score all 3 preferences in parallel
+
+==================================================
+[2026-06-10 22:01:39] Launching preference 8 in background...
+==================================================
+==================================================
+[2026-06-10 22:01:39] Launching preference a in background...
+==================================================
+==================================================
+[2026-06-10 22:01:39] Launching preference f in background...
+==================================================
+
+All 3 preference jobs launched. Waiting for completion...
+
+#########################################################################
+
+[OK] All scoring completed!
+
+Check results:
+  - Output files: ls -lh data/phase2.1/0-raw-full-gemma/scores-*-gemma.jsonl
+  - Log files:    ls -lh data/phase2.1/0-raw-full-gemma/logs/
+  - Check errors: grep -l 'error' data/phase2.1/0-raw-full-gemma/logs/*_cron.err 2>/dev/null || true
+
+Expected: 3 output files (scores-8-gemma.jsonl, scores-a-gemma.jsonl, scores-f-gemma.jsonl)

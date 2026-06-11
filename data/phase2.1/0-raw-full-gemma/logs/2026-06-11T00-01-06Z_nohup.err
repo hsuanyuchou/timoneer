@@ -1,0 +1,4 @@
+nohup: ignoring input
+scripts/score-full-feed-with-gemma.sh: line 71: 3265348 Hangup                     pnpm exec ts-node --ignoreDiagnostics 2345 scripts/score-full-feed-with-gemma.ts --preference "${PREF}" --uris-file "${URIS_FILE}" "${FEED_DIR}" >> "${LOG_BASE}_cron.out" 2>> "${LOG_BASE}_cron.err"
+scripts/score-full-feed-with-gemma.sh: line 71: 3265351 Hangup                     pnpm exec ts-node --ignoreDiagnostics 2345 scripts/score-full-feed-with-gemma.ts --preference "${PREF}" --uris-file "${URIS_FILE}" "${FEED_DIR}" >> "${LOG_BASE}_cron.out" 2>> "${LOG_BASE}_cron.err"
+scripts/score-full-feed-with-gemma.sh: line 71: 3265354 Hangup                     pnpm exec ts-node --ignoreDiagnostics 2345 scripts/score-full-feed-with-gemma.ts --preference "${PREF}" --uris-file "${URIS_FILE}" "${FEED_DIR}" >> "${LOG_BASE}_cron.out" 2>> "${LOG_BASE}_cron.err"
