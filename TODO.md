@@ -1,7 +1,9 @@
 # TODO
 
 - [ ] analyze Phase 2.1 full-feed scores
-- [ ] why P8 < P10 < P15 for inter-human but P10 < P8, P15 for human-LLMs?
+  - [ ] write up observations and implications in README.md
+  - [ ] formal statistical testing (e.g., Kruskal-Wallis + pairwise at T=1008, or a mixed-effects model over time) to support RQ 2.2 claims.
+- [ ] Phase 2, why P8 < P10 < P15 for inter-human but P10 < P8, P15 for human-LLMs?
 - [ ] related work section: papers seeds
 
 ## Writing
