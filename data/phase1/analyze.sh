@@ -110,13 +110,13 @@ for signal in "${SIGNALS[@]}"; do
       "${SCRIPT_DIR}/scripts/analyze-post-reappearance.py" \
         "${feed_file}" \
         "${interaction_file}" \
-        > "${PROCESSED_DIR}/reappearance-bot-${signal}-${replica}.txt"
+        > "${PROCESSED_DIR}/reappearance-bot-${signal}-${replica}.tsv"
     fi
   done
 done
 
-reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-*.txt" -type f | wc -l || true)
-echo "* Generated ${reappearance_count} reappearance reports"
+reappearance_count=$(find "${PROCESSED_DIR}" -maxdepth 1 -name "reappearance-*.tsv" -type f | wc -l || true)
+echo "* Generated ${reappearance_count} reappearance TSVs"
 echo ""
 echo ""
 echo "#########################################################################"

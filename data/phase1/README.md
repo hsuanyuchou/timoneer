@@ -64,12 +64,33 @@ We conducted 9999 random permutations to provide the p-value precision of 0.0001
 
 ### 1.1 Read receipts (post-level)
 
+For each bot, we check whether each interacted post ever reappears in any subsequent feed request by that same bot.
+
+|                        | unique posts interacted | reappeared count |  reappear %  |
+| ---------------------- | :---------------------: | :--------------: | :----------: |
+| **`requestLess`**      |          1--1           |       0--0       |  0.00--0.00  |
+| `requestMore`          |         88--95          |      85--91      | 96.59--97.83 |
+| **`clickthroughItem`** |        274--287         |       0--0       |  0.00--0.00  |
+| `clickthroughAuthor`   |         75--87          |      58--68      | 75.32--80.49 |
+| `clickthroughReposter` |         73--75          |      61--64      | 82.43--86.30 |
+| `clickthroughEmbed`    |         77--85          |      62--64      | 74.70--80.52 |
+| **`interactionSeen`**  |        303--313         |       0--0       |  0.00--0.00  |
+| **`interactionLike`**  |        335--337         |       0--0       |  0.00--0.00  |
+| `interactionRepost`    |         90--95          |      84--89      | 92.63--95.65 |
+| `interactionReply`     |         86--107         |     82--103      | 92.63--97.80 |
+| `interactionQuote`     |         93--96          |      85--90      | 90.43--94.74 |
+| `interactionShare`     |         91--100         |      86--96      | 91.49--96.97 |
+
+source: `2-processed/reappearance-bot-{signal}-{replica}.tsv`
+
 The following four signal types cause interacted posts to never reappear in any of the future feeds:
 
 - `requestLess`
 - `clickthroughItem`
 - `interactionSeen`
 - `interactionLike`
+
+- [ ] TODO: check if `rL` at feedContext values other than `t-pets-blip2` also has 0% reappearance rate.
 
 ### 1.2 feedContext Patterns (feedContext-level)
 

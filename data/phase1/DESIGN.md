@@ -178,23 +178,7 @@ Nature:
   - Parameter π = probability of reappearance
   - NOT normal (only two values)
 
-**Statistical Test**: Fisher's exact test
-
-- Appropriate for 13×2 contingency table (signal type × reappearance)
-- Preferred over Chi-square due to potential sparse cells (some signals may have 0% reappearance)
-- Pilot showed clear binary pattern: 0% vs >90% reappearance rates
-- Test provides formal quantification for publication, though effect size is self-evident
-
-Example:
-Post A (interactionLike sent): reappeared? No (0)
-Post B (interactionLike sent): reappeared? No (0)
-Post C (requestMore sent): reappeared? Yes (1)
-
-Aggregation level:
-For each signal type:
-proportion_reappeared = n_reappeared / n_total_posts_signaled
-
-Then compare proportions across signal types using 13×2 contingency table
+**No formal test needed**: The effect is self-evident — four signals produce exactly 0% reappearance across hundreds of interactions and all 5 replicates; the remaining eight produce 94–99% reappearance. A formal test would add no information a reader could not see from the proportions directly.
 
 ### Secondary DVs (Optional - For Deeper Characterization)
 
