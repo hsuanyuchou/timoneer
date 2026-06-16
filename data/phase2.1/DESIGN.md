@@ -1,4 +1,4 @@
-# Phase 2.1: Push-Pull Signaling, Signal Density and Adaptive Signaling
+# Phase 2.1: Push-Pull Signaling, Signal Breadth and Adaptive Breadth Signaling
 
 ## Overview
 
@@ -18,15 +18,15 @@ These are combined into a single experiment because they share a control group, 
 - **RQ2.1a**: Does push-pull signaling (1 `requestMore` + 1 `requestLess` per fetch) achieve higher steady-state alignment than positive-only?
 - **RQ2.1b**: Is the benefit of push-pull signaling preference-dependent (e.g., stronger for P15 which has explicit exclusion goals)?
 
-**RQ2.2 (Signal Density)**
+**RQ2.2 (Signal Breadth)**
 
 - **RQ2.2a**: Does sending 3 or 5 `requestMore` signals per fetch produce faster convergence than 1?
 - **RQ2.2b**: Does higher signal density raise the steady-state alignment ceiling (especially for P8, which plateaued at ~0.65 in Phase 2)?
 - **RQ2.2c**: Is there a dose-response relationship, or do diminishing returns appear quickly?
 
-**RQ2.3 (Adaptive Signaling)**
+**RQ2.3 (Adaptive Breadth Signaling)**
 
-- **RQ2.3a**: Does adaptive signaling (topN — LLM recommends all aligned posts, no fixed cap) outperform the best fixed-N condition at steady state?
+- **RQ2.3a**: Does adaptive breadth signaling (topN — LLM recommends all aligned posts, no fixed cap) outperform the best fixed-N condition at steady state?
 - **RQ2.3b**: How does the distribution of N per fetch evolve over time — does the LLM signal more posts as the feed personalizes?
 - **RQ2.3c**: Does topN converge faster than top1 for hard preferences (P8) where fixed-N conditions are limited by content availability?
 
@@ -348,7 +348,7 @@ Primary comparison: **top-and-bottom vs. top1** (does adding negative signal hel
 - Pairwise Mann-Whitney U with Bonferroni correction: top-and-bottom vs. top1
 - ANOSIM on feedContext composition: top-and-bottom vs. top1 (does the negative signal shift feedContext composition beyond what positive-only achieves?)
 
-### RQ2.2: Signal Density
+### RQ2.2: Signal Breadth
 
 Primary comparison: **top3, top5 vs. top1**
 
@@ -356,7 +356,7 @@ Primary comparison: **top3, top5 vs. top1**
 - Convergence time comparison: mixed-effects model with N as predictor
 - Dose-response summary: median steady-state alignment vs. N (per preference)
 
-### RQ2.3: Adaptive Signaling
+### RQ2.3: Adaptive Breadth Signaling
 
 Primary comparison: **topN vs. top3 and top5**
 
@@ -414,5 +414,5 @@ Phase 2.1 results directly inform Phase 3 design:
 
 - If top-and-bottom outperforms positive-only → Phase 3 decay and switch experiments should use top-and-bottom steering
 - If top3 or top5 raises P8's ceiling → Phase 3 decay experiments should use the effective signal density (so that there is a meaningful personalized state to observe decaying)
-- If topN outperforms all fixed-N conditions → Phase 3 and future deployed systems should use adaptive signaling as the default strategy
+- If topN outperforms all fixed-N conditions → Phase 3 and future deployed systems should use adaptive breadth signaling as the default strategy
 - If top1 replication fails (alignment deviates from Phase 2) → investigate algorithm change before proceeding to longitudinal Phase 3
