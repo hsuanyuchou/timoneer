@@ -1,7 +1,6 @@
 # TODO
 
 - [ ] 1. Formal statistical tests for Phase 1, 2 and 2.1
-  - [ ] 1.1 **[P1, blocks submission]** Fisher's exact test for read receipts (RQ1d): 13×2 contingency table (signal type × post reappearance)
   - [ ] 1.2 **[P2, blocks submission]** ANOSIM / Mann-Whitney U on steady-state alignment: each LLM-guided group vs. control and vs. random `requestMore` (RQ2a, RQ5a)
   - [ ] 1.3 **[P2, blocks submission]** Kruskal-Wallis across 6 signal types within each preference; report null result with p-value (RQ3a)
   - [ ] 1.4 **[P2, blocks submission]** Pairwise Mann-Whitney U on steady-state alignment across P8, P10, P15 within same signal type (RQ4a)
