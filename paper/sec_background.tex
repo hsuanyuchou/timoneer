@@ -1,6 +1,14 @@
 \section{Background and Related Work}
 
+\subsection{Social media recommendation algorithms}
+% Summarize known recommendation systems and how they work.
+% They serve as foundational underpins to our work.
+%
+% How feeds work: engagement signals as implicit feedback, ranking pipelines
+
 \subsection{Feed auditing}
+% Empirical studies of engagement signals and how they affect use feeds.
+%
 % How platforms respond to signals
 % reverse-engineering personalization
 
@@ -18,20 +26,10 @@
 % yan_auditing_2026,
 % ye_auditing_2025,
 
-\subsection{User-facing controls}
+\subsection{User-aligned feed generation}
+% Summarize bonsai like work for use aligned feed generation.
+%
 % What agency users have; e.g., Bonsai, Alexandria
-
-% Bonsai curates content via sourcing steps
-% (network, search, third-party feeds, starter packs)
-% the last two are Bluesky-specific,
-% so despite the platform-agnostic claim,
-% the framework degrades on closed platforms
-% where only network/search sourcing is possible.
-% Our approach doesn't depend on sourcing at all
-% it works entirely through the platform's own recommendation engine,
-% steered via interaction signals
-% that exist on every platform collecting behavioral feedback (likes, replays, skips, etc.).
-% The generalizability argument is therefore stronger than Bonsai's.
 
 % bhargava_gobo_2019,
 % el_malki_bonsai_2026,
@@ -46,11 +44,20 @@
 % noauthor_does_nodate,
 % vombatkere_tiktok_2024
 
+% Bonsai curates content via sourcing steps
+% (network, search, third-party feeds, starter packs)
+% the last two are Bluesky-specific,
+% so despite the platform-agnostic claim,
+% the framework degrades on closed platforms
+% where only network/search sourcing is possible.
+% Our approach doesn't depend on sourcing at all
+% it works entirely through the platform's own recommendation engine,
+% steered via interaction signals
+% that exist on every platform collecting behavioral feedback (likes, replays, skips, etc.).
+% The generalizability argument is therefore stronger than Bonsai's.
+
 \subsection{Decentralized social networks}
 % AT Protocol / Bluesky architecture
 
 % kleppmann_bluesky_2024,
 % liu_understanding_2025,
-
-\subsection{LLM as ranker/relevance judge}
-% Using LLMs for preference-aligned content selection
