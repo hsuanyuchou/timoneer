@@ -1,7 +1,22 @@
 # TODO
 
+- [ ] 1. Formal statistical tests for Phase 1, 2 and 2.1
+  - [ ] 1.1 **[P1, blocks submission]** Fisher's exact test for read receipts (RQ1d): 13×2 contingency table (signal type × post reappearance)
+  - [ ] 1.2 **[P2, blocks submission]** ANOSIM / Mann-Whitney U on steady-state alignment: each LLM-guided group vs. control and vs. random `requestMore` (RQ2a, RQ5a)
+  - [ ] 1.3 **[P2, blocks submission]** Kruskal-Wallis across 6 signal types within each preference; report null result with p-value (RQ3a)
+  - [ ] 1.4 **[P2, blocks submission]** Pairwise Mann-Whitney U on steady-state alignment across P8, P10, P15 within same signal type (RQ4a)
+  - [ ] 1.5 **[P2.1, blocks submission]** Kruskal-Wallis + pairwise Mann-Whitney U (Bonferroni) on steady-state alignment (T=937–1008): top-and-bottom vs. top1 (RQ2.1a)
+  - [ ] 1.6 **[P2.1, blocks submission]** Kruskal-Wallis on steady-state alignment: top3, top5 vs. top1; mixed-effects model for convergence time (RQ2.2a/b)
+  - [ ] 1.7 **[P2.1, probably needed]** Mann-Whitney U on steady-state alignment: `00rM` vs. `iSrM` (interactionSeen suppression effect)
+  - [ ] 1.8 **[P2.1, probably needed]** Kruskal-Wallis on steady-state alignment: topN vs. top3 and top5 (RQ2.3a)
+- [ ] 2. Re-score posts with images or video in Phase 2 by Gemma 4. Check if Tau-b would be higher than before (where only alt-text is provided)?
+- [ ] 3. Signal compounding / theoretical ceiling (Phase 2.0)
+- [ ] 4. Signal dosage (Phase 2.2)
+     Addresses a live confound in RQ2.2. The breadth effect interpretation (specificity vs. volume) currently assumes dosage is fixed; dosage tests separate these mechanisms. Important for a strong causal story.
+- [ ] 5. rL signal breadth (Phase 2.3)
+     Extends the push-pull finding but not load-bearing. The paper's main rL finding (push-pull beats single-signal) stands without it.
+- [ ] 6. Weekly related-work excerpts
 - [ ] analyze Phase 2.1 full-feed scores
-  - [ ] write up observations and implications in README.md
   - [ ] formal statistical testing (e.g., Kruskal-Wallis + pairwise at T=1008, or a mixed-effects model over time) to support RQ 2.2 claims.
 - [ ] Phase 2, why P8 < P10 < P15 for inter-human but P10 < P8, P15 for human-LLMs?
 - [ ] related work section: papers seeds
@@ -17,6 +32,7 @@
 
 ## Analyses
 
+- [ ] Kruskal--Wallis and pairwise comparisons at T=1008 are pending.
 - [ ] score Phase 2.1 best-of-feed public / 0-iS0 / 0-iSrM alignment with preferences
 - [on-going] check overlap over time per feedContext categories to establish where personalization happens
 - [ ] Phase 2.1 analysis blockers for Phase 3 design
@@ -28,7 +44,7 @@
   - [ ] RQ2.1b — is the push-pull benefit preference-dependent (stronger for P15)?
   - [ ] RQ2.2a — does top3/top5 produce faster convergence than top1?
   - [ ] RQ2.2c — dose-response: is the gain from top3→top5 smaller than top1→top3?
-  - [ ] RQ2.3b — how does the distribution of N per fetch evolve as the feed personalizes?
+  - [ ] RQ2.3b — how does the distribution of N per fetch evolve as the feed personalizes? Plot mean N per epoch over time for each preference group; current appendix only reports the 7-day average.
   - [ ] RQ2.3c — does topN converge faster than top1 specifically for P8?
 - [ ] Phase 2 statistical analysis
   - Paired t-test: Δ alignment (T=144 - T=0) within each group
