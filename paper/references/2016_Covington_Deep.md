@@ -34,3 +34,17 @@ This paper describes YouTube's recommendation system architecture, which uses de
   - Impression history (whether user was recently shown this video but did not click) is used to introduce "churn" in recommendations and prevent repetition.
 - signals mentioned but not used:
   - Thumbs up/down and in-product surveys are too sparse
+
+## Positioning
+
+- **Covington et al. (2016)** establishes the foundational two-stage funnel (candidate generation -> ranking) and shows how deep learning outperforms matrix factorization for learning user/video embeddings from implicit watch signals.
+- **Zhao et al. (2019)** extends this by replacing the single ranking objective with a multi-task framework that jointly optimizes multiple signal types (clicks, watches, likes, dismissals).
+- **Liu et al. (2023)** applies the multi-task framework to immersive short-form feeds where clicks disappear entirely, requiring a richer and sparser signal set.
+
+## Relevance to Timoneer
+
+- **Signals as the primary steering mechanism:** Covington et al. demonstrate empirically that engagement signals (watches, watch time) are the primary input to the recommendation model---this validates Timoneer's core premise that signals sent by bot accounts will steer the feed.
+- **Implicit vs. explicit signals:** The paper's preference for implicit signals over explicit signals because of abundance establishes that signal frequency and availability shape what platforms optimize for, not just signal intent.
+- **Training label determines ranking objective:** The observation that the choice of training label (watch time vs. click probability) dramatically affects ranking behavior implies that Timoneer's experiments with different signal types will reveal what Bluesky's feed generator treats as its loss function.
+- **Feature interaction via depth:** The paper shows that adding network depth improves performance by capturing nonlinear interactions between features, suggesting that Bluesky may combine multiple signal types in nonlinear ways, not as simple weighted sums.
+- **Time-dependent effects:** The "example age" feature demonstrates that engagement signals are time-sensitive (videos have higher watch probability immediately after upload). This suggests Timoneer's time-series analysis of signal effects (convergence rate, steady-state alignment) is the right methodological approach.

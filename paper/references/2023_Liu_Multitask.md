@@ -2,7 +2,7 @@
 
 ## Overview
 
-This paper extends Zhao et al.'s multi-task ranking framework to short-form video (SFV) immersive feeds, where a single video occupies the full screen and there are no explicit clicks. For the BRW, its value is in establishing that the signal-driven ranking model holds even when the interaction paradigm shifts: behavioral signals beyond clicks (e.g., watches, loops, likes, shares, comments)remain the causal training inputs that drive ranking.
+This paper extends Zhao et al.'s multi-task ranking framework to short-form video (SFV) immersive feeds, where a single video occupies the full screen and there are no explicit clicks. For the BRW, its value is in establishing that the signal-driven ranking model holds even when the interaction paradigm shifts: behavioral signals beyond clicks (e.g., watches, likes, shares, comments) remain the causal training inputs that drive ranking.
 
 ## Signal Taxonomy
 
@@ -27,5 +27,5 @@ The key addition for SFV: because there are no clicks to anchor position, a new 
 
 ## Relevance to Timoneer
 
-- Establishes that the signal -> ranking causal chain holds in no-click, immersive feed contexts — the same interaction paradigm as Bluesky's Discover feed.
-- The dense/sparse distinction maps onto Timoneer's Phase 1 findings: signals with high natural frequency (`interactionSeen`) produced no effect, while lower-frequency but higher-intent signals (`requestMore`, `interactionLike`) produced strong effects — consistent with platforms needing to calibrate signal influence by type.
+- Establishes that the signal -> ranking causal chain holds in no-click, immersive feed contexts---the same interaction paradigm as Bluesky's Discover feed.
+- The dense/sparse distinction maps onto Timoneer's Phase 1 findings: signals with high natural frequency (`interactionSeen`) produced no effect, while lower-frequency but higher-intent signals (`requestMore`, `interactionLike`) produced strong effects---consistent with platforms needing to calibrate signal influence by type.
