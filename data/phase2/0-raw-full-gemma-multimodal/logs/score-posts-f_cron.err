@@ -1,0 +1,243 @@
+❌ Error using LLM to find relevant post: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:hjv72joxm4hhdjy4jscunq2z/bafkreidhy7wcxyef565ay7wpryig4rbs7gmmdmauzosfo7exvc4jas5vsu'
+    at APIError.generate (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePost (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:216:24)
+    at async processPostFile (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:425:20)
+    at async main (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:468:3) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 19 Jun 2026 21:42:42 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:hjv72joxm4hhdjy4jscunq2z/bafkreidhy7wcxyef565ay7wpryig4rbs7gmmdmauzosfo7exvc4jas5vsu'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+❌ Error scoring at://did:plc:hjv72joxm4hhdjy4jscunq2z/app.bsky.feed.post/3mkh3v5q7yc2t: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:hjv72joxm4hhdjy4jscunq2z/bafkreidhy7wcxyef565ay7wpryig4rbs7gmmdmauzosfo7exvc4jas5vsu'
+❌ Error using LLM to find relevant post: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vcrutrotn5ocou5a4nov63lm/bafkreibkisgfnjhlqchxedmblo4vmuypjcsnrn6ahqbned4bibw4onhbz4'
+    at APIError.generate (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePost (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:216:24)
+    at async processPostFile (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:425:20)
+    at async main (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:468:3) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 19 Jun 2026 21:42:55 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vcrutrotn5ocou5a4nov63lm/bafkreibkisgfnjhlqchxedmblo4vmuypjcsnrn6ahqbned4bibw4onhbz4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+❌ Error scoring at://did:plc:vcrutrotn5ocou5a4nov63lm/app.bsky.feed.post/3mkjrb5yig22v: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vcrutrotn5ocou5a4nov63lm/bafkreibkisgfnjhlqchxedmblo4vmuypjcsnrn6ahqbned4bibw4onhbz4'
+❌ Error using LLM to find relevant post: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ia4tfda27haswrhgeph5l5rl/bafkreieoodyhblgttcipytjzkwknwsfbuce5vmrrqw5h2a62cihxnodzkq'
+    at APIError.generate (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePost (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:216:24)
+    at async processPostFile (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:425:20)
+    at async main (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:468:3) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 19 Jun 2026 21:43:08 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ia4tfda27haswrhgeph5l5rl/bafkreieoodyhblgttcipytjzkwknwsfbuce5vmrrqw5h2a62cihxnodzkq'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+❌ Error scoring at://did:plc:ia4tfda27haswrhgeph5l5rl/app.bsky.feed.post/3mkjwtg4gus2e: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ia4tfda27haswrhgeph5l5rl/bafkreieoodyhblgttcipytjzkwknwsfbuce5vmrrqw5h2a62cihxnodzkq'
+❌ Error using LLM to find relevant post: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:sp4tcwqzb3zjy5glkuqighfd/bafkreihegvjmv7c5cvewm7tyajfinf24jxmxruicmxvtpz24xvrgrqib6u'
+    at APIError.generate (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePost (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:216:24)
+    at async processPostFile (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:425:20)
+    at async main (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:468:3) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 19 Jun 2026 21:43:41 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:sp4tcwqzb3zjy5glkuqighfd/bafkreihegvjmv7c5cvewm7tyajfinf24jxmxruicmxvtpz24xvrgrqib6u'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+❌ Error scoring at://did:plc:sp4tcwqzb3zjy5glkuqighfd/app.bsky.feed.post/3mkj7sxegdk2n: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:sp4tcwqzb3zjy5glkuqighfd/bafkreihegvjmv7c5cvewm7tyajfinf24jxmxruicmxvtpz24xvrgrqib6u'
+❌ Error using LLM to find relevant post: InternalServerError: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:czrdd4p62tylu6zvfxopdacs/bafkreibk6xrrpygeahlvciwelcbuezmvzqdmmw3x7e65ytd5v4hmkbe7ga/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePost (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:216:24)
+    at async processPostFile (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:425:20)
+    at async main (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:468:3) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 19 Jun 2026 21:45:49 GMT',
+    server: 'uvicorn',
+    'content-length': '244',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://video.bsky.app/watch/did:plc:czrdd4p62tylu6zvfxopdacs/bafkreibk6xrrpygeahlvciwelcbuezmvzqdmmw3x7e65ytd5v4hmkbe7ga/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+❌ Error scoring at://did:plc:czrdd4p62tylu6zvfxopdacs/app.bsky.feed.post/3mkjgr7ehs22m: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:czrdd4p62tylu6zvfxopdacs/bafkreibk6xrrpygeahlvciwelcbuezmvzqdmmw3x7e65ytd5v4hmkbe7ga/thumbnail.jpg'
+❌ Error using LLM to find relevant post: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:5jyjhfqxqlv25f4ditvesgu6/bafkreiagcb6s6wjb5y2azwu2n3mgrvc3bzgbolbamjlwinn6eltlgrs7ui'
+    at APIError.generate (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePost (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:216:24)
+    at async processPostFile (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:425:20)
+    at async main (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:468:3) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 19 Jun 2026 21:46:27 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:5jyjhfqxqlv25f4ditvesgu6/bafkreiagcb6s6wjb5y2azwu2n3mgrvc3bzgbolbamjlwinn6eltlgrs7ui'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+❌ Error scoring at://did:plc:5jyjhfqxqlv25f4ditvesgu6/app.bsky.feed.post/3mkgqdb6rw225: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:5jyjhfqxqlv25f4ditvesgu6/bafkreiagcb6s6wjb5y2azwu2n3mgrvc3bzgbolbamjlwinn6eltlgrs7ui'
+❌ Error using LLM to find relevant post: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vhxdshmtpi2yx5x3wwfe7uv6/bafkreiabbl5op375lxdxaiyr6q7npvthns3oz2gis2c4ny4ec73yxxgnl4'
+    at APIError.generate (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePost (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:216:24)
+    at async processPostFile (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:425:20)
+    at async main (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:468:3) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 19 Jun 2026 21:47:38 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vhxdshmtpi2yx5x3wwfe7uv6/bafkreiabbl5op375lxdxaiyr6q7npvthns3oz2gis2c4ny4ec73yxxgnl4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+❌ Error scoring at://did:plc:vhxdshmtpi2yx5x3wwfe7uv6/app.bsky.feed.post/3mkjm4qo3qc2r: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vhxdshmtpi2yx5x3wwfe7uv6/bafkreiabbl5op375lxdxaiyr6q7npvthns3oz2gis2c4ny4ec73yxxgnl4'
+❌ Error using LLM to find relevant post: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:kenz2gx6i7irr2mrqyu2hpgz/bafkreib6kzlxocmqfmrqxr3syl4nqrlvgaucmgaxsubj34fmw5xyf3uppq'
+    at APIError.generate (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePost (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:216:24)
+    at async processPostFile (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:425:20)
+    at async main (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:468:3) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 19 Jun 2026 21:48:43 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:kenz2gx6i7irr2mrqyu2hpgz/bafkreib6kzlxocmqfmrqxr3syl4nqrlvgaucmgaxsubj34fmw5xyf3uppq'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+❌ Error scoring at://did:plc:kenz2gx6i7irr2mrqyu2hpgz/app.bsky.feed.post/3mkjuvk5w7s2y: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:kenz2gx6i7irr2mrqyu2hpgz/bafkreib6kzlxocmqfmrqxr3syl4nqrlvgaucmgaxsubj34fmw5xyf3uppq'
+❌ Error using LLM to find relevant post: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:2jwk44jvmowejvubl2yij6bu/bafkreifsnqiektnixy3yziufw3xgky3jrwwocbzayoi57tvlhhfrumrtei'
+    at APIError.generate (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/timoneer/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePost (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:216:24)
+    at async processPostFile (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:425:20)
+    at async main (/chroma/hychou/timoneer/scripts/score-posts-with-gemma-multimodal.ts:468:3) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 19 Jun 2026 21:54:57 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:2jwk44jvmowejvubl2yij6bu/bafkreifsnqiektnixy3yziufw3xgky3jrwwocbzayoi57tvlhhfrumrtei'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+❌ Error scoring at://did:plc:2jwk44jvmowejvubl2yij6bu/app.bsky.feed.post/3mkjrxz4m722b: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:2jwk44jvmowejvubl2yij6bu/bafkreifsnqiektnixy3yziufw3xgky3jrwwocbzayoi57tvlhhfrumrtei'
