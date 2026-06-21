@@ -7,15 +7,17 @@
 
 Sanity check before comparing multimodal vs text-only Gemma scoring: any post
 *without* media content feeds the exact same (text-only) input to both
-pipelines, so its alignmentScore must be identical. A mismatch would mean
-run-to-run nondeterminism is confounding the comparison; an exact match
-confirms the later image-effect comparison is sound.
+pipelines, so both its alignmentScore AND its reasoning must be identical. A
+mismatch would mean run-to-run nondeterminism is confounding the comparison; an
+exact match confirms the later image-effect comparison is sound.
 
 For each preference in {8, a, f}, compares score_textonly(post, pref) against
 score_multimodal(post, pref) for every post in posts-at-epochs-0-and-144.tsv
-that is NOT listed in posts-at-epochs-0-and-144-with-image-urls.tsv.
+that is NOT listed in posts-at-epochs-0-and-144-with-image-urls.tsv. Both the
+alignmentScore and the reasoning string must agree.
 
-Exits non-zero if any compared score is missing or mismatched.
+Exits non-zero if any compared result is missing, or if the score or reasoning
+mismatches.
 """
 
 import argparse
@@ -39,11 +41,11 @@ def read_uri_column(path: Path) -> list[str]:
     return uris
 
 
-def load_scores(path: Path) -> dict[str, float]:
-    """Map post uri -> alignmentScore from a Gemma scores JSONL file."""
+def load_results(path: Path) -> dict[str, tuple[float, str]]:
+    """Map post uri -> (alignmentScore, reasoning) from a Gemma scores JSONL."""
     if not path.is_file():
         raise FileNotFoundError(f"missing scores file: {path}")
-    scores: dict[str, float] = {}
+    results: dict[str, tuple[float, str]] = {}
     with path.open() as f:
         for lineno, line in enumerate(f, start=1):
             line = line.strip()
@@ -56,15 +58,15 @@ def load_scores(path: Path) -> dict[str, float]:
             # no alignmentScore and are always media posts, excluded anyway.
             if "alignmentScore" not in message:
                 continue
-            score = message["alignmentScore"]
-            if uri in scores and scores[uri] != score:
+            result = (message["alignmentScore"], message["reasoning"])
+            if uri in results and results[uri] != result:
                 print(
                     f"  WARN {path.name}:{lineno} duplicate uri {uri} "
-                    f"with differing score {scores[uri]} -> {score}",
+                    f"with differing result {results[uri]} -> {result}",
                     file=sys.stderr,
                 )
-            scores[uri] = score
-    return scores
+            results[uri] = result
+    return results
 
 
 def main() -> int:
@@ -107,35 +109,48 @@ def main() -> int:
 
     overall_ok = True
     for pref in PREFERENCES:
-        textonly = load_scores(args.textonly_dir / f"scores-{pref}-gemma.jsonl")
-        multimodal = load_scores(args.mm_dir / f"scores-{pref}-gemma-mm.jsonl")
+        textonly = load_results(args.textonly_dir / f"scores-{pref}-gemma.jsonl")
+        multimodal = load_results(args.mm_dir / f"scores-{pref}-gemma-mm.jsonl")
 
         missing: list[str] = []
-        mismatched: list[tuple[str, float, float]] = []
+        score_mismatches: list[tuple[str, float, float]] = []
+        reasoning_mismatches: list[tuple[str, str, str]] = []
         for uri in nonimage_uris:
             if uri not in textonly or uri not in multimodal:
                 missing.append(uri)
                 continue
-            if textonly[uri] != multimodal[uri]:
-                mismatched.append((uri, textonly[uri], multimodal[uri]))
+            t_score, t_reason = textonly[uri]
+            m_score, m_reason = multimodal[uri]
+            if t_score != m_score:
+                score_mismatches.append((uri, t_score, m_score))
+            if t_reason != m_reason:
+                reasoning_mismatches.append((uri, t_reason, m_reason))
 
-        ok = not missing and not mismatched
+        ok = not missing and not score_mismatches and not reasoning_mismatches
         overall_ok = overall_ok and ok
         verdict = "PASS" if ok else "FAIL"
         print(
             f"[pref {pref}] {verdict}: {len(nonimage_uris)} compared, "
-            f"{len(missing)} missing, {len(mismatched)} mismatched"
+            f"{len(missing)} missing, {len(score_mismatches)} score-mismatched, "
+            f"{len(reasoning_mismatches)} reasoning-mismatched"
         )
         for uri in missing:
             in_text = uri in textonly
             in_mm = uri in multimodal
             print(f"    MISSING {uri} (text-only={in_text}, multimodal={in_mm})")
-        for uri, t, m in mismatched:
-            print(f"    MISMATCH {uri}: text-only={t} multimodal={m}")
+        for uri, t, m in score_mismatches:
+            print(f"    SCORE MISMATCH {uri}: text-only={t} multimodal={m}")
+        for uri, t, m in reasoning_mismatches:
+            print(f"    REASONING MISMATCH {uri}:")
+            print(f"        text-only:  {t}")
+            print(f"        multimodal: {m}")
         print()
 
     if overall_ok:
-        print("OVERALL PASS: media-free posts score identically across pipelines.")
+        print(
+            "OVERALL PASS: media-free posts score and reason identically "
+            "across pipelines."
+        )
         return 0
     print("OVERALL FAIL: media-free posts diverge between pipelines (see above).")
     return 1
