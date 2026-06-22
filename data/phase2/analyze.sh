@@ -14,16 +14,19 @@ MAX_EPOCH=144
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
+POSTS_0_144_TSV="${SCRIPT_DIR}/0-raw/posts-at-epochs-0-and-144.tsv"
 RAW_BEST_HAIKU_DIR="${SCRIPT_DIR}/0-raw-best-haiku"
 RAW_BEST_OPUS_DIR="${SCRIPT_DIR}/0-raw-best-opus"
 RAW_FULL_HAIKU_DIR="${SCRIPT_DIR}/0-raw-full-haiku"
 RAW_FULL_OPUS_DIR="${SCRIPT_DIR}/0-raw-full-opus"
 RAW_FULL_GEMMA_DIR="${SCRIPT_DIR}/0-raw-full-gemma"
+RAW_FULL_GEMMA_MM_DIR="${SCRIPT_DIR}/0-raw-full-gemma-multimodal"
 RAW_FULL_HYCHOU_DIR="${SCRIPT_DIR}/0-raw-full-hychou"
-RAW_FULL_JINYU_DIR="${SCRIPT_DIR}/0-raw-full-jinyu"
 HYCHOU_SCORES="${RAW_FULL_HYCHOU_DIR}/scores_epochs-0-144_8-a-f_hychou.jsonl"
+RAW_FULL_JINYU_DIR="${SCRIPT_DIR}/0-raw-full-jinyu"
 JINYU_SCORES="${RAW_FULL_JINYU_DIR}/scores_epochs-0-144_8-a-f_jinyu.jsonl"
 INTERIM_DIR="${SCRIPT_DIR}/1-interim"
+IMAGE_URIS_TSV="${INTERIM_DIR}/posts-at-epochs-0-and-144-with-image-urls.tsv"
 PROCESSED_DIR="${SCRIPT_DIR}/2-processed"
 FIGURES_DIR="${SCRIPT_DIR}/3-figures"
 
@@ -346,13 +349,43 @@ echo "* Generated ${plot_count} ECDF plots (54 T=0 vs T=144 + 18 multi-epoch = 7
 echo ""
 echo "#########################################################################"
 echo ""
+echo "* Step 6.0: Validating multimodal Gemma scores against text-only..."
+echo ""
+
+if [[ -f "${POSTS_0_144_TSV}" ]]; then
+  echo "  Generating image-URL list from ${POSTS_0_144_TSV##*/}..."
+
+  "${SCRIPT_DIR}/scripts/filter-posts-with-images.py" \
+    < "${POSTS_0_144_TSV}" \
+    > "${IMAGE_URIS_TSV}"
+
+  img_count=$(wc -l < "${IMAGE_URIS_TSV}" || true)
+  echo "  ${img_count} of $(wc -l < "${POSTS_0_144_TSV}" || true) posts carry >=1 image"
+
+  echo "  Checking media-free posts score identically across pipelines (non-blocking)..."
+
+  "${SCRIPT_DIR}/scripts/assert-gemma-multimodal-matches-textonly.py" \
+    --posts "${POSTS_0_144_TSV}" \
+    --images "${IMAGE_URIS_TSV}" \
+    --textonly-dir "${RAW_FULL_GEMMA_DIR}" \
+    --mm-dir "${RAW_FULL_GEMMA_MM_DIR}" || true
+else
+  echo "  Skipping multimodal validation: ${POSTS_0_144_TSV} not found"
+fi
+
+echo ""
+echo "#########################################################################"
+echo ""
 echo "* Step 6.1: Plotting score correlations between models..."
 echo ""
 
 declare -a comparisons=(
   "haiku:opus:Haiku:Opus"
   "haiku:gemma:Haiku:Gemma"
+  "haiku:gemma-mm:Haiku:Gemma (MM)"
   "opus:gemma:Opus:Gemma"
+  "opus:gemma-mm:Opus:Gemma (MM)"
+  "gemma:gemma-mm:Gemma:Gemma (MM)"
 )
 declare -a preferences=("8" "a" "f")
 declare -A pref_labels=(
@@ -370,6 +403,8 @@ for comparison in "${comparisons[@]}"; do
     scores_a_dir="${RAW_FULL_OPUS_DIR}"
   elif [[ "${model_a}" == "gemma" ]]; then
     scores_a_dir="${RAW_FULL_GEMMA_DIR}"
+  elif [[ "${model_a}" == "gemma-mm" ]]; then
+    scores_a_dir="${RAW_FULL_GEMMA_MM_DIR}"
   else
     echo "  Error: Unknown model_a '${model_a}'"
     continue
@@ -381,6 +416,8 @@ for comparison in "${comparisons[@]}"; do
     scores_b_dir="${RAW_FULL_OPUS_DIR}"
   elif [[ "${model_b}" == "gemma" ]]; then
     scores_b_dir="${RAW_FULL_GEMMA_DIR}"
+  elif [[ "${model_b}" == "gemma-mm" ]]; then
+    scores_b_dir="${RAW_FULL_GEMMA_MM_DIR}"
   else
     echo "  Error: Unknown model_b '${model_b}'"
     continue
@@ -419,6 +456,7 @@ declare -a human_comparisons=(
   "haiku:Haiku 4.5"
   "opus:Opus 4.7"
   "gemma:Gemma 4"
+  "gemma-mm:Gemma 4 (MM)"
 )
 
 declare -a humans=(
@@ -444,6 +482,8 @@ for name_path in "${humans[@]}"; do
       scores_dir="${RAW_FULL_OPUS_DIR}"
     elif [[ "${model}" == "gemma" ]]; then
       scores_dir="${RAW_FULL_GEMMA_DIR}"
+    elif [[ "${model}" == "gemma-mm" ]]; then
+      scores_dir="${RAW_FULL_GEMMA_MM_DIR}"
     fi
 
     for pref in "${preferences[@]}"; do

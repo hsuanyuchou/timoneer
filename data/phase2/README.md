@@ -201,13 +201,16 @@ Respond with ONLY valid JSON, no other text.`
 
 To assess whether alignment scores are robust across different LLMs, we compare scores between models using Kendall rank correlation coefficient $\tau_b$. The following plots show pairwise comparisons for posts scored by models with the three preferences:
 
-| Tau-b (all $p < 10^{-88}$) |                                                       P8 |                                                   P10 |                                                     P15 |
+| Tau-b (all $p < 10^{-52}$) |                                                       P8 |                                                   P10 |                                                     P15 |
 | :------------------------- | -------------------------------------------------------: | ----------------------------------------------------: | ------------------------------------------------------: |
 | Haiku vs. Opus             |        [0.742](./3-figures/correlation-haiku-opus-8.png) | [**0.761**](./3-figures/correlation-haiku-opus-a.png) |     [_0.806_](./3-figures/correlation-haiku-opus-f.png) |
 | Haiku vs. Gemma            | [_**0.794**_](./3-figures/correlation-haiku-gemma-8.png) |    [0.698](./3-figures/correlation-haiku-gemma-a.png) |      [0.767](./3-figures/correlation-haiku-gemma-f.png) |
+| Haiku vs. Gemma (MM)       |    [0.736](./3-figures/correlation-haiku-gemma-mm-8.png) | [0.546](./3-figures/correlation-haiku-gemma-mm-a.png) |   [0.699](./3-figures/correlation-haiku-gemma-mm-f.png) |
 | Opus vs. Gemma             |        [0.719](./3-figures/correlation-opus-gemma-8.png) |     [0.731](./3-figures/correlation-opus-gemma-a.png) | [_**0.827**_](./3-figures/correlation-opus-gemma-f.png) |
+| Opus vs. Gemma (MM)        |     [0.713](./3-figures/correlation-opus-gemma-mm-8.png) |  [0.610](./3-figures/correlation-opus-gemma-mm-a.png) |    [0.762](./3-figures/correlation-opus-gemma-mm-f.png) |
+| Gemma vs. Gemma (MM)       |    [0.861](./3-figures/correlation-gemma-gemma-mm-8.png) | [0.704](./3-figures/correlation-gemma-gemma-mm-a.png) |   [0.827](./3-figures/correlation-gemma-gemma-mm-f.png) |
 
-**Observations**. All model pairs show strong positive rank correlations ($\tau_b \ge 0.698$), indicating that different LLMs largely agree on post-preference alignment rankings.
+**Findings**. All text-only model pairs show strong positive rank correlations ($\tau_b \ge 0.698$), indicating that different LLMs largely agree on post-preference alignment rankings. Adding images to Gemma (the **MM** rows; see [Multimodal scoring](#multimodal-scoring-does-seeing-images-help)) systematically _lowers_ its agreement with the text-only models (Haiku vs. Gemma MM < Haiku vs. Gemma, and likewise for Opus, on every preference), even though Gemma's multimodal scores remain closest to its own text-only scores (Gemma vs. Gemma MM $\ge 0.704$). In other words, the images move Gemma's judgments away from the text-only LLM consensus.
 
 ### Human--LLM agreement
 
@@ -217,32 +220,36 @@ Two human annotaters independently annotated posts sampled from all feeds collec
 **Correction pass.**
 After the initial annotation, Annotator H reviewed the 27 posts with the largest human--LLM disagreements and updated 13 scores where the original score was a genuine error (misread post). The review was conducted with knowledge of which posts had large disagreements, which could introduce mild anchoring bias toward the LLM consensus; this is disclosed as a limitation. The values reported reflect the corrected scores.
 
-**Observations**.
+**Findings**.
 Durations for Annotater H fell from ~5.8 s median (blocks 1–2) to ~3.1 s (blocks 8–9), indicating interface efficiency gains without score-level bias.
 Annotater H converged to a de facto 4-point scale {0.0, 0.1, 0.4, 1.0} by block 2; 5 non-round values appear only in block 1.
 
 **Note from Annotater H**: P15 includes both positive interests and explicit avoidance criteria. Annotater H used 0.0 for posts that actively touch topics P15 wants to avoid, and 0.1 for posts that are simply irrelevant (neither wanted nor avoided).
 
-| Tau-b (all $p < 10^{-16}$) |                                                        P8 |                                                     P10 |                                                     P15 |
-| :------------------------- | --------------------------------------------------------: | ------------------------------------------------------: | ------------------------------------------------------: |
-| H vs. Haiku                |     [_0.643_](./3-figures/correlation-hychou-haiku-8.png) |     [0.397](./3-figures/correlation-hychou-haiku-a.png) |     [0.624](./3-figures/correlation-hychou-haiku-f.png) |
-| H vs. Opus                 |        [0.629](./3-figures/correlation-hychou-opus-8.png) |      [0.415](./3-figures/correlation-hychou-opus-a.png) |    [_0.674_](./3-figures/correlation-hychou-opus-f.png) |
-| **H vs. Gemma**            | [_**0.728**_](./3-figures/correlation-hychou-gemma-8.png) | [**0.479**](./3-figures/correlation-hychou-gemma-a.png) | [**0.681**](./3-figures/correlation-hychou-gemma-f.png) |
+| Tau-b (all $p < 10^{-16}$) |                                                           P8 |                                                        P10 |                                                        P15 |
+| :------------------------- | -----------------------------------------------------------: | ---------------------------------------------------------: | ---------------------------------------------------------: |
+| H vs. Haiku                |        [_0.643_](./3-figures/correlation-hychou-haiku-8.png) |        [0.397](./3-figures/correlation-hychou-haiku-a.png) |        [0.624](./3-figures/correlation-hychou-haiku-f.png) |
+| H vs. Opus                 |           [0.629](./3-figures/correlation-hychou-opus-8.png) |         [0.415](./3-figures/correlation-hychou-opus-a.png) |       [_0.674_](./3-figures/correlation-hychou-opus-f.png) |
+| H vs. Gemma                |          [0.728](./3-figures/correlation-hychou-gemma-8.png) |        [0.479](./3-figures/correlation-hychou-gemma-a.png) |        [0.681](./3-figures/correlation-hychou-gemma-f.png) |
+| **H vs. Gemma (MM)**       | [_**0.799**_](./3-figures/correlation-hychou-gemma-mm-8.png) | [**0.537**](./3-figures/correlation-hychou-gemma-mm-a.png) | [**0.736**](./3-figures/correlation-hychou-gemma-mm-f.png) |
 
-| Tau-b (all $p < 10^{-7}$) |                                                     P8 |                                                    P10 |                                                    _P15_ |
-| :------------------------ | -----------------------------------------------------: | -----------------------------------------------------: | -------------------------------------------------------: |
-| J vs. Haiku               | [**0.462**](./3-figures/correlation-jinyu-haiku-8.png) |     [0.286](./3-figures/correlation-jinyu-haiku-a.png) |     [_0.609_](./3-figures/correlation-jinyu-haiku-f.png) |
-| J vs. Opus                |      [0.394](./3-figures/correlation-jinyu-opus-8.png) |      [0.273](./3-figures/correlation-jinyu-opus-a.png) |      [_0.660_](./3-figures/correlation-jinyu-opus-f.png) |
-| J vs. Gemma               |     [0.452](./3-figures/correlation-jinyu-gemma-8.png) | [**0.390**](./3-figures/correlation-jinyu-gemma-a.png) | [_**0.663**_](./3-figures/correlation-jinyu-gemma-f.png) |
+| Tau-b (all $p < 10^{-7}$) |                                                        P8 |                                                         P10 |                                                       _P15_ |
+| :------------------------ | --------------------------------------------------------: | ----------------------------------------------------------: | ----------------------------------------------------------: |
+| J vs. Haiku               |    [**0.462**](./3-figures/correlation-jinyu-haiku-8.png) |          [0.286](./3-figures/correlation-jinyu-haiku-a.png) |        [_0.609_](./3-figures/correlation-jinyu-haiku-f.png) |
+| J vs. Opus                |         [0.394](./3-figures/correlation-jinyu-opus-8.png) |           [0.273](./3-figures/correlation-jinyu-opus-a.png) |         [_0.660_](./3-figures/correlation-jinyu-opus-f.png) |
+| J vs. Gemma               |        [0.452](./3-figures/correlation-jinyu-gemma-8.png) |          [0.390](./3-figures/correlation-jinyu-gemma-a.png) |          [0.663](./3-figures/correlation-jinyu-gemma-f.png) |
+| **J vs. Gemma (MM)**      | [**0.520**](./3-figures/correlation-jinyu-gemma-mm-8.png) | [_**0.409**_](./3-figures/correlation-jinyu-gemma-mm-a.png) | [_**0.718**_](./3-figures/correlation-jinyu-gemma-mm-f.png) |
 
-**Observations.**
-Annotater H's agreement with LLMs varies considerably by preference. P8 and P15 yield moderate-to-strong agreement (0.624--0.728), while P10 is consistently the weakest (0.397--0.479) across all three models. Gemma 4 achieves the highest agreement with Annotator H on every preference. Haiku and Opus are comparable, with Opus leading slightly on P15.
+**Findings**.
+The **Gemma (MM)** rows use multimodal scoring and are discussed separately in [Multimodal scoring](#multimodal-scoring-does-seeing-images-help); the observations here concern the three text-only scorers (Haiku, Opus, Gemma).
+
+Annotater H's agreement with LLMs varies considerably by preference. P8 and P15 yield moderate-to-strong agreement (0.624--0.728), while P10 is consistently the weakest (0.397--0.479) across all three text-only models. Gemma 4 achieves the highest agreement with Annotator H on every preference. Haiku and Opus are comparable, with Opus leading slightly on P15.
 
 Annotater J's agreement with LLMs, like Annotater H's, has P10 being consistently the weakest across all three models. However, while the two annotators agree closely on P15, Annotator J's τ_b values are consistently lower than H's on P8 and P10. The model-ranking is also different: Haiku is slightly ahead on P8 for Annotater J, whereas Gemma leads in all three for Annotater H.
 
 In summary, the preference being scored matters far more than which LLM is used. The range of $\tau_b$ across preferences within a single model is 0.246--0.259 for H and 0.273--0.387 for J, whereas the range across models within a single preference is only 0.057--0.099 for H and 0.054--0.117 for J.
 
-**Implications.**
+**Lessons**.
 The low agreement on P10 ("music, biking, meditation, architecture") likely reflects the preference's inherent ambiguity: these are lifestyle interests with fuzzy topical boundaries, making borderline posts harder to judge consistently. P8 and P15, by contrast, have more keyword-anchored criteria (specific research topics; explicit avoidance list), giving both human and LLMs clearer decision rules. The fact that Gemma tracks the human most closely suggests its scoring tendency may be calibrated closer to a cautious human rater. The consistent positive correlation across all models and preferences supports the validity of LLM-based alignment scoring as a proxy for human judgment for P8 and P15; P10 warrants more caution.
 
 ### Inter-annotator agreement
@@ -252,6 +259,75 @@ The low agreement on P10 ("music, biking, meditation, architecture") likely refl
 | Tau-b | [0.619](./3-figures/correlation-hychou-jinyu.png) | [0.528](./3-figures/correlation-hychou-jinyu-8.png) | [0.619](./3-figures/correlation-hychou-jinyu-a.png) | [_0.720_](./3-figures/correlation-hychou-jinyu-f.png) |
 | p     |                     2.66e-122                     |                      7.61e-31                       |                      6.90e-31                       |                       4.96e-56                        |
 | n     |                        982                        |                         323                         |                         327                         |                          332                          |
+
+### Multimodal scoring: does seeing images help?
+
+Initially,
+only text-based data about posts were provided to LLMs in the prompts.
+In addition to the handle and display name of authors
+and the text part of posts,
+we included alt texts of images for posts with images
+and titles and descriptions of websites for posts with links.
+Human annotaters,
+in contrast,
+saw the fully rendered posts.
+Observing a consistent ordering emerging across the agreements:
+inter-LLM agreement ($\tau_b \approx 0.698$--$0.827$) >
+inter-annotator agreement ($\tau_b \approx 0.528$--$0.720$) >
+human--LLM agreement ($\tau_b \approx 0.273$--$0.728$),
+we hypothesized that part of the human--LLM gap is the missing visual channel:
+if the gap is driven by information the human sees and the LLM does not,
+then giving the LLM the images should move its scores toward the humans'.
+
+To test this hypothesis,
+we re-scored every post collected at epochs 0 and 144 with Gemma,
+placing the images of each post before the usual text-only prompt.
+Of the 559 posts,
+485 (87%) carry at least one image;
+the remaining 74 are media-free
+and receive identical text input under both pipelines.
+(Re-running those 74 confirms Gemma is only mildly nondeterministic:
+scores are identical on 71--74 of 74 per preference,
+with the differences all being $\pm 0.1$;
+reasonings are paraphrased but substantively unchanged.)
+
+- [ ] TODO: count the embed types (image, video, external, record, recordWithMedia) of the 559 posts.
+
+**Human--Gemma agreement rises in every cell when images are added.**
+The table below restates the human-vs-Gemma rows from above with the text-only baseline,
+the all-posts multimodal score.
+
+|       $\tau_b$        |                          P8 |                         P10 |                         P15 |
+| :-------------------: | --------------------------: | --------------------------: | --------------------------: |
+| Annotater H vs. Gemma | 0.728 -> **0.799** (+0.071) | 0.479 -> **0.537** (+0.058) | 0.681 -> **0.736** (+0.055) |
+| Annotater J vs. Gemma | 0.452 -> **0.520** (+0.068) | 0.390 -> **0.409** (+0.019) | 0.663 -> **0.718** (+0.055) |
+
+**Findings**.
+Adding images raised human--Gemma $\tau_b$ on all six (annotater x preference) pairs.
+For Annotater H,
+the gains are +0.071 (P8), +0.058 (P10), and +0.055 (P15);
+for Annotater J,
++0.068, +0.019, and +0.055.
+Notably,
+for Annotater H the multimodal scorer now reaches $\tau_b = 0.799$ on P8 and $0.736$ on P15,
+both exceeding inter-annotator agreement (H--J: 0.528 on P8, 0.720 on P15),
+partially inverting the original ordering in which human--LLM agreement was the weakest of the three.
+P10 remains the hardest preference for every scorer,
+but even there multimodal scoring closes part of the gap.
+
+**Lessons**.
+The image channel accounts for a meaningful share of the human--LLM gap:
+a multimodal scorer that sees what the annotater sees agrees with the annotater better.
+On the keyword-anchored preferences (P8, P15),
+its agreement with a human can match or exceed that between two humans.
+This strengthens the case for LLM-based alignment scoring as a human proxy,
+provided the scorer is given the same modalities the human had.
+Consistent with the inter-LLM table,
+the images move Gemma _away_ from the text-only LLM consensus
+while moving it _toward_ the humans.
+The residual weakness on P10 is therefore
+attributable to the preference's inherent topical ambiguity
+rather than to a missing modality.
 
 ### Alignment Scores by feedContext
 
