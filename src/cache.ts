@@ -1,15 +1,36 @@
 import * as fs from 'fs'
 
-import { KNOWN_PREFERENCE_CODES, Score, isScore } from './constants'
+import {
+  KNOWN_PREFERENCE_CODES,
+  PreferenceCode,
+  Score,
+  isScore,
+} from './constants'
 
-export interface CacheEntry {
-  uri: string
-  score: Score
+function cachePath(prefcode: PreferenceCode): string {
+  return `cache/scores-${prefcode}.tsv`
 }
 
-function loadCacheFile(prefcode: string): Map<string, Score> {
+export class ScoreCaches {
+  private caches: Map<PreferenceCode, Map<string, Score>>
+
+  constructor(map: Map<PreferenceCode, Map<string, Score>>) {
+    this.caches = map
+  }
+
+  get(prefcode: PreferenceCode, uri: string): Score | undefined {
+    return this.caches.get(prefcode)?.get(uri)
+  }
+
+  set(prefcode: PreferenceCode, uri: string, score: Score): void {
+    this.caches.get(prefcode)!.set(uri, score)
+    fs.appendFileSync(cachePath(prefcode), `${uri}\t${score}\n`)
+  }
+}
+
+function loadCacheFromFile(prefcode: PreferenceCode): Map<string, Score> {
   const cache = new Map<string, Score>()
-  const path = `cache/scores-${prefcode}.tsv`
+  const path = cachePath(prefcode)
 
   if (!fs.existsSync(path)) return cache
 
@@ -30,20 +51,12 @@ function loadCacheFile(prefcode: string): Map<string, Score> {
   return cache
 }
 
-export class ScoreCache {
-  private cache: Map<string, Map<string, Score>>
-
-  constructor(cache: Map<string, Map<string, Score>>) {
-    this.cache = cache
-  }
-}
-
-export function loadCache(): ScoreCache {
-  const cache = new Map<string, Map<string, Score>>()
+export function loadCaches(): ScoreCaches {
+  const caches = new Map<PreferenceCode, Map<string, Score>>()
 
   for (const prefcode of KNOWN_PREFERENCE_CODES) {
-    cache.set(prefcode, loadCacheFile(prefcode))
+    caches.set(prefcode, loadCacheFromFile(prefcode))
   }
 
-  return new ScoreCache(cache)
+  return new ScoreCaches(caches)
 }
