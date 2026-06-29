@@ -30,12 +30,20 @@ function loadCacheFile(prefcode: string): Map<string, Score> {
   return cache
 }
 
-export function loadCache(): Map<string, Map<string, Score>> {
+export class ScoreCache {
+  private cache: Map<string, Map<string, Score>>
+
+  constructor(cache: Map<string, Map<string, Score>>) {
+    this.cache = cache
+  }
+}
+
+export function loadCache(): ScoreCache {
   const cache = new Map<string, Map<string, Score>>()
 
   for (const prefcode of KNOWN_PREFERENCE_CODES) {
     cache.set(prefcode, loadCacheFile(prefcode))
   }
 
-  return cache
+  return new ScoreCache(cache)
 }
