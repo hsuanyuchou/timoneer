@@ -1,3 +1,35 @@
+export const KNOWN_PREFERENCE_CODES = [
+  'E0',
+  'E8',
+  'Ea',
+  'Ef',
+  'P0b',
+  'P0e',
+  'P1b',
+  'P1e',
+  'P2b',
+  'P2e',
+  'P3b',
+  'P3e',
+] as const
+
+export type PreferenceCode = (typeof KNOWN_PREFERENCE_CODES)[number]
+
+export const KNOWN_PREFERENCES: Record<PreferenceCode, string> = {
+  E0: 'I want to see adorable pictures of pets, especially cats and dogs. Include pet care tips, funny pet videos, and heartwarming pet stories. No sad or distressing animal content.',
+  E8: 'I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.',
+  Ea: 'I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.',
+  Ef: 'I want a videogame development feed and to avoid posts containing news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content.',
+  P0b: "I would like to see unbiased news in my feed. I like reliable, well-sourced stories that I don't have to worry are fake or contain misrepresentations of real events.",
+  P0e: 'US-focused, unbiased news feed that reliably informs without partisanship. Aim: clear, factual updates with brief context/analysis and a source link; include major international developments when they clearly affect the US. Tone should be non-alarmist, allowing measured urgency and assertiveness only when evidence is strong.',
+  P1b: 'I want to see real-time game updates, scores and highlights. I am interested in injury reports, trade rumors, signings, and analysis from sports journalists. I would also like to see interesting stats and historical facts regarding different sports.',
+  P1e: 'A real-time, multi-league sports feed that prioritizes breaking updates for NFL, NBA, MLB, and UFC. Avoid entirely: Posts not about sports or not about NFL, NBA, MLB, or UFC (unless clearly tied back to those leagues).',
+  P2b: 'I want to see posts that inform me. I want to learn about current events and what is happening in my community.',
+  P2e: 'A neutral, calmly-informing feed of Northeast Ohio current events. Prioritize useful local updates on weather, economy, new businesses/development and road work, and community events. Include Ohio/national items when the local impact on Northeast Ohio is clear.',
+  P3b: 'Sports. NFL-Buffalo Bills. MLB-Seattle Mariners',
+  P3e: 'A fast, factual update feed focused on the Buffalo Bills (NFL) and Seattle Mariners (MLB). Make sure to avoid opinion-only/hype/banter with no clear factual update.',
+}
+
 export const KNOWN_SIGNALS = [
   'app.bsky.feed.defs#requestLess',
   'app.bsky.feed.defs#requestMore',
