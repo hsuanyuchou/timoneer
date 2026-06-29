@@ -30,6 +30,14 @@ export const KNOWN_PREFERENCES: Record<PreferenceCode, string> = {
   P3e: 'A fast, factual update feed focused on the Buffalo Bills (NFL) and Seattle Mariners (MLB). Make sure to avoid opinion-only/hype/banter with no clear factual update.',
 }
 
+export const KNOWN_SCORES = [-3, -2, -1, 0, 1, 2, 3] as const
+
+export type Score = (typeof KNOWN_SCORES)[number]
+
+export function isScore(value: number): value is Score {
+  return (KNOWN_SCORES as readonly number[]).includes(value)
+}
+
 export const KNOWN_SIGNALS = [
   'app.bsky.feed.defs#requestLess',
   'app.bsky.feed.defs#requestMore',
