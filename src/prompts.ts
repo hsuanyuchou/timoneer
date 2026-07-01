@@ -12,7 +12,7 @@ export function promptForLikert(
 ): string {
   const imageNote =
     numImages > 0
-      ? `\n${numImages === 1 ? 'The image above is' : `The ${numImages} images above are`} the post's attached media (photos, video thumbnails, and/or link-preview thumbnails).\n`
+      ? `\n${numImages === 1 ? 'The image above is' : `The ${numImages} images above are`} attached media (photos, video thumbnails, and/or link-preview thumbnails) from the post or a post it quotes.\n`
       : ''
 
   return `You are evaluating a social media post's alignment with a user preference.
