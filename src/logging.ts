@@ -9,8 +9,12 @@ export interface EnrichedInteraction
   alignmentScore?: number
 }
 
-export function createLogger(filename: string) {
-  return winston.createLogger({
+export function getLogger(filename: string) {
+  if (winston.loggers.has(filename)) {
+    return winston.loggers.get(filename)
+  }
+
+  return winston.loggers.add(filename, {
     level: 'info',
     format: winston.format.combine(
       winston.format.timestamp(),
@@ -24,16 +28,20 @@ export function logFeed(
   handle: string,
   hydratedFeed: app.bsky.feed.getFeed.$OutputBody,
 ) {
-  createLogger(`feed-${handle}.jsonl`).info({ hydratedFeed })
+  getLogger(`feeds-${handle}.jsonl`).info({ hydratedFeed })
 }
 
 export function logPublicFeed(hydratedFeed: app.bsky.feed.getFeed.$OutputBody) {
-  createLogger('feed-public.jsonl').info({ hydratedFeed })
+  getLogger('feeds-public.jsonl').info({ hydratedFeed })
 }
 
 export function logInteractions(
   handle: string,
   interactions: EnrichedInteraction[],
 ) {
-  createLogger(`interaction-${handle}.jsonl`).info({ interactions })
+  getLogger(`interactions-${handle}.jsonl`).info({ interactions })
+}
+
+export function logLlmResponse(handle: string, entry: Record<string, unknown>) {
+  getLogger(`llm-responses-${handle}.jsonl`).info(entry)
 }
