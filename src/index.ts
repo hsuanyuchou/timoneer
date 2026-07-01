@@ -1,6 +1,7 @@
 import { Client } from '@atproto/lex'
 
 import { getFeed, login, sendInteractions } from './api'
+import { ScoreCaches, loadCaches } from './cache'
 import { AccountConfig, loadAccountConfigs } from './config'
 import { Signal, SIGNAL_SEEN, SIGNAL_LESS } from './constants'
 import {
@@ -51,7 +52,7 @@ async function fetchAndLogFeed(account: AccountConfig) {
   return { client, feed: hydratedFeed.feed }
 }
 
-async function fetchPrivateFeed(account: AccountConfig) {
+async function fetchPrivateFeed(account: AccountConfig, caches: ScoreCaches) {
   try {
     const { client, feed } = await fetchAndLogFeed(account)
 
@@ -160,7 +161,7 @@ async function fetchPrivateFeed(account: AccountConfig) {
   }
 }
 
-async function fetchAllFeeds(accounts: AccountConfig[]) {
+async function fetchAllFeeds(accounts: AccountConfig[], caches: ScoreCaches) {
   console.log(`📊 Fetching feeds for ${accounts.length} account(s)...`)
 
   console.info(`Fetching from public API (unauthenticated)...`)
@@ -174,7 +175,7 @@ async function fetchAllFeeds(accounts: AccountConfig[]) {
   }
 
   for (const account of accounts) {
-    await fetchPrivateFeed(account)
+    await fetchPrivateFeed(account, caches)
   }
 }
 
@@ -183,7 +184,9 @@ async function main() {
 
   console.log(`✅ Found ${accounts.length} account(s)`)
 
-  await fetchAllFeeds(accounts)
+  const caches = loadCaches()
+
+  await fetchAllFeeds(accounts, caches)
 }
 
 main().catch(console.error)
