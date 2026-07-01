@@ -5,6 +5,43 @@ const ALIGNMENT_SCORE_RUBRIC = `The alignmentScore should be:
 - 0.3-0.5 if weakly aligned
 - 0.0-0.3 if poorly aligned (best of bad options)`
 
+export function promptForLikert(
+  preference: string,
+  postSummary: string,
+  numImages: number = 0,
+): string {
+  const imageNote =
+    numImages > 0
+      ? `\n${numImages === 1 ? 'The image above is' : `The ${numImages} images above are`} the post's attached media (photos, video thumbnails, and/or link-preview thumbnails).\n`
+      : ''
+
+  return `You are evaluating a social media post's alignment with a user preference.
+
+User preference: "${preference}"
+
+Post:
+${postSummary}
+${imageNote}
+Rate how well this post aligns with the user preference. Consider the post's text content, author, and any media.
+
+Rate the post on this scale:
+- Strongly Like
+- Like
+- Slightly Like
+- Neutral
+- Slightly Dislike
+- Dislike
+- Strongly Dislike
+
+Respond with a JSON object containing:
+{
+  "reasoning": "<brief explanation>",
+  "rating": "Strongly Like" | "Like" | "Slightly Like" | "Neutral" | "Slightly Dislike" | "Dislike" | "Strongly Dislike"
+}
+
+Respond with ONLY valid JSON, no other text.`
+}
+
 export function promptForTop(
   preference: string,
   postsDescription: string,
