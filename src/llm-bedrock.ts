@@ -85,7 +85,7 @@ function summarizePosts(
   })
 }
 
-function parseJsonResponse(responseText: string): any {
+export function parseJsonFromMarkdown(responseText: string): any {
   let jsonText = responseText.trim()
   if (jsonText.startsWith('```')) {
     jsonText = jsonText.replace(/^```(?:json)?\s*\n?/, '')
@@ -107,7 +107,7 @@ async function callLLM(prompt: string, maxTokens: number): Promise<any> {
   const responseText = contentBlock?.type === 'text' ? contentBlock.text : ''
   console.log('🤖 LLM Response:', responseText)
 
-  return parseJsonResponse(responseText)
+  return parseJsonFromMarkdown(responseText)
 }
 
 function parseSingleRecommendation(
