@@ -38,6 +38,16 @@ export function isScore(value: number): value is Score {
   return (KNOWN_SCORES as readonly number[]).includes(value)
 }
 
+export const RATING_TO_SCORE: Record<string, Score> = {
+  'strongly like': 3,
+  like: 2,
+  'slightly like': 1,
+  neutral: 0,
+  'slightly dislike': -1,
+  dislike: -2,
+  'strongly dislike': -3,
+}
+
 export const KNOWN_SIGNALS = [
   'app.bsky.feed.defs#requestLess',
   'app.bsky.feed.defs#requestMore',
