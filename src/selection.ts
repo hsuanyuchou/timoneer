@@ -5,7 +5,7 @@ import {
   findTopAndBottomPostsByPreference,
   LLMTopNRecommendations,
   LLMTopAndBottomRecommendation,
-} from './llm'
+} from './llm-bedrock'
 
 export interface TargetSelection {
   post: app.bsky.feed.defs.$defs.FeedViewPost
