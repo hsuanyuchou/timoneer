@@ -3,7 +3,7 @@ import { Client } from '@atproto/lex'
 import { getFeed, login, sendInteractions } from './api'
 import { ScoreCaches, loadCaches } from './cache'
 import { AccountConfig, loadAccountConfigs } from './config'
-import { Signal, SIGNAL_SEEN, SIGNAL_LESS } from './constants'
+import { InteractionEvent, SIGNAL_SEEN, SIGNAL_LESS } from './constants'
 import {
   EnrichedInteraction,
   logFeed,
@@ -21,7 +21,7 @@ import {
 
 function queueInteractions(
   queue: EnrichedInteraction[],
-  signal: Signal,
+  signal: InteractionEvent,
   targets: TargetSelection[],
 ) {
   for (const target of targets) {

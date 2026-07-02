@@ -3,14 +3,14 @@ import * as fs from 'fs'
 import * as path from 'path'
 import * as process from 'process'
 
-import { KNOWN_SIGNALS, Signal } from './constants'
+import { KNOWN_INTERACTION_EVENTS, InteractionEvent } from './constants'
 
 export interface AccountConfig {
   nickname: string
   pds: string
   handle: string
   password: string
-  signal: Signal | ''
+  signal: InteractionEvent | ''
   strategy: string
   preference: string
   sendAllInteractionSeen: boolean
@@ -22,7 +22,9 @@ function validateEnvConfig(envConfig: Record<string, string>): void {
 
   if (
     envConfig.BOT_SIGNAL &&
-    !KNOWN_SIGNALS.includes(envConfig.BOT_SIGNAL as Signal)
+    !KNOWN_INTERACTION_EVENTS.includes(
+      envConfig.BOT_SIGNAL as InteractionEvent,
+    )
   )
     throw new Error(`Invalid BOT_SIGNAL="${envConfig.BOT_SIGNAL}"`)
 
@@ -51,7 +53,7 @@ function buildAccountConfig(
     pds: envConfig.BOT_PDS!,
     handle: envConfig.BOT_HANDLE!,
     password: envConfig.BOT_PASSWORD!,
-    signal: (envConfig.BOT_SIGNAL as Signal) ?? '',
+    signal: (envConfig.BOT_SIGNAL as InteractionEvent) ?? '',
     strategy: envConfig.BOT_STRATEGY ?? '',
     preference: envConfig.BOT_PREFERENCE ?? '',
     sendAllInteractionSeen: envConfig.BOT_SEND_ALL_INTERACTIONSEEN === 'true',

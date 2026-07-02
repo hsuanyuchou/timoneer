@@ -45,11 +45,11 @@ export const KNOWN_STRATEGIES = [
   'iC',
   'iQ',
   'iX',
-  'rLrM',
   'rLN1',
   'rLN3',
   'rMN1',
   'rMN3',
+  'rLrM',
   'rLrMN1',
   'rLrMN3',
   'all',
@@ -75,7 +75,7 @@ export const RATING_TO_SCORE: Record<string, Score> = {
   'strongly dislike': -3,
 }
 
-export const KNOWN_SIGNALS = [
+export const KNOWN_INTERACTION_EVENTS = [
   'app.bsky.feed.defs#requestLess',
   'app.bsky.feed.defs#requestMore',
   'app.bsky.feed.defs#clickthroughItem',
@@ -90,7 +90,7 @@ export const KNOWN_SIGNALS = [
   'app.bsky.feed.defs#interactionShare',
 ] as const
 
-export type Signal = (typeof KNOWN_SIGNALS)[number]
+export type InteractionEvent = (typeof KNOWN_INTERACTION_EVENTS)[number]
 
 export const SIGNAL_SEEN = 'app.bsky.feed.defs#interactionSeen'
 export const SIGNAL_MORE = 'app.bsky.feed.defs#requestMore'
