@@ -1,132 +1,105 @@
-import * as app from './lexicons/app'
 import {
-  findTopPostByPreference,
-  findTopNPostsByPreference,
-  findTopAndBottomPostsByPreference,
-  LLMTopNRecommendations,
-  LLMTopAndBottomRecommendation,
-} from './llm-bedrock'
+  InteractionEvent,
+  SIGNALS,
+  POSITIVE_SIGNALS,
+  Strategy,
+  Score,
+} from './constants'
 
-export interface TargetSelection {
-  post: app.bsky.feed.defs.$defs.FeedViewPost
+export interface SelectedTarget {
   postIndex: number
-  reasoning?: string
-  alignmentScore?: number
+  event: InteractionEvent
 }
 
-export function selectTargetAtRandom(
-  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
-): TargetSelection | null {
-  console.log('🎲 Random baseline mode: selecting random post...')
+function findLastArgmin(scores: Score[]): number {
+  let worst = 0
+  for (let i = 1; i < scores.length; i++) {
+    if (scores[i]! <= scores[worst]!) worst = i
+  }
+  return worst
+}
 
-  if (feed.length === 0) {
-    console.warn('⚠️ Feed is empty - skipping random signal')
-    return null
+function findFirstArgmax(scores: Score[]): number {
+  let best = 0
+  for (let i = 1; i < scores.length; i++) {
+    if (scores[i]! > scores[best]!) best = i
+  }
+  return best
+}
+
+function indicesAtLeast(scores: Score[], threshold: number): number[] {
+  return scores.flatMap((score, index) => (score >= threshold ? [index] : []))
+}
+
+function indicesAtMost(scores: Score[], threshold: number): number[] {
+  return scores.flatMap((score, index) => (score <= threshold ? [index] : []))
+}
+
+export function selectTargetsFromScores(
+  strategy: Strategy,
+  scores: Score[],
+): SelectedTarget[] {
+  if (strategy === 'rL') {
+    return [{ postIndex: findLastArgmin(scores), event: SIGNALS.rL }]
   }
 
-  const randomIndex = Math.floor(Math.random() * feed.length)
-  const randomPost = feed[randomIndex]
+  if (strategy in POSITIVE_SIGNALS) {
+    return [
+      {
+        postIndex: findFirstArgmax(scores),
+        event: SIGNALS[strategy as keyof typeof POSITIVE_SIGNALS],
+      },
+    ]
+  }
 
-  console.log(
-    `🎲 Selected random post ${randomIndex} by @${randomPost.post.author.handle}`,
+  if (strategy === 'rLrM') {
+    return [
+      { postIndex: findLastArgmin(scores), event: SIGNALS.rL },
+      { postIndex: findFirstArgmax(scores), event: SIGNALS.rM },
+    ]
+  }
+
+  if (strategy === 'all') {
+    const topIndex = findFirstArgmax(scores)
+    const bottomIndex = findLastArgmin(scores)
+    return [
+      { postIndex: bottomIndex, event: SIGNALS.rL },
+      ...Object.values(POSITIVE_SIGNALS).map((event) => ({
+        postIndex: topIndex,
+        event,
+      })),
+    ]
+  }
+
+  if (strategy === 'rLN1' || strategy === 'rLN3') {
+    const threshold = strategy === 'rLN1' ? -1 : -3
+    const indices = indicesAtMost(scores, threshold)
+    const postIndices = indices.length > 0 ? indices : [findLastArgmin(scores)]
+    return postIndices.map((postIndex) => ({ postIndex, event: SIGNALS.rL }))
+  }
+
+  if (strategy === 'rMN1' || strategy === 'rMN3') {
+    const threshold = strategy === 'rMN1' ? 1 : 3
+    const indices = indicesAtLeast(scores, threshold)
+    const postIndices = indices.length > 0 ? indices : [findFirstArgmax(scores)]
+    return postIndices.map((postIndex) => ({ postIndex, event: SIGNALS.rM }))
+  }
+
+  if (strategy === 'rLrMN1' || strategy === 'rLrMN3') {
+    const k = strategy === 'rLrMN1' ? 1 : 3
+    const lessIndices = indicesAtMost(scores, -k)
+    const moreIndices = indicesAtLeast(scores, k)
+    const lessPostIndices =
+      lessIndices.length > 0 ? lessIndices : [findLastArgmin(scores)]
+    const morePostIndices =
+      moreIndices.length > 0 ? moreIndices : [findFirstArgmax(scores)]
+    return [
+      ...lessPostIndices.map((postIndex) => ({ postIndex, event: SIGNALS.rL })),
+      ...morePostIndices.map((postIndex) => ({ postIndex, event: SIGNALS.rM })),
+    ]
+  }
+
+  throw new Error(
+    `selectTargetsFromScores does not support strategy "${strategy}"`,
   )
-
-  return {
-    post: randomPost,
-    postIndex: randomIndex,
-  }
-}
-
-export function selectTargetByFeedContext(
-  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
-  feedContext: string,
-): TargetSelection | null {
-  console.log(`🔍 Finding first post with feedContext="${feedContext}"...`)
-
-  const postIndex = feed.findIndex((item) => item.feedContext === feedContext)
-
-  if (postIndex === -1) {
-    console.warn(
-      `⚠️ No post with feedContext="${feedContext}" found - skipping signal.`,
-    )
-    return null
-  }
-
-  const targetPost = feed[postIndex]!
-
-  console.log(`✅ Target post found by @${targetPost.post.author.handle}`)
-
-  return {
-    post: targetPost,
-    postIndex,
-  }
-}
-
-export async function selectTargetByLLM(
-  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
-  preference: string,
-): Promise<TargetSelection | null> {
-  console.log('🤖 LLM-guided mode: finding most aligned post...')
-
-  try {
-    const recommendation = await findTopPostByPreference(feed, preference)
-    const targetPost = feed[recommendation.postIndex]!
-
-    console.log(
-      `✅ Target post found: ${recommendation.postIndex} by @${targetPost.post.author.handle}`,
-    )
-
-    return {
-      post: targetPost,
-      postIndex: recommendation.postIndex,
-      ...(recommendation.reasoning && { reasoning: recommendation.reasoning }),
-      ...(recommendation.alignmentScore !== undefined && {
-        alignmentScore: recommendation.alignmentScore,
-      }),
-    }
-  } catch (error) {
-    console.error('❌ LLM error:', error)
-    return null
-  }
-}
-
-export async function selectTopNTargetsByLLM(
-  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
-  preference: string,
-  n?: number,
-): Promise<LLMTopNRecommendations | null> {
-  console.log(
-    n !== undefined
-      ? `🤖 LLM top-${n} mode: finding top posts...`
-      : '🤖 LLM topN mode: finding all recommended posts...',
-  )
-
-  try {
-    const result = await findTopNPostsByPreference(feed, preference, n)
-    return result
-  } catch (error) {
-    console.error(
-      n !== undefined ? `❌ LLM top-${n} error:` : '❌ LLM topN error:',
-      error,
-    )
-    return null
-  }
-}
-
-export async function selectTopAndBottomTargetsByLLM(
-  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
-  preference: string,
-): Promise<LLMTopAndBottomRecommendation | null> {
-  console.log('🤖 LLM push-pull mode: finding top and bottom posts...')
-
-  try {
-    const result = await findTopAndBottomPostsByPreference(feed, preference)
-    console.log(
-      `✅ top=${result.topPost.postIndex} bottom=${result.bottomPost.postIndex}`,
-    )
-    return result
-  } catch (error) {
-    console.error('❌ LLM push-pull error:', error)
-    return null
-  }
 }

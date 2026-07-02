@@ -12,7 +12,7 @@ import {
   logPublicFeed,
 } from './logging'
 import { scorePostByPreference } from './llm-vllm'
-import { selectTargetsFromScores } from './selectionv3'
+import { selectTargetsFromScores } from './selection'
 
 function toInteraction(
   event: InteractionEvent,
