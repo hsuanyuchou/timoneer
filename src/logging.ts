@@ -25,19 +25,19 @@ export function getLogger(filename: string) {
 }
 
 export function logFeed(
-  handle: string,
   hydratedFeed: app.bsky.feed.getFeed.$OutputBody,
+  handle: string,
 ) {
   getLogger(`feeds-${handle}.jsonl`).info({ hydratedFeed })
 }
 
 export function logInteractions(
-  handle: string,
   interactions: InteractionRecord[],
+  handle: string,
 ) {
   getLogger(`interactions-${handle}.jsonl`).info({ interactions })
 }
 
-export function logLlmResponse(handle: string, entry: Record<string, unknown>) {
+export function logLlmResponse(entry: Record<string, unknown>, handle: string) {
   getLogger(`llm-responses-${handle}.jsonl`).info(entry)
 }

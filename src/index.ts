@@ -26,10 +26,10 @@ function toInteraction(
 }
 
 async function scoreFeedPosts(
-  handle: string,
+  caches: ScoreCaches,
   feed: app.bsky.feed.defs.$defs.FeedViewPost[],
   prefCode: PreferenceCode,
-  caches: ScoreCaches,
+  handle: string,
 ): Promise<Score[]> {
   const scores: Score[] = []
 
@@ -37,7 +37,7 @@ async function scoreFeedPosts(
     let score = caches.get(prefCode, item.post.uri)
 
     if (score === undefined) {
-      score = await scorePostByPreference(handle, item.post, prefCode)
+      score = await scorePostByPreference(item.post, prefCode, handle)
       caches.set(prefCode, item.post.uri, score)
     }
 
@@ -48,12 +48,12 @@ async function scoreFeedPosts(
 }
 
 async function fetchFeed(
-  handle: string,
   client: Client,
+  handle: string,
 ): Promise<app.bsky.feed.defs.$defs.FeedViewPost[]> {
   const hydratedFeed = await getFeed(client)
 
-  logFeed(handle, hydratedFeed)
+  logFeed(hydratedFeed, handle)
   console.log(`✅ Feed logged`)
 
   return hydratedFeed.feed
@@ -65,7 +65,7 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
     const session = await login(account)
     const client = new Client(session)
 
-    const feed = await fetchFeed(account.handle, client)
+    const feed = await fetchFeed(client, account.handle)
 
     if (!feed || feed.length === 0) {
       console.warn('⚠️ Empty feed - skipping signals.')
@@ -85,10 +85,10 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
       interactionQueue = [toInteraction(SIGNALS.rM, feed[postIndex], postIndex)]
     } else {
       const scores = await scoreFeedPosts(
-        account.handle,
+        caches,
         feed,
         account.prefCode!,
-        caches,
+        account.handle,
       )
 
       interactionQueue = selectTargetsFromScores(account.strategy, scores).map(
@@ -103,7 +103,7 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
     await sendInteractions(client, interactionQueue)
     console.log(`✅ Interactions sent`)
 
-    logInteractions(account.handle, interactionQueue)
+    logInteractions(interactionQueue, account.handle)
   } catch (error) {
     console.error(`❌ Error fetching feed for ${account.handle}:`, error)
   }
@@ -122,7 +122,7 @@ async function main() {
   try {
     const publicClient = new Client('https://public.api.bsky.app')
 
-    await fetchFeed('public', publicClient)
+    await fetchFeed(publicClient, 'public')
   } catch (error) {
     console.error('❌ Error fetching public feed:', error)
   }
