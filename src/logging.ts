@@ -31,10 +31,6 @@ export function logFeed(
   getLogger(`feeds-${handle}.jsonl`).info({ hydratedFeed })
 }
 
-export function logPublicFeed(hydratedFeed: app.bsky.feed.getFeed.$OutputBody) {
-  getLogger('feeds-public.jsonl').info({ hydratedFeed })
-}
-
 export function logInteractions(
   handle: string,
   interactions: InteractionRecord[],

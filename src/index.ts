@@ -9,7 +9,6 @@ import {
   InteractionRecord,
   logFeed,
   logInteractions,
-  logPublicFeed,
 } from './logging'
 import { scorePostByPreference } from './llm-vllm'
 import { selectTargetsFromScores } from './selection'
@@ -118,7 +117,7 @@ async function fetchAllFeeds(accounts: AccountConfig[], caches: ScoreCaches) {
   try {
     const client_public = new Client('https://public.api.bsky.app')
     const hydratedFeed_public = await getFeed(client_public)
-    logPublicFeed(hydratedFeed_public)
+    logFeed('public', hydratedFeed_public)
     console.log('✅ Public feed logged')
   } catch (error) {
     console.error('❌ Error fetching public feed:', error)
