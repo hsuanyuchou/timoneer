@@ -30,6 +30,33 @@ export const KNOWN_PREFERENCES: Record<PreferenceCode, string> = {
   P3e: 'A fast, factual update feed focused on the Buffalo Bills (NFL) and Seattle Mariners (MLB). Make sure to avoid opinion-only/hype/banter with no clear factual update.',
 }
 
+export const KNOWN_STRATEGIES = [
+  '0-0',
+  '0-rM',
+  'rL',
+  'rM',
+  'cI',
+  'cA',
+  'cR',
+  'cE',
+  'iS',
+  'iL',
+  'iR',
+  'iC',
+  'iQ',
+  'iX',
+  'rLrM',
+  'rLN1',
+  'rLN3',
+  'rMN1',
+  'rMN3',
+  'rLrMN1',
+  'rLrMN3',
+  'all',
+] as const
+
+export type Strategy = (typeof KNOWN_STRATEGIES)[number]
+
 export const KNOWN_SCORES = [-3, -2, -1, 0, 1, 2, 3] as const
 
 export type Score = (typeof KNOWN_SCORES)[number]
