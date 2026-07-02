@@ -59,6 +59,30 @@ async function fetchFeed(
   return hydratedFeed.feed
 }
 
+async function buildInteractionQueue(
+  account: AccountConfig,
+  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
+  caches: ScoreCaches,
+): Promise<InteractionRecord[]> {
+  if (account.strategy === '0-rM') {
+    const postIndex = Math.floor(Math.random() * feed.length)
+
+    return [toInteraction(SIGNALS.rM, feed[postIndex], postIndex)]
+  }
+
+  const scores = await scoreFeedPosts(
+    caches,
+    feed,
+    account.prefCode!,
+    account.handle,
+  )
+
+  return selectTargetsFromScores(account.strategy, scores).map(
+    ({ postIndex, event }) =>
+      toInteraction(event, feed[postIndex], postIndex, scores[postIndex]),
+  )
+}
+
 async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
   try {
     console.log(`🔐 Logging in as ${account.handle}...`)
@@ -77,25 +101,7 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
       return
     }
 
-    let interactionQueue: InteractionRecord[] = []
-
-    if (account.strategy === '0-rM') {
-      const postIndex = Math.floor(Math.random() * feed.length)
-
-      interactionQueue = [toInteraction(SIGNALS.rM, feed[postIndex], postIndex)]
-    } else {
-      const scores = await scoreFeedPosts(
-        caches,
-        feed,
-        account.prefCode!,
-        account.handle,
-      )
-
-      interactionQueue = selectTargetsFromScores(account.strategy, scores).map(
-        ({ postIndex, event }) =>
-          toInteraction(event, feed[postIndex], postIndex, scores[postIndex]),
-      )
-    }
+    const interactionQueue = await buildInteractionQueue(account, feed, caches)
 
     if (interactionQueue.length === 0) return
 
