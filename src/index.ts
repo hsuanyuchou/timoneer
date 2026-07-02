@@ -5,11 +5,7 @@ import { getFeed, login, sendInteractions } from './api'
 import { ScoreCaches, loadCaches } from './cache'
 import { AccountConfig, loadAccountConfigs } from './config'
 import { InteractionEvent, PreferenceCode, Score, SIGNALS } from './constants'
-import {
-  InteractionRecord,
-  logFeed,
-  logInteractions,
-} from './logging'
+import { InteractionRecord, logFeed, logInteractions } from './logging'
 import { scorePostByPreference } from './llm-vllm'
 import { selectTargetsFromScores } from './selection'
 
@@ -51,22 +47,25 @@ async function scoreFeedPosts(
   return scores
 }
 
-async function fetchAndLogFeed(account: AccountConfig) {
-  console.log(`🔐 Logging in as ${account.handle}...`)
-
-  const session = await login(account)
-  const client = new Client(session)
+async function fetchFeed(
+  handle: string,
+  client: Client,
+): Promise<app.bsky.feed.defs.$defs.FeedViewPost[]> {
   const hydratedFeed = await getFeed(client)
 
-  logFeed(account.handle, hydratedFeed)
+  logFeed(handle, hydratedFeed)
   console.log(`✅ Feed logged`)
 
-  return { client, feed: hydratedFeed.feed }
+  return hydratedFeed.feed
 }
 
-async function fetchPrivateFeed(account: AccountConfig, caches: ScoreCaches) {
+async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
   try {
-    const { client, feed } = await fetchAndLogFeed(account)
+    console.log(`🔐 Logging in as ${account.handle}...`)
+    const session = await login(account)
+    const client = new Client(session)
+
+    const feed = await fetchFeed(account.handle, client)
 
     if (!feed || feed.length === 0) {
       console.warn('⚠️ Empty feed - skipping signals.')
@@ -110,24 +109,6 @@ async function fetchPrivateFeed(account: AccountConfig, caches: ScoreCaches) {
   }
 }
 
-async function fetchAllFeeds(accounts: AccountConfig[], caches: ScoreCaches) {
-  console.log(`📊 Fetching feeds for ${accounts.length} account(s)...`)
-
-  console.info(`Fetching from public API (unauthenticated)...`)
-  try {
-    const client_public = new Client('https://public.api.bsky.app')
-    const hydratedFeed_public = await getFeed(client_public)
-    logFeed('public', hydratedFeed_public)
-    console.log('✅ Public feed logged')
-  } catch (error) {
-    console.error('❌ Error fetching public feed:', error)
-  }
-
-  for (const account of accounts) {
-    await fetchPrivateFeed(account, caches)
-  }
-}
-
 async function main() {
   const accounts = loadAccountConfigs()
 
@@ -135,7 +116,20 @@ async function main() {
 
   const caches = loadCaches()
 
-  await fetchAllFeeds(accounts, caches)
+  console.log(`📊 Fetching feeds for ${accounts.length} account(s)...`)
+
+  console.info(`Fetching from public API (unauthenticated)...`)
+  try {
+    const publicClient = new Client('https://public.api.bsky.app')
+
+    await fetchFeed('public', publicClient)
+  } catch (error) {
+    console.error('❌ Error fetching public feed:', error)
+  }
+
+  for (const account of accounts) {
+    await handleAccount(account, caches)
+  }
 }
 
 main().catch(console.error)
