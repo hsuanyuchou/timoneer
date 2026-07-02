@@ -1,3 +1,41 @@
+export const KNOWN_INTERACTION_EVENTS = [
+  'app.bsky.feed.defs#requestLess',
+  'app.bsky.feed.defs#requestMore',
+  'app.bsky.feed.defs#clickthroughItem',
+  'app.bsky.feed.defs#clickthroughAuthor',
+  'app.bsky.feed.defs#clickthroughReposter',
+  'app.bsky.feed.defs#clickthroughEmbed',
+  'app.bsky.feed.defs#interactionSeen',
+  'app.bsky.feed.defs#interactionLike',
+  'app.bsky.feed.defs#interactionRepost',
+  'app.bsky.feed.defs#interactionReply',
+  'app.bsky.feed.defs#interactionQuote',
+  'app.bsky.feed.defs#interactionShare',
+] as const
+
+export type InteractionEvent = (typeof KNOWN_INTERACTION_EVENTS)[number]
+
+export const SIGNALS = {
+  rL: 'app.bsky.feed.defs#requestLess',
+  rM: 'app.bsky.feed.defs#requestMore',
+  cI: 'app.bsky.feed.defs#clickthroughItem',
+  cA: 'app.bsky.feed.defs#clickthroughAuthor',
+  cR: 'app.bsky.feed.defs#clickthroughReposter',
+  cE: 'app.bsky.feed.defs#clickthroughEmbed',
+  iS: 'app.bsky.feed.defs#interactionSeen',
+  iL: 'app.bsky.feed.defs#interactionLike',
+  iR: 'app.bsky.feed.defs#interactionRepost',
+  iC: 'app.bsky.feed.defs#interactionReply',
+  iQ: 'app.bsky.feed.defs#interactionQuote',
+  iX: 'app.bsky.feed.defs#interactionShare',
+} as const satisfies Record<string, InteractionEvent>
+
+export type SignalCode = keyof typeof SIGNALS
+
+export const POSITIVE_SIGNALS = Object.fromEntries(
+  Object.entries(SIGNALS).filter(([code]) => code !== 'rL'),
+) as Record<Exclude<SignalCode, 'rL'>, InteractionEvent>
+
 export const KNOWN_PREFERENCE_CODES = [
   'E0',
   'E8',
@@ -74,27 +112,6 @@ export const RATING_TO_SCORE: Record<string, Score> = {
   dislike: -2,
   'strongly dislike': -3,
 }
-
-export const KNOWN_INTERACTION_EVENTS = [
-  'app.bsky.feed.defs#requestLess',
-  'app.bsky.feed.defs#requestMore',
-  'app.bsky.feed.defs#clickthroughItem',
-  'app.bsky.feed.defs#clickthroughAuthor',
-  'app.bsky.feed.defs#clickthroughReposter',
-  'app.bsky.feed.defs#clickthroughEmbed',
-  'app.bsky.feed.defs#interactionSeen',
-  'app.bsky.feed.defs#interactionLike',
-  'app.bsky.feed.defs#interactionRepost',
-  'app.bsky.feed.defs#interactionReply',
-  'app.bsky.feed.defs#interactionQuote',
-  'app.bsky.feed.defs#interactionShare',
-] as const
-
-export type InteractionEvent = (typeof KNOWN_INTERACTION_EVENTS)[number]
-
-export const SIGNAL_SEEN = 'app.bsky.feed.defs#interactionSeen'
-export const SIGNAL_MORE = 'app.bsky.feed.defs#requestMore'
-export const SIGNAL_LESS = 'app.bsky.feed.defs#requestLess'
 
 // export const FEED_GENERATOR_URI =
 //   'at://did:plc:fm45ownjqflehz4vcjvoqdqu/app.bsky.feed.generator/eno'

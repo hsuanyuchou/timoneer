@@ -1,42 +1,55 @@
 import { Client } from '@atproto/lex'
 
+import * as app from './lexicons/app'
 import { getFeed, login, sendInteractions } from './api'
 import { ScoreCaches, loadCaches } from './cache'
 import { AccountConfig, loadAccountConfigs } from './config'
-import { InteractionEvent, SIGNAL_SEEN, SIGNAL_LESS } from './constants'
+import { InteractionEvent, PreferenceCode, Score, SIGNALS } from './constants'
 import {
-  EnrichedInteraction,
+  InteractionRecord,
   logFeed,
   logInteractions,
   logPublicFeed,
 } from './logging'
-import {
-  TargetSelection,
-  selectTargetAtRandom,
-  selectTargetByFeedContext,
-  selectTargetByLLM,
-  selectTopNTargetsByLLM,
-  selectTopAndBottomTargetsByLLM,
-} from './selection'
+import { scorePostByPreference } from './llm-vllm'
+import { selectTargetsFromScores } from './selectionv3'
 
-function queueInteractions(
-  queue: EnrichedInteraction[],
-  signal: InteractionEvent,
-  targets: TargetSelection[],
-) {
-  for (const target of targets) {
-    queue.push({
-      event: signal,
-      feedContext: target.post.feedContext ?? '',
-      item: target.post.post.uri,
-      reqId: target.post.reqId ?? '',
-      postIndex: target.postIndex,
-      ...(target.reasoning && { reasoning: target.reasoning }),
-      ...(target.alignmentScore !== undefined && {
-        alignmentScore: target.alignmentScore,
-      }),
-    })
+function toInteraction(
+  event: InteractionEvent,
+  post: app.bsky.feed.defs.$defs.FeedViewPost,
+  postIndex: number,
+  score?: Score,
+): InteractionRecord {
+  return {
+    event,
+    feedContext: post.feedContext ?? '',
+    item: post.post.uri,
+    reqId: post.reqId ?? '',
+    postIndex,
+    ...(score !== undefined && { score }),
   }
+}
+
+async function scoreFeedPosts(
+  handle: string,
+  feed: app.bsky.feed.defs.$defs.FeedViewPost[],
+  prefCode: PreferenceCode,
+  caches: ScoreCaches,
+): Promise<Score[]> {
+  const scores: Score[] = []
+
+  for (const item of feed) {
+    let score = caches.get(prefCode, item.post.uri)
+
+    if (score === undefined) {
+      score = await scorePostByPreference(handle, item.post, prefCode)
+      caches.set(prefCode, item.post.uri, score)
+    }
+
+    scores.push(score)
+  }
+
+  return scores
 }
 
 async function fetchAndLogFeed(account: AccountConfig) {
@@ -61,101 +74,38 @@ async function fetchPrivateFeed(account: AccountConfig, caches: ScoreCaches) {
       return
     }
 
-    const queue: EnrichedInteraction[] = []
-
-    if (account.sendAllInteractionSeen) {
-      queueInteractions(
-        queue,
-        SIGNAL_SEEN,
-        feed.map((post, postIndex) => ({ post, postIndex })),
-      )
-    }
-
-    if (!account.signal) {
+    if (account.strategy === '0-0') {
       console.log('No signal configured - control group.')
-    } else if (account.strategy === 'random') {
-      const target = selectTargetAtRandom(feed)
-      if (target) queueInteractions(queue, account.signal, [target])
-    } else if (account.strategy === 'llm') {
-      const target = await selectTargetByLLM(feed, account.preference)
-      if (target) queueInteractions(queue, account.signal, [target])
-    } else if (account.strategy === 'llm-top3') {
-      const result = await selectTopNTargetsByLLM(feed, account.preference, 3)
-      if (result) {
-        queueInteractions(
-          queue,
-          account.signal,
-          result.topPosts.map((rec) => ({
-            post: feed[rec.postIndex]!,
-            postIndex: rec.postIndex,
-            reasoning: rec.reasoning,
-            alignmentScore: rec.alignmentScore,
-          })),
-        )
-      }
-    } else if (account.strategy === 'llm-top5') {
-      const result = await selectTopNTargetsByLLM(feed, account.preference, 5)
-      if (result) {
-        queueInteractions(
-          queue,
-          account.signal,
-          result.topPosts.map((rec) => ({
-            post: feed[rec.postIndex]!,
-            postIndex: rec.postIndex,
-            reasoning: rec.reasoning,
-            alignmentScore: rec.alignmentScore,
-          })),
-        )
-      }
-    } else if (account.strategy === 'llm-topN') {
-      const result = await selectTopNTargetsByLLM(feed, account.preference)
-      if (result) {
-        queueInteractions(
-          queue,
-          account.signal,
-          result.topPosts.map((rec) => ({
-            post: feed[rec.postIndex]!,
-            postIndex: rec.postIndex,
-            reasoning: rec.reasoning,
-            alignmentScore: rec.alignmentScore,
-          })),
-        )
-      }
-    } else if (account.strategy === 'llm-top-and-bottom') {
-      const result = await selectTopAndBottomTargetsByLLM(
-        feed,
-        account.preference,
-      )
-      if (result) {
-        queueInteractions(queue, account.signal, [
-          {
-            post: feed[result.topPost.postIndex]!,
-            postIndex: result.topPost.postIndex,
-            reasoning: result.topPost.reasoning,
-            alignmentScore: result.topPost.alignmentScore,
-          },
-        ])
-        queueInteractions(queue, SIGNAL_LESS, [
-          {
-            post: feed[result.bottomPost.postIndex]!,
-            postIndex: result.bottomPost.postIndex,
-            reasoning: result.bottomPost.reasoning,
-            alignmentScore: result.bottomPost.alignmentScore,
-          },
-        ])
-      }
-    } else if (account.strategy) {
-      const target = selectTargetByFeedContext(feed, account.strategy)
-      if (target) queueInteractions(queue, account.signal, [target])
+      return
     }
 
-    if (queue.length === 0) return
+    let interactionQueue: InteractionRecord[] = []
 
-    console.log(`📤 Sending ${queue.length} interaction(s)...`)
-    await sendInteractions(client, queue)
+    if (account.strategy === '0-rM') {
+      const postIndex = Math.floor(Math.random() * feed.length)
+
+      interactionQueue = [toInteraction(SIGNALS.rM, feed[postIndex], postIndex)]
+    } else {
+      const scores = await scoreFeedPosts(
+        account.handle,
+        feed,
+        account.prefCode!,
+        caches,
+      )
+
+      interactionQueue = selectTargetsFromScores(account.strategy, scores).map(
+        ({ postIndex, event }) =>
+          toInteraction(event, feed[postIndex], postIndex, scores[postIndex]),
+      )
+    }
+
+    if (interactionQueue.length === 0) return
+
+    console.log(`📤 Sending ${interactionQueue.length} interaction(s)...`)
+    await sendInteractions(client, interactionQueue)
     console.log(`✅ Interactions sent`)
 
-    logInteractions(account.handle, queue)
+    logInteractions(account.handle, interactionQueue)
   } catch (error) {
     console.error(`❌ Error fetching feed for ${account.handle}:`, error)
   }

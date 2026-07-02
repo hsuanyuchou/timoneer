@@ -1,12 +1,12 @@
 import * as winston from 'winston'
 
 import * as app from './lexicons/app'
+import { Score } from './constants'
 
-export interface EnrichedInteraction
+export interface InteractionRecord
   extends app.bsky.feed.defs.$defs.Interaction {
   postIndex?: number
-  reasoning?: string
-  alignmentScore?: number
+  score?: Score
 }
 
 export function getLogger(filename: string) {
@@ -37,7 +37,7 @@ export function logPublicFeed(hydratedFeed: app.bsky.feed.getFeed.$OutputBody) {
 
 export function logInteractions(
   handle: string,
-  interactions: EnrichedInteraction[],
+  interactions: InteractionRecord[],
 ) {
   getLogger(`interactions-${handle}.jsonl`).info({ interactions })
 }
