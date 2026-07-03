@@ -14,24 +14,43 @@ function cachePath(prefcode: PreferenceCode): string {
 }
 
 export class ScoreCaches {
-  private caches: Map<PreferenceCode, Map<string, Score>>
+  private caches: Map<PreferenceCode, Map<string, Promise<Score>>>
 
-  constructor(map: Map<PreferenceCode, Map<string, Score>>) {
+  constructor(map: Map<PreferenceCode, Map<string, Promise<Score>>>) {
     this.caches = map
   }
 
-  get(prefcode: PreferenceCode, uri: string): Score | undefined {
-    return this.caches.get(prefcode)?.get(uri)
-  }
+  async getOrCompute(
+    prefcode: PreferenceCode,
+    uri: string,
+    compute: () => Promise<Score>,
+  ): Promise<Score> {
+    const cache = this.caches.get(prefcode)!
+    const cached = cache.get(uri)
+    if (cached !== undefined) {
+      console.log(`[INFO] Cache HIT for ${uri} (${prefcode})`)
+      return cached
+    }
 
-  set(prefcode: PreferenceCode, uri: string, score: Score): void {
-    this.caches.get(prefcode)!.set(uri, score)
-    fs.appendFileSync(cachePath(prefcode), `${uri}\t${score}\n`)
+    console.log(`[INFO] Cache MISS for ${uri} (${prefcode}), scoring...`)
+
+    const scoring = compute().then((score) => {
+      fs.appendFileSync(cachePath(prefcode), `${uri}\t${score}\n`)
+      console.log(`[INFO] Scored ${uri} for ${prefcode}: ${score}`)
+      return score
+    })
+
+    cache.set(uri, scoring)
+    scoring.catch(() => cache.delete(uri))
+
+    return scoring
   }
 }
 
-function loadCacheFromFile(prefcode: PreferenceCode): Map<string, Score> {
-  const cache = new Map<string, Score>()
+function loadCacheFromFile(
+  prefcode: PreferenceCode,
+): Map<string, Promise<Score>> {
+  const cache = new Map<string, Promise<Score>>()
   const path = cachePath(prefcode)
 
   if (!fs.existsSync(path)) return cache
@@ -47,7 +66,7 @@ function loadCacheFromFile(prefcode: PreferenceCode): Map<string, Score> {
       continue
     }
 
-    cache.set(uri, score)
+    cache.set(uri, Promise.resolve(score))
   }
 
   return cache
@@ -56,7 +75,7 @@ function loadCacheFromFile(prefcode: PreferenceCode): Map<string, Score> {
 export function loadCaches(): ScoreCaches {
   fs.mkdirSync(CACHE_DIR, { recursive: true })
 
-  const caches = new Map<PreferenceCode, Map<string, Score>>()
+  const caches = new Map<PreferenceCode, Map<string, Promise<Score>>>()
 
   for (const prefcode of KNOWN_PREFERENCE_CODES) {
     caches.set(prefcode, loadCacheFromFile(prefcode))

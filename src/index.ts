@@ -30,20 +30,13 @@ async function scoreFeedPosts(
   feed: app.bsky.feed.defs.$defs.FeedViewPost[],
   prefCode: PreferenceCode,
 ): Promise<Score[]> {
-  const scores: Score[] = []
-
-  for (const item of feed) {
-    let score = caches.get(prefCode, item.post.uri)
-
-    if (score === undefined) {
-      score = await scorePostByPreference(item.post, prefCode)
-      caches.set(prefCode, item.post.uri, score)
-    }
-
-    scores.push(score)
-  }
-
-  return scores
+  return Promise.all(
+    feed.map((item) =>
+      caches.getOrCompute(prefCode, item.post.uri, () =>
+        scorePostByPreference(item.post, prefCode),
+      ),
+    ),
+  )
 }
 
 async function fetchFeed(
