@@ -65,12 +65,12 @@ export function loadAccountConfigs(
 
   for (const file of accountEnvFiles) {
     console.log(`[INFO] Loading ${file}...`)
-
     const envPath = path.join(envDir, file)
     const envConfig = dotenv.parse(fs.readFileSync(envPath, 'utf-8'))
 
     const account = buildAccountConfig(envConfig)
     accounts.push(account)
+    console.log(`[INFO] Loaded account ${account.handle}`)
   }
 
   console.log(`[INFO] Found ${accounts.length} account(s)`)

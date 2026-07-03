@@ -62,7 +62,7 @@ function loadCacheFromFile(
     const score = Number(scoreStr)
 
     if (!uri || !isScore(score)) {
-      console.warn(`[WARN] Skipping bad cache line in ${path}: ${line}`)
+      console.warn(`[WARN] Bad cache line in ${path}, skipping line ${line}`)
       continue
     }
 

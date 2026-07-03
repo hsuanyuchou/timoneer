@@ -46,6 +46,7 @@ async function fetchFeed(
   client: Client,
   handle: string,
 ): Promise<app.bsky.feed.defs.$defs.FeedViewPost[]> {
+  console.log(`[INFO] Fetching feed for ${handle}...`)
   const hydratedFeed = await getFeed(client)
 
   logFeed(hydratedFeed, handle)

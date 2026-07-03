@@ -7,12 +7,19 @@ import { FEED_GENERATOR_URI, FEED_GENERATOR_DID } from './constants'
 
 export async function login(config: AccountConfig): Promise<PasswordSession> {
   console.log(`[INFO] Logging in as ${config.handle}...`)
+  try {
+    const session = await PasswordSession.login({
+      service: config.pds,
+      identifier: config.handle,
+      password: config.password,
+    })
 
-  return PasswordSession.login({
-    service: config.pds,
-    identifier: config.handle,
-    password: config.password,
-  })
+    console.log(`[INFO] Logged in as ${config.handle}`)
+    return session
+  } catch (error) {
+    console.error(`[ERROR] Failed logging in as ${config.handle}:`, error)
+    throw error
+  }
 }
 
 export async function getFeed(client: Client) {
