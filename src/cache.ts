@@ -28,15 +28,15 @@ export class ScoreCaches {
     const cache = this.caches.get(prefcode)!
     const cached = cache.get(uri)
     if (cached !== undefined) {
-      console.log(`[INFO] Cache HIT for ${uri} (${prefcode})`)
+      console.debug(`[DEBUG] Cache HIT for ${uri} (${prefcode})`)
       return cached
     }
 
-    console.log(`[INFO] Cache MISS for ${uri} (${prefcode}), scoring...`)
+    console.debug(`[DEBUG] Cache MISS for ${uri} (${prefcode}), scoring...`)
 
     const scoring = compute().then((score) => {
       fs.appendFileSync(cachePath(prefcode), `${uri}\t${score}\n`)
-      console.log(`[INFO] Scored ${uri} for ${prefcode}: ${score}`)
+      console.debug(`[DEBUG] Scored ${uri} for ${prefcode}: ${score}`)
       return score
     })
 
