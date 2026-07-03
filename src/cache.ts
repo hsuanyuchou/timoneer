@@ -7,8 +7,10 @@ import {
   isScore,
 } from './constants'
 
+const CACHE_DIR = 'cache'
+
 function cachePath(prefcode: PreferenceCode): string {
-  return `cache/scores-${prefcode}.tsv`
+  return `${CACHE_DIR}/scores-${prefcode}.tsv`
 }
 
 export class ScoreCaches {
@@ -52,6 +54,8 @@ function loadCacheFromFile(prefcode: PreferenceCode): Map<string, Score> {
 }
 
 export function loadCaches(): ScoreCaches {
+  fs.mkdirSync(CACHE_DIR, { recursive: true })
+
   const caches = new Map<PreferenceCode, Map<string, Score>>()
 
   for (const prefcode of KNOWN_PREFERENCE_CODES) {
