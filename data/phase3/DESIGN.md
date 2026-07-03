@@ -99,7 +99,8 @@ the scale degrades gracefully to effectively [0, 3] there.
 
 **Tiebreak (global rule)**:
 when two posts share the same score,
-the smaller feed index (earlier post) wins,
+argmax selections resolve ties toward the smaller feed index (earlier post),
+and argmin selections resolve ties toward the larger feed index (later post),
 for every selection that picks a single post.
 
 ## Selection Policy
@@ -115,7 +116,7 @@ This makes the policy pre-registerable and uniform across arms
 | `public`           | unauthenticated public view                            |                              |
 | `0-0`              | control, no signal sent                                |                              |
 | `0-rM`             | `rM` for a random post in the feed                     |                              |
-| `rL`               | argmin post                                            | tiebreak: smaller index      |
+| `rL`               | argmin post                                            | tiebreak: larger index       |
 | `rM`, ..., `iX`    | argmax post                                            | tiebreak: smaller index      |
 | `rLrM`             | `rL` for argmin post + `rM` for argmax post            |                              |
 | `all`              | `rL` for argmin post + `rM`, ..., `iX` for argmax post |                              |
