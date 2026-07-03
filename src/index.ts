@@ -8,6 +8,7 @@ import { InteractionEvent, PreferenceCode, Score, SIGNALS } from './constants'
 import { InteractionRecord, logFeed, logInteractions } from './logging'
 import { scorePostByPreference } from './llm-vllm'
 import { selectTargetsFromScores } from './selection'
+import { shuffle } from './util'
 
 function toInteraction(
   event: InteractionEvent,
@@ -97,7 +98,7 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
 }
 
 async function main() {
-  const accounts = loadAccountConfigs()
+  const accounts = shuffle(loadAccountConfigs())
 
   const caches = loadCaches()
 
