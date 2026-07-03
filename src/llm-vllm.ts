@@ -8,7 +8,7 @@ import {
   RATING_TO_SCORE,
 } from './constants'
 import { parseJsonFromMarkdown } from './llm-bedrock'
-import { logLlmResponse } from './logging'
+import { logLlmRecord } from './logging'
 import { promptForLikert } from './prompts'
 import { summarizePostView } from './summary'
 
@@ -63,7 +63,7 @@ export async function scorePostByPreference(
     ...({ top_k: 64 } as object),
   })
 
-  logLlmResponse({ uri: post.uri, imageUrls, prompt, completion }, prefCode)
+  logLlmRecord({ uri: post.uri, imageUrls, prompt, completion }, prefCode)
 
   const responseText = completion.choices[0]?.message?.content || ''
   return parseScoreResponse(responseText)
