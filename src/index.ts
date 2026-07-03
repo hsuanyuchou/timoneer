@@ -10,7 +10,7 @@ import { scorePostByPreference } from './llm-vllm'
 import { selectTargetsFromScores } from './selection'
 import { runInBatches, shuffle } from './util'
 
-const MAX_ACCOUNT_CONCURRENCY = 3
+const MAX_ACCOUNT_CONCURRENCY = 2
 
 function toInteraction(
   event: InteractionEvent,
