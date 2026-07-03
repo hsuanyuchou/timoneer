@@ -204,10 +204,24 @@ We hypothesize that the negative half of the scale will work on these preference
 - **Feed request frequency**: every 1 hour.
   Pilots showed steering saturates in < 1 day / ~20 signals;
   3 days captures the transient (dense early sampling) plus a stable steady-state window.
-- **Shuffle** the order of all accounts to avoid bias.
-- **main loop**: `getFeed`
-  -> in-loop LLM scores all posts (if cache miss, not yet scored the post--preference pair)
-  -> client-side target selection
+- **Shuffle**: account processing order is reshuffled at the start of every job run
+  (i.e. every hourly invocation gets a fresh random order, not a single shuffle for the whole
+  experiment), to avoid confounding arm/account with position-in-run effects
+  (e.g. rate limits, time-of-hour drift).
+- **In-loop scoring model**: Gemma (`google/gemma-4-31B-it`) served locally via a
+  vLLM OpenAI-compatible endpoint. This is the single scoring call referenced above;
+  Haiku/Opus remain candidates for **post-hoc** re-scoring/validation only.
+- **Scoring cache**: scores are memoized per (preference, post URI) pair in
+  `cache/scores-{prefcode}.tsv` and reloaded on process start, so a post already scored for a
+  given preference in an earlier epoch or by another account sharing that preference is never
+  re-scored. Within a single feed snapshot, all ~30 posts are scored **concurrently** (one LLM
+  call per post, issued in parallel rather than sequentially). Cache entries are keyed by an
+  in-flight promise (not just the resolved score) so concurrent accounts requesting the same
+  (preference, URI) pair within the same run share one outstanding LLM call instead of racing
+  duplicate requests.
+- **main loop** (per account): `getFeed`
+  -> score all posts concurrently against the account's preference (cache-checked per post)
+  -> deterministic client-side target selection over those scores
   -> `sendInteractions`
 
 ## Dependent Variables
@@ -277,12 +291,6 @@ initial baseline (T = 0).
   high-novelty, but deferred to keep Phase 3's account budget bounded.
   Ties to Phase 1.2 (saturated start) and Phase 2.1.1 (decay).
 - **Follow-graph manipulation** (the excluded social channel).
-
-## Open Decisions / TODO
-
-- [ ] Write 7-level Likert scoring prompt + anchor definitions (`src/prompts.ts`, `src/llm.ts`).
-- [ ] Implement deterministic threshold/argmax/argmin selection in `src/selection.ts`.
-- [ ] Pick in-loop selection model vs post-hoc evaluators (proposed Haiku vs Opus+Gemma).
 
 ## Appendix: Signal Codes
 
