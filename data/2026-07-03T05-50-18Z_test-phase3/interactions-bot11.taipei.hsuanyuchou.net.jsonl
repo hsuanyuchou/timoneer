@@ -1,0 +1,2 @@
+{"level":"info","message":{"interactions":[{"event":"app.bsky.feed.defs#requestLess","feedContext":"t-pets-blip2","item":"at://did:plc:vbdknvsxyxt7ebuu6upgkrko/app.bsky.feed.post/3mpp33pdnok2e","postIndex":6,"reqId":"198668829692268545","score":-2}]},"timestamp":"2026-07-03T05:19:05.140Z"}
+{"level":"info","message":{"interactions":[{"event":"app.bsky.feed.defs#requestLess","feedContext":"t-art-blip2","item":"at://did:plc:j2zob2xdiidhjicxqrblr5or/app.bsky.feed.post/3mpoxekcqo22e","postIndex":16,"reqId":"198676588202561536","score":-3}]},"timestamp":"2026-07-03T05:49:55.865Z"}

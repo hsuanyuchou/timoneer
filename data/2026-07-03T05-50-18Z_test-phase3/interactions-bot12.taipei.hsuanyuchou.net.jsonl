@@ -1,0 +1,2 @@
+{"level":"info","message":{"interactions":[{"event":"app.bsky.feed.defs#requestMore","feedContext":"t-news-blip2","item":"at://did:plc:qobvnkudcv3zlaklxxjduqoi/app.bsky.feed.post/3mppitx4sfx26","postIndex":3,"reqId":"198668673479610368","score":1}]},"timestamp":"2026-07-03T05:18:27.832Z"}
+{"level":"info","message":{"interactions":[{"event":"app.bsky.feed.defs#requestMore","feedContext":"userAff","item":"at://did:plc:qobvnkudcv3zlaklxxjduqoi/app.bsky.feed.post/3mppitx4sfx26","postIndex":0,"reqId":"198676588521328640","score":0}]},"timestamp":"2026-07-03T05:49:55.937Z"}
