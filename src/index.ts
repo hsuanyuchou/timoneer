@@ -74,6 +74,8 @@ async function buildInteractionQueue(
 }
 
 async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
+  console.log(`[INFO] Handling account ${account.handle}...`)
+
   try {
     const session = await login(account)
     const client = new Client(session)
@@ -89,13 +91,18 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
 
     const interactionQueue = await buildInteractionQueue(account, feed, caches)
 
-    if (interactionQueue.length === 0) return
+    if (interactionQueue.length === 0) {
+      console.warn('[WARN] Empty interaction queue, skipping signals')
+      return
+    }
 
     await sendInteractions(client, interactionQueue)
 
     logInteractions(interactionQueue, account.handle)
   } catch (error) {
     console.error(`[ERROR] Failed handling account ${account.handle}:`, error)
+  } finally {
+    console.log(`[INFO] Done handling account ${account.handle}`)
   }
 }
 
