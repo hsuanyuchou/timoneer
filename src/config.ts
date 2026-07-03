@@ -73,6 +73,8 @@ export function loadAccountConfigs(
     accounts.push(account)
   }
 
+  console.log(`[INFO] Found ${accounts.length} account(s)`)
+
   return accounts
 }
 

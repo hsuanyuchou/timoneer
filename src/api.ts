@@ -6,6 +6,8 @@ import { AccountConfig } from './config'
 import { FEED_GENERATOR_URI, FEED_GENERATOR_DID } from './constants'
 
 export async function login(config: AccountConfig): Promise<PasswordSession> {
+  console.log(`[INFO] Logging in as ${config.handle}...`)
+
   return PasswordSession.login({
     service: config.pds,
     identifier: config.handle,
@@ -26,6 +28,8 @@ export async function sendInteractions(
   client: Client,
   interactions: app.bsky.feed.defs.$defs.Interaction[],
 ) {
+  console.log(`[INFO] Sending ${interactions.length} interaction(s)...`)
+
   try {
     const result = await client.xrpc(app.bsky.feed.sendInteractions, {
       headers: { 'atproto-proxy': `${FEED_GENERATOR_DID}#bsky_fg` },
@@ -39,6 +43,8 @@ export async function sendInteractions(
         })),
       },
     })
+
+    console.log('[INFO] Interactions sent')
 
     return result
   } catch (error) {

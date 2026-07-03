@@ -85,7 +85,6 @@ async function buildInteractionQueue(
 
 async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
   try {
-    console.log(`[INFO] Logging in as ${account.handle}...`)
     const session = await login(account)
     const client = new Client(session)
 
@@ -102,9 +101,7 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
 
     if (interactionQueue.length === 0) return
 
-    console.log(`[INFO] Sending ${interactionQueue.length} interaction(s)...`)
     await sendInteractions(client, interactionQueue)
-    console.log('[INFO] Interactions sent')
 
     logInteractions(interactionQueue, account.handle)
   } catch (error) {
@@ -114,8 +111,6 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
 
 async function main() {
   const accounts = loadAccountConfigs()
-
-  console.log(`[INFO] Found ${accounts.length} account(s)`)
 
   const caches = loadCaches()
 
