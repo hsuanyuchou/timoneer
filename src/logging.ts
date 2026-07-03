@@ -38,6 +38,9 @@ export function logInteractions(
   getLogger(`interactions-${handle}.jsonl`).info({ interactions })
 }
 
-export function logLlmResponse(entry: Record<string, unknown>, handle: string) {
-  getLogger(`llm-responses-${handle}.jsonl`).info(entry)
+export function logLlmResponse(
+  entry: Record<string, unknown>,
+  prefCode: string,
+) {
+  getLogger(`llm-responses-${prefCode}.jsonl`).info(entry)
 }

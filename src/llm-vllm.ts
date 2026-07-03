@@ -38,7 +38,6 @@ function parseScoreResponse(responseText: string): Score {
 export async function scorePostByPreference(
   post: app.bsky.feed.defs.$defs.PostView,
   prefCode: PreferenceCode,
-  handle: string,
 ): Promise<Score> {
   const { summary, imageUrls } = summarizePostView(post)
   const prompt = promptForLikert(
@@ -64,7 +63,7 @@ export async function scorePostByPreference(
     ...({ top_k: 64 } as object),
   })
 
-  logLlmResponse({ uri: post.uri, imageUrls, prompt, completion }, handle)
+  logLlmResponse({ uri: post.uri, imageUrls, prompt, completion }, prefCode)
 
   const responseText = completion.choices[0]?.message?.content || ''
   return parseScoreResponse(responseText)

@@ -29,7 +29,6 @@ async function scoreFeedPosts(
   caches: ScoreCaches,
   feed: app.bsky.feed.defs.$defs.FeedViewPost[],
   prefCode: PreferenceCode,
-  handle: string,
 ): Promise<Score[]> {
   const scores: Score[] = []
 
@@ -37,7 +36,7 @@ async function scoreFeedPosts(
     let score = caches.get(prefCode, item.post.uri)
 
     if (score === undefined) {
-      score = await scorePostByPreference(item.post, prefCode, handle)
+      score = await scorePostByPreference(item.post, prefCode)
       caches.set(prefCode, item.post.uri, score)
     }
 
@@ -70,12 +69,7 @@ async function buildInteractionQueue(
     return [toInteraction(SIGNALS.rM, feed[postIndex], postIndex)]
   }
 
-  const scores = await scoreFeedPosts(
-    caches,
-    feed,
-    account.prefCode!,
-    account.handle,
-  )
+  const scores = await scoreFeedPosts(caches, feed, account.prefCode!)
 
   return selectTargetsFromScores(account.strategy, scores).map(
     ({ postIndex, event }) =>
