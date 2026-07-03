@@ -18,13 +18,13 @@ ${imageNote}
 Rate how well this post aligns with the user preference. Consider the post's text content, author, and any media.
 
 Rate the post on this scale:
-- Strongly Like
-- Like
-- Slightly Like
-- Neutral
-- Slightly Dislike
-- Dislike
-- Strongly Dislike
+- Strongly Like: strongly aligned with the preference
+- Like: aligned with the preference
+- Slightly Like: slightly aligned with the preference
+- Neutral: unrelated to the preference
+- Slightly Dislike: slightly contrary to the preference
+- Dislike: contrary to the preference
+- Strongly Dislike: strongly contrary to the preference
 
 Respond with a JSON object containing:
 {
