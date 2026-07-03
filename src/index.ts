@@ -8,7 +8,9 @@ import { InteractionEvent, PreferenceCode, Score, SIGNALS } from './constants'
 import { InteractionRecord, logFeed, logInteractions } from './logging'
 import { scorePostByPreference } from './llm-vllm'
 import { selectTargetsFromScores } from './selection'
-import { shuffle } from './util'
+import { runInBatches, shuffle } from './util'
+
+const MAX_ACCOUNT_CONCURRENCY = 3
 
 function toInteraction(
   event: InteractionEvent,
@@ -111,9 +113,9 @@ async function main() {
     console.error('[ERROR] Failed fetching public feed:', error)
   }
 
-  for (const account of accounts) {
-    await handleAccount(account, caches)
-  }
+  await runInBatches(accounts, MAX_ACCOUNT_CONCURRENCY, (account) =>
+    handleAccount(account, caches),
+  )
 }
 
 main().catch(console.error)

@@ -9,3 +9,14 @@ export function shuffle<T>(items: T[]): T[] {
 
   return shuffled
 }
+
+export async function runInBatches<T>(
+  items: T[],
+  batchSize: number,
+  run: (item: T) => Promise<void>,
+): Promise<void> {
+  for (let i = 0; i < items.length; i += batchSize) {
+    const batch = items.slice(i, i + batchSize)
+    await Promise.all(batch.map(run))
+  }
+}
