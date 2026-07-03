@@ -54,7 +54,7 @@ async function fetchFeed(
   const hydratedFeed = await getFeed(client)
 
   logFeed(hydratedFeed, handle)
-  console.log(`✅ Feed logged`)
+  console.log('[INFO] Feed logged')
 
   return hydratedFeed.feed
 }
@@ -85,52 +85,47 @@ async function buildInteractionQueue(
 
 async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
   try {
-    console.log(`🔐 Logging in as ${account.handle}...`)
+    console.log(`[INFO] Logging in as ${account.handle}...`)
     const session = await login(account)
     const client = new Client(session)
 
     const feed = await fetchFeed(client, account.handle)
 
     if (!feed || feed.length === 0) {
-      console.warn('⚠️ Empty feed - skipping signals.')
+      console.warn('[WARN] Empty feed, skipping signals')
       return
     }
 
-    if (account.strategy === '0-0') {
-      console.log('No signal configured - control group.')
-      return
-    }
+    if (account.strategy === '0-0') return
 
     const interactionQueue = await buildInteractionQueue(account, feed, caches)
 
     if (interactionQueue.length === 0) return
 
-    console.log(`📤 Sending ${interactionQueue.length} interaction(s)...`)
+    console.log(`[INFO] Sending ${interactionQueue.length} interaction(s)...`)
     await sendInteractions(client, interactionQueue)
-    console.log(`✅ Interactions sent`)
+    console.log('[INFO] Interactions sent')
 
     logInteractions(interactionQueue, account.handle)
   } catch (error) {
-    console.error(`❌ Error fetching feed for ${account.handle}:`, error)
+    console.error(`[ERROR] Failed handling account ${account.handle}:`, error)
   }
 }
 
 async function main() {
   const accounts = loadAccountConfigs()
 
-  console.log(`✅ Found ${accounts.length} account(s)`)
+  console.log(`[INFO] Found ${accounts.length} account(s)`)
 
   const caches = loadCaches()
 
-  console.log(`📊 Fetching feeds for ${accounts.length} account(s)...`)
-
-  console.info(`Fetching from public API (unauthenticated)...`)
+  console.log('[INFO] Fetching from public API (unauthenticated)...')
   try {
     const publicClient = new Client('https://public.api.bsky.app')
 
     await fetchFeed(publicClient, 'public')
   } catch (error) {
-    console.error('❌ Error fetching public feed:', error)
+    console.error('[ERROR] Failed fetching public feed:', error)
   }
 
   for (const account of accounts) {

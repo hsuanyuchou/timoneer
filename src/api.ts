@@ -42,7 +42,7 @@ export async function sendInteractions(
 
     return result
   } catch (error) {
-    console.error(`❌ Error sending interaction(s):`, error)
+    console.error('[ERROR] Failed sending interaction(s):', error)
     throw error
   }
 }

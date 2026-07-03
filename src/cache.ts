@@ -41,7 +41,7 @@ function loadCacheFromFile(prefcode: PreferenceCode): Map<string, Score> {
     const score = Number(scoreStr)
 
     if (!uri || !isScore(score)) {
-      console.warn(`WARNING Skipping bad cache line in ${path}: ${line}`)
+      console.warn(`[WARN] Skipping bad cache line in ${path}: ${line}`)
       continue
     }
 

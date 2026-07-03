@@ -64,7 +64,7 @@ export function loadAccountConfigs(
   const accountEnvFiles = files.filter((file) => file.startsWith(pattern))
 
   for (const file of accountEnvFiles) {
-    console.log(`Loading ${file}...`)
+    console.log(`[INFO] Loading ${file}...`)
 
     const envPath = path.join(envDir, file)
     const envConfig = dotenv.parse(fs.readFileSync(envPath, 'utf-8'))
@@ -105,7 +105,7 @@ export function loadAwsCredentials(): void {
     }
   } else {
     console.warn(
-      '⚠️ .env.aws.anthropic not found - AWS Bedrock features will be unavailable',
+      '[WARN] .env.aws.anthropic not found, AWS Bedrock features will be unavailable',
     )
   }
 }
