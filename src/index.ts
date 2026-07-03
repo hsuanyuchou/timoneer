@@ -49,7 +49,7 @@ async function fetchFeed(
   const hydratedFeed = await getFeed(client)
 
   logFeed(hydratedFeed, handle)
-  console.log('[INFO] Feed logged')
+  console.log(`[INFO] Feed logged for ${handle}`)
 
   return hydratedFeed.feed
 }
@@ -83,7 +83,7 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
     const feed = await fetchFeed(client, account.handle)
 
     if (!feed || feed.length === 0) {
-      console.warn('[WARN] Empty feed, skipping signals')
+      console.warn(`[WARN] Empty feed for ${account.handle}, skipping signals`)
       return
     }
 
@@ -92,7 +92,7 @@ async function handleAccount(account: AccountConfig, caches: ScoreCaches) {
     const interactionQueue = await buildInteractionQueue(account, feed, caches)
 
     if (interactionQueue.length === 0) {
-      console.warn('[WARN] Empty interaction queue, skipping signals')
+      console.warn(`[WARN] Empty queue for ${account.handle}, skipping signals`)
       return
     }
 
