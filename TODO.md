@@ -1,5 +1,6 @@
 # TODO
 
+- [ ] Write a TS to score feeds-{"public", "0-0", "0-rM"}\* for all 12 preferences for Phase 3
 - [ ] 1. Formal statistical tests for Phase 1, 2 and 2.1
   - [ ] 1.2 **[P2, blocks submission]** ANOSIM / Mann-Whitney U on steady-state alignment: each LLM-guided group vs. control and vs. random `requestMore` (RQ2a, RQ5a)
   - [ ] 1.3 **[P2, blocks submission]** Kruskal-Wallis across 6 signal types within each preference; report null result with p-value (RQ3a)
