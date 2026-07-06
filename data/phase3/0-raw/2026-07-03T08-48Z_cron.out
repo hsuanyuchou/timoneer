@@ -1,0 +1,49 @@
+
+> timoneer@ start /chroma/hychou/tmnr-phase3
+> ts-node --ignoreDiagnostics 2345 src/index.ts
+
+[INFO] Loading .env.account.2026-03-16.eno...
+[INFO] Found 1 account(s)
+[INFO] Fetching from public API (unauthenticated)...
+[INFO] Feed logged
+[INFO] Logging in as eno.taipei.hsuanyuchou.net...
+[INFO] Feed logged
+[INFO] Cache HIT for at://did:plc:sk6jryjhuavqchpa53jlcsyu/app.bsky.feed.post/3mpp7czlpg227 (P1b)
+[INFO] Cache MISS for at://did:plc:7b4edmyan6avb4yhmodpddto/app.bsky.feed.post/3mpotbp2dtc2x (P1b), scoring...
+[INFO] Cache HIT for at://did:plc:i3fhjvvkbmirhyu4aeihhrnv/app.bsky.feed.post/3mpq4udbldz2v (P1b)
+[INFO] Cache HIT for at://did:plc:eu5r4klmh4wu3s2rrbak4hnu/app.bsky.feed.post/3mppzwfkvik2i (P1b)
+[INFO] Cache HIT for at://did:plc:c6aobnmjcps7rzqreorfu7kp/app.bsky.feed.post/3mppktw7zpc2h (P1b)
+[INFO] Cache HIT for at://did:plc:qobvnkudcv3zlaklxxjduqoi/app.bsky.feed.post/3mppitx4sfx26 (P1b)
+[INFO] Cache HIT for at://did:plc:2w45zyhuklwihpdc7oj3mi63/app.bsky.feed.post/3mpocc6lfhl2k (P1b)
+[INFO] Cache MISS for at://did:plc:hsfarepqlmc75ld2r6njmhwl/app.bsky.feed.post/3mpq5bx55hk2m (P1b), scoring...
+[INFO] Cache HIT for at://did:plc:nukc6mheodshiiphud7knfl2/app.bsky.feed.post/3mpq2bfyo622z (P1b)
+[INFO] Cache HIT for at://did:plc:5actjj2cxwehhly4t62worej/app.bsky.feed.post/3mpoq7qzkmk2y (P1b)
+[INFO] Cache HIT for at://did:plc:rkfvzuqitp3kz6hmob5p7jvc/app.bsky.feed.post/3mpp4tmjvgc2y (P1b)
+[INFO] Cache MISS for at://did:plc:zetunk75tdvsmkjqkel65dcl/app.bsky.feed.post/3mpnug5fyn225 (P1b), scoring...
+[INFO] Cache HIT for at://did:plc:wvzek6bgmwl5wmyoc7l7vpdx/app.bsky.feed.post/3mpph2ovbbk2k (P1b)
+[INFO] Cache HIT for at://did:plc:qobvnkudcv3zlaklxxjduqoi/app.bsky.feed.post/3mponswopqs2i (P1b)
+[INFO] Cache MISS for at://did:plc:k4jt6heuiamymgi46yeuxtpt/app.bsky.feed.post/3mpowhphqi22y (P1b), scoring...
+[INFO] Cache HIT for at://did:plc:4dyns4mqtqs6hmxkaxx6ktr2/app.bsky.feed.post/3mpp76kg34c2t (P1b)
+[INFO] Cache HIT for at://did:plc:3larrbdcyqd577elfb4crqmu/app.bsky.feed.post/3mpps7p5fsc2e (P1b)
+[INFO] Cache HIT for at://did:plc:joyeiaseyqlrj5vbid26dv4u/app.bsky.feed.post/3mppelnwxoc2p (P1b)
+[INFO] Cache HIT for at://did:plc:t5miozbwodfw72n64d42phil/app.bsky.feed.post/3mpo3ur6jzk2d (P1b)
+[INFO] Cache HIT for at://did:plc:qhtn672cocd2g3unmdwneu35/app.bsky.feed.post/3mpohfms7fc2c (P1b)
+[INFO] Cache HIT for at://did:plc:3zfcjrvskqxjksbcfapyefyb/app.bsky.feed.post/3mppfc3lrp22g (P1b)
+[INFO] Cache MISS for at://did:plc:xlmtekqol5iqjo3zey245upy/app.bsky.feed.post/3mpq5k3l5ws22 (P1b), scoring...
+[INFO] Cache HIT for at://did:plc:5mgfac3ybzpc4qi753aqyo6x/app.bsky.feed.post/3mppx23fccc27 (P1b)
+[INFO] Cache HIT for at://did:plc:kjgqguyixdopufib3v276l7x/app.bsky.feed.post/3mppke5ow5k2m (P1b)
+[INFO] Cache MISS for at://did:plc:22q23ofx54ekzug5tlns2v36/app.bsky.feed.post/3mpq5fn342s2n (P1b), scoring...
+[INFO] Cache MISS for at://did:plc:d2tkhtm77uljwzywh4dbt4ot/app.bsky.feed.post/3mpp4r5wl6s2l (P1b), scoring...
+[INFO] Cache MISS for at://did:plc:sqad2egncbiyrjfqgxbrcsqt/app.bsky.feed.post/3mpp5kyejp22k (P1b), scoring...
+[INFO] Cache MISS for at://did:plc:qea7yypryitcgoymvlxifoho/app.bsky.feed.post/3mpoduddufs2n (P1b), scoring...
+[INFO] Scored at://did:plc:qea7yypryitcgoymvlxifoho/app.bsky.feed.post/3mpoduddufs2n for P1b: 0
+[INFO] Scored at://did:plc:zetunk75tdvsmkjqkel65dcl/app.bsky.feed.post/3mpnug5fyn225 for P1b: 0
+[INFO] Scored at://did:plc:xlmtekqol5iqjo3zey245upy/app.bsky.feed.post/3mpq5k3l5ws22 for P1b: 0
+[INFO] Scored at://did:plc:hsfarepqlmc75ld2r6njmhwl/app.bsky.feed.post/3mpq5bx55hk2m for P1b: 0
+[INFO] Scored at://did:plc:k4jt6heuiamymgi46yeuxtpt/app.bsky.feed.post/3mpowhphqi22y for P1b: 0
+[INFO] Scored at://did:plc:7b4edmyan6avb4yhmodpddto/app.bsky.feed.post/3mpotbp2dtc2x for P1b: 0
+[INFO] Scored at://did:plc:d2tkhtm77uljwzywh4dbt4ot/app.bsky.feed.post/3mpp4r5wl6s2l for P1b: 0
+[INFO] Scored at://did:plc:sqad2egncbiyrjfqgxbrcsqt/app.bsky.feed.post/3mpp5kyejp22k for P1b: 0
+[INFO] Scored at://did:plc:22q23ofx54ekzug5tlns2v36/app.bsky.feed.post/3mpq5fn342s2n for P1b: 0
+[INFO] Sending 1 interaction(s)...
+[INFO] Interactions sent

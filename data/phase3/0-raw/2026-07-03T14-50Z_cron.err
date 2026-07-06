@@ -1,0 +1,295 @@
+[ERROR] Failed handling account bot3-P1e-rLrMN1-2.taipei.hsuanyuchou.net: InternalServerError: 500 502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ey34srw7uoex672gmwebcnav/bafkreie5jlydft5wywzij4bxe4v3ajmvtu5muyngypgmlqbbpge7i5zyti'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 14:53:54 GMT',
+    server: 'uvicorn',
+    'content-length': '249',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ey34srw7uoex672gmwebcnav/bafkreie5jlydft5wywzij4bxe4v3ajmvtu5muyngypgmlqbbpge7i5zyti'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[WARN] Empty feed, skipping signals
+[ERROR] Failed handling account bot3-Ea-rLrM-1.taipei.hsuanyuchou.net: InternalServerError: 500 502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:kdcfiznyjytozea33yzijxsw/bafkreigiz57jg3db3iwkamiptpsvz5yh6ayda27jx6wbyphfwil6cyl4te'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 15:07:51 GMT',
+    server: 'uvicorn',
+    'content-length': '248',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:kdcfiznyjytozea33yzijxsw/bafkreigiz57jg3db3iwkamiptpsvz5yh6ayda27jx6wbyphfwil6cyl4te'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P2e-rLN3-1.taipei.hsuanyuchou.net: InternalServerError: 500 502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:kdcfiznyjytozea33yzijxsw/bafkreigiz57jg3db3iwkamiptpsvz5yh6ayda27jx6wbyphfwil6cyl4te'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 15:19:24 GMT',
+    server: 'uvicorn',
+    'content-length': '248',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:kdcfiznyjytozea33yzijxsw/bafkreigiz57jg3db3iwkamiptpsvz5yh6ayda27jx6wbyphfwil6cyl4te'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E8-iS-1.taipei.hsuanyuchou.net: XrpcResponseError: Failed to perform upstream request
+    at XrpcResponse.fromFetchResponse (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/chroma/hychou/tmnr-phase3/src/api.ts:19:16)
+    at async fetchFeed (/chroma/hychou/tmnr-phase3/src/index.ts:49:24)
+    at async handleAccount (/chroma/hychou/tmnr-phase3/src/index.ts:81:18)
+    at async Promise.all (index 2)
+    at async runInBatches (/chroma/hychou/tmnr-phase3/src/util.ts:20:5) {
+  error: 'InternalServerError',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '78',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Fri, 03 Jul 2026 15:54:33 GMT',
+      etag: 'W/"4e-kIc2NdY5z0YkB8B+Dn1kr+RgjOM"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'InternalServerError',
+      message: 'Failed to perform upstream request'
+    }
+  }
+}
+[ERROR] Failed handling account bot3-Ea-all-1.taipei.hsuanyuchou.net: XrpcResponseError: Upstream service unreachable
+    at XrpcResponse.fromFetchResponse (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/chroma/hychou/tmnr-phase3/src/api.ts:19:16)
+    at async fetchFeed (/chroma/hychou/tmnr-phase3/src/index.ts:49:24)
+    at async handleAccount (/chroma/hychou/tmnr-phase3/src/index.ts:81:18)
+    at async Promise.all (index 0)
+    at async runInBatches (/chroma/hychou/tmnr-phase3/src/util.ts:20:5) {
+  error: 'UpstreamFailure',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '68',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Fri, 03 Jul 2026 15:54:33 GMT',
+      etag: 'W/"44-AJX0etNgxpDCFPcvTwgVOxfw5aw"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'UpstreamFailure',
+      message: 'Upstream service unreachable'
+    }
+  }
+}
+[ERROR] Failed handling account bot3-P3e-rMN3-2.taipei.hsuanyuchou.net: XrpcResponseError: Upstream service unreachable
+    at XrpcResponse.fromFetchResponse (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/chroma/hychou/tmnr-phase3/src/api.ts:19:16)
+    at async fetchFeed (/chroma/hychou/tmnr-phase3/src/index.ts:49:24)
+    at async handleAccount (/chroma/hychou/tmnr-phase3/src/index.ts:81:18)
+    at async Promise.all (index 1)
+    at async runInBatches (/chroma/hychou/tmnr-phase3/src/util.ts:20:5) {
+  error: 'UpstreamFailure',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '68',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Fri, 03 Jul 2026 15:54:33 GMT',
+      etag: 'W/"44-AJX0etNgxpDCFPcvTwgVOxfw5aw"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'UpstreamFailure',
+      message: 'Upstream service unreachable'
+    }
+  }
+}
+[ERROR] Failed handling account bot3-P3b-rLrMN1-2.taipei.hsuanyuchou.net: InternalServerError: 500 502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:7f7xzyi46ifsthn7ig2qzkq6/bafkreig2hkbgl3n53ce7fydhspfpqcmisc5bkiucli2avitnbzqasp7w64'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 16:07:11 GMT',
+    server: 'uvicorn',
+    'content-length': '248',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:7f7xzyi46ifsthn7ig2qzkq6/bafkreig2hkbgl3n53ce7fydhspfpqcmisc5bkiucli2avitnbzqasp7w64'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E0-all-0.taipei.hsuanyuchou.net: InternalServerError: 500 503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:54zi6a2c75pcpt4bfsmjrorw/bafkreialhzmyjud3ejntmwm4bvulotlp2bvyjg3gv4mahboitmx3goabsu'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 16:13:35 GMT',
+    server: 'uvicorn',
+    'content-length': '256',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:54zi6a2c75pcpt4bfsmjrorw/bafkreialhzmyjud3ejntmwm4bvulotlp2bvyjg3gv4mahboitmx3goabsu'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E8-rM-1.taipei.hsuanyuchou.net: InternalServerError: 500 502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:f46nu47bwoya5bnnwlzpawrd/bafkreiftcqxip4b2edpykrtoyx5hty2wjeh6a2aemd4i5sdj6rpaphxciy'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 16:17:19 GMT',
+    server: 'uvicorn',
+    'content-length': '248',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:f46nu47bwoya5bnnwlzpawrd/bafkreiftcqxip4b2edpykrtoyx5hty2wjeh6a2aemd4i5sdj6rpaphxciy'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}

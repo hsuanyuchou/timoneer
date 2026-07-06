@@ -1,0 +1,528 @@
+[ERROR] Failed handling account bot3-E0-iX-2.taipei.hsuanyuchou.net: InternalServerError: 500 502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:k4ieyly7z6owdtyolt33knxw/bafkreietoua76fn6nnotnoy6ubgt56urxuanj3kojckimebnbfpalhy4ki'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:11:59 GMT',
+    server: 'uvicorn',
+    'content-length': '248',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:k4ieyly7z6owdtyolt33knxw/bafkreietoua76fn6nnotnoy6ubgt56urxuanj3kojckimebnbfpalhy4ki'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P2e-iC-0.taipei.hsuanyuchou.net: InternalServerError: 500 502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4qszfngzrrnk7gmhleek2ljo/bafkreibcyfnyyamhyicvhoopf2xzbi3xzxcdq6o7qlj5hxbnxff5jj734y'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:15:05 GMT',
+    server: 'uvicorn',
+    'content-length': '248',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4qszfngzrrnk7gmhleek2ljo/bafkreibcyfnyyamhyicvhoopf2xzbi3xzxcdq6o7qlj5hxbnxff5jj734y'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-Ef-rLrMN1-2.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:kqkfs6z2zlwy3lp274bv3t3v/bafkreicrovhb5rnnospqyuh44vix6anycm2pztku74zqml23uv47avczpa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:46:33 GMT',
+    server: 'uvicorn',
+    'content-length': '255',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:kqkfs6z2zlwy3lp274bv3t3v/bafkreicrovhb5rnnospqyuh44vix6anycm2pztku74zqml23uv47avczpa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P3e-rLrMN1-0.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:xviqbzsjyw56leqk5nsjzoqy/bafkreidovw4jn7zmonjnegptg3u6ev6ofzy2he3cci7ezukxdtbb4ukcsi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:46:36 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:xviqbzsjyw56leqk5nsjzoqy/bafkreidovw4jn7zmonjnegptg3u6ev6ofzy2he3cci7ezukxdtbb4ukcsi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-Ef-rMN3-1.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:pnk3ia2sv76sio4l3acuj5ks/bafkreigmaaoxm6mcjlmmgbhiwfcei7b6uiicqdipw2rhrjfv556jgj275e'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:47:03 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:pnk3ia2sv76sio4l3acuj5ks/bafkreigmaaoxm6mcjlmmgbhiwfcei7b6uiicqdipw2rhrjfv556jgj275e'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P1b-rL-1.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tnqccmo3wmssnukzvcv64n7o/bafkreid22yfunmvcsbd2s5tru454gi5qoariwta6ccdygjaqbpxquxg55q'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:47:03 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tnqccmo3wmssnukzvcv64n7o/bafkreid22yfunmvcsbd2s5tru454gi5qoariwta6ccdygjaqbpxquxg55q'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E8-iL-2.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:bw2hfkshqou2bqc22vi7thbp/bafkreicavzf3iemjmc5kux3stwi62vt64csctvqzjstlywrmhemhez7ku4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:47:09 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:bw2hfkshqou2bqc22vi7thbp/bafkreicavzf3iemjmc5kux3stwi62vt64csctvqzjstlywrmhemhez7ku4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P3e-all-2.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:36kbybzhwfi6gmpoapwiclix/bafkreibdza5e3q4n3kxni5xhv2xrhdex235uaen5hhqoqexzvljxfrrmie'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:47:19 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:36kbybzhwfi6gmpoapwiclix/bafkreibdza5e3q4n3kxni5xhv2xrhdex235uaen5hhqoqexzvljxfrrmie'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P1e-rLrMN1-0.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:itkoh6dhw3nqh7nor6s2s2kh/bafkreigalwtkzccuv3v5dahk2uvtb5zrrmixrvv6yret7ppretomtsdofu'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:47:21 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:itkoh6dhw3nqh7nor6s2s2kh/bafkreigalwtkzccuv3v5dahk2uvtb5zrrmixrvv6yret7ppretomtsdofu'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P2e-rLrMN3-2.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:wmho6q2uiyktkam3jsvrms3s/bafkreiepu2n6xp3qx4qjfelqnqghbfytznmvbpx7hcrrvmyrfzridm4qtm'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:48:18 GMT',
+    server: 'uvicorn',
+    'content-length': '255',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:wmho6q2uiyktkam3jsvrms3s/bafkreiepu2n6xp3qx4qjfelqnqghbfytznmvbpx7hcrrvmyrfzridm4qtm'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P1e-rLrMN1-2.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:itkoh6dhw3nqh7nor6s2s2kh/bafkreigalwtkzccuv3v5dahk2uvtb5zrrmixrvv6yret7ppretomtsdofu'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:48:26 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:itkoh6dhw3nqh7nor6s2s2kh/bafkreigalwtkzccuv3v5dahk2uvtb5zrrmixrvv6yret7ppretomtsdofu'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E8-rMN3-1.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:qobvnkudcv3zlaklxxjduqoi/bafkreieeeumicskd5wlqcnirljuqdjyfbgexsxtliqf45x3qubgbs5fmoe'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:49:24 GMT',
+    server: 'uvicorn',
+    'content-length': '255',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:qobvnkudcv3zlaklxxjduqoi/bafkreieeeumicskd5wlqcnirljuqdjyfbgexsxtliqf45x3qubgbs5fmoe'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-Ef-iC-1.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:pnk3ia2sv76sio4l3acuj5ks/bafkreigmaaoxm6mcjlmmgbhiwfcei7b6uiicqdipw2rhrjfv556jgj275e'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:49:24 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:pnk3ia2sv76sio4l3acuj5ks/bafkreigmaaoxm6mcjlmmgbhiwfcei7b6uiicqdipw2rhrjfv556jgj275e'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E8-iL-0.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:56bjbrg6rnrwumxpipg7v44m/bafkreid7qohe3dzzf3e7qm5iuahg3mvalee3xbrbijuq3cqzfbfjacusfi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:49:27 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:56bjbrg6rnrwumxpipg7v44m/bafkreid7qohe3dzzf3e7qm5iuahg3mvalee3xbrbijuq3cqzfbfjacusfi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P0e-rLrMN3-1.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:3koz6rxdt3g3mtjecr7myn66/bafkreibmqtrgiuttv2palqfcxdn4j2h2pax3bpjfsswrvv42roflzrthne'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:49:38 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:3koz6rxdt3g3mtjecr7myn66/bafkreibmqtrgiuttv2palqfcxdn4j2h2pax3bpjfsswrvv42roflzrthne'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P3e-rLrMN3-0.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:lxhcjiftrg5sakpqqmienly5/bafkreiaouzifdlf2eicinbvduke5ln64mtmzxni5b5tu6wwa3laafr6vcu'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:49:48 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:lxhcjiftrg5sakpqqmienly5/bafkreiaouzifdlf2eicinbvduke5ln64mtmzxni5b5tu6wwa3laafr6vcu'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-Ef-rLN3-1.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:3koz6rxdt3g3mtjecr7myn66/bafkreibmqtrgiuttv2palqfcxdn4j2h2pax3bpjfsswrvv42roflzrthne'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:49:52 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:3koz6rxdt3g3mtjecr7myn66/bafkreibmqtrgiuttv2palqfcxdn4j2h2pax3bpjfsswrvv42roflzrthne'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P3e-iR-2.taipei.hsuanyuchou.net: InternalServerError: 500 429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4qszfngzrrnk7gmhleek2ljo/bafkreidex4cu4bgpzwys4vhkj3ogo4stb3wzrm4b4dmcasn7kfjbwm4uui'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:50:07 GMT',
+    server: 'uvicorn',
+    'content-length': '254',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "429, message='Too Many Requests', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4qszfngzrrnk7gmhleek2ljo/bafkreidex4cu4bgpzwys4vhkj3ogo4stb3wzrm4b4dmcasn7kfjbwm4uui'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P3e-rLN1-1.taipei.hsuanyuchou.net: InternalServerError: 500 503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:itkoh6dhw3nqh7nor6s2s2kh/bafkreigalwtkzccuv3v5dahk2uvtb5zrrmixrvv6yret7ppretomtsdofu'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:54:30 GMT',
+    server: 'uvicorn',
+    'content-length': '256',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:itkoh6dhw3nqh7nor6s2s2kh/bafkreigalwtkzccuv3v5dahk2uvtb5zrrmixrvv6yret7ppretomtsdofu'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P1e-rMN3-1.taipei.hsuanyuchou.net: InternalServerError: 500 503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:3rfmyade35win2twlshyfvkt/bafkreic46ng5tp6ciqkitp3yszrpmnfnmuwiddqm4tyxwestlnyawgkvmm'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 17:57:52 GMT',
+    server: 'uvicorn',
+    'content-length': '256',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:3rfmyade35win2twlshyfvkt/bafkreic46ng5tp6ciqkitp3yszrpmnfnmuwiddqm4tyxwestlnyawgkvmm'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P0b-rMN3-1.taipei.hsuanyuchou.net: InternalServerError: 500 503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:etgtmr4742hofoygcvtldtro/bafkreidahhoyn6yfdjxevornwnwddluaf3xav4tpyf3gjv3gd2omkxrkbi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 18:00:09 GMT',
+    server: 'uvicorn',
+    'content-length': '256',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:etgtmr4742hofoygcvtldtro/bafkreidahhoyn6yfdjxevornwnwddluaf3xav4tpyf3gjv3gd2omkxrkbi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P1e-rMN3-2.taipei.hsuanyuchou.net: InternalServerError: 500 503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ux632osoaqigjkgvuei3m6no/bafkreid2n2acxwnq7doantb7svqxpijp3vxogkacccnt6ezfzhyopo4r4y'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Fri, 03 Jul 2026 18:04:23 GMT',
+    server: 'uvicorn',
+    'content-length': '256',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "503, message='Service Unavailable', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ux632osoaqigjkgvuei3m6no/bafkreid2n2acxwnq7doantb7svqxpijp3vxogkacccnt6ezfzhyopo4r4y'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
