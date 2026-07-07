@@ -1,6 +1,14 @@
 # TODO
 
 - [ ] Write a TS to score feeds-{"public", "0-0", "0-rM"}\* for all 12 preferences for Phase 3
+- Phase 3 analysis
+  - [ ] full-feed alignment distribution over time per preference/strategy
+  - [ ] best-of-feed alignment trend over time per preference/strategy
+  - [ ] score-bucket (7-level Likert) composition over time per preference/strategy
+  - [ ] convergence-time estimate per strategy (first epoch mean/best score stays within a band for K consecutive timepoints)
+  - [ ] feedContext composition shift over time, correlated with alignment scores
+  - [ ] cache hit-rate / dedup rate over time
+  - [ ] `0-rM` floor vs. single-signal strategy gap over time, per preference
 - [ ] 1. Formal statistical tests for Phase 1, 2 and 2.1
   - [ ] 1.2 **[P2, blocks submission]** ANOSIM / Mann-Whitney U on steady-state alignment: each LLM-guided group vs. control and vs. random `requestMore` (RQ2a, RQ5a)
   - [ ] 1.3 **[P2, blocks submission]** Kruskal-Wallis across 6 signal types within each preference; report null result with p-value (RQ3a)
