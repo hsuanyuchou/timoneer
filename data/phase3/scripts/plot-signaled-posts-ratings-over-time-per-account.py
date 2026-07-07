@@ -10,6 +10,7 @@
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -35,6 +36,16 @@ KNOWN_PREF_CODES = {
     "P3e",
 }
 
+KNOWN_RATINGS_TO_SCORES = {
+    "Strongly Dislike": -3,
+    "Dislike": -2,
+    "Slightly Dislike": -1,
+    "Neutral": 0,
+    "Slightly Like": 1,
+    "Like": 2,
+    "Strongly Like": 3,
+}
+
 SUPPORTED_STRATEGIES = {
     "rL",
     "rM",
@@ -50,6 +61,12 @@ SUPPORTED_STRATEGIES = {
     "iX",
     "rLrM",
     "all",
+    "rLN3",
+    "rLN1",
+    "rMN3",
+    "rMN1",
+    "rLrMN3",
+    "rLrMN1",
 }
 
 
@@ -63,67 +80,62 @@ def parse_handle(name: str) -> tuple[str, str, str]:
     return prefcode, strategy, replica
 
 
-def parse_signaled_scores(
-    file_path: Path,
-) -> tuple[list[list[int]], list[list[int]]]:
-    pos_scores: list[list[int]] = []
-    neg_scores: list[list[int]] = []
+def parse_signaled_scores(path: Path) -> tuple[list[Counter], list[Counter]]:
+    pos_scores, neg_scores = [], []
 
-    with file_path.open("r", encoding="utf-8") as f:
+    with path.open("r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line:
                 continue
             data = json.loads(line)
             interactions = data["message"]["interactions"]
-            pos: list[int] = []
-            neg: list[int] = []
+            pos, neg = Counter(), Counter()
             for interaction in interactions:
                 score = interaction["score"]
                 if interaction["event"] == "app.bsky.feed.defs#requestLess":
-                    neg.append(score)
+                    neg[score] += 1
                 else:
-                    pos.append(score)
+                    pos[score] += 1
             pos_scores.append(pos)
             neg_scores.append(neg)
     return pos_scores, neg_scores
 
 
-def plot_lines(pos_scores: list[list[int]], neg_scores: list[list[int]], title: str):
+def plot_lines(
+    pos_scores: list[Counter],
+    neg_scores: list[Counter],
+    title: str,
+    fill_between: bool = False,
+):
     fig, ax = plt.subplots(figsize=(8, 4))
 
     palette = sns.color_palette("tab10")
-    for sign, scores, color, marker in (
-        ("positive", pos_scores, palette[2], 10),
-        ("negative", neg_scores, palette[3], 11),
+    for scores, color, label, marker in (
+        (pos_scores, palette[2], "positive", 10),
+        (neg_scores, palette[3], "negative", 11),
     ):
         if not any(scores):
             continue
-        epochs = [
-            epoch for epoch, epoch_scores in enumerate(scores) for _ in epoch_scores
+        epochs = [epoch for epoch, epoch_scores in enumerate(scores) if epoch_scores]
+        means = [
+            sum(v * c for v, c in scores[epoch].items()) / scores[epoch].total()
+            for epoch in epochs
         ]
-        values = [value for epoch_scores in scores for value in epoch_scores]
-        ax.plot(epochs, values, linewidth=1.2, marker=marker, label=sign, color=color)
+        ax.plot(epochs, means, color=color, label=label, linewidth=1.2, marker=marker)
+        if fill_between:
+            mins = [min(scores[epoch]) for epoch in epochs]
+            maxs = [max(scores[epoch]) for epoch in epochs]
+            ax.fill_between(epochs, mins, maxs, color=color, alpha=0.2)
 
     ax.set_xlim(0, max(len(pos_scores), len(neg_scores)) - 1)
-
-    ax.set_yticks([-3, -2, -1, 0, 1, 2, 3])
-    ax.set_yticklabels(
-        [
-            "Strongly Dislike",
-            "Dislike",
-            "Slightly Dislike",
-            "Neutral",
-            "Slightly Like",
-            "Like",
-            "Strongly Like",
-        ]
-    )
     ax.set_ylim(-3.5, 3.5)
-    ax.grid(True, alpha=0.3, linewidth=0.5, axis="y")
-    ax.tick_params(axis="both", labelsize=16)
+    ax.set_yticks(list(KNOWN_RATINGS_TO_SCORES.values()))
+    ax.set_yticklabels(list(KNOWN_RATINGS_TO_SCORES.keys()))
     ax.set_xlabel("Epoch (hours elapsed)", fontsize=16)
     ax.set_ylabel("Signaled Post Rating", fontsize=16)
+    ax.tick_params(axis="both", labelsize=16)
+    ax.grid(True, alpha=0.3, linewidth=0.5, axis="y")
     ax.set_title(title, fontsize=16)
 
     plt.tight_layout()
@@ -147,4 +159,5 @@ if __name__ == "__main__":
         title = f"bot3-{prefcode}-{strategy}-{replica}"
     else:
         title = args.title
-    plot_lines(pos_scores, neg_scores, title)
+    fill_between = strategy[-2:] in {"N3", "N1"}
+    plot_lines(pos_scores, neg_scores, title, fill_between)
