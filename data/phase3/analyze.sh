@@ -1,0 +1,63 @@
+#!/bin/bash
+#
+# Usage: ./analyze.sh
+
+set -e                    # Exit on error
+shopt -s inherit_errexit  # Inherit set -e in command substitutions
+
+################################################################################
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RAW_DIR="${SCRIPT_DIR}/0-raw"
+FIGURES_DIR="${SCRIPT_DIR}/3-figures"
+
+mkdir -p "${FIGURES_DIR}"
+
+cat <<HEADER
+################################################################################
+                               Phase 3 Analysis
+################################################################################
+HEADER
+echo ""
+echo "* Step 1: Plotting ratings of signaled posts over time per account..."
+echo ""
+
+PARALLEL_JOBS=8
+
+plot_one() {
+  local f="$1"
+  local filename identifier
+
+  filename="$(basename "${f}")"
+  identifier="${filename#interactions-}"
+  identifier="${identifier%.taipei.hsuanyuchou.net.jsonl}"
+  identifier="${identifier%.jsonl}"
+
+  if [[ "${identifier}" == bot3-0-0-* ]]; then
+    echo "  Skipping ${identifier} (no interactions)..."
+    return 0
+  fi
+
+  if [[ "${identifier}" == bot3-0-rM-* ]]; then
+    echo "  Skipping ${identifier} (not supported yet)..."
+    return 0
+  fi
+
+  echo "  Plotting ${identifier}..."
+
+  "${SCRIPT_DIR}/scripts/plot-signaled-posts-ratings-over-time-per-account.py" \
+    "${f}" \
+    > "${FIGURES_DIR}/signaled-posts-ratings-over-time-${identifier}.png"
+}
+export -f plot_one
+export SCRIPT_DIR FIGURES_DIR
+
+{ find "${RAW_DIR}" -maxdepth 1 -name "interactions-bot3-*.jsonl" -type f -print0 || true; } \
+  | { sort --zero-terminated || true; } \
+  | xargs -0 -P "${PARALLEL_JOBS}" -I {} bash -c "plot_one \"\${1}\"" -- {}
+
+plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "signaled-posts-ratings-over-time-*.png" -type f | wc -l || true)
+(( plot_count == 720 )) || {
+  echo "ERROR: expected 720 plots, got ${plot_count}";
+  exit 1;
+}
