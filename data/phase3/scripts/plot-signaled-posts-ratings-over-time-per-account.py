@@ -93,6 +93,7 @@ def parse_signaled_scores(path: Path) -> tuple[dict[int, Counter], dict[int, Cou
                 continue
             data = json.loads(line)
             timestamp = datetime.fromisoformat(data["timestamp"])
+            # TODO: fix out-of-interval epoch calculations, e.g., bot3-Ea-all-0
             epoch = int((timestamp - PHASE3_T0).total_seconds() // 3600)
 
             interactions = data["message"]["interactions"]
