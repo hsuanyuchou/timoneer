@@ -132,14 +132,6 @@ def plot_stacked_bar(
     bar_width = 0.6
     bottoms = [0.0] * n_epochs
     bar_labels = [f"{t} ({epoch_to_label(t)})" for t in sorted_targets]
-    means = [
-        (
-            sum(v * c for v, c in ratings[t].items()) / ratings[t].total()
-            if ratings[t].total()
-            else float("nan")
-        )
-        for t in sorted_targets
-    ]
 
     for score in sorted(KNOWN_RATINGS_TO_SCORES.values(), reverse=True):
         proportions = [
@@ -157,22 +149,6 @@ def plot_stacked_bar(
         )
         bottoms = [b + p for b, p in zip(bottoms, proportions)]
 
-    valid_x = [xi for xi, m in zip(x, means) if m == m]
-    valid_means = [m for m in means if m == m]
-    ax.plot(valid_x, valid_means, color="k", linewidth=1.5, zorder=3)
-    ax.scatter(valid_x, valid_means, color="k", s=30, zorder=4)
-    for xi, m in zip(valid_x, valid_means):
-        ax.annotate(
-            f"{m:.2f}",
-            xy=(xi, m),
-            xytext=(0, 6),
-            textcoords="offset points",
-            ha="center",
-            va="bottom",
-            fontsize=14,
-            color="k",
-        )
-
     ax.set_xticks(x)
     ax.set_xticklabels(bar_labels, fontsize=14)
     ax.set_xlabel("Epoch (hours elapsed)", fontsize=14)
@@ -183,7 +159,6 @@ def plot_stacked_bar(
     ax.grid(True, axis="y", alpha=0.5, linewidth=0.5, zorder=0)
     ax.set_title(title, fontsize=18)
 
-    ax.plot([], [], color="k", linewidth=1.5, label="Mean rating")
     for label, score in KNOWN_RATINGS_TO_SCORES.items():
         ax.bar(0, 0, color=SCORE_COLORS[score], label=label)
     handles, labels = ax.get_legend_handles_labels()
