@@ -155,7 +155,7 @@ def plot_stacked_bar(
     ax.set_ylabel("Proportion of Feed", fontsize=14)
     ax.set_ylim(0, 1)
     ax.yaxis.set_major_formatter(mticker.PercentFormatter(xmax=1))
-    ax.tick_params(axis="y", labelsize=13)
+    ax.tick_params(axis="y", labelsize=14)
     ax.grid(True, axis="y", alpha=0.5, linewidth=0.5, zorder=0)
     ax.set_title(title, fontsize=18)
 
@@ -165,7 +165,7 @@ def plot_stacked_bar(
     ax.legend(
         handles,
         labels,
-        fontsize=10,
+        fontsize=14,
         loc="center left",
         bbox_to_anchor=(1.02, 0.5),
     )
@@ -177,7 +177,7 @@ def plot_stacked_bar(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("input_file", type=Path, help="feeds-{handle}.jsonl")
-    parser.add_argument("--epochs", type=str, default="0,12,24")
+    parser.add_argument("--epochs", type=str, default="0,1,2")
     parser.add_argument("--title", type=str)
     args = parser.parse_args()
 
