@@ -203,9 +203,13 @@ async function main() {
       [...posts.entries()],
       MAX_POST_CONCURRENCY,
       async ([uri, post]) => {
-        await caches.getOrCompute(prefCode, uri, () =>
-          scorePostByPreference(post, prefCode),
-        )
+        try {
+          await caches.getOrCompute(prefCode, uri, () =>
+            scorePostByPreference(post, prefCode),
+          )
+        } catch (error) {
+          console.error(`[ERROR] Failed scoring ${uri} for ${prefCode}:`, error)
+        }
       },
     )
     console.log(`[INFO] Done scoring against preference ${prefCode}`)
