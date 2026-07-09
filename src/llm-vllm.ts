@@ -19,7 +19,7 @@ const gemma = new OpenAI({
   apiKey: 'EMPTY',
 })
 
-function parseScoreResponse(responseText: string): Score {
+export function parseScoreResponse(responseText: string): Score {
   const parsed = parseJsonFromMarkdown(responseText)
   const rating = String(parsed.rating ?? '')
     .trim()
