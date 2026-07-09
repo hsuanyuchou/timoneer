@@ -16,70 +16,14 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import seaborn as sns
-
-plt.rcParams["text.usetex"] = True
-plt.rcParams["font.family"] = "sans-serif"
-plt.rcParams["text.latex.preamble"] = r"\usepackage{libertine}"
-
-PHASE3_T0 = datetime.fromisoformat("2026-07-03T08:50Z")
-
-KNOWN_PREF_CODES = {
-    "E0",
-    "E8",
-    "Ea",
-    "Ef",
-    "P0b",
-    "P0e",
-    "P1b",
-    "P1e",
-    "P2b",
-    "P2e",
-    "P3b",
-    "P3e",
-}
-
-KNOWN_RATINGS_TO_SCORES = {
-    "Strongly Dislike": -3,
-    "Dislike": -2,
-    "Slightly Dislike": -1,
-    "Neutral": 0,
-    "Slightly Like": 1,
-    "Like": 2,
-    "Strongly Like": 3,
-}
-
-SUPPORTED_STRATEGIES = {
-    "rL",
-    "rM",
-    "cI",
-    "cA",
-    "cR",
-    "cE",
-    "iS",
-    "iL",
-    "iR",
-    "iC",
-    "iQ",
-    "iX",
-    "rLrM",
-    "all",
-    "rLN3",
-    "rLN1",
-    "rMN3",
-    "rMN1",
-    "rLrMN3",
-    "rLrMN1",
-}
-
-
-def parse_handle(name: str) -> tuple[str, str, str]:
-    assert name.startswith("interactions-bot3-")
-    assert name.endswith(".jsonl")
-    handle = name[13:-6]
-    handle_prefix = handle.split(".")[0]
-    _, prefcode, strategy, replica = handle_prefix.split("-")
-
-    return prefcode, strategy, replica
+import style
+from constants import (
+    KNOWN_PREF_CODES,
+    KNOWN_RATINGS_TO_SCORES,
+    PHASE3_T0,
+    SUPPORTED_STRATEGIES,
+)
+from util import parse_handle
 
 
 def parse_signaled_scores(path: Path) -> tuple[dict[int, Counter], dict[int, Counter]]:
@@ -155,7 +99,7 @@ if __name__ == "__main__":
     parser.add_argument("--title", type=str)
     args = parser.parse_args()
 
-    prefcode, strategy, replica = parse_handle(args.input_file.name)
+    prefcode, strategy, replica = parse_handle(args.input_file.name, "interactions")
     assert prefcode in KNOWN_PREF_CODES, f"Bad prefcode: {prefcode}"
     assert strategy in SUPPORTED_STRATEGIES, f"Bad strategy: {strategy}"
 
