@@ -1,0 +1,6 @@
+nohup: ignoring input
+Fatal error: SyntaxError: Unterminated string in JSON at position 62276 (line 1 column 62277)
+    at JSON.parse (<anonymous>)
+    at collectPostViews (/chroma/hychou/timoneer/scripts/score-baseline-feeds-with-gemma.ts:127:26)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/chroma/hychou/timoneer/scripts/score-baseline-feeds-with-gemma.ts:197:17)

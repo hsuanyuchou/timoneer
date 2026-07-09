@@ -1,0 +1,25 @@
+nohup: ignoring input
+Fatal error: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 05:28:24 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}

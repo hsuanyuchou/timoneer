@@ -1,0 +1,933 @@
+nohup: ignoring input
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpw4k6jlzk2z for E0: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:04:59 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for E0: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:05:00 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpwejpifyc2z for E0: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:05:00 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:wnlvvtatyp2srr2gk6ctteb4/app.bsky.feed.post/3mpwprrlyks2w for E0: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:wnlvvtatyp2srr2gk6ctteb4/bafkreiaocqnevejqwrwmmdwpei4w6l4c3wp2z7mts6mynizoit5p7fnxze'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:05:00 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:wnlvvtatyp2srr2gk6ctteb4/bafkreiaocqnevejqwrwmmdwpei4w6l4c3wp2z7mts6mynizoit5p7fnxze'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:dar75gaosyak5rqujgr4iq2s/app.bsky.feed.post/3mq2rhdbey22x for E0: InternalServerError: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:dar75gaosyak5rqujgr4iq2s/bafkreigzf3qlc7hq6cssdpqq4g4l6sgt7bf2mrxj6af5rgpsggwt52zfp4/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:05:02 GMT',
+    server: 'uvicorn',
+    'content-length': '244',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://video.bsky.app/watch/did:plc:dar75gaosyak5rqujgr4iq2s/bafkreigzf3qlc7hq6cssdpqq4g4l6sgt7bf2mrxj6af5rgpsggwt52zfp4/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:tnms27jpi47hg2xxx4u5gwuz/app.bsky.feed.post/3mq2obuxm6k2n for E8: InternalServerError: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:tnms27jpi47hg2xxx4u5gwuz/bafkreif24rbrn4dhqrnc57un2jyxlgeob2fztld5lo72wc3tkoim4wofnu/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:05:04 GMT',
+    server: 'uvicorn',
+    'content-length': '244',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://video.bsky.app/watch/did:plc:tnms27jpi47hg2xxx4u5gwuz/bafkreif24rbrn4dhqrnc57un2jyxlgeob2fztld5lo72wc3tkoim4wofnu/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for E8: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:05:06 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpw4k6jlzk2z for E8: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:05:06 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpwejpifyc2z for E8: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:05:06 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:dar75gaosyak5rqujgr4iq2s/app.bsky.feed.post/3mq2rhdbey22x for E8: InternalServerError: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:dar75gaosyak5rqujgr4iq2s/bafkreigzf3qlc7hq6cssdpqq4g4l6sgt7bf2mrxj6af5rgpsggwt52zfp4/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:05:08 GMT',
+    server: 'uvicorn',
+    'content-length': '244',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://video.bsky.app/watch/did:plc:dar75gaosyak5rqujgr4iq2s/bafkreigzf3qlc7hq6cssdpqq4g4l6sgt7bf2mrxj6af5rgpsggwt52zfp4/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for Ea: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:07:13 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpwejpifyc2z for Ea: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:07:13 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpw4k6jlzk2z for Ea: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:07:13 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:tnms27jpi47hg2xxx4u5gwuz/app.bsky.feed.post/3mq2obuxm6k2n for Ef: InternalServerError: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:tnms27jpi47hg2xxx4u5gwuz/bafkreif24rbrn4dhqrnc57un2jyxlgeob2fztld5lo72wc3tkoim4wofnu/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:09:49 GMT',
+    server: 'uvicorn',
+    'content-length': '244',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://video.bsky.app/watch/did:plc:tnms27jpi47hg2xxx4u5gwuz/bafkreif24rbrn4dhqrnc57un2jyxlgeob2fztld5lo72wc3tkoim4wofnu/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for Ef: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:10:31 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpw4k6jlzk2z for Ef: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:10:32 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpwejpifyc2z for Ef: APIConnectionError: Connection error.
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:792:13)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: undefined,
+  headers: undefined,
+  requestID: undefined,
+  error: undefined,
+  code: undefined,
+  param: undefined,
+  type: undefined,
+  cause: [TypeError: fetch failed] {
+    [cause]: SocketError: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:7700:26)
+        at Socket.emit (node:events:520:35)
+        at Socket.emit (node:domain:489:12)
+        at endReadableNT (node:internal/streams/readable:1729:12)
+        at processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: [Object]
+    }
+  }
+}
+[ERROR] Failed scoring at://did:plc:wnlvvtatyp2srr2gk6ctteb4/app.bsky.feed.post/3mpwprrlyks2w for Ef: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:wnlvvtatyp2srr2gk6ctteb4/bafkreiaocqnevejqwrwmmdwpei4w6l4c3wp2z7mts6mynizoit5p7fnxze'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:10:32 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:wnlvvtatyp2srr2gk6ctteb4/bafkreiaocqnevejqwrwmmdwpei4w6l4c3wp2z7mts6mynizoit5p7fnxze'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:tnms27jpi47hg2xxx4u5gwuz/app.bsky.feed.post/3mq2obuxm6k2n for P0b: InternalServerError: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:tnms27jpi47hg2xxx4u5gwuz/bafkreif24rbrn4dhqrnc57un2jyxlgeob2fztld5lo72wc3tkoim4wofnu/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:13:41 GMT',
+    server: 'uvicorn',
+    'content-length': '244',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://video.bsky.app/watch/did:plc:tnms27jpi47hg2xxx4u5gwuz/bafkreif24rbrn4dhqrnc57un2jyxlgeob2fztld5lo72wc3tkoim4wofnu/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for P0b: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:14:24 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpw4k6jlzk2z for P0b: APIConnectionError: Connection error.
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:792:13)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: undefined,
+  headers: undefined,
+  requestID: undefined,
+  error: undefined,
+  code: undefined,
+  param: undefined,
+  type: undefined,
+  cause: [TypeError: fetch failed] {
+    [cause]: SocketError: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:7700:26)
+        at Socket.emit (node:events:520:35)
+        at Socket.emit (node:domain:489:12)
+        at endReadableNT (node:internal/streams/readable:1729:12)
+        at processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: [Object]
+    }
+  }
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpwejpifyc2z for P0b: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:14:25 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:dar75gaosyak5rqujgr4iq2s/app.bsky.feed.post/3mq2rhdbey22x for P0b: InternalServerError: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:dar75gaosyak5rqujgr4iq2s/bafkreigzf3qlc7hq6cssdpqq4g4l6sgt7bf2mrxj6af5rgpsggwt52zfp4/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:14:45 GMT',
+    server: 'uvicorn',
+    'content-length': '244',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://video.bsky.app/watch/did:plc:dar75gaosyak5rqujgr4iq2s/bafkreigzf3qlc7hq6cssdpqq4g4l6sgt7bf2mrxj6af5rgpsggwt52zfp4/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpwejpifyc2z for P0e: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:17:45 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpw4k6jlzk2z for P0e: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:17:45 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for P0e: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:17:45 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:dar75gaosyak5rqujgr4iq2s/app.bsky.feed.post/3mq2rhdbey22x for P0e: InternalServerError: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:dar75gaosyak5rqujgr4iq2s/bafkreigzf3qlc7hq6cssdpqq4g4l6sgt7bf2mrxj6af5rgpsggwt52zfp4/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:18:09 GMT',
+    server: 'uvicorn',
+    'content-length': '244',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://video.bsky.app/watch/did:plc:dar75gaosyak5rqujgr4iq2s/bafkreigzf3qlc7hq6cssdpqq4g4l6sgt7bf2mrxj6af5rgpsggwt52zfp4/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for P1b: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:20:58 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:wnlvvtatyp2srr2gk6ctteb4/app.bsky.feed.post/3mpwprrlyks2w for P1e: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:wnlvvtatyp2srr2gk6ctteb4/bafkreiaocqnevejqwrwmmdwpei4w6l4c3wp2z7mts6mynizoit5p7fnxze'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:23:56 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:wnlvvtatyp2srr2gk6ctteb4/bafkreiaocqnevejqwrwmmdwpei4w6l4c3wp2z7mts6mynizoit5p7fnxze'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpw4k6jlzk2z for P1e: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:23:56 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for P1e: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:23:56 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpwejpifyc2z for P1e: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:23:57 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for P2b: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:27:17 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpwejpifyc2z for P2b: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:27:18 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpw4k6jlzk2z for P2b: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:27:18 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpwejpifyc2z for P3b: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:32:14 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreidshrmw6atbjgx2s6rgoy7nomhxch55nofaywz6nlsxrnp6r5dyi4'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for P3b: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:32:15 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:efh23t4xq6zcocomiynpjh2z/app.bsky.feed.post/3mpw4k6jlzk2z for P3b: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:32:15 GMT',
+    server: 'uvicorn',
+    'content-length': '247',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:efh23t4xq6zcocomiynpjh2z/bafkreiduc7v54b7ffxzctssvdmjbhk73yvgp7uqgh3wb4lcco77k4amboi'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed scoring at://did:plc:o4zpik4vkh2je3piv6j4ntw2/app.bsky.feed.post/3mpvweuf2f22t for P3e: InternalServerError: 500 404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'
+    at APIError.generate (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3-baseline/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-baseline/scripts/score-baseline-feeds-with-gemma.ts:155:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 06:34:27 GMT',
+    server: 'uvicorn',
+    'content-length': '246',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:o4zpik4vkh2je3piv6j4ntw2/bafkreidp7iii5fwpdwnaukvcgr53rapsifxtuhdegvs3zmjul3n457o5wa'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
