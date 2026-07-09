@@ -1,5 +1,4 @@
 import * as fs from 'fs'
-import * as readline from 'readline'
 import OpenAI from 'openai'
 
 import * as app from '../src/lexicons/app'
@@ -118,10 +117,9 @@ async function collectPostViews(
   const posts = new Map<string, app.bsky.feed.defs.$defs.PostView>()
 
   for (const feedFile of feedFiles) {
-    const stream = fs.createReadStream(feedFile)
-    const rl = readline.createInterface({ input: stream, crlfDelay: Infinity })
+    const lines = fs.readFileSync(feedFile, 'utf-8').split('\n')
 
-    for await (const line of rl) {
+    for (const line of lines) {
       if (!line.trim()) continue
 
       const entry = JSON.parse(line)
