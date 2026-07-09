@@ -1,11 +1,9 @@
 # TODO
 
-- [ ] Write a TS to score feeds-{"public", "0-0", "0-rM"}\* for all 12 preferences for Phase 3
 - Phase 3 analysis
-  - [ ] full-feed alignment distribution over time per preference/strategy
-  - [ ] best-of-feed alignment trend over time per preference/strategy
-  - [ ] score-bucket (7-level Likert) composition over time per preference/strategy
-  - [ ] convergence-time estimate per strategy (first epoch mean/best score stays within a band for K consecutive timepoints)
+  - [ ] full-feed alignment distribution over time per condition (preference/strategy)
+  - [ ] best-of-feed alignment trend over time per condition
+  - [ ] convergence speed per condition
   - [ ] feedContext composition shift over time, correlated with alignment scores
   - [ ] cache hit-rate / dedup rate over time
   - [ ] `0-rM` floor vs. single-signal strategy gap over time, per preference
