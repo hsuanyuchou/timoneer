@@ -94,18 +94,19 @@ class BaselineScoreCaches {
 }
 
 function loadCachesFromLiveThenBaseline(): BaselineScoreCaches {
-  if (fs.existsSync(BASELINE_CACHE_DIR)) {
-    throw new Error(`${BASELINE_CACHE_DIR} already exists`)
-  }
   fs.mkdirSync(BASELINE_CACHE_DIR, { recursive: true })
 
   const caches = new Map<PreferenceCode, Map<string, Promise<Score>>>()
 
   for (const prefcode of KNOWN_PREFERENCE_CODES) {
-    caches.set(
-      prefcode,
-      loadScoresFromFile(`${LIVE_CACHE_DIR}/scores-${prefcode}.tsv`),
+    const liveScores = loadScoresFromFile(
+      `${LIVE_CACHE_DIR}/scores-${prefcode}.tsv`,
     )
+    const baselineScores = loadScoresFromFile(
+      `${BASELINE_CACHE_DIR}/scores-${prefcode}.tsv`,
+    )
+
+    caches.set(prefcode, new Map([...liveScores, ...baselineScores]))
   }
 
   return new BaselineScoreCaches(caches)
