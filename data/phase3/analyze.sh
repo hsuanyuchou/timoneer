@@ -13,13 +13,11 @@ FIGURES_DIR="${SCRIPT_DIR}/3-figures"
 
 mkdir -p "${FIGURES_DIR}"
 
-cat <<HEADER
-################################################################################
-                               Phase 3 Analysis
-################################################################################
-HEADER
+echo "#########################################################################"
+echo "                            Phase 3 Analysis"
+echo "#########################################################################"
 echo ""
-echo "* Step 1: Plotting ratings of signaled posts over time per account..."
+echo "* Step 2: Plotting ratings of signaled posts over time per account..."
 echo ""
 
 PARALLEL_JOBS=8
@@ -59,5 +57,43 @@ export SCRIPT_DIR FIGURES_DIR
 plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "signaled-posts-ratings-over-time-*.png" -type f | wc -l || true)
 (( plot_count == 720 )) || {
   echo "ERROR: expected 720 plots, got ${plot_count}";
+  exit 1;
+}
+
+echo ""
+echo "#########################################################################"
+echo ""
+echo "* Step 3: Plotting full feed ratings (stacked area) per account..."
+echo ""
+
+plot_stacked_area_one() {
+  local f="$1"
+  local filename identifier
+
+  filename="$(basename "${f}")"
+  identifier="${filename#feeds-}"
+  identifier="${identifier%.taipei.hsuanyuchou.net.jsonl}"
+  identifier="${identifier%.jsonl}"
+
+  if [[ "${identifier}" == bot3-0-* ]]; then
+    echo "  Skipping ${identifier} (not supported yet)..."
+    return 0
+  fi
+
+  echo "  Plotting ${identifier}..."
+
+  "${SCRIPT_DIR}/scripts/plot-full-feed-ratings-stacked-area-per-account.py" \
+    "${f}" \
+    > "${FIGURES_DIR}/full-feed-ratings-stacked-area-${identifier}.png"
+}
+export -f plot_stacked_area_one
+
+{ find "${RAW_DIR}" -maxdepth 1 -name "feeds-bot3-*.jsonl" -type f -print0 || true; } \
+  | { sort --zero-terminated || true; } \
+  | xargs -0 -P "${PARALLEL_JOBS}" -I {} bash -c "plot_stacked_area_one \"\${1}\"" -- {}
+
+stacked_area_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "full-feed-ratings-stacked-area-*.png" -type f | wc -l || true)
+(( stacked_area_plot_count == 720 )) || {
+  echo "ERROR: expected 720 plots, got ${stacked_area_plot_count}";
   exit 1;
 }
