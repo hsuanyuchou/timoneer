@@ -1,0 +1,503 @@
+[ERROR] Failed handling account bot3-E8-rLrMN3-1.taipei.hsuanyuchou.net: XrpcResponseError: Failed to perform upstream request
+    at XrpcResponse.fromFetchResponse (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/chroma/hychou/tmnr-phase3/src/api.ts:26:16)
+    at async fetchFeed (/chroma/hychou/tmnr-phase3/src/index.ts:50:24)
+    at async handleAccount (/chroma/hychou/tmnr-phase3/src/index.ts:84:18)
+    at async Promise.all (index 0)
+    at async runInBatches (/chroma/hychou/tmnr-phase3/src/util.ts:20:5) {
+  error: 'InternalServerError',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '78',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 09 Jul 2026 07:59:21 GMT',
+      etag: 'W/"4e-kIc2NdY5z0YkB8B+Dn1kr+RgjOM"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'InternalServerError',
+      message: 'Failed to perform upstream request'
+    }
+  }
+}
+[ERROR] Failed handling account bot3-P1e-cI-1.taipei.hsuanyuchou.net: XrpcResponseError: Failed to perform upstream request
+    at XrpcResponse.fromFetchResponse (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/response.ts:197:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async xrpcSafe (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:224:12)
+    at async xrpc (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/xrpc.ts:156:20)
+    at async Client.call (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/@atproto+lex-client@0.0.18/node_modules/@atproto/lex-client/src/client.ts:801:22)
+    at async getFeed (/chroma/hychou/tmnr-phase3/src/api.ts:26:16)
+    at async fetchFeed (/chroma/hychou/tmnr-phase3/src/index.ts:50:24)
+    at async handleAccount (/chroma/hychou/tmnr-phase3/src/index.ts:84:18)
+    at async Promise.all (index 1)
+    at async runInBatches (/chroma/hychou/tmnr-phase3/src/util.ts:20:5) {
+  error: 'InternalServerError',
+  method: Query {
+    nsid: 'app.bsky.feed.getFeed',
+    parameters: ParamsSchema { shape: [Object], type: 'params' },
+    output: Payload { encoding: 'application/json', schema: [ObjectSchema] },
+    errors: [ 'UnknownFeed' ],
+    type: 'query'
+  },
+  success: false,
+  response: Response {
+    status: 502,
+    statusText: 'Bad Gateway',
+    headers: Headers {
+      'access-control-allow-origin': '*',
+      'alt-svc': 'h3=":443"; ma=2592000',
+      'cache-control': 'private',
+      'content-length': '78',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Thu, 09 Jul 2026 07:59:21 GMT',
+      etag: 'W/"4e-kIc2NdY5z0YkB8B+Dn1kr+RgjOM"',
+      vary: 'Authorization, Accept-Encoding',
+      via: '1.1 Caddy',
+      'x-powered-by': 'Express'
+    },
+    body: ReadableStream { locked: true, state: 'closed', supportsBYOB: true },
+    bodyUsed: true,
+    ok: false,
+    redirected: false,
+    type: 'basic',
+    url: 'https://taipei.hsuanyuchou.net/xrpc/app.bsky.feed.getFeed?feed=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.generator%2Fwhats-hot&limit=30'
+  },
+  payload: {
+    encoding: 'application/json',
+    body: {
+      error: 'InternalServerError',
+      message: 'Failed to perform upstream request'
+    }
+  }
+}
+[ERROR] Failed handling account bot3-Ef-rLN1-2.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:aidplotprtsoza66fxlnds5u/bafkreigvtmyrz6juvqhkumtqjxummyue2riyuakbl4fqpycdr7da3g63ge/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:06:16 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:aidplotprtsoza66fxlnds5u/bafkreigvtmyrz6juvqhkumtqjxummyue2riyuakbl4fqpycdr7da3g63ge/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-Ef-iQ-0.taipei.hsuanyuchou.net: InternalServerError: 500 502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xh3h2ps67tdpr5qq5732rvhz/bafkreiaczjmwhqmohe5enzpb6kgxhlgydvfzi6fiobgpqaxswqxeqkqwcy'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:10:24 GMT',
+    server: 'uvicorn',
+    'content-length': '249',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xh3h2ps67tdpr5qq5732rvhz/bafkreiaczjmwhqmohe5enzpb6kgxhlgydvfzi6fiobgpqaxswqxeqkqwcy'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-Ef-iX-1.taipei.hsuanyuchou.net: InternalServerError: 500 502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xh3h2ps67tdpr5qq5732rvhz/bafkreiaczjmwhqmohe5enzpb6kgxhlgydvfzi6fiobgpqaxswqxeqkqwcy'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:11:46 GMT',
+    server: 'uvicorn',
+    'content-length': '249',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "502, message='Bad Gateway', url='https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xh3h2ps67tdpr5qq5732rvhz/bafkreiaczjmwhqmohe5enzpb6kgxhlgydvfzi6fiobgpqaxswqxeqkqwcy'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[WARN] Empty feed for bot3-P2e-cI-1.taipei.hsuanyuchou.net, skipping signals
+[ERROR] Failed handling account bot3-P2b-iL-1.taipei.hsuanyuchou.net: InternalServerError: 500 {"message":"","type":"InternalServerError","param":null,"code":500}
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:19:06 GMT',
+    server: 'uvicorn',
+    'content-length': '77',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: { message: '', type: 'InternalServerError', param: null, code: 500 },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P1e-rLN1-0.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:5o6k7jvowuyaquloafzn3cfw/bafkreifnmhhywfh3phcmmu7vancqydw66ozgy42e6h42j2cgadh4af3pny/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:24:06 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:5o6k7jvowuyaquloafzn3cfw/bafkreifnmhhywfh3phcmmu7vancqydw66ozgy42e6h42j2cgadh4af3pny/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P2e-rM-2.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:fb3p4ffutjsf7ju53pvawfoz/bafkreigiulcjbhoy2rdvarpmghmwuy2n6hjrtop4xtmoplegfdudfbl5xy/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:28:59 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:fb3p4ffutjsf7ju53pvawfoz/bafkreigiulcjbhoy2rdvarpmghmwuy2n6hjrtop4xtmoplegfdudfbl5xy/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E8-rMN3-0.taipei.hsuanyuchou.net: InternalServerError: 500 {"message":"","type":"InternalServerError","param":null,"code":500}
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:34:18 GMT',
+    server: 'uvicorn',
+    'content-length': '77',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: { message: '', type: 'InternalServerError', param: null, code: 500 },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P1b-cA-2.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:tpxlun6horfr3rjuupp65cic/bafkreicxa45ceg5pngtxk2nahtufy6gg4z24vrtmwnakoorc6mpxhwmkme/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:39:13 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:tpxlun6horfr3rjuupp65cic/bafkreicxa45ceg5pngtxk2nahtufy6gg4z24vrtmwnakoorc6mpxhwmkme/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E0-iX-0.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:6qsr3ebzrptzaycswv63nnh4/bafkreifwmcjbjyzy3vu3lkxfxijxcbhavs6hu2m7z7i2yhoks2s7fvv6ui/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:43:47 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:6qsr3ebzrptzaycswv63nnh4/bafkreifwmcjbjyzy3vu3lkxfxijxcbhavs6hu2m7z7i2yhoks2s7fvv6ui/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-Ea-all-2.taipei.hsuanyuchou.net: InternalServerError: 500 {"message":"","type":"InternalServerError","param":null,"code":500}
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:49:07 GMT',
+    server: 'uvicorn',
+    'content-length': '77',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: { message: '', type: 'InternalServerError', param: null, code: 500 },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E0-rLrMN1-1.taipei.hsuanyuchou.net: InternalServerError: 500 {"message":"","type":"InternalServerError","param":null,"code":500}
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:54:59 GMT',
+    server: 'uvicorn',
+    'content-length': '77',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: { message: '', type: 'InternalServerError', param: null, code: 500 },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E8-iR-1.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:udnac33pmf2iwcblpeai5a5p/bafkreihzqqodx5ph5rnunzdso4vrgbyp6tr2xels2l43ljkw44srqw6rqa/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 08:59:56 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:udnac33pmf2iwcblpeai5a5p/bafkreihzqqodx5ph5rnunzdso4vrgbyp6tr2xels2l43ljkw44srqw6rqa/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P2b-rLrM-0.taipei.hsuanyuchou.net: InternalServerError: 500 {"message":"","type":"InternalServerError","param":null,"code":500}
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 09:05:24 GMT',
+    server: 'uvicorn',
+    'content-length': '77',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: { message: '', type: 'InternalServerError', param: null, code: 500 },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E8-iL-2.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:v55hzbcgbpuy4l5oy3rooj5t/bafkreiaqndq6vth3i6uz3zj4bu5pea7qwj555iogkes54qny5sbat4o7xq/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 09:10:45 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:v55hzbcgbpuy4l5oy3rooj5t/bafkreiaqndq6vth3i6uz3zj4bu5pea7qwj555iogkes54qny5sbat4o7xq/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P1b-iC-0.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:msmgcxcdfrah2oukp7e7dpiw/bafkreiddwt3o7svboh3gedd2hyfr5g7kgtc3xtev56rahk3msjtpqpd7km/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 09:17:23 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:msmgcxcdfrah2oukp7e7dpiw/bafkreiddwt3o7svboh3gedd2hyfr5g7kgtc3xtev56rahk3msjtpqpd7km/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-P1e-rLN3-0.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:5o6k7jvowuyaquloafzn3cfw/bafkreifnmhhywfh3phcmmu7vancqydw66ozgy42e6h42j2cgadh4af3pny/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 09:21:58 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:5o6k7jvowuyaquloafzn3cfw/bafkreifnmhhywfh3phcmmu7vancqydw66ozgy42e6h42j2cgadh4af3pny/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-E8-iL-1.taipei.hsuanyuchou.net: InternalServerError: 500 504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:v55hzbcgbpuy4l5oy3rooj5t/bafkreiaqndq6vth3i6uz3zj4bu5pea7qwj555iogkes54qny5sbat4o7xq/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 09:26:31 GMT',
+    server: 'uvicorn',
+    'content-length': '250',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "504, message='Gateway Timeout', url='https://video.bsky.app/watch/did:plc:v55hzbcgbpuy4l5oy3rooj5t/bafkreiaqndq6vth3i6uz3zj4bu5pea7qwj555iogkes54qny5sbat4o7xq/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
+[ERROR] Failed handling account bot3-Ea-iX-2.taipei.hsuanyuchou.net: InternalServerError: 500 {"message":"","type":"InternalServerError","param":null,"code":500}
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Thu, 09 Jul 2026 09:32:15 GMT',
+    server: 'uvicorn',
+    'content-length': '77',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: { message: '', type: 'InternalServerError', param: null, code: 500 },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}

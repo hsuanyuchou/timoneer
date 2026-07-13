@@ -1,0 +1,24 @@
+[ERROR] Failed handling account bot3-P1e-rMN1-0.taipei.hsuanyuchou.net: InternalServerError: 500 404, message='Not Found', url='https://video.bsky.app/watch/did:plc:gyttfg6pjaftjhk3lgqejfgg/bafkreid4uovwpystlnoswcpkzoxaplayr4cytna7klwsfxyramnaz7csme/thumbnail.jpg'
+    at APIError.generate (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/core/error.ts:101:14)
+    at OpenAI.makeStatusError (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:591:28)
+    at OpenAI.makeRequest (/chroma/hychou/tmnr-phase3/node_modules/.pnpm/openai@6.38.0_zod@3.25.76/node_modules/openai/src/client.ts:872:24)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3/src/llm-vllm.ts:56:22) {
+  status: 500,
+  headers: Headers {
+    date: 'Tue, 07 Jul 2026 19:00:32 GMT',
+    server: 'uvicorn',
+    'content-length': '244',
+    'content-type': 'application/json'
+  },
+  requestID: null,
+  error: {
+    message: "404, message='Not Found', url='https://video.bsky.app/watch/did:plc:gyttfg6pjaftjhk3lgqejfgg/bafkreid4uovwpystlnoswcpkzoxaplayr4cytna7klwsfxyramnaz7csme/thumbnail.jpg'",
+    type: 'InternalServerError',
+    param: null,
+    code: 500
+  },
+  code: 500,
+  param: null,
+  type: 'InternalServerError'
+}
