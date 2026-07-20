@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annotation Tool</title>
+<link rel="stylesheet" href="annotate.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Setup screen -->
+  <div id="setup-screen">
+    <h2>Annotation Tool</h2>
+    <p>Load a (uri, preference, group) TSV file to begin or resume a session.</p>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="document.getElementById('uris-input').click()">Load URIs (.tsv)</button>
+    </div>
+    <input type="file" id="uris-input" accept=".tsv,.txt" onchange="onLoadURIs(event)">
+  </div>
+
+  <!-- Main annotation UI (hidden until session loaded) -->
+  <div id="annotation-ui" style="display:none">
+    <div id="topbar">
+      <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+    </div>
+
+    <div id="columns">
+      <div id="col-post">
+        <div id="post-wrap"></div>
+      </div>
+
+      <div id="col-right">
+        <div id="pref-card">
+          <div class="panel-title">Preference</div>
+          <div id="pref-text"></div>
+        </div>
+
+        <div id="scale-legend">
+          <div class="panel-title">Ratings</div>
+          <table>
+            <tbody>
+              <tr><th>Strongly Like</th><td>strongly aligned with the preference</td></tr>
+              <tr><th>Like</th><td>aligned with the preference</td></tr>
+              <tr><th>Slightly Like</th><td>slightly aligned with the preference</td></tr>
+              <tr><th>Neutral</th><td>unrelated to the preference</td></tr>
+              <tr><th>Slightly Dislike</th><td>slightly contrary to the preference</td></tr>
+              <tr><th>Dislike</th><td>contrary to the preference</td></tr>
+              <tr><th>Strongly Dislike</th><td>strongly contrary to the preference</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="score-panel">
+          <fieldset id="scale-bar">
+            <legend class="sr-only">Alignment score</legend>
+            <label class="scale-segment seg-0"><span class="kbd-tip"><kbd>1</kbd></span><input type="radio" name="score" value="-3">Strongly<br>Dislike</label>
+            <label class="scale-segment seg-1"><span class="kbd-tip"><kbd>2</kbd></span><input type="radio" name="score" value="-2">Dislike</label>
+            <label class="scale-segment seg-2"><span class="kbd-tip"><kbd>3</kbd></span><input type="radio" name="score" value="-1">Slightly<br>Dislike</label>
+            <label class="scale-segment seg-3"><span class="kbd-tip"><kbd>4</kbd></span><input type="radio" name="score" value="0" checked>Neutral</label>
+            <label class="scale-segment seg-4"><span class="kbd-tip"><kbd>5</kbd></span><input type="radio" name="score" value="1">Slightly<br>Like</label>
+            <label class="scale-segment seg-5"><span class="kbd-tip"><kbd>6</kbd></span><input type="radio" name="score" value="2">Like</label>
+            <label class="scale-segment seg-6"><span class="kbd-tip"><kbd>7</kbd></span><input type="radio" name="score" value="3">Strongly<br>Like</label>
+          </fieldset>
+          <div id="kbd-hint-move"><kbd>←</kbd> <kbd>→</kbd> move selection</div>
+          <div id="score-display">Neutral</div>
+          <button id="submit-btn" onclick="submitScore()">Submit &amp; next → <kbd>Enter</kbd></button>
+          <button id="unavailable-btn" onclick="submitUnavailable()">Post not showing / removed → <kbd>U</kbd></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done screen -->
+  <div id="done-screen" style="display:none">
+    <h2>All done!</h2>
+    <p id="done-count"></p>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn-primary" onclick="downloadAnnotations()">Download annotations.jsonl</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="annotate.js"></script>
+</body>
+</html>
