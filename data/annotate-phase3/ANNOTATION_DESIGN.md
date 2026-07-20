@@ -28,11 +28,8 @@ Each post is judged against exactly the one preference it was sampled for.
 
 Posts are identified by AT URI (`at://did:.../app.bsky.feed.post/rkey`).
 
-**Dependency**:
-the post sample can only be drawn once Phase 3 data exists
-(see [Sample Generation](#sample-generation)).
-This design doc's structure is final;
-the input TSV itself is generated after Phase 3 runs.
+The post sample is drawn from Phase 3's raw logs
+(see [Sample Generation](#sample-generation)) via `sample-annotation-set.py`.
 
 ## 12 Preferences
 
@@ -162,14 +159,27 @@ Join back to this input file on `(uri, preference)` if `group` is needed downstr
 
 A PEP 723 Python script,
 `sample-annotation-set.py`,
-draws the 25-in/25-out posts per preference from Phase 3's raw logs (`data/phase3/0-raw/`)
-once that experiment has run,
+draws the 25-in/25-out posts per preference from Phase 3's raw logs (`data/phase3/0-raw/`),
 using a fixed seed for reproducibility.
-Exact source columns depend on the final Phase 3 log schema;
-this script is written/finalized once Phase 3 data exists.
-Annotation-set generation is therefore **blocked on Phase 3 data collection**.
-This design document intentionally does not reuse Phase 2 posts,
-per the decision to validate against genuinely new Phase 3 data.
+
+**Single fixed epoch, not a steady-state window.**
+Although Phase 3 was designed to run 3 days but has continued well past that (>16 days as of this writing),
+the sample is drawn from a **single epoch**
+-- line 73 of each `feeds-bot3-*.jsonl` file, i.e. epoch 72 (2026-07-06T08:55Z, Day 3)
+-- rather than a later steady-state window.
+Human--LLM scoring agreement is a per-post judgment call
+and is not expected to depend on whether the feed composition has reached steady state;
+steady state is a property of *which posts accumulate in a feed over time*,
+not of *how well the LLM scores any given post*.
+A single epoch is therefore sufficient and keeps the sample simple.
+The epoch is configurable via `--line` if a different one is needed later.
+
+For each preference,
+"in-group" = the union of posts appearing in that epoch's feed snapshot
+across every account (any arm/replica) running under that preference;
+"out-group" = posts appearing in that epoch for any other preference
+or the shared control/random-`rM` accounts.
+25 posts are sampled from each pool per preference (seeded, reproducible).
 
 ## Output Format
 
