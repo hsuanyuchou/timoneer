@@ -114,7 +114,9 @@ async function collectPostViews(
 ): Promise<Map<string, app.bsky.feed.defs.$defs.PostView>> {
   const posts = new Map<string, app.bsky.feed.defs.$defs.PostView>()
 
+  let fileIndex = 0
   for (const feedFile of feedFiles) {
+    fileIndex++
     const lines = fs.readFileSync(feedFile, 'utf-8').split('\n')
 
     for (const line of lines) {
@@ -127,6 +129,8 @@ async function collectPostViews(
         posts.set(item.post.uri, item.post)
       }
     }
+
+    console.log(`[INFO] Parsed ${feedFile} (${fileIndex}/${feedFiles.size}); `)
   }
 
   return posts
