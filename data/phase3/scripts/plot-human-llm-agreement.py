@@ -21,7 +21,14 @@ from scipy.stats import kendalltau
 from util import load_human_annotation_scores, load_scores_for_uris
 
 
-def plot_heatmap(x: list[int], y: list[int], label_a: str, label_b: str, title: str):
+def plot_heatmap(
+    x: list[int],
+    y: list[int],
+    label_a: str,
+    label_b: str,
+    title: str,
+    levels: list[int],
+):
     tau, p_value = kendalltau(x, y)
     accuracy = sum(a == b for a, b in zip(x, y)) / len(x)
     mae = sum(abs(a - b) for a, b in zip(x, y)) / len(x)
@@ -34,7 +41,7 @@ def plot_heatmap(x: list[int], y: list[int], label_a: str, label_b: str, title: 
     )
 
     counts = Counter(zip(x, y))
-    grid = [[counts[(a, b)] for a in KNOWN_SCORES] for b in KNOWN_SCORES]
+    grid = [[counts[(a, b)] for a in levels] for b in levels]
 
     fig, ax = plt.subplots(figsize=(6, 5.5))
 
@@ -44,8 +51,8 @@ def plot_heatmap(x: list[int], y: list[int], label_a: str, label_b: str, title: 
         fmt="d",
         cmap=sns.color_palette("mako_r", as_cmap=True),
         cbar_kws={"label": "Count"},
-        xticklabels=KNOWN_SCORES,
-        yticklabels=KNOWN_SCORES,
+        xticklabels=levels,
+        yticklabels=levels,
         ax=ax,
         square=True,
     )
@@ -90,6 +97,12 @@ if __name__ == "__main__":
     parser.add_argument("--label-human", required=True, help="e.g. Annotator H")
     parser.add_argument("--label-llm", required=True, help="e.g. Gemma")
     parser.add_argument("--title", type=str)
+    parser.add_argument(
+        "--3x3",
+        dest="collapse_3x3",
+        action="store_true",
+        help="Collapse the 7-level scale to {-1, 0, 1} (dislike/neutral/like)",
+    )
     args = parser.parse_args()
 
     if args.prefcode is not None:
@@ -121,8 +134,15 @@ if __name__ == "__main__":
     x = [human[k] for k in keys]
     y = [llm[k] for k in keys]
 
+    if args.collapse_3x3:
+        x = [(score > 0) - (score < 0) for score in x]
+        y = [(score > 0) - (score < 0) for score in y]
+        levels = [-1, 0, 1]
+    else:
+        levels = KNOWN_SCORES
+
     if args.title is None:
         title = f"{args.label_human} vs. {args.label_llm} ({args.prefcode or 'pooled'})"
     else:
         title = args.title
-    plot_heatmap(x, y, args.label_human, args.label_llm, title)
+    plot_heatmap(x, y, args.label_human, args.label_llm, title, levels)
