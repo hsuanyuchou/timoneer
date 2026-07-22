@@ -151,7 +151,7 @@ const BEDROCK_SUPPORTED_IMAGE_MEDIA_TYPES: readonly BedrockImageMediaType[] = [
   'image/webp',
 ]
 
-function isBedrockImageMediaType(
+function isClaudeSupportedImageFormat(
   mediaType: string,
 ): mediaType is BedrockImageMediaType {
   return (BEDROCK_SUPPORTED_IMAGE_MEDIA_TYPES as readonly string[]).includes(
@@ -169,9 +169,14 @@ async function fetchImageAsBase64(url: string): Promise<{
     throw new Error(`Failed to fetch image ${url}: HTTP ${response.status}`)
   }
 
-  const mediaType = response.headers.get('content-type') || ''
-  if (!isBedrockImageMediaType(mediaType)) {
-    throw new Error(`Unsupported image media type for ${url}: ${mediaType}`)
+  const contentType = response.headers.get('content-type') || ''
+  const mediaType = isClaudeSupportedImageFormat(contentType)
+    ? contentType
+    : new URL(url).pathname.endsWith('.jpg')
+      ? 'image/jpeg'
+      : undefined
+  if (!mediaType) {
+    throw new Error(`Unsupported image media type for ${url}: ${contentType}`)
   }
 
   const data = Buffer.from(await response.arrayBuffer()).toString('base64')
