@@ -29,6 +29,8 @@ KNOWN_RATINGS_TO_SCORES = {
     "Strongly Like": 3,
 }
 
+KNOWN_SCORES = sorted(KNOWN_RATINGS_TO_SCORES.values())
+
 SUPPORTED_STRATEGIES = {
     "rL",
     "rM",

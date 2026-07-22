@@ -37,3 +37,23 @@ def load_scores_for_uris(cache_path: Path, uris: set[str]) -> dict[str, int]:
             if uri in uris:
                 scores[uri] = int(score)
     return scores
+
+
+def load_human_annotation_scores(
+    path: Path, prefcode: str | None = None
+) -> dict[tuple[str, str], int]:
+    scores: dict[tuple[str, str], int] = {}
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            data = json.loads(line)
+            if prefcode is not None and data["preference"] != prefcode:
+                continue
+            score = data["score"]
+            assert (score is not None) or data.get("unavailable")
+            if score is None:
+                continue
+            scores[(data["uri"], data["preference"])] = score
+    return scores
