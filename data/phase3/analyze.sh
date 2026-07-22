@@ -7,6 +7,8 @@ shopt -s inherit_errexit  # Inherit set -e in command substitutions
 
 ################################################################################
 
+PARALLEL_JOBS=8
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAW_DIR="${SCRIPT_DIR}/0-raw"
 FIGURES_DIR="${SCRIPT_DIR}/3-figures"
@@ -17,10 +19,52 @@ echo "#########################################################################"
 echo "                            Phase 3 Analysis"
 echo "#########################################################################"
 echo ""
-echo "* Step 2: Plotting ratings of signaled posts over time per account..."
+echo "* Step 1: Plotting human-LLM agreement (pooled and per preference)..."
 echo ""
 
-PARALLEL_JOBS=8
+PREF_CODES=(E0 E8 Ea Ef P0b P0e P1b P1e P2b P2e P3b P3e)
+
+HUMAN_ANNOTATIONS="${RAW_DIR}/../0-raw-hychou/annotations-hychou-raw.jsonl"
+LLM_CACHE_DIR="${RAW_DIR}/cache"
+LLM_OUTGROUP_CACHE_DIR="${RAW_DIR}/../0-raw-out-group/cache-outgroup"
+
+echo "  Plotting pooled agreement..."
+"${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
+  "${HUMAN_ANNOTATIONS}" \
+  "${LLM_CACHE_DIR}" \
+  "${LLM_OUTGROUP_CACHE_DIR}" \
+  --label-human "Annotator H" --label-llm "Gemma" \
+  > "${FIGURES_DIR}/human-llm-agreement-pooled.png"
+
+echo "  Plotting pooled agreement (3x3 collapse)..."
+"${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
+  "${HUMAN_ANNOTATIONS}" \
+  "${LLM_CACHE_DIR}" \
+  "${LLM_OUTGROUP_CACHE_DIR}" \
+  --3x3 \
+  --label-human "Annotator H" --label-llm "Gemma" \
+  > "${FIGURES_DIR}/human-llm-agreement-pooled-3x3.png"
+
+for prefcode in "${PREF_CODES[@]}"; do
+  echo "  Plotting agreement for ${prefcode}..."
+  "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
+    "${HUMAN_ANNOTATIONS}" \
+    "${LLM_CACHE_DIR}" \
+    "${LLM_OUTGROUP_CACHE_DIR}" \
+    --prefcode "${prefcode}" \
+    --label-human "Annotator H" --label-llm "Gemma" \
+    > "${FIGURES_DIR}/human-llm-agreement-${prefcode}.png"
+done
+
+agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "human-llm-agreement-*.png" -type f | wc -l || true)
+(( agreement_plot_count == 14 )) || {
+  echo "ERROR: expected 14 plots, got ${agreement_plot_count}";
+  exit 1;
+}
+
+echo ""
+echo "* Step 2: Plotting ratings of signaled posts over time per account..."
+echo ""
 
 plot_one() {
   local f="$1"
@@ -87,6 +131,7 @@ plot_stacked_area_one() {
     > "${FIGURES_DIR}/full-feed-ratings-stacked-area-${identifier}.png"
 }
 export -f plot_stacked_area_one
+export SCRIPT_DIR FIGURES_DIR
 
 { find "${RAW_DIR}" -maxdepth 1 -name "feeds-bot3-*.jsonl" -type f -print0 || true; } \
   | { sort --zero-terminated || true; } \
