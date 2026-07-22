@@ -23,7 +23,15 @@ from util import load_human_annotation_scores, load_scores_for_uris
 
 def plot_heatmap(x: list[int], y: list[int], label_a: str, label_b: str, title: str):
     tau, p_value = kendalltau(x, y)
-    print(f"tau_b={tau:.3f}, p={p_value:.2e}, n={len(x)}", file=sys.stderr)
+    accuracy = sum(a == b for a, b in zip(x, y)) / len(x)
+    mae = sum(abs(a - b) for a, b in zip(x, y)) / len(x)
+    print(
+        f"tau_b={tau:.3f} (p={p_value:.2e}), "
+        f"accuracy={accuracy:.3f}, "
+        f"mae={mae:.3f}, "
+        f"n={len(x)}",
+        file=sys.stderr,
+    )
 
     counts = Counter(zip(x, y))
     grid = [[counts[(a, b)] for a in KNOWN_SCORES] for b in KNOWN_SCORES]
@@ -46,7 +54,13 @@ def plot_heatmap(x: list[int], y: list[int], label_a: str, label_b: str, title: 
     ax.set_xlabel(label_a, fontsize=16)
     ax.set_ylabel(label_b, fontsize=16)
     ax.tick_params(axis="both", labelsize=14)
-    ax.set_title(f"{title}\n" rf"$\tau_b$ = {tau:.3f}, n = {len(x)}", fontsize=18)
+    ax.set_title(
+        f"{title} (n = {len(x)})\n"
+        rf"$\tau_b$ = {tau:.3f} ($p$ = {p_value:.2e}), "
+        f"Acc = {accuracy:.3f}, "
+        f"MAE = {mae:.3f}",
+        fontsize=16,
+    )
 
     plt.tight_layout()
     plt.savefig(sys.stdout.buffer, format="png", bbox_inches="tight", dpi=300)
