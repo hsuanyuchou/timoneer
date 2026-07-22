@@ -71,8 +71,8 @@ for prefcode in "${PREF_CODES[@]}"; do
 done
 
 agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "human-llm-agreement-*.png" -type f | wc -l || true)
-(( agreement_plot_count == 14 )) || {
-  echo "ERROR: expected 14 plots, got ${agreement_plot_count}";
+(( agreement_plot_count == 26 )) || {
+  echo "ERROR: expected 26 plots, got ${agreement_plot_count}";
   exit 1;
 }
 
