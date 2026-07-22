@@ -1,0 +1,21 @@
+nohup: ignoring input
+[ERROR] Failed scoring at://did:plc:rykdttqe5iqmoa33udmb2dp6/app.bsky.feed.post/3mpxk3tfcsc2w for E0: Error: Failed to fetch image https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rykdttqe5iqmoa33udmb2dp6/bafkreiabqzq5aplqa6zmupicgeigkqxama22eblg7zxgaalp6mksty6joq: HTTP 404
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:169:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:203:24)
+[ERROR] Failed scoring at://did:plc:w4vsvqrbawuoq5t4rkxopxbk/app.bsky.feed.post/3mpvickcdms2i for E8: Error: Failed to fetch image https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:w4vsvqrbawuoq5t4rkxopxbk/bafkreidln4hlrcr47j3iv2yslhvsco6h3iyzv7we7aoetn5x6e2mtputnq: HTTP 404
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:169:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:203:24)
+[ERROR] Failed scoring at://did:plc:rykdttqe5iqmoa33udmb2dp6/app.bsky.feed.post/3mpxk3tfcsc2w for Ef: Error: Failed to fetch image https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rykdttqe5iqmoa33udmb2dp6/bafkreiabqzq5aplqa6zmupicgeigkqxama22eblg7zxgaalp6mksty6joq: HTTP 404
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:169:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:203:24)
+[ERROR] Failed scoring at://did:plc:ge2dfqbe22x7piccnculvtcc/app.bsky.feed.post/3mpx5lxogcc2d for P3e: Error: Failed to fetch image https://video.bsky.app/watch/did%3Aplc%3Age2dfqbe22x7piccnculvtcc/bafkreifcmj4vc6yjmvlsjvemzxllviwgx77cdd4nytnyipbttlehgwdmvu/thumbnail.jpg: HTTP 404
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:169:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:203:24)

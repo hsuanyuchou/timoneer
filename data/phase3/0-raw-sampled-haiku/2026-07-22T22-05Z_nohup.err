@@ -1,0 +1,291 @@
+nohup: ignoring input
+[ERROR] Failed scoring at://did:plc:rykdttqe5iqmoa33udmb2dp6/app.bsky.feed.post/3mpxk3tfcsc2w for E0: Error: Failed to fetch image https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rykdttqe5iqmoa33udmb2dp6/bafkreiabqzq5aplqa6zmupicgeigkqxama22eblg7zxgaalp6mksty6joq: HTTP 404
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:169:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:53xho4273ziopu2njgclkdq2/app.bsky.feed.post/3mpwlz4ppnc2g for E0: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A53xho4273ziopu2njgclkdq2/bafkreigp2ftg5ltx2dxccjqmcn4lxossyttwiqxoxpzg5rhrvdgoa3niym/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:fw3wkjxovddcmdutgycc7zyu/app.bsky.feed.post/3mpwoj65yk22g for E0: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Afw3wkjxovddcmdutgycc7zyu/bafkreif4gpgc3epgcfa33xjfxps5eetrnmhkvgz6boiwilvdagtpwvpl7q/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:agujtu7kq7aiqbqzvba3lvkk/app.bsky.feed.post/3mpwqvxw4rk27 for E0: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aagujtu7kq7aiqbqzvba3lvkk/bafkreiezcspiejvgagekq6fd6uf5ikfhk2r3a27ntplpdwa3ux2u66ewme/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:pcpoqlym3nvzbockwmrmobwy/app.bsky.feed.post/3mpw6m3edc22j for E0: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Apcpoqlym3nvzbockwmrmobwy/bafkreictagqc3vydsh47atapa322tzgjr3m3hhqzeqtnlljs3msebkx7e4/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:c4z6qj357p4bhrvkkly2qqky/app.bsky.feed.post/3mpwvelo67m2q for E0: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Ac4z6qj357p4bhrvkkly2qqky/bafkreihabwzlhi4aujizk6cn5qhxkv2frxfveiyuzvpmehu4o6qknw322q/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:6qsr3ebzrptzaycswv63nnh4/app.bsky.feed.post/3mpxlontigi2y for E8: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A6qsr3ebzrptzaycswv63nnh4/bafkreie4746yk4fcusrysgmai3z3xm3r7n7e7v2qylr4yj6rnw7rx3bvre/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:dy4mk6ej5d7hlqgfeqjft3hd/app.bsky.feed.post/3mpxktivbj22s for E8: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Ady4mk6ej5d7hlqgfeqjft3hd/bafkreif3nrkpbu5ysah6jp2p5ypov26n7vxsq6eeiiptcnjcs3eydvb5hm/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:udnac33pmf2iwcblpeai5a5p/app.bsky.feed.post/3mpx7nnuzi22m for E8: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Audnac33pmf2iwcblpeai5a5p/bafkreihrdpcs2c4aqyxbpvbngpiascft5wc2myuvijtvdoasmrv5hcjlca/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:hsacsqnm4zst2wg2hogvc7ns/app.bsky.feed.post/3mpwrs2myxc2n for E8: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Ahsacsqnm4zst2wg2hogvc7ns/bafkreibl45nyw4cpminnv7zuryabtnj5f4dytdchenipf2pxyd45rbgupy/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:w4vsvqrbawuoq5t4rkxopxbk/app.bsky.feed.post/3mpvickcdms2i for E8: Error: Failed to fetch image https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:w4vsvqrbawuoq5t4rkxopxbk/bafkreidln4hlrcr47j3iv2yslhvsco6h3iyzv7we7aoetn5x6e2mtputnq: HTTP 404
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:169:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:tnms27jpi47hg2xxx4u5gwuz/app.bsky.feed.post/3mpvngufvc22y for E8: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Atnms27jpi47hg2xxx4u5gwuz/bafkreihtt63zblg6lfj7f4yprwmgabs4sjkbotbjyeq35fdppsvigytvum/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:3zfcjrvskqxjksbcfapyefyb/app.bsky.feed.post/3mpwgafz73s2i for E8: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A3zfcjrvskqxjksbcfapyefyb/bafkreiaimltk5aoqmgaxncp7z2apq2uzvmleih5vwyo2dkf2hu775ca3la/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:y4mxqslm4dyn6mx6pldyn75o/app.bsky.feed.post/3mpx2urxxys2p for E8: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Ay4mxqslm4dyn6mx6pldyn75o/bafkreidkn3mk5esumhuigp7b5lumpkpkyinqpdzyhgdnbynntiaf2mmty4/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:t22vcl5hndwykppgvfxclkdb/app.bsky.feed.post/3mpxpr2pplk2e for Ea: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3At22vcl5hndwykppgvfxclkdb/bafkreiezhqgqnj5n4lf3x7mqcmfonfcvobq6x5kfsqumjcvyw6nnbpsncm/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:zp2xmz3bltla22y7y5ofheb6/app.bsky.feed.post/3mpw7r4bqvg22 for Ea: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Azp2xmz3bltla22y7y5ofheb6/bafkreih5szgy42iudsoo7repx4ca3lkkowtzjyayibbnvoyympjg4rcgcu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:rykdttqe5iqmoa33udmb2dp6/app.bsky.feed.post/3mpxk3tfcsc2w for Ef: Error: Failed to fetch image https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rykdttqe5iqmoa33udmb2dp6/bafkreiabqzq5aplqa6zmupicgeigkqxama22eblg7zxgaalp6mksty6joq: HTTP 404
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:169:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:udnac33pmf2iwcblpeai5a5p/app.bsky.feed.post/3mpx7nnuzi22m for Ef: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Audnac33pmf2iwcblpeai5a5p/bafkreihrdpcs2c4aqyxbpvbngpiascft5wc2myuvijtvdoasmrv5hcjlca/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:4ozcdhvunf5se5s4s7r6p2kc/app.bsky.feed.post/3mpwq6z4dek26 for Ef: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A4ozcdhvunf5se5s4s7r6p2kc/bafkreiakvlv3y6rboiqsscjjvrpvzi2xv4eehrafhr5ta3otwoqf3ansqa/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:uo2fna47c4v6zcnklxfhcvjb/app.bsky.feed.post/3mpxcsmohhk2a for Ef: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Auo2fna47c4v6zcnklxfhcvjb/bafkreidxty36xuvnbhmpv27xyoxjb53wojjbcb4fow52itvimtbfz2puei/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:pcpoqlym3nvzbockwmrmobwy/app.bsky.feed.post/3mpw6m3edc22j for P0b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Apcpoqlym3nvzbockwmrmobwy/bafkreictagqc3vydsh47atapa322tzgjr3m3hhqzeqtnlljs3msebkx7e4/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:tovm3ne3de7args6puh6f7jk/app.bsky.feed.post/3mpxkke3tak2v for P0b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Atovm3ne3de7args6puh6f7jk/bafkreiatebr4jwyvxlzb6rf76icz77bof6chben6gnaynxcxapaf4d624q/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:gpunjjgvlyb4racypz3yfiq4/app.bsky.feed.post/3mpwn3l5efs2w for P0b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Agpunjjgvlyb4racypz3yfiq4/bafkreie6634n4oq6t74gwlut5gr6itgxcfbaazb7e4xusthqfuslbx7reu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:dww3bzawcpjiiljefk3gv4zx/app.bsky.feed.post/3mpwdblgtrk2l for P0b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Adww3bzawcpjiiljefk3gv4zx/bafkreidsjvkfaxbuupzpmueoj6qaqerachqlcc65ictxyxgfgiqtlyk4c4/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:zjcdv6sffcgm6fjdaowf2sel/app.bsky.feed.post/3mpxailukdc2w for P0e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Azjcdv6sffcgm6fjdaowf2sel/bafkreie6k5k3lvnaprvmk7oqoxm3jv3qzjp5piql77jugpvtpjgvt5nkxq/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:guj2wk2cutw2j4urkgwup6hg/app.bsky.feed.post/3mpx2i2zs222s for P0e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aguj2wk2cutw2j4urkgwup6hg/bafkreifzqif2ph4mym4n7mvhxnvin756pkcit7ki7bexhg4fgonarqjj7i/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:t22vcl5hndwykppgvfxclkdb/app.bsky.feed.post/3mpxpr2pplk2e for P0e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3At22vcl5hndwykppgvfxclkdb/bafkreiezhqgqnj5n4lf3x7mqcmfonfcvobq6x5kfsqumjcvyw6nnbpsncm/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:fxifbenjz7gkved6ns6mhuga/app.bsky.feed.post/3mpvksdvx222p for P0e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Afxifbenjz7gkved6ns6mhuga/bafkreiazmftcd33gofqattqhnibbau3ilox2dbqjt3kabe3sp7jr5ebiqy/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:uo6yhsxj2t5ibk64e7eh7hb3/app.bsky.feed.post/3mpxeiey2es2f for P1b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Auo6yhsxj2t5ibk64e7eh7hb3/bafkreig4wuwd26urowbonjuai5mb2rettf3rcmeolglnnqp5sn5ns7ked4/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:jy7ubxdbebjkh6odfwjctl7p/app.bsky.feed.post/3mpwug2cvgk2w for P1b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Ajy7ubxdbebjkh6odfwjctl7p/bafkreihrfehl4tggfv4ejfin5tpibrqakikbcoxgjghg4pfhjgalnd6ycu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:ezconqince3oolbmsz4wvy2j/app.bsky.feed.post/3mpwuzo5tlk2n for P1b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aezconqince3oolbmsz4wvy2j/bafkreidebwdma3rb35mhauxs576sh25o7h52qmy5qsplgglkdldfyp4oaq/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:ogvyjk6gucpytz4qpr7yb2hl/app.bsky.feed.post/3mpxj7if7cs2r for P1b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aogvyjk6gucpytz4qpr7yb2hl/bafkreihs3ssmps4m6xebe64lhdwqy67h7f2vjcq7nxi3ac5mrqjwx2zbuy/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:4ozcdhvunf5se5s4s7r6p2kc/app.bsky.feed.post/3mpwq6z4dek26 for P1e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A4ozcdhvunf5se5s4s7r6p2kc/bafkreiakvlv3y6rboiqsscjjvrpvzi2xv4eehrafhr5ta3otwoqf3ansqa/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:ucwjleevh3u7yq4safl6dnsa/app.bsky.feed.post/3mpwu5l3p2k2r for P1e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aucwjleevh3u7yq4safl6dnsa/bafkreici4adcqyungarwxreicariklyk2h5syltp6obsgrh453aev3w3mu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:guj2wk2cutw2j4urkgwup6hg/app.bsky.feed.post/3mpx2i2zs222s for P1e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aguj2wk2cutw2j4urkgwup6hg/bafkreifzqif2ph4mym4n7mvhxnvin756pkcit7ki7bexhg4fgonarqjj7i/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:i4pwadjbyxlejfkvabgzkxjm/app.bsky.feed.post/3mpuxdeezls23 for P1e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Ai4pwadjbyxlejfkvabgzkxjm/bafkreihljgtmh4ud7tdjpa3mummmcifcjyvprkoxldckh5rl774jfl6g6e/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:jy7ubxdbebjkh6odfwjctl7p/app.bsky.feed.post/3mpwug2cvgk2w for P1e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Ajy7ubxdbebjkh6odfwjctl7p/bafkreihrfehl4tggfv4ejfin5tpibrqakikbcoxgjghg4pfhjgalnd6ycu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:ajzzsryjuq2qtyx4qh6lwho6/app.bsky.feed.post/3mpwoyp5atk27 for P1e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aajzzsryjuq2qtyx4qh6lwho6/bafkreicvb5nhe7owiu2p4bgfnxe6xtb4tupalqg3mvm3pw2do5in6nicvy/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:mexd5ylk2prfg2mvl22z2k7v/app.bsky.feed.post/3mpw6z7lcys2n for P1e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Amexd5ylk2prfg2mvl22z2k7v/bafkreicgz2jwgotxatnocqgvypiyuf2wpe4avrcjd4crkqd3ufygrae2zu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:4llrhdclvdlmmynkwsmg5tdc/app.bsky.feed.post/3mpvpuo62js2q for P2b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A4llrhdclvdlmmynkwsmg5tdc/bafkreibpcssudmsq2brykg7xn2yqcvuyic4o62vj4xwnzovi2lfvzo2w7e/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:47im5i5ptau2br4rh7lp2ryr/app.bsky.feed.post/3mpuxn6budz26 for P2b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A47im5i5ptau2br4rh7lp2ryr/bafkreifddh5kdqsmxdhjk4ojhc356sef3eqsa64aygi7yyq5kcc36urjo4/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:gpunjjgvlyb4racypz3yfiq4/app.bsky.feed.post/3mpwn3l5efs2w for P2b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Agpunjjgvlyb4racypz3yfiq4/bafkreie6634n4oq6t74gwlut5gr6itgxcfbaazb7e4xusthqfuslbx7reu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:op7odxvo5vaqldqxash3jyfo/app.bsky.feed.post/3mpwcmwwaok2m for P2b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A2yp6g7aqepdbjup33qrosebv/bafkreihqkrzunlrokfjgqh5vm4lvrwtbxk6r7wjpq4pwqldsft3ko4tnwi/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:lzsxyxqebfmpx6jia6wjqgtx/app.bsky.feed.post/3mpwkemmay22s for P2b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Alzsxyxqebfmpx6jia6wjqgtx/bafkreihr75qfhj6fditi4qrjpzxjnbsbmgrcutvihpsl6pj2q7z62age3q/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:2p6idfgjfe3easltiwmnofw6/app.bsky.feed.post/3mpvsicrpls25 for P2e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A2p6idfgjfe3easltiwmnofw6/bafkreifsyhltuzq2cpkolgegjhpdrmgac7g5i6p7o7rjpbwtju6hyjh7qe/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:52grrl7l5wicetkuhvkjafjd/app.bsky.feed.post/3mpxcksvc7k2g for P2e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A52grrl7l5wicetkuhvkjafjd/bafkreidwqvmfewfjyowzacqplfpdvfg3vyg3ojgwmcee2sopw4f4nsncda/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:5o6k7jvowuyaquloafzn3cfw/app.bsky.feed.post/3mpvvcp3tzc2d for P2e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3A5o6k7jvowuyaquloafzn3cfw/bafkreidzeas6o4mrzwmcsbed5rapyrni5wpuqr7jn6kh2fpformxetghgq/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:wmho6q2uiyktkam3jsvrms3s/app.bsky.feed.post/3mpwejg5nqc2z for P2e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Awmho6q2uiyktkam3jsvrms3s/bafkreicz3rlmcva7pyc26kenp3ohj6cz25lyet6hywlx6ozfthi3g3oz2q/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:zp2xmz3bltla22y7y5ofheb6/app.bsky.feed.post/3mpw7r4bqvg22 for P2e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Azp2xmz3bltla22y7y5ofheb6/bafkreih5szgy42iudsoo7repx4ca3lkkowtzjyayibbnvoyympjg4rcgcu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:gyttfg6pjaftjhk3lgqejfgg/app.bsky.feed.post/3mpwxkdhknz2v for P2e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Agyttfg6pjaftjhk3lgqejfgg/bafkreigfi6mgrlp66r24cbe2j7fobmiyuu6r4pd2wdje465yb23bmlcvvu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:ezconqince3oolbmsz4wvy2j/app.bsky.feed.post/3mpwuzo5tlk2n for P3b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aezconqince3oolbmsz4wvy2j/bafkreidebwdma3rb35mhauxs576sh25o7h52qmy5qsplgglkdldfyp4oaq/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:mhndct6biv2qevmz43rrqmwy/app.bsky.feed.post/3mpwhfxmoec2f for P3b: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Amhndct6biv2qevmz43rrqmwy/bafkreibcjz5akzj22vuw45oeb3liqhinqmzey7wnfudssoeiuznlq5c4ba/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:it4jcmrtgfjrahizzbcy2oqy/app.bsky.feed.post/3mpwiaplm4s2a for P3e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Ait4jcmrtgfjrahizzbcy2oqy/bafkreic2qzypwyivgkk4y4y7lra6fao62j3yjv6lokbou5dncrm2yohbwy/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:ge2dfqbe22x7piccnculvtcc/app.bsky.feed.post/3mpx5lxogcc2d for P3e: Error: Failed to fetch image https://video.bsky.app/watch/did%3Aplc%3Age2dfqbe22x7piccnculvtcc/bafkreifcmj4vc6yjmvlsjvemzxllviwgx77cdd4nytnyipbttlehgwdmvu/thumbnail.jpg: HTTP 404
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:169:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:iu4j537hox5huj4bwnwgub4z/app.bsky.feed.post/3mpw5tvqkps2c for P3e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aiu4j537hox5huj4bwnwgub4z/bafkreihiz33wau5dup7tuluyxce2yncmwqhuv6f6trdiq7d3cgvydxkcmu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:tpxlun6horfr3rjuupp65cic/app.bsky.feed.post/3mpuxxylw5c2e for P3e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Atpxlun6horfr3rjuupp65cic/bafkreicjnc2u4xbeeavotazwxjufgh2l442rlvoeyo6atuxw2hdoutqtpu/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:udnac33pmf2iwcblpeai5a5p/app.bsky.feed.post/3mpxbqvxrsk2v for P3e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Audnac33pmf2iwcblpeai5a5p/bafkreihvan4xcugmzle7bx62twoxhl5koossovc4auvjaq5vsc62sx6d2q/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
+[ERROR] Failed scoring at://did:plc:iu4j537hox5huj4bwnwgub4z/app.bsky.feed.post/3mpwh5qkw722p for P3e: Error: Unsupported image media type for https://video.bsky.app/watch/did%3Aplc%3Aiu4j537hox5huj4bwnwgub4z/bafkreib4kyfpp3ouvqka2wv43e53xigl3zpuljklip2v4l7i2fvikkwgoq/thumbnail.jpg: application/octet-stream
+    at fetchImageAsBase64 (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:174:11)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 0)
+    at async scorePostByPreference (/chroma/hychou/tmnr-phase3-sampled-haiku/scripts/score-sampled-posts-with-haiku.ts:198:24)
