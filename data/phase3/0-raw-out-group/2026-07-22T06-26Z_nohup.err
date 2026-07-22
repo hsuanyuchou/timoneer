@@ -1,0 +1,27 @@
+nohup: ignoring input
+node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'typescript'
+Require stack:
+- /chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/util.js
+- /chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/bin.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)
+    at require.resolve (node:internal/modules/helpers:163:19)
+    at projectLocalResolveHelper (/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/util.js:117:24)
+    at resolveCompiler (/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/configuration.js:232:22)
+    at resolveAndLoadCompiler (/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/configuration.js:225:26)
+    at findAndReadConfig (/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/configuration.js:48:28)
+    at phase3 (/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/bin.js:254:67)
+    at bootstrap (/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/bin.js:47:30)
+    at main (/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/bin.js:33:12)
+    at Object.<anonymous> (/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/bin.js:579:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/util.js',
+    '/chroma/hychou/tmnr-phase3-out-group/node_modules/.pnpm/ts-node@10.9.2_@types+node@25.9.5_typescript@5.9.3/node_modules/ts-node/dist/bin.js'
+  ]
+}
+
+Node.js v24.14.1
