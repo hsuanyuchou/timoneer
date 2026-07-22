@@ -33,16 +33,18 @@ echo "  Plotting pooled agreement..."
   "${HUMAN_ANNOTATIONS}" \
   "${LLM_CACHE_DIR}" \
   "${LLM_OUTGROUP_CACHE_DIR}" \
-  --label-human "Annotator H" --label-llm "Gemma" \
+  --label-human "Annotator H" \
+  --label-llm "Gemma" \
   > "${FIGURES_DIR}/human-llm-agreement-pooled.png"
 
-echo "  Plotting pooled agreement (3x3 collapse)..."
+echo "  Plotting pooled agreement (3x3)..."
 "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
   "${HUMAN_ANNOTATIONS}" \
   "${LLM_CACHE_DIR}" \
   "${LLM_OUTGROUP_CACHE_DIR}" \
+  --label-human "Annotator H" \
+  --label-llm "Gemma" \
   --3x3 \
-  --label-human "Annotator H" --label-llm "Gemma" \
   > "${FIGURES_DIR}/human-llm-agreement-pooled-3x3.png"
 
 for prefcode in "${PREF_CODES[@]}"; do
@@ -52,8 +54,20 @@ for prefcode in "${PREF_CODES[@]}"; do
     "${LLM_CACHE_DIR}" \
     "${LLM_OUTGROUP_CACHE_DIR}" \
     --prefcode "${prefcode}" \
-    --label-human "Annotator H" --label-llm "Gemma" \
+    --label-human "Annotator H" \
+    --label-llm "Gemma" \
     > "${FIGURES_DIR}/human-llm-agreement-${prefcode}.png"
+
+  echo "  Plotting agreement for ${prefcode} (3x3)..."
+  "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
+    "${HUMAN_ANNOTATIONS}" \
+    "${LLM_CACHE_DIR}" \
+    "${LLM_OUTGROUP_CACHE_DIR}" \
+    --prefcode "${prefcode}" \
+    --label-human "Annotator H" \
+    --label-llm "Gemma" \
+    --3x3 \
+    > "${FIGURES_DIR}/human-llm-agreement-${prefcode}-3x3.png"
 done
 
 agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "human-llm-agreement-*.png" -type f | wc -l || true)
@@ -62,6 +76,8 @@ agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "human-llm-agreem
   exit 1;
 }
 
+echo ""
+echo "#########################################################################"
 echo ""
 echo "* Step 2: Plotting ratings of signaled posts over time per account..."
 echo ""
