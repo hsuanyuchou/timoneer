@@ -136,6 +136,54 @@ async function collectPostViews(
   return posts
 }
 
+const BEDROCK_MAX_IMAGE_BYTES = 5 * 1024 * 1024
+
+type BedrockImageMediaType =
+  | 'image/jpeg'
+  | 'image/png'
+  | 'image/gif'
+  | 'image/webp'
+
+const BEDROCK_SUPPORTED_IMAGE_MEDIA_TYPES: readonly BedrockImageMediaType[] = [
+  'image/jpeg',
+  'image/png',
+  'image/gif',
+  'image/webp',
+]
+
+function isBedrockImageMediaType(
+  mediaType: string,
+): mediaType is BedrockImageMediaType {
+  return (BEDROCK_SUPPORTED_IMAGE_MEDIA_TYPES as readonly string[]).includes(
+    mediaType,
+  )
+}
+
+async function fetchImageAsBase64(url: string): Promise<{
+  type: 'base64'
+  media_type: BedrockImageMediaType
+  data: string
+}> {
+  const response = await fetch(url)
+  if (!response.ok) {
+    throw new Error(`Failed to fetch image ${url}: HTTP ${response.status}`)
+  }
+
+  const mediaType = response.headers.get('content-type') || ''
+  if (!isBedrockImageMediaType(mediaType)) {
+    throw new Error(`Unsupported image media type for ${url}: ${mediaType}`)
+  }
+
+  const data = Buffer.from(await response.arrayBuffer()).toString('base64')
+  if (data.length > BEDROCK_MAX_IMAGE_BYTES) {
+    throw new Error(
+      `Image ${url} is ${data.length} bytes base64-encoded, exceeding Bedrock's ${BEDROCK_MAX_IMAGE_BYTES}-byte limit`,
+    )
+  }
+
+  return { type: 'base64', media_type: mediaType, data }
+}
+
 async function scorePostByPreference(
   post: app.bsky.feed.defs.$defs.PostView,
   prefCode: PreferenceCode,
@@ -147,14 +195,20 @@ async function scorePostByPreference(
     imageUrls.length,
   )
 
+  const imageSources = await Promise.all(imageUrls.map(fetchImageAsBase64))
+
   const content: Array<
-    | { type: 'image'; source: { type: 'url'; url: string } }
+    | {
+        type: 'image'
+        source: {
+          type: 'base64'
+          media_type: BedrockImageMediaType
+          data: string
+        }
+      }
     | { type: 'text'; text: string }
   > = [
-    ...imageUrls.map((url) => ({
-      type: 'image' as const,
-      source: { type: 'url' as const, url },
-    })),
+    ...imageSources.map((source) => ({ type: 'image' as const, source })),
     { type: 'text', text: prompt },
   ]
 
