@@ -135,26 +135,31 @@ plot_stacked_area_one() {
   identifier="${identifier%.taipei.hsuanyuchou.net.jsonl}"
   identifier="${identifier%.jsonl}"
 
-  if [[ "${identifier}" == bot3-0-* ]]; then
-    echo "  Skipping ${identifier} (not supported yet)..."
-    return 0
+  if [[ "${identifier}" == public || "${identifier}" == bot3-0-* ]]; then
+    for prefcode in "${PREF_CODES[@]}"; do
+      echo "  Plotting ${identifier} (gemma, ${prefcode})..."
+      "${SCRIPT_DIR}/scripts/plot-full-feed-ratings-stacked-area-per-account.py" \
+        "${f}" \
+        --preference "${prefcode}" \
+        > "${FIGURES_DIR}/full-feed-ratings-stacked-area-${identifier}-gemma-${prefcode}.png"
+    done
+  else
+    echo "  Plotting ${identifier}..."
+
+    "${SCRIPT_DIR}/scripts/plot-full-feed-ratings-stacked-area-per-account.py" \
+      "${f}" \
+      > "${FIGURES_DIR}/full-feed-ratings-stacked-area-${identifier}.png"
   fi
-
-  echo "  Plotting ${identifier}..."
-
-  "${SCRIPT_DIR}/scripts/plot-full-feed-ratings-stacked-area-per-account.py" \
-    "${f}" \
-    > "${FIGURES_DIR}/full-feed-ratings-stacked-area-${identifier}.png"
 }
 export -f plot_stacked_area_one
-export SCRIPT_DIR FIGURES_DIR
+export SCRIPT_DIR FIGURES_DIR PREF_CODES
 
-{ find "${RAW_DIR}" -maxdepth 1 -name "feeds-bot3-*.jsonl" -type f -print0 || true; } \
+{ find "${RAW_DIR}" -maxdepth 1 -name "feeds*.jsonl" -type f -print0 || true; } \
   | { sort --zero-terminated || true; } \
   | xargs -0 -P "${PARALLEL_JOBS}" -I {} bash -c "plot_stacked_area_one \"\${1}\"" -- {}
 
 stacked_area_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "full-feed-ratings-stacked-area-*.png" -type f | wc -l || true)
-(( stacked_area_plot_count == 720 )) || {
-  echo "ERROR: expected 720 plots, got ${stacked_area_plot_count}";
+(( stacked_area_plot_count == 804 )) || {
+  echo "ERROR: expected 804 plots, got ${stacked_area_plot_count}";
   exit 1;
 }
