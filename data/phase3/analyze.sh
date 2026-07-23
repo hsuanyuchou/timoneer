@@ -24,20 +24,25 @@ echo ""
 
 PREF_CODES=(E0 E8 Ea Ef P0b P0e P1b P1e P2b P2e P3b P3e)
 
-HUMAN_ANNOTATIONS="${RAW_DIR}/../0-raw-hychou/annotations-hychou-raw.jsonl"
 LLM_CACHE_DIR="${RAW_DIR}/cache"
 LLM_OUTGROUP_CACHE_DIR="${RAW_DIR}/../0-raw-out-group/cache-outgroup"
 
-echo "  Plotting pooled agreement..."
+HUMAN_ANNOTATIONS="${RAW_DIR}/../0-raw-hychou/annotations-hychou-raw.jsonl"
+
+LLM_SAMPLED_HAIKU_CACHE_DIR="${RAW_DIR}/../0-raw-sampled-haiku/cache-sampled-haiku"
+
+echo "  Plotting hychou vs. Gemma agreement..."
+
 "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
   "${HUMAN_ANNOTATIONS}" \
   "${LLM_CACHE_DIR}" \
   "${LLM_OUTGROUP_CACHE_DIR}" \
   --label-human "Annotator H" \
   --label-llm "Gemma" \
-  > "${FIGURES_DIR}/human-llm-agreement-pooled.png"
+  > "${FIGURES_DIR}/agreement-hychou-gemma.png"
 
-echo "  Plotting pooled agreement (3x3)..."
+echo "  Plotting hychou vs. Gemma agreement (3x3)..."
+
 "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
   "${HUMAN_ANNOTATIONS}" \
   "${LLM_CACHE_DIR}" \
@@ -45,10 +50,32 @@ echo "  Plotting pooled agreement (3x3)..."
   --label-human "Annotator H" \
   --label-llm "Gemma" \
   --3x3 \
-  > "${FIGURES_DIR}/human-llm-agreement-pooled-3x3.png"
+  > "${FIGURES_DIR}/agreement-hychou-gemma-3x3.png"
+
+echo "  Plotting hychou vs. Haiku agreement..."
+
+"${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
+  "${HUMAN_ANNOTATIONS}" \
+  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+  --label-human "Annotator H" \
+  --label-llm "Haiku" \
+  > "${FIGURES_DIR}/agreement-hychou-haiku.png"
+
+echo "  Plotting hychou vs. Haiku agreement (3x3)..."
+
+"${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
+  "${HUMAN_ANNOTATIONS}" \
+  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+  --label-human "Annotator H" \
+  --label-llm "Haiku" \
+  --3x3 \
+  > "${FIGURES_DIR}/agreement-hychou-haiku-3x3.png"
 
 for prefcode in "${PREF_CODES[@]}"; do
-  echo "  Plotting agreement for ${prefcode}..."
+  echo "  Plotting hychou vs. Gemma agreement for ${prefcode}..."
+
   "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
     "${HUMAN_ANNOTATIONS}" \
     "${LLM_CACHE_DIR}" \
@@ -56,9 +83,10 @@ for prefcode in "${PREF_CODES[@]}"; do
     --prefcode "${prefcode}" \
     --label-human "Annotator H" \
     --label-llm "Gemma" \
-    > "${FIGURES_DIR}/human-llm-agreement-${prefcode}.png"
+    > "${FIGURES_DIR}/agreement-hychou-gemma-${prefcode}.png"
 
-  echo "  Plotting agreement for ${prefcode} (3x3)..."
+  echo "  Plotting hychou vs. Gemma agreement for ${prefcode} (3x3)..."
+
   "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
     "${HUMAN_ANNOTATIONS}" \
     "${LLM_CACHE_DIR}" \
@@ -67,12 +95,35 @@ for prefcode in "${PREF_CODES[@]}"; do
     --label-human "Annotator H" \
     --label-llm "Gemma" \
     --3x3 \
-    > "${FIGURES_DIR}/human-llm-agreement-${prefcode}-3x3.png"
+    > "${FIGURES_DIR}/agreement-hychou-gemma-${prefcode}-3x3.png"
+
+  echo "  Plotting hychou vs. Haiku agreement for ${prefcode}..."
+
+  "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
+    "${HUMAN_ANNOTATIONS}" \
+    "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+    "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+    --prefcode "${prefcode}" \
+    --label-human "Annotator H" \
+    --label-llm "Haiku" \
+    > "${FIGURES_DIR}/agreement-hychou-haiku-${prefcode}.png"
+
+  echo "  Plotting hychou vs. Haiku agreement for ${prefcode} (3x3)..."
+
+  "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
+    "${HUMAN_ANNOTATIONS}" \
+    "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+    "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+    --prefcode "${prefcode}" \
+    --label-human "Annotator H" \
+    --label-llm "Haiku" \
+    --3x3 \
+    > "${FIGURES_DIR}/agreement-hychou-haiku-${prefcode}-3x3.png"
 done
 
-agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "human-llm-agreement-*.png" -type f | wc -l || true)
-(( agreement_plot_count == 26 )) || {
-  echo "ERROR: expected 26 plots, got ${agreement_plot_count}";
+agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "agreement-hychou-*.png" -type f | wc -l || true)
+(( agreement_plot_count == 52 )) || {
+  echo "ERROR: expected 52 plots, got ${agreement_plot_count}";
   exit 1;
 }
 
@@ -141,7 +192,7 @@ plot_stacked_area_one() {
 
       "${SCRIPT_DIR}/scripts/plot-full-feed-ratings-stacked-area-per-account.py" \
         "${f}" \
-        --preference "${prefcode}" \
+        --prefcode "${prefcode}" \
         --n-epoch 361 \
         > "${FIGURES_DIR}/full-feed-ratings-stacked-area-${identifier}-gemma-${prefcode}.png"
     done

@@ -4,6 +4,8 @@ import seaborn as sns
 
 PHASE3_T0 = datetime.fromisoformat("2026-07-03T08:50Z")
 
+KNOWN_BASELINE_PREFIXES = {"0-0", "0-rM"}
+
 KNOWN_PREF_CODES = {
     "E0",
     "E8",
