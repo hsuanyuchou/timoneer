@@ -138,9 +138,11 @@ plot_stacked_area_one() {
   if [[ "${identifier}" == public || "${identifier}" == bot3-0-* ]]; then
     for prefcode in E0 E8 Ea Ef P0b P0e P1b P1e P2b P2e P3b P3e; do
       echo "  Plotting ${identifier} (Gemma, ${prefcode})..."
+
       "${SCRIPT_DIR}/scripts/plot-full-feed-ratings-stacked-area-per-account.py" \
         "${f}" \
         --preference "${prefcode}" \
+        --n-epoch 361 \
         > "${FIGURES_DIR}/full-feed-ratings-stacked-area-${identifier}-gemma-${prefcode}.png"
     done
   elif [[ "${identifier}" == bot3-* ]]; then
@@ -148,6 +150,7 @@ plot_stacked_area_one() {
 
     "${SCRIPT_DIR}/scripts/plot-full-feed-ratings-stacked-area-per-account.py" \
       "${f}" \
+        --n-epoch 361 \
       > "${FIGURES_DIR}/full-feed-ratings-stacked-area-${identifier}.png"
   fi
 }
