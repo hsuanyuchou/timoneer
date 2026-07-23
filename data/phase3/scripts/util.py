@@ -39,6 +39,19 @@ def load_scores_for_uris(cache_path: Path, uris: set[str]) -> dict[str, int]:
     return scores
 
 
+def load_sampled_uris_by_prefcode(path: Path) -> dict[str, set[str]]:
+    uris_by_prefcode: dict[str, set[str]] = {}
+    with path.open("r", encoding="utf-8") as f:
+        next(f)  # header: uri, preference, group
+        for line in f:
+            line = line.rstrip("\n")
+            if not line:
+                continue
+            uri, prefcode, _group = line.split("\t")
+            uris_by_prefcode.setdefault(prefcode, set()).add(uri)
+    return uris_by_prefcode
+
+
 def load_human_annotation_scores(
     path: Path, prefcode: str | None = None
 ) -> dict[tuple[str, str], int]:

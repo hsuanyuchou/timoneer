@@ -19,7 +19,7 @@ echo "#########################################################################"
 echo "                            Phase 3 Analysis"
 echo "#########################################################################"
 echo ""
-echo "* Step 1: Plotting human-LLM agreement (pooled and per preference)..."
+echo "* Step 1: Plotting inter-rater agreement (overall and per preference)..."
 echo ""
 
 PREF_CODES=(E0 E8 Ea Ef P0b P0e P1b P1e P2b P2e P3b P3e)
@@ -27,8 +27,8 @@ PREF_CODES=(E0 E8 Ea Ef P0b P0e P1b P1e P2b P2e P3b P3e)
 LLM_CACHE_DIR="${RAW_DIR}/cache"
 LLM_OUTGROUP_CACHE_DIR="${RAW_DIR}/../0-raw-out-group/cache-outgroup"
 
+SAMPLED_URIS="${RAW_DIR}/../../annotate-phase3/epoch72-12prefs-uris.tsv"
 HUMAN_ANNOTATIONS="${RAW_DIR}/../0-raw-hychou/annotations-hychou-raw.jsonl"
-
 LLM_SAMPLED_HAIKU_CACHE_DIR="${RAW_DIR}/../0-raw-sampled-haiku/cache-sampled-haiku"
 
 echo "  Plotting hychou vs. Gemma agreement..."
@@ -126,6 +126,26 @@ agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "agreement-hychou
   echo "ERROR: expected 52 plots, got ${agreement_plot_count}";
   exit 1;
 }
+
+echo ""
+echo "  Plotting Gemma vs. Haiku agreement..."
+
+"${SCRIPT_DIR}/scripts/plot-gemma-haiku-agreement.py" \
+  "${SAMPLED_URIS}" \
+  "${LLM_CACHE_DIR}" \
+  "${LLM_OUTGROUP_CACHE_DIR}" \
+  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+  > "${FIGURES_DIR}/agreement-gemma-haiku.png"
+
+echo "  Plotting Gemma vs. Haiku agreement (3x3)..."
+
+"${SCRIPT_DIR}/scripts/plot-gemma-haiku-agreement.py" \
+  "${SAMPLED_URIS}" \
+  "${LLM_CACHE_DIR}" \
+  "${LLM_OUTGROUP_CACHE_DIR}" \
+  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+  --3x3 \
+  > "${FIGURES_DIR}/agreement-gemma-haiku-3x3.png"
 
 echo ""
 echo "#########################################################################"

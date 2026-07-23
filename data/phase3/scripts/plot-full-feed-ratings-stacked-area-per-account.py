@@ -13,7 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import style
+import plotting
 from constants import KNOWN_PREF_CODES, KNOWN_RATINGS_TO_SCORES, SCORE_COLORS
 from util import load_scores_for_uris, parse_feeds_by_epoch, parse_handle
 
