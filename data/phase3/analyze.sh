@@ -132,18 +132,18 @@ plot_stacked_area_one() {
 
   filename="$(basename "${f}")"
   identifier="${filename#feeds-}"
-  identifier="${identifier%.taipei.hsuanyuchou.net.jsonl}"
   identifier="${identifier%.jsonl}"
+  identifier="${identifier%.taipei.hsuanyuchou.net}"
 
   if [[ "${identifier}" == public || "${identifier}" == bot3-0-* ]]; then
-    for prefcode in "${PREF_CODES[@]}"; do
-      echo "  Plotting ${identifier} (gemma, ${prefcode})..."
+    for prefcode in E0 E8 Ea Ef P0b P0e P1b P1e P2b P2e P3b P3e; do
+      echo "  Plotting ${identifier} (Gemma, ${prefcode})..."
       "${SCRIPT_DIR}/scripts/plot-full-feed-ratings-stacked-area-per-account.py" \
         "${f}" \
         --preference "${prefcode}" \
         > "${FIGURES_DIR}/full-feed-ratings-stacked-area-${identifier}-gemma-${prefcode}.png"
     done
-  else
+  elif [[ "${identifier}" == bot3-* ]]; then
     echo "  Plotting ${identifier}..."
 
     "${SCRIPT_DIR}/scripts/plot-full-feed-ratings-stacked-area-per-account.py" \
@@ -152,9 +152,9 @@ plot_stacked_area_one() {
   fi
 }
 export -f plot_stacked_area_one
-export SCRIPT_DIR FIGURES_DIR PREF_CODES
+export SCRIPT_DIR FIGURES_DIR
 
-{ find "${RAW_DIR}" -maxdepth 1 -name "feeds*.jsonl" -type f -print0 || true; } \
+{ find "${RAW_DIR}" -maxdepth 1 -name "feeds-*.jsonl" -type f -print0 || true; } \
   | { sort --zero-terminated || true; } \
   | xargs -0 -P "${PARALLEL_JOBS}" -I {} bash -c "plot_stacked_area_one \"\${1}\"" -- {}
 
