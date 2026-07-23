@@ -55,25 +55,39 @@
 
 ## Appendix
 
-### Human--LLM Agreement
+### Inter-rater agreement
 
-|       |                   7-level                   |            dislike / neutral / like             |
-| ----- | :-----------------------------------------: | :---------------------------------------------: |
-| Gemma | ![](./3-figures/agreement-hychou-gemma.png) | ![](./3-figures/agreement-hychou-gemma-3x3.png) |
-| Haiku | ![](./3-figures/agreement-hychou-haiku.png) | ![](./3-figures/agreement-hychou-haiku-3x3.png) |
+|               |                   7-level                   |            dislike / neutral / like             |
+| ------------- | :-----------------------------------------: | :---------------------------------------------: |
+| H v Gemma     | ![](./3-figures/agreement-hychou-gemma.png) | ![](./3-figures/agreement-hychou-gemma-3x3.png) |
+| H v Haiku     | ![](./3-figures/agreement-hychou-haiku.png) | ![](./3-figures/agreement-hychou-haiku-3x3.png) |
+| Gemma v Haiku | ![](./3-figures/agreement-gemma-haiku.png)  | ![](./3-figures/agreement-gemma-haiku-3x3.png)  |
 
-|                 |                                      Gemma, 7-level                                      |                                 Gemma, dislike/neutral/like                                  |                                                Haiku, 7-level                                                |                                  Haiku, dislike/neutral/like                                  |
-| --------------- | :--------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------: |
-| Overall (n=591) |   [τ=0.588 (p=7.00e-59), acc=0.741, mae=0.492](./3-figures/agreement-hychou-gemma.png)   |   [τ=0.571 (p=3.31e-50), acc=0.827, mae=0.210](./3-figures/agreement-hychou-gemma-3x3.png)   |             [τ=0.470 (p=3.04e-39), acc=0.398, mae=1.511](./3-figures/agreement-hychou-haiku.png)             |   [τ=0.418 (p=3.94e-28), acc=0.497, mae=0.570](./3-figures/agreement-hychou-haiku-3x3.png)    |
-| E0 (n=49)       | [τ=0.802 (p=4.68e-09), acc=0.898, mae=0.204](./3-figures/agreement-hychou-gemma-E0.png)  | [τ=0.782 (p=3.65e-08), acc=0.918, mae=0.082](./3-figures/agreement-hychou-gemma-E0-3x3.png)  |           [τ=0.613 (p=4.06e-06), acc=0.612, mae=1.041](./3-figures/agreement-hychou-haiku-E0.png)            |  [τ=0.596 (p=1.42e-05), acc=0.612, mae=0.388](./3-figures/agreement-hychou-haiku-E0-3x3.png)  |
-| E8 (n=49)       | [τ=0.514 (p=1.81e-04), acc=0.735, mae=0.306](./3-figures/agreement-hychou-gemma-E8.png)  | [τ=0.454 (p=1.66e-03), acc=0.796, mae=0.204](./3-figures/agreement-hychou-gemma-E8-3x3.png)  |           [τ=0.349 (p=7.25e-03), acc=0.245, mae=1.980](./3-figures/agreement-hychou-haiku-E8.png)            |  [τ=0.199 (p=1.51e-01), acc=0.327, mae=0.816](./3-figures/agreement-hychou-haiku-E8-3x3.png)  |
-| Ea (n=49)       | [τ=0.855 (p=5.45e-10), acc=0.918, mae=0.122](./3-figures/agreement-hychou-gemma-Ea.png)  | [τ=0.861 (p=2.48e-09), acc=0.959, mae=0.041](./3-figures/agreement-hychou-gemma-Ea-3x3.png)  |           [τ=0.581 (p=1.27e-05), acc=0.694, mae=0.673](./3-figures/agreement-hychou-haiku-Ea.png)            |  [τ=0.591 (p=2.01e-05), acc=0.755, mae=0.245](./3-figures/agreement-hychou-haiku-Ea-3x3.png)  |
-| Ef (n=48)       | [τ=0.717 (p=3.65e-09), acc=0.521, mae=0.708](./3-figures/agreement-hychou-gemma-Ef.png)  | [τ=0.717 (p=5.26e-08), acc=0.812, mae=0.208](./3-figures/agreement-hychou-gemma-Ef-3x3.png)  |           [τ=0.663 (p=4.11e-08), acc=0.354, mae=1.167](./3-figures/agreement-hychou-haiku-Ef.png)            |  [τ=0.684 (p=2.00e-07), acc=0.708, mae=0.312](./3-figures/agreement-hychou-haiku-Ef-3x3.png)  |
-| P0b (n=49)      | [τ=0.275 (p=3.21e-02), acc=0.531, mae=0.980](./3-figures/agreement-hychou-gemma-P0b.png) | [τ=0.246 (p=6.69e-02), acc=0.653, mae=0.408](./3-figures/agreement-hychou-gemma-P0b-3x3.png) |           [τ=0.417 (p=9.19e-04), acc=0.469, mae=1.041](./3-figures/agreement-hychou-haiku-P0b.png)           | [τ=0.340 (p=1.08e-02), acc=0.571, mae=0.469](./3-figures/agreement-hychou-haiku-P0b-3x3.png)  |
-| P0e (n=50)      | [τ=0.309 (p=2.08e-02), acc=0.720, mae=0.600](./3-figures/agreement-hychou-gemma-P0e.png) | [τ=0.290 (p=3.33e-02), acc=0.760, mae=0.260](./3-figures/agreement-hychou-gemma-P0e-3x3.png) |           [τ=0.448 (p=6.93e-04), acc=0.560, mae=1.040](./3-figures/agreement-hychou-haiku-P0e.png)           | [τ=0.405 (p=2.77e-03), acc=0.660, mae=0.360](./3-figures/agreement-hychou-haiku-P0e-3x3.png)  |
-| P1b (n=50)      | [τ=0.863 (p=4.29e-11), acc=0.840, mae=0.160](./3-figures/agreement-hychou-gemma-P1b.png) | [τ=0.855 (p=2.13e-09), acc=0.940, mae=0.060](./3-figures/agreement-hychou-gemma-P1b-3x3.png) |           [τ=0.873 (p=1.46e-11), acc=0.160, mae=2.220](./3-figures/agreement-hychou-haiku-P1b.png)           | [τ=0.815 (p=8.56e-09), acc=0.260, mae=0.780](./3-figures/agreement-hychou-haiku-P1b-3x3.png)  |
-| P1e (n=49)      | [τ=0.443 (p=1.53e-03), acc=0.673, mae=1.102](./3-figures/agreement-hychou-gemma-P1e.png) | [τ=0.200 (p=1.66e-01), acc=0.714, mae=0.571](./3-figures/agreement-hychou-gemma-P1e-3x3.png) |           [τ=0.391 (p=5.50e-03), acc=0.673, mae=1.082](./3-figures/agreement-hychou-haiku-P1e.png)           | [τ=0.311 (p=3.14e-02), acc=0.735, mae=0.531](./3-figures/agreement-hychou-haiku-P1e-3x3.png)  |
-| P2b (n=50)      | [τ=0.359 (p=4.04e-03), acc=0.380, mae=0.960](./3-figures/agreement-hychou-gemma-P2b.png) | [τ=0.385 (p=5.46e-03), acc=0.700, mae=0.360](./3-figures/agreement-hychou-gemma-P2b-3x3.png) |           [τ=0.403 (p=1.05e-03), acc=0.240, mae=1.580](./3-figures/agreement-hychou-haiku-P2b.png)           | [τ=0.257 (p=6.76e-02), acc=0.580, mae=0.640](./3-figures/agreement-hychou-haiku-P2b-3x3.png)  |
-| P2e (n=49)      | [τ=0.048 (p=7.36e-01), acc=0.878, mae=0.306](./3-figures/agreement-hychou-gemma-P2e.png) | [τ=0.049 (p=7.36e-01), acc=0.878, mae=0.122](./3-figures/agreement-hychou-gemma-P2e-3x3.png) |           [τ=0.334 (p=1.83e-02), acc=0.061, mae=2.735](./3-figures/agreement-hychou-haiku-P2e.png)           | [τ=-0.048 (p=7.36e-01), acc=0.061, mae=0.959](./3-figures/agreement-hychou-haiku-P2e-3x3.png) |
-| P3b (n=50)      | [τ=0.864 (p=1.44e-09), acc=0.960, mae=0.040](./3-figures/agreement-hychou-gemma-P3b.png) | [τ=0.864 (p=1.44e-09), acc=0.960, mae=0.040](./3-figures/agreement-hychou-gemma-P3b-3x3.png) |          [τ=-0.012 (p=9.33e-01), acc=0.700, mae=0.560](./3-figures/agreement-hychou-haiku-P3b.png)           | [τ=-0.012 (p=9.33e-01), acc=0.700, mae=0.320](./3-figures/agreement-hychou-haiku-P3b-3x3.png) |
-| P3e (n=49)      | [τ=0.058 (p=6.84e-01), acc=0.837, mae=0.429](./3-figures/agreement-hychou-gemma-P3e.png) | [τ=0.059 (p=6.83e-01), acc=0.837, mae=0.163](./3-figures/agreement-hychou-gemma-P3e-3x3.png) | [τ=nan (n/a — Haiku scored every post -3), acc=0.000, mae=3.020](./3-figures/agreement-hychou-haiku-P3e.png) |      [τ=nan (n/a), acc=0.000, mae=1.020](./3-figures/agreement-hychou-haiku-P3e-3x3.png)      |
+| τ_b ($[-1, 1]$)   | Overall |    E0 |    E8 |    Ea |    Ef |   P0b |   P0e |   P1b |   P1e |   P2b |    P2e |    P3b |   P3e |
+| ----------------- | ------: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | -----: | -----: | ----: |
+| H v Gemma         |   0.588 | 0.802 | 0.514 | 0.855 | 0.717 | 0.275 | 0.309 | 0.863 | 0.443 | 0.359 |  0.048 |  0.864 | 0.058 |
+| H v Gemma 3x3     |   0.571 | 0.782 | 0.454 | 0.861 | 0.717 | 0.246 | 0.290 | 0.855 | 0.200 | 0.385 |  0.049 |  0.864 | 0.059 |
+| H v Haiku         |   0.470 | 0.613 | 0.349 | 0.581 | 0.663 | 0.417 | 0.448 | 0.873 | 0.391 | 0.403 |  0.334 | -0.012 |   n/a |
+| H v Haiku 3x3     |   0.418 | 0.596 | 0.199 | 0.591 | 0.684 | 0.340 | 0.405 | 0.815 | 0.311 | 0.257 | -0.048 | -0.012 |   n/a |
+| Gemma v Haiku     |   0.600 |       |       |       |       |       |       |       |       |       |        |        |       |
+| Gemma v Haiku 3x3 |   0.586 |       |       |       |       |       |       |       |       |       |        |        |       |
+
+**Note**: Haiku scored every P3e post as -3 (Strongly Dislike), so τ is undefined for a constant prediction (accuracy/MAE below are still computed).
+
+| Accuracy ($[0, 1]$) | Overall |    E0 |    E8 |    Ea |    Ef |   P0b |   P0e |   P1b |   P1e |   P2b |   P2e |   P3b |   P3e |
+| ------------------- | ------: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
+| H v Gemma           |   0.741 | 0.898 | 0.735 | 0.918 | 0.521 | 0.531 | 0.720 | 0.840 | 0.673 | 0.380 | 0.878 | 0.960 | 0.837 |
+| H v Gemma 3x3       |   0.827 | 0.918 | 0.796 | 0.959 | 0.812 | 0.653 | 0.760 | 0.940 | 0.714 | 0.700 | 0.878 | 0.960 | 0.837 |
+| H v Haiku           |   0.398 | 0.612 | 0.245 | 0.694 | 0.354 | 0.469 | 0.560 | 0.160 | 0.673 | 0.240 | 0.061 | 0.700 | 0.000 |
+| H v Haiku 3x3       |   0.497 | 0.612 | 0.327 | 0.755 | 0.708 | 0.571 | 0.660 | 0.260 | 0.735 | 0.580 | 0.061 | 0.700 | 0.000 |
+| Gemma v Haiku       |   0.513 |       |       |       |       |       |       |       |       |       |       |       |       |
+| Gemma v Haiku 3x3   |   0.602 |       |       |       |       |       |       |       |       |       |       |       |       |
+
+| MAE ($[0, 6]$ or $[0, 2]$) | Overall |    E0 |    E8 |    Ea |    Ef |   P0b |   P0e |   P1b |   P1e |   P2b |   P2e |   P3b |   P3e |
+| -------------------------- | ------: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
+| H v Gemma                  |   0.492 | 0.204 | 0.306 | 0.122 | 0.708 | 0.980 | 0.600 | 0.160 | 1.102 | 0.960 | 0.306 | 0.040 | 0.429 |
+| H v Gemma 3x3              |   0.210 | 0.082 | 0.204 | 0.041 | 0.208 | 0.408 | 0.260 | 0.060 | 0.571 | 0.360 | 0.122 | 0.040 | 0.163 |
+| H v Haiku                  |   1.511 | 1.041 | 1.980 | 0.673 | 1.167 | 1.041 | 1.040 | 2.220 | 1.082 | 1.580 | 2.735 | 0.560 | 3.020 |
+| H v Haiku 3x3              |   0.570 | 0.388 | 0.816 | 0.245 | 0.312 | 0.469 | 0.360 | 0.780 | 0.531 | 0.640 | 0.959 | 0.320 | 1.020 |
+| Gemma v Haiku              |   1.176 |       |       |       |       |       |       |       |       |       |       |       |       |
+| Gemma v Haiku 3x3          |   0.424 |       |       |       |       |       |       |       |       |       |       |       |       |
