@@ -1,6 +1,7 @@
 # TODO
 
 - Phase 3 analysis
+  - [ ] compute agreement between Haiku and Gemma
   - [ ] full-feed alignment distribution over time per condition (preference/strategy)
   - [ ] best-of-feed alignment trend over time per condition
   - [ ] convergence speed per condition
