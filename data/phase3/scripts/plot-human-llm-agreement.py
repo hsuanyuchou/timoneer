@@ -39,11 +39,18 @@ if __name__ == "__main__":
     parser.add_argument("--label-human", required=True, help="e.g. Annotator H")
     parser.add_argument("--label-llm", required=True, help="e.g. Gemma")
     parser.add_argument("--title", type=str)
-    parser.add_argument(
+    scale_group = parser.add_mutually_exclusive_group()
+    scale_group.add_argument(
         "--3x3",
         dest="collapse_3x3",
         action="store_true",
         help="Collapse the 7-level scale to {-1, 0, 1} (dislike/neutral/like)",
+    )
+    scale_group.add_argument(
+        "--2x2",
+        dest="collapse_2x2",
+        action="store_true",
+        help="Collapse the 7-level scale to {0, 1} (<=0/>0)",
     )
     args = parser.parse_args()
 
@@ -80,6 +87,10 @@ if __name__ == "__main__":
         x = [(score > 0) - (score < 0) for score in x]
         y = [(score > 0) - (score < 0) for score in y]
         levels = [-1, 0, 1]
+    elif args.collapse_2x2:
+        x = [int(score > 0) for score in x]
+        y = [int(score > 0) for score in y]
+        levels = [0, 1]
     else:
         levels = KNOWN_SCORES
 

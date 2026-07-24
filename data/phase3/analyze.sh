@@ -31,121 +31,92 @@ SAMPLED_URIS="${RAW_DIR}/../../annotate-phase3/epoch72-12prefs-uris.tsv"
 HUMAN_ANNOTATIONS="${RAW_DIR}/../0-raw-hychou/annotations-hychou-raw.jsonl"
 LLM_SAMPLED_HAIKU_CACHE_DIR="${RAW_DIR}/../0-raw-sampled-haiku/cache-sampled-haiku"
 
-echo "  Plotting hychou vs. Gemma agreement..."
+SCALE_FLAGS=("" "--3x3" "--2x2")
+SCALE_SUFFIXES=("" "-3x3" "-2x2")
+SCALE_NAMES=("7x7" "3x3" "2x2")
 
-"${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
-  "${HUMAN_ANNOTATIONS}" \
-  "${LLM_CACHE_DIR}" \
-  "${LLM_OUTGROUP_CACHE_DIR}" \
-  --label-human "Annotator H" \
-  --label-llm "Gemma" \
-  > "${FIGURES_DIR}/agreement-hychou-gemma.png"
+run_human_llm_agreement() {
+  local llm_cache="$1" llm_outgroup="$2" llm_label="$3" llm_name="$4" prefcode="$5"
+  local prefcode_suffix="" prefcode_arg=() prefcode_desc=""
+  if [[ -n "${prefcode}" ]]; then
+    prefcode_suffix="-${prefcode}"
+    prefcode_arg=(--prefcode "${prefcode}")
+    prefcode_desc=" for ${prefcode}"
+  fi
 
-echo "  Plotting hychou vs. Gemma agreement (3x3)..."
+  local i
+  for i in "${!SCALE_FLAGS[@]}"; do
+    local flag_arg=()
+    [[ -n "${SCALE_FLAGS[${i}]}" ]] && flag_arg=("${SCALE_FLAGS[${i}]}")
 
-"${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
-  "${HUMAN_ANNOTATIONS}" \
-  "${LLM_CACHE_DIR}" \
-  "${LLM_OUTGROUP_CACHE_DIR}" \
-  --label-human "Annotator H" \
-  --label-llm "Gemma" \
-  --3x3 \
-  > "${FIGURES_DIR}/agreement-hychou-gemma-3x3.png"
+    echo "  Plotting hychou vs. ${llm_label} agreement${prefcode_desc} (${SCALE_NAMES[${i}]})..."
 
-echo "  Plotting hychou vs. Haiku agreement..."
+    "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
+      "${HUMAN_ANNOTATIONS}" \
+      "${llm_cache}" \
+      "${llm_outgroup}" \
+      "${prefcode_arg[@]}" \
+      --label-human "Annotator H" \
+      --label-llm "${llm_label}" \
+      "${flag_arg[@]}" \
+      > "${FIGURES_DIR}/agreement-hychou-${llm_name}${prefcode_suffix}${SCALE_SUFFIXES[${i}]}.png"
+  done
+}
 
-"${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
-  "${HUMAN_ANNOTATIONS}" \
-  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-  --label-human "Annotator H" \
-  --label-llm "Haiku" \
-  > "${FIGURES_DIR}/agreement-hychou-haiku.png"
-
-echo "  Plotting hychou vs. Haiku agreement (3x3)..."
-
-"${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
-  "${HUMAN_ANNOTATIONS}" \
-  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-  --label-human "Annotator H" \
-  --label-llm "Haiku" \
-  --3x3 \
-  > "${FIGURES_DIR}/agreement-hychou-haiku-3x3.png"
+run_human_llm_agreement "${LLM_CACHE_DIR}" "${LLM_OUTGROUP_CACHE_DIR}" "Gemma" "gemma" ""
+run_human_llm_agreement "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "Haiku" "haiku" ""
 
 for prefcode in "${PREF_CODES[@]}"; do
-  echo "  Plotting hychou vs. Gemma agreement for ${prefcode}..."
-
-  "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
-    "${HUMAN_ANNOTATIONS}" \
-    "${LLM_CACHE_DIR}" \
-    "${LLM_OUTGROUP_CACHE_DIR}" \
-    --prefcode "${prefcode}" \
-    --label-human "Annotator H" \
-    --label-llm "Gemma" \
-    > "${FIGURES_DIR}/agreement-hychou-gemma-${prefcode}.png"
-
-  echo "  Plotting hychou vs. Gemma agreement for ${prefcode} (3x3)..."
-
-  "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
-    "${HUMAN_ANNOTATIONS}" \
-    "${LLM_CACHE_DIR}" \
-    "${LLM_OUTGROUP_CACHE_DIR}" \
-    --prefcode "${prefcode}" \
-    --label-human "Annotator H" \
-    --label-llm "Gemma" \
-    --3x3 \
-    > "${FIGURES_DIR}/agreement-hychou-gemma-${prefcode}-3x3.png"
-
-  echo "  Plotting hychou vs. Haiku agreement for ${prefcode}..."
-
-  "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
-    "${HUMAN_ANNOTATIONS}" \
-    "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-    "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-    --prefcode "${prefcode}" \
-    --label-human "Annotator H" \
-    --label-llm "Haiku" \
-    > "${FIGURES_DIR}/agreement-hychou-haiku-${prefcode}.png"
-
-  echo "  Plotting hychou vs. Haiku agreement for ${prefcode} (3x3)..."
-
-  "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
-    "${HUMAN_ANNOTATIONS}" \
-    "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-    "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-    --prefcode "${prefcode}" \
-    --label-human "Annotator H" \
-    --label-llm "Haiku" \
-    --3x3 \
-    > "${FIGURES_DIR}/agreement-hychou-haiku-${prefcode}-3x3.png"
+  run_human_llm_agreement "${LLM_CACHE_DIR}" "${LLM_OUTGROUP_CACHE_DIR}" "Gemma" "gemma" "${prefcode}"
+  run_human_llm_agreement "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "Haiku" "haiku" "${prefcode}"
 done
 
 agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "agreement-hychou-*.png" -type f | wc -l || true)
-(( agreement_plot_count == 52 )) || {
-  echo "ERROR: expected 52 plots, got ${agreement_plot_count}";
+(( agreement_plot_count == 78 )) || {
+  echo "ERROR: expected 78 plots, got ${agreement_plot_count}";
   exit 1;
 }
 
 echo ""
-echo "  Plotting Gemma vs. Haiku agreement..."
 
-"${SCRIPT_DIR}/scripts/plot-gemma-haiku-agreement.py" \
-  "${SAMPLED_URIS}" \
-  "${LLM_CACHE_DIR}" \
-  "${LLM_OUTGROUP_CACHE_DIR}" \
-  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-  > "${FIGURES_DIR}/agreement-gemma-haiku.png"
+run_gemma_haiku_agreement() {
+  local prefcode="$1"
+  local prefcode_suffix="" prefcode_arg=() prefcode_desc=""
+  if [[ -n "${prefcode}" ]]; then
+    prefcode_suffix="-${prefcode}"
+    prefcode_arg=(--prefcode "${prefcode}")
+    prefcode_desc=" for ${prefcode}"
+  fi
 
-echo "  Plotting Gemma vs. Haiku agreement (3x3)..."
+  local i
+  for i in "${!SCALE_FLAGS[@]}"; do
+    local flag_arg=()
+    [[ -n "${SCALE_FLAGS[${i}]}" ]] && flag_arg=("${SCALE_FLAGS[${i}]}")
 
-"${SCRIPT_DIR}/scripts/plot-gemma-haiku-agreement.py" \
-  "${SAMPLED_URIS}" \
-  "${LLM_CACHE_DIR}" \
-  "${LLM_OUTGROUP_CACHE_DIR}" \
-  "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
-  --3x3 \
-  > "${FIGURES_DIR}/agreement-gemma-haiku-3x3.png"
+    echo "  Plotting Gemma vs. Haiku agreement${prefcode_desc} (${SCALE_NAMES[${i}]})..."
+
+    "${SCRIPT_DIR}/scripts/plot-gemma-haiku-agreement.py" \
+      "${SAMPLED_URIS}" \
+      "${LLM_CACHE_DIR}" \
+      "${LLM_OUTGROUP_CACHE_DIR}" \
+      "${LLM_SAMPLED_HAIKU_CACHE_DIR}" \
+      "${prefcode_arg[@]}" \
+      "${flag_arg[@]}" \
+      > "${FIGURES_DIR}/agreement-gemma-haiku${prefcode_suffix}${SCALE_SUFFIXES[${i}]}.png"
+  done
+}
+
+run_gemma_haiku_agreement ""
+
+for prefcode in "${PREF_CODES[@]}"; do
+  run_gemma_haiku_agreement "${prefcode}"
+done
+
+gemma_haiku_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "agreement-gemma-haiku*.png" -type f | wc -l || true)
+(( gemma_haiku_plot_count == 39 )) || {
+  echo "ERROR: expected 39 plots, got ${gemma_haiku_plot_count}";
+  exit 1;
+}
 
 echo ""
 echo "#########################################################################"
