@@ -1,12 +1,10 @@
 # TODO
 
 - Phase 3 analysis
-  - [ ] compute agreement between Haiku and Gemma
-  - [ ] full-feed alignment distribution over time per condition (preference/strategy)
-  - [ ] best-of-feed alignment trend over time per condition
+  - [ ] Correlation between feedContext values and ratings
+  - [ ] come up with a measure to represent how well a feed is steered (e.g., f(x) - f(baseline))
   - [ ] convergence speed per condition
   - [ ] feedContext composition shift over time, correlated with alignment scores
-  - [ ] cache hit-rate / dedup rate over time
   - [ ] `0-rM` floor vs. single-signal strategy gap over time, per preference
 - [ ] 1. Formal statistical tests for Phase 1, 2 and 2.1
   - [ ] 1.2 **[P2, blocks submission]** ANOSIM / Mann-Whitney U on steady-state alignment: each LLM-guided group vs. control and vs. random `requestMore` (RQ2a, RQ5a)
