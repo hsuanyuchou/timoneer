@@ -108,6 +108,10 @@ which killed the manually started SSH tunnel
 (`ssh -fCNL 8000:localhost:8000 curiosity`)
 used to reach the local vLLM scoring endpoint.
 The 54 epochs affected were from 2026-07-25T12:50Z (Epoch 532) to 27T17:50Z (Epoch 585).
-Although the interaction sending step were skipped as the post scoring step failed,
-during the outage,
 Timoneer continued fetching and logging 727 feeds on schedule every hour with no interruption.
+Since post scoring is all-or-nothing per account per epoch,
+any cache miss would fail the whole epoch for that account with no signal sent.
+Hence,
+8 of the 720 treatment accounts still signaled normally on genuine cached scores;
+the rest sent nothing for the duration.
+During the outage,
