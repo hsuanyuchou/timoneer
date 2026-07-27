@@ -100,3 +100,14 @@
 | Gemma v Haiku                          |   1.176 | 0.959 | 1.796 | 0.580 | 0.612 | 0.620 | 0.640 | 2.260 | 0.060 | 1.020 | 2.480 | 0.520 | 2.592 |
 | Gemma v Haiku 3x3                      |   0.424 | 0.347 | 0.694 | 0.200 | 0.224 | 0.220 | 0.180 | 0.760 | 0.040 | 0.440 | 0.860 | 0.280 | 0.857 |
 | Gemma v Haiku 2x2                      |   0.065 | 0.041 | 0.102 | 0.060 | 0.082 | 0.080 | 0.000 | 0.040 | 0.020 | 0.160 | 0.040 | 0.160 | 0.000 |
+
+### Outage 2026-07-25 to 27
+
+The host running Timoneer rebooted at 2026-07-25T12:27Z,
+which killed the manually started SSH tunnel
+(`ssh -fCNL 8000:localhost:8000 curiosity`)
+used to reach the local vLLM scoring endpoint.
+The 54 epochs affected were from 2026-07-25T12:50Z (Epoch 532) to 27T17:50Z (Epoch 585).
+Although the interaction sending step were skipped as the post scoring step failed,
+during the outage,
+Timoneer continued fetching and logging 727 feeds on schedule every hour with no interruption.
