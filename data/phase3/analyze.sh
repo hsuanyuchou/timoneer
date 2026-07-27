@@ -28,7 +28,8 @@ LLM_CACHE_DIR="${RAW_DIR}/cache"
 LLM_OUTGROUP_CACHE_DIR="${RAW_DIR}/../0-raw-out-group/cache-outgroup"
 
 SAMPLED_URIS="${RAW_DIR}/../../annotate-phase3/epoch72-12prefs-uris.tsv"
-HUMAN_ANNOTATIONS="${RAW_DIR}/../0-raw-hychou/annotations-hychou-raw.jsonl"
+HYCHOU_ANNOTATIONS="${RAW_DIR}/../0-raw-hychou/annotations-hychou-raw.jsonl"
+JINYU_ANNOTATIONS="${RAW_DIR}/../0-raw-jinyu/annotations-jinyu.jsonl"
 LLM_SAMPLED_HAIKU_CACHE_DIR="${RAW_DIR}/../0-raw-sampled-haiku/cache-sampled-haiku"
 
 SCALE_FLAGS=("" "--3x3" "--2x2")
@@ -36,7 +37,8 @@ SCALE_SUFFIXES=("" "-3x3" "-2x2")
 SCALE_NAMES=("7x7" "3x3" "2x2")
 
 run_human_llm_agreement() {
-  local llm_cache="$1" llm_outgroup="$2" llm_label="$3" llm_name="$4" prefcode="$5"
+  local human_annotations="$1" human_label="$2" human_name="$3"
+  local llm_cache="$4" llm_outgroup="$5" llm_label="$6" llm_name="$7" prefcode="$8"
   local prefcode_suffix="" prefcode_arg=() prefcode_desc=""
   if [[ -n "${prefcode}" ]]; then
     prefcode_suffix="-${prefcode}"
@@ -49,31 +51,79 @@ run_human_llm_agreement() {
     local flag_arg=()
     [[ -n "${SCALE_FLAGS[${i}]}" ]] && flag_arg=("${SCALE_FLAGS[${i}]}")
 
-    echo "  Plotting hychou vs. ${llm_label} agreement${prefcode_desc} (${SCALE_NAMES[${i}]})..."
+    echo "  Plotting ${human_name} vs. ${llm_label} agreement${prefcode_desc} (${SCALE_NAMES[${i}]})..."
 
     "${SCRIPT_DIR}/scripts/plot-human-llm-agreement.py" \
-      "${HUMAN_ANNOTATIONS}" \
+      "${human_annotations}" \
       "${llm_cache}" \
       "${llm_outgroup}" \
       "${prefcode_arg[@]}" \
-      --label-human "Annotator H" \
+      --label-human "${human_label}" \
       --label-llm "${llm_label}" \
       "${flag_arg[@]}" \
-      > "${FIGURES_DIR}/agreement-hychou-${llm_name}${prefcode_suffix}${SCALE_SUFFIXES[${i}]}.png"
+      > "${FIGURES_DIR}/agreement-${human_name}-${llm_name}${prefcode_suffix}${SCALE_SUFFIXES[${i}]}.png"
   done
 }
 
-run_human_llm_agreement "${LLM_CACHE_DIR}" "${LLM_OUTGROUP_CACHE_DIR}" "Gemma" "gemma" ""
-run_human_llm_agreement "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "Haiku" "haiku" ""
+run_human_human_agreement() {
+  local prefcode="$1"
+  local prefcode_suffix="" prefcode_arg=() prefcode_desc=""
+  if [[ -n "${prefcode}" ]]; then
+    prefcode_suffix="-${prefcode}"
+    prefcode_arg=(--prefcode "${prefcode}")
+    prefcode_desc=" for ${prefcode}"
+  fi
 
-for prefcode in "${PREF_CODES[@]}"; do
-  run_human_llm_agreement "${LLM_CACHE_DIR}" "${LLM_OUTGROUP_CACHE_DIR}" "Gemma" "gemma" "${prefcode}"
-  run_human_llm_agreement "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "Haiku" "haiku" "${prefcode}"
+  local i
+  for i in "${!SCALE_FLAGS[@]}"; do
+    local flag_arg=()
+    [[ -n "${SCALE_FLAGS[${i}]}" ]] && flag_arg=("${SCALE_FLAGS[${i}]}")
+
+    echo "  Plotting hychou vs. jinyu agreement${prefcode_desc} (${SCALE_NAMES[${i}]})..."
+
+    "${SCRIPT_DIR}/scripts/plot-human-human-agreement.py" \
+      "${HYCHOU_ANNOTATIONS}" \
+      "${JINYU_ANNOTATIONS}" \
+      "${prefcode_arg[@]}" \
+      --label-x "Annotator H" \
+      --label-y "Annotator J" \
+      "${flag_arg[@]}" \
+      > "${FIGURES_DIR}/agreement-hychou-jinyu${prefcode_suffix}${SCALE_SUFFIXES[${i}]}.png"
+  done
+}
+
+for human_annotations_name_label in \
+  "${HYCHOU_ANNOTATIONS}:hychou:Annotator H" \
+  "${JINYU_ANNOTATIONS}:jinyu:Annotator J"; do
+  IFS=":" read -r human_annotations human_name human_label <<< "${human_annotations_name_label}"
+
+  run_human_llm_agreement "${human_annotations}" "${human_label}" "${human_name}" \
+    "${LLM_CACHE_DIR}" "${LLM_OUTGROUP_CACHE_DIR}" "Gemma" "gemma" ""
+  run_human_llm_agreement "${human_annotations}" "${human_label}" "${human_name}" \
+    "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "Haiku" "haiku" ""
+
+  for prefcode in "${PREF_CODES[@]}"; do
+    run_human_llm_agreement "${human_annotations}" "${human_label}" "${human_name}" \
+      "${LLM_CACHE_DIR}" "${LLM_OUTGROUP_CACHE_DIR}" "Gemma" "gemma" "${prefcode}"
+    run_human_llm_agreement "${human_annotations}" "${human_label}" "${human_name}" \
+      "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "${LLM_SAMPLED_HAIKU_CACHE_DIR}" "Haiku" "haiku" "${prefcode}"
+  done
 done
 
-agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "agreement-hychou-*.png" -type f | wc -l || true)
-(( agreement_plot_count == 78 )) || {
-  echo "ERROR: expected 78 plots, got ${agreement_plot_count}";
+run_human_human_agreement ""
+for prefcode in "${PREF_CODES[@]}"; do
+  run_human_human_agreement "${prefcode}"
+done
+
+hychou_agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "agreement-hychou-*.png" -type f | wc -l || true)
+(( hychou_agreement_plot_count == 78 + 39 )) || {
+  echo "ERROR: expected $((78 + 39)) hychou-* agreement plots, got ${hychou_agreement_plot_count}";
+  exit 1;
+}
+
+jinyu_agreement_plot_count=$(find "${FIGURES_DIR}" -maxdepth 1 -name "agreement-jinyu-*.png" -type f | wc -l || true)
+(( jinyu_agreement_plot_count == 78 )) || {
+  echo "ERROR: expected 78 jinyu-* agreement plots, got ${jinyu_agreement_plot_count}";
   exit 1;
 }
 
