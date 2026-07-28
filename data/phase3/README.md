@@ -61,8 +61,8 @@
 | ------------- | :-----------------------------------------: | :---------------------------------------------: | :---------------------------------------------: |
 | H v J         | ![](./3-figures/agreement-hychou-jinyu.png) | ![](./3-figures/agreement-hychou-jinyu-3x3.png) | ![](./3-figures/agreement-hychou-jinyu-2x2.png) |
 | H v Gemma     | ![](./3-figures/agreement-hychou-gemma.png) | ![](./3-figures/agreement-hychou-gemma-3x3.png) | ![](./3-figures/agreement-hychou-gemma-2x2.png) |
-| H v Haiku     | ![](./3-figures/agreement-hychou-haiku.png) | ![](./3-figures/agreement-hychou-haiku-3x3.png) | ![](./3-figures/agreement-hychou-haiku-2x2.png) |
 | J v Gemma     | ![](./3-figures/agreement-jinyu-gemma.png)  | ![](./3-figures/agreement-jinyu-gemma-3x3.png)  | ![](./3-figures/agreement-jinyu-gemma-2x2.png)  |
+| H v Haiku     | ![](./3-figures/agreement-hychou-haiku.png) | ![](./3-figures/agreement-hychou-haiku-3x3.png) | ![](./3-figures/agreement-hychou-haiku-2x2.png) |
 | J v Haiku     | ![](./3-figures/agreement-jinyu-haiku.png)  | ![](./3-figures/agreement-jinyu-haiku-3x3.png)  | ![](./3-figures/agreement-jinyu-haiku-2x2.png)  |
 | Gemma v Haiku | ![](./3-figures/agreement-gemma-haiku.png)  | ![](./3-figures/agreement-gemma-haiku-3x3.png)  | ![](./3-figures/agreement-gemma-haiku-2x2.png)  |
 
