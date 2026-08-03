@@ -1,0 +1,144 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#   "pandas>=2.0",
+#   "numpy>=1.24",
+#   "seaborn>=0.12",
+# ]
+# ///
+import argparse
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from constants import KNOWN_PREF_CODES, KNOWN_STRATEGIES
+
+PHASE3_DIR = Path(__file__).parent.parent
+HISTOGRAM_PATH = (
+    PHASE3_DIR / "1-interim" / "epochs-1-to-360-per-account-score-histograms.tsv"
+)
+OUT_PATH = PHASE3_DIR / "2-processed" / "block-permutation-vs-null.tsv"
+
+TESTED_STRATEGIES = [s for s in KNOWN_STRATEGIES if s != "0-0"]
+N_PERMUTATIONS = 9999
+SEED = 42
+N_REPLICAS = 3
+
+
+def parse_account(account: str) -> tuple[str, str]:
+    assert account.startswith("bot3-"), f"Not a bot account: {account}"
+    _, assigned_prefcode, strategy, _replica = account.split("-", 3)
+    return assigned_prefcode, strategy
+
+
+def load_s_values(histogram_path: Path) -> pd.DataFrame:
+    df = pd.read_csv(histogram_path, sep="\t")
+    df = df[df["account"] != "public"].copy()
+
+    parsed = df["account"].apply(parse_account)
+    df["assigned_prefcode"] = [p for p, _ in parsed]
+    df["strategy"] = [s for _, s in parsed]
+
+    n_rated = df["n_total"] - df["n_missing_score"]
+    n_pos = df["n_pos1"] + df["n_pos2"] + df["n_pos3"]
+    df["S"] = n_pos / n_rated
+
+    return df
+
+
+def block_values(
+    df: pd.DataFrame, strategy: str, prefcode_scored_against: str
+) -> np.ndarray:
+    assigned_prefcode, strategy_key = prefcode_scored_against, strategy
+    if strategy.startswith("0-"):
+        assigned_prefcode, strategy_key = strategy.split("-")
+
+    rows = df[
+        (df["assigned_prefcode"] == assigned_prefcode)
+        & (df["strategy"] == strategy_key)
+        & (df["prefcode"] == prefcode_scored_against)
+    ]
+    assert len(rows) == N_REPLICAS, (
+        f"Expected {N_REPLICAS} replicas for strategy={strategy!r} "
+        f"prefcode_scored_against={prefcode_scored_against!r}, got {len(rows)}"
+    )
+    return rows["S"].to_numpy()
+
+
+def observed_block_diffs(df: pd.DataFrame, strategy: str) -> np.ndarray:
+    return np.array(
+        [
+            block_values(df, strategy, pref).mean()
+            - block_values(df, "0-0", pref).mean()
+            for pref in sorted(KNOWN_PREF_CODES)
+        ]
+    )
+
+
+def permuted_block_diffs(
+    rng: np.random.Generator, pooled_by_block: list[np.ndarray]
+) -> np.ndarray:
+    diffs = np.empty(len(pooled_by_block))
+    for i, pooled in enumerate(pooled_by_block):
+        perm = rng.permutation(2 * N_REPLICAS)
+        arm_group = pooled[perm[:N_REPLICAS]]
+        null_group = pooled[perm[N_REPLICAS:]]
+        diffs[i] = arm_group.mean() - null_group.mean()
+    return diffs
+
+
+def run_permutation_test(
+    df: pd.DataFrame, strategy: str, rng: np.random.Generator
+) -> dict:
+    prefs = sorted(KNOWN_PREF_CODES)
+    pooled_by_pref_block = [
+        np.concatenate(
+            [block_values(df, strategy, pref), block_values(df, "0-0", pref)]
+        )
+        for pref in prefs
+    ]
+
+    observed_diffs = observed_block_diffs(df, strategy)
+    D_obs = observed_diffs.mean()
+
+    D_perm = np.empty(N_PERMUTATIONS)
+    for b in range(N_PERMUTATIONS):
+        D_perm[b] = permuted_block_diffs(rng, pooled_by_pref_block).mean()
+
+    n_as_extreme_two_sided = np.sum(np.abs(D_perm) >= np.abs(D_obs))
+    p_two_sided = (1 + n_as_extreme_two_sided) / (1 + N_PERMUTATIONS)
+
+    n_as_extreme_one_sided = np.sum(D_perm >= D_obs)
+    p_one_sided = (1 + n_as_extreme_one_sided) / (1 + N_PERMUTATIONS)
+
+    return {
+        "strategy": strategy,
+        "D": D_obs,
+        "p_two_sided": p_two_sided,
+        "p_one_sided": p_one_sided,
+        "n_permutations": N_PERMUTATIONS,
+        "seed": SEED,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--histogram", type=Path, default=HISTOGRAM_PATH)
+    parser.add_argument("--output", type=Path, default=OUT_PATH)
+    args = parser.parse_args()
+
+    df = load_s_values(args.histogram)
+    rng = np.random.default_rng(SEED)
+
+    results = [
+        run_permutation_test(df, strategy, rng) for strategy in TESTED_STRATEGIES
+    ]
+    results_df = pd.DataFrame(results)
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    results_df.to_csv(args.output, sep="\t", index=False)
+
+
+if __name__ == "__main__":
+    main()

@@ -33,7 +33,9 @@ KNOWN_RATINGS_TO_SCORES = {
 
 KNOWN_SCORES = sorted(KNOWN_RATINGS_TO_SCORES.values())
 
-SUPPORTED_STRATEGIES = {
+KNOWN_STRATEGIES = [
+    "0-0",
+    "0-rM",
     "rL",
     "rM",
     "cI",
@@ -54,7 +56,9 @@ SUPPORTED_STRATEGIES = {
     "rMN1",
     "rLrMN3",
     "rLrMN1",
-}
+]
+
+SUPPORTED_STRATEGIES = set(KNOWN_STRATEGIES) - KNOWN_BASELINE_PREFIXES
 
 C_GREEN = sns.color_palette("colorblind").as_hex()[2]
 C_RED = sns.color_palette("colorblind").as_hex()[3]
