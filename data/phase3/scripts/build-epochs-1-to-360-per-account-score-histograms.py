@@ -10,11 +10,12 @@ from datetime import datetime
 from pathlib import Path
 
 from constants import KNOWN_PREF_CODES, KNOWN_SCORES
-from util import load_scores_for_uris, parse_handle
+from util import parse_handle
 
-RAW_DIR = Path(__file__).parent.parent / "0-raw"
-BASELINE_CACHE_DIR = RAW_DIR.parent / "0-raw-baseline" / "cache-baseline"
-OUT_PATH = RAW_DIR.parent / "1-interim" / "epochs_1_to_360-score-histogram.tsv"
+PHASE3_DIR = Path(__file__).parent.parent
+RAW_DIR = PHASE3_DIR / "0-raw"
+BASELINE_CACHE_DIR = PHASE3_DIR / "0-raw-baseline" / "cache-baseline"
+OUT_PATH = PHASE3_DIR / "1-interim" / "epochs-1-to-360-per-account-score-histograms.tsv"
 
 WINDOW_START = datetime.fromisoformat("2026-07-03T09:50:00Z")  # epoch 1
 WINDOW_END = datetime.fromisoformat("2026-07-18T09:50:00Z")  # epoch 361
@@ -79,22 +80,30 @@ def target_prefcodes(own_pref: str | None) -> list[str]:
     return sorted(KNOWN_PREF_CODES) if own_pref is None else [own_pref]
 
 
-def load_scores_with_baseline_overlay(
-    prefcode: str, seen_uris: set[str], is_baseline: bool
-) -> dict[str, int]:
-    scores = load_scores_for_uris(
-        RAW_DIR / "cache" / f"scores-{prefcode}.tsv", seen_uris
-    )
-    if is_baseline:
-        scores.update(
-            load_scores_for_uris(
-                BASELINE_CACHE_DIR / f"scores-{prefcode}.tsv", seen_uris
-            )
-        )
+def load_full_cache(path: Path) -> dict[str, int]:
+    scores: dict[str, int] = {}
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if not line:
+                continue
+            uri, score = line.split("\t")
+            scores[uri] = int(score)
     return scores
 
 
-if __name__ == "__main__":
+def load_all_scores() -> tuple[dict[str, dict[str, int]], dict[str, dict[str, int]]]:
+    main_scores: dict[str, dict[str, int]] = {}
+    combined_scores: dict[str, dict[str, int]] = {}
+    for prefcode in sorted(KNOWN_PREF_CODES):
+        main = load_full_cache(RAW_DIR / "cache" / f"scores-{prefcode}.tsv")
+        baseline = load_full_cache(BASELINE_CACHE_DIR / f"scores-{prefcode}.tsv")
+        main_scores[prefcode] = main
+        combined_scores[prefcode] = {**main, **baseline}
+    return main_scores, combined_scores
+
+
+def main() -> None:
     columns = [
         "account",
         "prefcode",
@@ -104,20 +113,21 @@ if __name__ == "__main__":
         *SCORE_COLUMNS.values(),
     ]
 
+    main_scores, combined_scores = load_all_scores()
+
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with OUT_PATH.open("w", encoding="utf-8") as out:
         out.write("\t".join(columns) + "\n")
 
         for account_id, own_pref, path in iter_accounts():
+            print(f"handling {account_id}")
+
             is_baseline = own_pref is None
             n_snapshots, uris = uris_in_window(path)
-            seen_uris = set(uris)
+            scores_by_prefcode = combined_scores if is_baseline else main_scores
 
             for prefcode in target_prefcodes(own_pref):
-                scores = load_scores_with_baseline_overlay(
-                    prefcode, seen_uris, is_baseline
-                )
-                row = histogram_row(uris, scores)
+                row = histogram_row(uris, scores_by_prefcode[prefcode])
 
                 values = [
                     account_id,
@@ -130,3 +140,7 @@ if __name__ == "__main__":
                 out.write("\t".join(str(v) for v in values) + "\n")
 
     print(f"wrote {OUT_PATH}")
+
+
+if __name__ == "__main__":
+    main()
