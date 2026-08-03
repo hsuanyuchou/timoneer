@@ -137,7 +137,7 @@ def main() -> None:
     results_df = pd.DataFrame(results)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    results_df.to_csv(args.output, sep="\t", index=False)
+    results_df.to_csv(args.output, sep="\t", index=False, float_format="%.4f")
 
 
 if __name__ == "__main__":
