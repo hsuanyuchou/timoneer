@@ -1,5 +1,7 @@
 # Phase 3
 
+## Which of the 12 interaction signals produce a significant change in feed--preference alignment, compared to sending no signal?
+
 ## Appendix
 
 ### Inter-rater agreement
