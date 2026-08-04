@@ -8,21 +8,32 @@ and compare each strategy with it.
 For each account $i$ of strategy $c$,
 we compute the positive-rating ratio $S_i$,
 namely the ratio of positively-rated posts received by the account $\# (y_i > 0)$
-to all posts received by the account $\# (y_i)$.
+to all posts received by the account $\# (y_i)$
+(we exclude the posts not rated,
+e.g., posts deleted by the author).
 Since each account only sent the signals after receiving its first feed,
-we exclude all the first feeds.
+we exclude all the first feeds;
+here,
+we also silently ignore the missing epochs
+(e.g., failure to fetch feeds or send signals due to transient network errors)
+instead of interpolating.
 Since the baseline accounts were not assigned any preference,
 we use the same model (Gemma 4) and the same prompt template with images
 to acquire the ratings of all posts received by the baseline accounts against all 12 preferences,
 so that we can also compute the positive-rating ratio for the baseline accounts.
 We then compute the mean of the ratios for each strategy ${\bar S}_c$,
-and the its distance $D$ from the mean of the ratios for the Null group ${\bar S}_0$.
+and its distance $D$ from the mean of the ratios for the Null group ${\bar S}_0$.
 
 Additionally,
 we perform blocked permutation test,
 which only permutes ratios of the same preference (block),
 and compute (with 9999 permutations) the two-sided p-value
 along with the one-sided p-value.
+
+For this analysis,
+each account has 357--360 out of 360 possible epochs,
+and correspondingly 9253--10702 rated posts (out of at most 10800),
+with 0--20 posts excluded per account as unrated.
 
 | strategy |       D | p_two_sided | p_one_sided |
 | -------- | ------: | ----------: | ----------: |
@@ -52,21 +63,22 @@ along with the one-sided p-value.
 Among the 12 simple signaling strategies,
 `requestMore` and all five engagement signals
 (all the `interaction*` signals except for `interactionSeen`)
-had the highest average positive-rating-ratio gains (between 23% to 27%).
+had the highest average positive-rating-ratio gains
+(between 23 and 27 percentage points).
 While the p-values of `clickthroughItem`, `clickthroughAuthor`, and `clickthroughEmbed` are less than 0.5%,
-the five behavioral-signal groups
-(all the `clickthrough*` signals and `interactionSeen`)
-saw limited improvement (all less than 6%).
+all four `clickthrough*` signals
+saw limited improvement (all less than 6 percentage points).
 Interestingly,
-the `interactionSeen` accounts have statistically significantly lower ratings than the Null baseline accounts.
+`interactionSeen` saw a small but statistically significant decline relative to Null.
 
 As for the only negative signal type,
 the `requestLess` group has high p-values,
-so do the other two strategies that only sent `rL`.
+and so do the other two strategies that only sent `rL`.
 We cannot reject the null hypothesis.
 
-The top-4 strategies are all push--pull groups,
-with gains range from 32% to 40%.
+The four highest-D strategies,
+all of which combine multiple signal types,
+had gains ranging from 32 to 40 percentage points.
 
 ## Appendix
 
