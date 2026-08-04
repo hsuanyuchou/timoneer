@@ -1,30 +1,72 @@
 # Phase 3
 
-## Which of the 12 interaction signals produce a significant change in feed--preference alignment, compared to sending no signal?
+## Which of the 12 interaction signals produce a significant change (or improvement) in feed--preference alignment, compared to sending no signal?
+
+To evaluate the effect of the 21 signaling strategies,
+we treat the Null group (no signal sent) as baseline
+and compare each strategy with it.
+For each account $i$ of strategy $c$,
+we compute the positive-rating ratio $S_i$,
+namely the ratio of positively-rated posts received by the account $\# (y_i > 0)$
+to all posts received by the account $\# (y_i)$.
+Since each account only sent the signals after receiving its first feed,
+we exclude all the first feeds.
+Since the baseline accounts were not assigned any preference,
+we use the same model (Gemma 4) and the same prompt template with images
+to acquire the ratings of all posts received by the baseline accounts against all 12 preferences,
+so that we can also compute the positive-rating ratio for the baseline accounts.
+We then compute the mean of the ratios for each strategy ${\bar S}_c$,
+and the its distance $D$ from the mean of the ratios for the Null group ${\bar S}_0$.
+
+Additionally,
+we perform blocked permutation test,
+which only permutes ratios of the same preference (block),
+and compute (with 9999 permutations) the two-sided p-value
+along with the one-sided p-value.
 
 | strategy |       D | p_two_sided | p_one_sided |
 | -------- | ------: | ----------: | ----------: |
-| 0-rM     | -0.0067 |      0.4107 |      0.7992 |
-| rL       |  0.0073 |      0.3961 |      0.2000 |
-| rM       |  0.2566 |      0.0001 |      0.0001 |
+| rLrMN3   |  0.4027 |  **0.0001** |  **0.0001** |
+| rLrM     |  0.3837 |  **0.0001** |  **0.0001** |
+| all      |  0.3500 |  **0.0001** |  **0.0001** |
+| rLrMN1   |  0.3238 |  **0.0001** |  **0.0001** |
+| iR       |  0.2698 |  **0.0001** |  **0.0001** |
+| iX       |  0.2674 |  **0.0001** |  **0.0001** |
+| iQ       |  0.2643 |  **0.0001** |  **0.0001** |
+| iC       |  0.2622 |  **0.0001** |  **0.0001** |
+| rM       |  0.2566 |  **0.0001** |  **0.0001** |
+| rMN3     |  0.2448 |  **0.0001** |  **0.0001** |
+| iL       |  0.2327 |  **0.0001** |  **0.0001** |
+| rMN1     |  0.1972 |  **0.0001** |  **0.0001** |
+| cA       |  0.0538 |  **0.0001** |  **0.0001** |
+| cE       |  0.0449 |  **0.0001** |  **0.0001** |
 | cI       |  0.0218 |      0.0010 |      0.0006 |
-| cA       |  0.0538 |      0.0001 |      0.0001 |
-| cR       |  0.0001 |      0.9007 |      0.4512 |
-| cE       |  0.0449 |      0.0001 |      0.0001 |
-| iS       | -0.0192 |      0.0001 |      1.0000 |
-| iL       |  0.2327 |      0.0001 |      0.0001 |
-| iR       |  0.2698 |      0.0001 |      0.0001 |
-| iC       |  0.2622 |      0.0001 |      0.0001 |
-| iQ       |  0.2643 |      0.0001 |      0.0001 |
-| iX       |  0.2674 |      0.0001 |      0.0001 |
-| rLrM     |  0.3837 |      0.0001 |      0.0001 |
-| all      |  0.3500 |      0.0001 |      0.0001 |
-| rLN3     |  0.0142 |      0.1354 |      0.0694 |
 | rLN1     |  0.0185 |      0.0342 |      0.0173 |
-| rMN3     |  0.2448 |      0.0001 |      0.0001 |
-| rMN1     |  0.1972 |      0.0001 |      0.0001 |
-| rLrMN3   |  0.4027 |      0.0001 |      0.0001 |
-| rLrMN1   |  0.3238 |      0.0001 |      0.0001 |
+| rLN3     |  0.0142 |      0.1354 |      0.0694 |
+| rL       |  0.0073 |      0.3961 |      0.2000 |
+| cR       |  0.0001 |      0.9007 |      0.4512 |
+| 0-rM     | -0.0067 |      0.4107 |      0.7992 |
+| iS       | -0.0192 |  **0.0001** |      1.0000 |
+
+**Findings**.
+Among the 12 simple signaling strategies,
+`requestMore` and all five engagement signals
+(all the `interaction*` signals except for `interactionSeen`)
+had the highest average positive-rating-ratio gains (between 23% to 27%).
+While the p-values of `clickthroughItem`, `clickthroughAuthor`, and `clickthroughEmbed` are less than 0.5%,
+the five behavioral-signal groups
+(all the `clickthrough*` signals and `interactionSeen`)
+saw limited improvement (all less than 6%).
+Interestingly,
+the `interactionSeen` accounts have statistically significantly lower ratings than the Null baseline accounts.
+
+As for the only negative signal type,
+the `requestLess` group has high p-values,
+so do the other two strategies that only sent `rL`.
+We cannot reject the null hypothesis.
+
+The top-4 strategies are all push--pull groups,
+with gains range from 32% to 40%.
 
 ## Appendix
 
