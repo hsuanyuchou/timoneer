@@ -73,56 +73,9 @@ users can send interaction signals to influence their Discover feeds.
 % These negative R values reflect random variation,
 % not meaningful anti-separation.
 
-% \subsubsection{RQ1c: Signal Families Based on Effect Patterns}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% Based on statistical effect sizes and pilot study observations of feedContext composition,
-% we identify five signal families:
-
-% \textbf{Family 1: Strong content amplification} (6 signals).
-% \texttth{requestMore},
-% \texttth{interactionLike},
-% \texttth{interactionRepost},
-% \texttth{interactionReply},
-% \texttth{interactionQuote},
-% and \texttth{interactionShare}
-% all produce \(R = 1.00\) with \(F\) ranging from 204 to 4744.
-% These signals introduce 4--36 cluster feedContexts that dominate 53--54\% of the feed,
-% add \texttt{userAff} content (3.5--11\%),
-% and substantially reduce \texttt{nettop} and topic-based content.
-% Temporal dynamics differ:
-% \texttth{requestMore} shows immediate effect (clusters and \texttt{userAff} appear after a single signal),
-% while other signals require 2--3 signals for clusters and 5--27 signals for \texttt{userAff}.
-
-% \textbf{Family 2: Moderate content amplification} (2 signals).
-% \texttth{clickthroughAuthor} and \texttth{clickthroughEmbed}
-% produce \(R = 1.00\) with \(F\) of 1259--1686,
-% introducing 15--18 cluster feedContexts (approximately 35\% of feed)
-% and \texttt{userAff} (approximately 14--15\%).
-% Effects emerge more slowly,
-% appearing after 25--26 signals.
-
-% \textbf{Family 3: Slow-onset content amplification} (1 signal).
-% \texttth{clickthroughItem} produces \(R = 1.00\) (\(F = 152.01\)) after 7 days,
-% but requires significantly longer to manifest (first significant at ~29 hours).
-% Introduces primarily \texttt{userAff} (approximately 3.3\%)
-% with minimal cluster feedContexts.
-
-% \textbf{Family 4: Content suppression} (1 signal).
-% \texttth{requestLess} produces \(R = 1.00\) (\(F = 170.94\))
-% by eliminating the targeted feedContext entirely (see Section~\ref{sec:requestless-detail}).
-% This signal acts as a permanent content filter rather than a probabilistic adjustment.
-
-% \textbf{Family 5: No observable effect} (2 signals).
-% \texttth{clickthroughReposter} and \texttth{interactionSeen}
-% produce \(R \approx 0\) (\(p > 0.05\)),
-% with feed compositions identical to control.
-
-% These families suggest that Bluesky's Discover feed implements heterogeneous response mechanisms:
-% strong engagement signals (likes, reposts, replies) trigger content amplification,
-% explicit preference signals (\texttth{requestMore}/\texttth{requestLess}) directly modify content inclusion,
-% while some protocol-defined signals remain unimplemented or vestigial.
-
-% \subsubsection{RQ1d: Post Reappearance Patterns}
+% \subsubsection{RQ1.2.1: Post Reappearance Patterns (Read Signal Behavior)}
 
 % We analyzed whether posts receiving interaction signals subsequently reappeared in later feed refreshes.
 % Our non-paginated feed requests (without cursor parameters) allow posts to reappear,
@@ -183,7 +136,62 @@ users can send interaction signals to influence their Discover feeds.
 % The \texttth{requestLess} signal's reappearance data is limited (only 1 interaction),
 % as most feeds lacked the target feedContext \texttt{t-pets-blip2} after the first signal removed it.
 
-% \subsubsection{Temporal Dynamics of Personalization}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \subsubsection{RQ1.2.2: Signal-Induced feedContext Patterns}
+
+% \subsubsection{RQ1c: Signal Families Based on Effect Patterns}
+
+% Based on statistical effect sizes and pilot study observations of feedContext composition,
+% we identify five signal families:
+
+% \textbf{Family 1: Strong content amplification} (6 signals).
+% \texttth{requestMore},
+% \texttth{interactionLike},
+% \texttth{interactionRepost},
+% \texttth{interactionReply},
+% \texttth{interactionQuote},
+% and \texttth{interactionShare}
+% all produce \(R = 1.00\) with \(F\) ranging from 204 to 4744.
+% These signals introduce 4--36 cluster feedContexts that dominate 53--54\% of the feed,
+% add \texttt{userAff} content (3.5--11\%),
+% and substantially reduce \texttt{nettop} and topic-based content.
+% Temporal dynamics differ:
+% \texttth{requestMore} shows immediate effect (clusters and \texttt{userAff} appear after a single signal),
+% while other signals require 2--3 signals for clusters and 5--27 signals for \texttt{userAff}.
+
+% \textbf{Family 2: Moderate content amplification} (2 signals).
+% \texttth{clickthroughAuthor} and \texttth{clickthroughEmbed}
+% produce \(R = 1.00\) with \(F\) of 1259--1686,
+% introducing 15--18 cluster feedContexts (approximately 35\% of feed)
+% and \texttt{userAff} (approximately 14--15\%).
+% Effects emerge more slowly,
+% appearing after 25--26 signals.
+
+% \textbf{Family 3: Slow-onset content amplification} (1 signal).
+% \texttth{clickthroughItem} produces \(R = 1.00\) (\(F = 152.01\)) after 7 days,
+% but requires significantly longer to manifest (first significant at ~29 hours).
+% Introduces primarily \texttt{userAff} (approximately 3.3\%)
+% with minimal cluster feedContexts.
+
+% \textbf{Family 4: Content suppression} (1 signal).
+% \texttth{requestLess} produces \(R = 1.00\) (\(F = 170.94\))
+% by eliminating the targeted feedContext entirely (see Section~\ref{sec:requestless-detail}).
+% This signal acts as a permanent content filter rather than a probabilistic adjustment.
+
+% \textbf{Family 5: No observable effect} (2 signals).
+% \texttth{clickthroughReposter} and \texttth{interactionSeen}
+% produce \(R \approx 0\) (\(p > 0.05\)),
+% with feed compositions identical to control.
+
+% These families suggest that Bluesky's Discover feed implements heterogeneous response mechanisms:
+% strong engagement signals (likes, reposts, replies) trigger content amplification,
+% explicit preference signals (\texttth{requestMore}/\texttth{requestLess}) directly modify content inclusion,
+% while some protocol-defined signals remain unimplemented or vestigial.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \subsubsection{RQ1.3: Temporal Dynamics of Personalization (How Fast Do Signals Work?)}
 % \label{sec:temporal-dynamics}
 
 % Figure~\ref{fig:phase1-anosim-cumulative} shows cumulative ANOSIM \(R(T)\) aggregated from \(T=0\) to \(T\),
@@ -220,6 +228,8 @@ users can send interaction signals to influence their Discover feeds.
 %     % \Description{}
 %     \label{fig:phase1-anosim-cumulative}
 % \end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % \subsubsection{Detailed Analysis: requestLess Signal}
 % \label{sec:requestless-detail}

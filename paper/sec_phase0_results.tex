@@ -1,0 +1,85 @@
+\section{Pilot Results}
+
+\subsection{Pilot Phase 1: Signal Response Characterization}
+
+We deployed 13 bot accounts to characterize how Bluesky's Discover feed responds to each of the 12 known interaction signals defined in the AT Protocol lexicon.
+All accounts followed an identical protocol:
+requesting 30 posts every 30 minutes,
+identifying the first post with feedContext \texttth{t-pets-blip2},
+and sending their assigned interaction signal.
+One control account (bot10) sent no signals.
+
+\subsubsection{Baseline Feed Composition}
+
+The control account established a baseline feed composition consisting of two feedContext types:
+\texttth{nettop} (appearing in approximately 40\% of feed slots)
+and seven topic-based feedContexts with the pattern \texttth{t-*-blip2} (collectively appearing in approximately 60\% of feed slots).
+Each of the seven topics appeared with roughly equal frequency.
+
+\subsubsection{Signal-Induced Feed Personalization}
+
+Our experiments reveal that interaction signals produce five distinct levels of feed personalization:
+
+\paragraph{Strong Personalization}
+Six signals---\texttth{requestMore}, \texttth{interactionLike}, \texttth{interactionRepost}, \texttth{interactionReply}, \texttth{interactionQuote}, and \texttth{interactionShare}---trigger substantial feed restructuring.
+These signals introduce 4--36 cluster-based feedContexts (with the pattern \texttth{clusterv3:*}) that collectively occupy 53--54\% of feed slots,
+and a new \texttth{userAff} feedContext appearing in 3.5--11\% of slots.
+Simultaneously, \texttth{nettop} presence drops from approximately 40\% to 7.5--10\%,
+and topic-based feedContexts decline from approximately 60\% to 28--33\%.
+The target feedContext (\texttth{t-pets-blip2}) becomes the most frequently appearing item.
+Notably, all six signals consistently introduce the same top three clusters: \texttth{clusterv3:\{0, 488, 21\}},
+suggesting these clusters represent content semantically related to the target feedContext.
+
+The temporal dynamics of personalization differ by signal type.
+A single \texttth{requestMore} signal immediately introduces both \texttth{userAff} and cluster feedContexts.
+In contrast, the five interaction signals require 2--3 repetitions to introduce the first cluster (\texttth{clusterv3:0})
+and 5--27 repetitions to introduce \texttth{userAff}.
+
+\paragraph{Moderate Personalization}
+Two signals---\texttth{clickthroughAuthor} and \texttth{clickthroughEmbed}---produce intermediate personalization effects.
+After 25--26 signal transmissions,
+these signals introduce \texttth{userAff} (occupying approximately 14\% of feed slots)
+and 15--18 clusters (collectively occupying approximately 35\% of slots).
+Topic feedContexts decline from approximately 60\% to approximately 30\%,
+and \texttth{nettop} drops from approximately 40\% to approximately 21\%.
+
+\paragraph{Weak Personalization}
+The \texttth{clickthroughItem} signal produces minimal personalization.
+After 26 signal transmissions,
+it introduces only the \texttth{userAff} feedContext (occupying approximately 3.3\% of feed slots)
+without introducing any cluster feedContexts.
+The baseline feed structure remains largely intact,
+with \texttth{nettop} at approximately 39\% and topics at approximately 57\%.
+
+\paragraph{Negative Personalization}
+The \texttth{requestLess} signal produces content suppression rather than promotion.
+A single \texttth{requestLess} transmission permanently removes the target feedContext (\texttth{t-pets-blip2}) from all subsequent feed refreshes.
+This suggests that Bluesky's Discover feed implements aggressive feedContext-level filtering in response to negative signals,
+rather than post-level or author-level filtering.
+
+\paragraph{No Observable Effect}
+Two signals---\texttth{interactionSeen} and \texttth{clickthroughReposter}---produce no detectable change in feed composition.
+Feeds remain identical to the control condition throughout the observation period.
+
+\subsubsection{Post Reappearance Behavior}
+
+We analyzed whether posts that received interaction signals subsequently reappeared in later feed refreshes.
+Our non-paginated feed requests (without cursor parameters) allow the same post to appear multiple times,
+enabling us to determine which signals act as implicit read receipts.
+
+Four signals prevent post reappearance:
+\texttth{requestLess}, \texttth{clickthroughItem}, \texttth{interactionSeen}, and \texttth{interactionLike}.
+Posts that received these signals never reappeared in subsequent feed requests.
+
+Eight signals allow post reappearance:
+\texttth{requestMore}, \texttth{clickthroughAuthor}, \texttth{clickthroughReposter}, \texttth{clickthroughEmbed},
+\texttth{interactionRepost}, \texttth{interactionReply}, \texttth{interactionQuote}, and \texttth{interactionShare}.
+Posts that received these signals frequently reappeared in later feed refreshes.
+
+\subsubsection{Platform A/B Testing}
+
+We observed that many accounts received a feedContext labeled \texttth{nettopv2-en} in place of \texttth{nettop}
+(specifically in bot12, bot15, bot16, bot18, bot19, bot1a, and bot1c).
+The two feedContexts never co-occurred within the same feed refresh,
+and their appearance frequencies were identical (approximately 40\% of feed slots).
+This pattern suggests that Bluesky is conducting A/B testing with different versions of the network-level recommendation algorithm.
