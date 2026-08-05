@@ -17,7 +17,7 @@ We can also categorize signals based on who the target audience is.
 \emph{Behavioral signals}
 (such as clicks, hover time, watch-through rate)
 have no intended audience.
-\emph{Engagement signals}
+\emph{Interaction signals}
 (such as likes, comments, quotes, and reposts)
 are intended to be viewed by other users.
 Lastly,
@@ -26,11 +26,72 @@ no matter in the form of binary (either positive or negative) feedback
 or natural language descriptions,
 is the recommendation service provider.
 
+How recommendation services work varies from platform to platform,
+and the details of production systems are largely proprietary.
+What is publicly known comes from two uneven sources:
+high-level disclosures that platforms publish for transparency or regulatory reasons%
+\footnote{%
+    % For Instagram (as of May 31, 2023), see
+    % \url{https://about.instagram.com/blog/announcements/instagram-ranking-explained/}.
+    % cited as \cite{mosseri_instagram_2023}
+    %
+    % For Twitter (as of March 31, 2023), see
+    % \url{https://web.archive.org/web/20260310113313/https://blog.x.com/engineering/en_us/topics/open-source/2023/twitter-recommendation-algorithm}.
+    % cited as \cite{twitter_twitters_2023}
+    %
+    For X, see
+    \url{https://help.x.com/en/rules-and-policies/recommendations}.
+    % [ ] TODO: what is this footnote for?
+}
+which describe broad shape but rarely the mechanics,
+and a smaller body of technical papers that document specific systems in detail.
+Even within a single platform,
+different services
+(e.g., home feed, search, related content)
+typically run distinct algorithms~\cite{mosseri_instagram_2023}.
+We therefore do not assume a single shared architecture;
+instead we draw on the systems for which technical details are public---%
+most thoroughly YouTube's recommendation stack~\cite{covington_deep_2016,zhao_recommending_2019,liu_multitask_2023},
+and, for a microblogging platform closer in genre to Bluesky,
+Twitter's open-sourced ranking pipeline~\cite{twitter_twitters_2023}---%
+to illustrate patterns that recur where such details are available.
 
+% [ ] TODO: introduce collaborative filtering -> matrix factorization -> DNN
+% [ ] TODO: check the spacecowboys For You feed https://foryou.club/ maybe put in footnote
+The clearest of these recurring patterns is a two-stage pipeline:
+(1) \emph{candidate generation},
+% which retrieves a tractable subset of the content corpus
+% using deep neural networks trained on user activity history,
+which considers user profile
+and retrieves small subsets of content from the whole corpus
+followed by (2) \emph{ranking},
+which scores each candidate and produces the final ordered feed~\cite{covington_deep_2016,zhao_recommending_2019,mosseri_instagram_2023}.
+Twitter's For You timeline follows the same shape---%
+narrowing hundreds of millions of posts to roughly 1,500 candidates,
+then scoring them with a single ranking model---%
+before a third stage applies post-ranking heuristics and filters
+(visibility, author diversity, deduplication)~\cite{twitter_twitters_2023}.
+% Optionally add one peer-reviewed
+% third-platform systems paper (e.g., Pinterest/Alibaba) to further strengthen
+% the "recur across systems" claim beyond two corporate sources.
+At the ranking stage,
+YouTube's system operationalizes behavioral signals as implicit training labels:
+each signal type becomes a separate prediction task,
+and task predictions are combined---via weighted multiplication---into a final ranking score~\cite{zhao_recommending_2019}.
+Twitter's ranker exhibits the same multi-task structure,
+emitting ten per-engagement probabilities (likes, retweets, replies, and others)
+that are combined into the score used to order the feed~\cite{twitter_twitters_2023}.
 
-
-
-
+The premise that generalizes beyond any one design is that
+user signals are more than just passive indicators,
+they are \emph{causal inputs} of the recommendation systems.
+A user's behavioral history determines what the model learns,
+which in turn determines what gets ranked and recommended.
+% Systems that learn from feedback must therefore calibrate which signals carry weight.
+% In immersive feeds where explicit clicks are absent, for instance,
+% sparse signals such as likes and shares require substantially higher weighting
+% to exert measurable influence against dense signals such as watch time~\cite{liu_multitask_2023}---%
+% the no-click setting closest to Bluesky's Discover feed.
 
 \textbf{Feed auditing}.
 % Empirical studies of engagement signals and how they affect use feeds.
