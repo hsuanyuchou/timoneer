@@ -27,17 +27,17 @@ to test the idea of arbitrary preferences.
 The three preferences are as follows:
 
 \begin{itemize}
-    \item \texttt{E8}:
-          ``I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.''
-          \hfill ---E8
+      \item \texttt{E8}:
+            ``I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.''
+            \hfill ---E8
 
-    \item \texttt{Ea}:
-          ``I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.''
-          \hfill ---Ea
+      \item \texttt{Ea}:
+            ``I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.''
+            \hfill ---Ea
 
-    \item \texttt{Ef}:
-          ``I want a videogame development feed and to avoid posts containing news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content.''
-          \hfill ---Ef
+      \item \texttt{Ef}:
+            ``I want a videogame development feed and to avoid posts containing news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content.''
+            \hfill ---Ef
 \end{itemize}
 
 Although there were 15 participants in the Bonsai study,
@@ -62,3 +62,97 @@ We belive this might indicate that the preferences are also diverse in rarity,
 i.e.,
 posts of some topics are more commonly published on Bluesky
 and other not so frequently seen.
+
+One na\"ive approach to select posts aligned with a given preference
+is to rely on the feedContext annotation tags offered by Discover.
+For example,
+one can build a custom logic
+to determine whether a post is aligned with a given preference
+based on the annotation tag that comes with the post.
+Besides the obvious limited expressiveness of this approach
+(i.e.,
+any given preference will be assigned to one of the \(2^n\) possible bins
+for a set of \(n\) feedContext tags),
+one would have to periodically put considerable effort
+into deciphering and inferring the nature of the un-interpretable tags
+(e.g., clusterv3:14)
+or trust the classification for the interpretable ones
+(e.g., t-pets-blip2),
+let alone the issue that
+a post can have multiple characteristics
+but is assigned at most one single feedContext value from Discover.
+
+To select posts aligned with a given user preference,
+we leverage the text classification capability of large language models (LLMs)%
+\footnote{%
+      There has been extensive research
+      % [ ] \cite{}
+      into this topic
+      in the area of natural language processing (NLP).
+      Readers interested are encouraged to check the references.
+      In this work,
+      we also conducted a post-hoc empirical investigation to verify
+      whether the classification outputs from the models we chose
+      are consistent with those produced by human annotators.
+      Please see the Discussion section for the results.}.
+For every feed received,
+we prompted an LLM with
+a user preference,
+information
+(e.g.,
+rank (position in the feed),
+author,
+text,
+alternative text of any embeded image,
+and title and description of any embeded external links)
+of all the posts in the feed,
+and a scoring metric.
+The LLM then generates a JSON-encoded response
+that names the most-aligned post,
+an alignment score between 0.0 and 1.0,
+and a brief explanation.
+The list of items of information provided about the post
+and the prompt template are as follows:
+
+\begin{lstlisting}[style=mylst]
+interface PostSummary {
+  index: number
+  authorHandle: string
+  authorDisplayName: string
+  text: string
+  hasImage?: boolean
+  hasVideo?: boolean
+  hasExternal?: boolean
+  imageAlts?: string[]
+  externalTitle?: string
+  externalDescription?: string
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=mylst]
+const postsDescription = summaries.map((p) => JSON.stringify(p)).join('\n\n')
+
+const prompt = `You are analyzing a social media feed to find the post most aligned with the user preference: "${preference}".
+
+Here are the posts:
+
+${postsDescription}
+
+Find the ONE post that is MOST aligned with the user preference "${preference}". Consider the post's text content, author, and any media.
+
+Respond with a JSON object containing:
+{
+  "postIndex": <number>,
+  "alignmentScore": <0.0-1.0>,
+  "reasoning": "<brief explanation>"
+}
+
+The alignmentScore should be:
+- 0.9-1.0 if the post is a perfect match
+- 0.7-0.9 if well aligned
+- 0.5-0.7 if moderately aligned
+- 0.3-0.5 if weakly aligned
+- 0.0-0.3 if poorly aligned (best of bad options)
+
+Respond with ONLY valid JSON, no other text.`
+\end{lstlisting}
