@@ -20,7 +20,7 @@ whether a user with
 targeting the posts aligned with the preference (2) according to their own interpretation
 would see (3) more preference-aligned posts in their feed.
 
-\textbf{Experiment design}.
+\textbf{Real-world user preferences}.
 In Phase 2,
 we sampled three user preferences from the Bonsai paper by El Malki et al.
 to test the idea of arbitrary preferences.
@@ -63,6 +63,7 @@ i.e.,
 posts of some topics are more commonly published on Bluesky
 and other not so frequently seen.
 
+\textbf{Target post selection}.
 One na\"ive approach to select posts aligned with a given preference
 is to rely on the feedContext annotation tags offered by Discover.
 For example,
@@ -156,3 +157,44 @@ The alignmentScore should be:
 
 Respond with ONLY valid JSON, no other text.`
 \end{lstlisting}
+
+\textbf{Protocol}.
+The Phase~2 experiment started at 2026-04-27T06:48:03.023Z
+and lasted for a day.
+We shortened the interval between each epoch from 30 minutes down to 10.
+For each epoch,
+Timoneer fetched the public feed
+and then sequencially executed the procedure configured for each account.
+In addition to 5 accounts in the Null group
+that only logged in to their PDS,
+fetched their respective Discover feeds,
+and then exited,
+in Phase~2,
+we added 5 accounts
+that each targeted a random post in its feed
+and sent a \texttth{requestMore} (\texttth{rM}) feedback signal.
+This provides a second, signaling-without-intent baseline
+that decreases the potential for the confounding factor,
+namely signaling or not.
+As for the treatment groups,
+we implemented a full factorial design
+with 3 preferences and 6 signal types,
+namely
+\texttth{requestMore} (\texttth{rM}),
+\texttth{interactionLike} (\texttth{iL}),
+\texttth{interactionRepost} (\texttth{iR}),
+\texttth{interactionReply} (\texttth{iC}),
+\texttth{interactionQuote} (\texttth{iQ}),
+and \texttth{interactionShare} (\texttth{iX}).
+Same as the baseline groups,
+each condition has 5 replica accounts.
+For each treatment account,
+after logging in and fetching the respective Discover feed,
+Timoneer would query Claude Haiku 4.5 via AWS Bedrock,
+parse the selected post from the raw response,
+and send a feedback signal of the corresponding type to Discover.
+In total,
+we created \(5 + 5 + 3 \times 6 \times 5 = 100\) new accounts,
+fetched \((1 + 100) \times (1 + 60 / 10 \times 24) =\)~\num{14645} feeds,
+and sent \((5 + 3 \times 6 \times 5) \times (60 / 10 \times 24) =\)~\num{13680} signals.
+% [ ] TODO: record the error rate.
