@@ -19,3 +19,46 @@ whether a user with
 (1) an arbitrary preference
 targeting the posts aligned with the preference (2) according to their own interpretation
 would see (3) more preference-aligned posts in their feed.
+
+\textbf{Experiment design}.
+In Phase 2,
+we sampled three user preferences from the Bonsai paper by El Malki et al.
+to test the idea of arbitrary preferences.
+The three preferences are as follows:
+
+\begin{itemize}
+    \item \texttt{E8}:
+          ``I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.''
+          \hfill ---E8
+
+    \item \texttt{Ea}:
+          ``I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.''
+          \hfill ---Ea
+
+    \item \texttt{Ef}:
+          ``I want a videogame development feed and to avoid posts containing news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content.''
+          \hfill ---Ef
+\end{itemize}
+
+Although there were 15 participants in the Bonsai study,
+we selected the preference of Participant Number 8, 10, and 15
+(noted P8, P10, and P15 in the Bonsai paper
+and E8, Ea, and Ef hereafter in this work)
+because they are cited verbatim in the main text
+and in relatively more complete sentences.
+The three preferences covers a diverse range of topics:
+E8 mentions quantum computing research, Machine Learning research, and European politics;
+Ea music, biking, meditation, and architecture;
+and Ef videogame development.
+While E8 and Ea are positive lists with only inclusion criteria,
+Ef has both an inclusion criterion and exclusion criteria
+(e.g., news content).
+Additionally,
+some keywords are in the list of Discover feedContext tags
+(e.g., t-dev-blip2, t-gaming-blip2, t-music-blip2,  t-news-blip2, t-politics-blip2, etc.)
+that we have seen in the duration of all of our experiments
+while others are not.
+We belive this might indicate that the preferences are also diverse in rarity,
+i.e.,
+posts of some topics are more commonly published on Bluesky
+and other not so frequently seen.
