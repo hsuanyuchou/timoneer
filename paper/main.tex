@@ -1,26 +1,48 @@
 \documentclass[10pt,sigconf,anonymous,nonacm]{acmart}
 
+% \usepackage{csquotes}  % \textquote, \begin{displayquote}
+% \usepackage{dirtytalk}  % \say
+\usepackage{enumitem}  % \begin{itemize}
+\setlist{leftmargin=*}
 \usepackage{graphicx}
-\usepackage{enumitem}  % \begin{itemize}[leftmargin=*]
-\usepackage{siunitx}   % \num % \begin{tabular}{S}
-    \sisetup{group-separator = {,}}
+\usepackage{listings}  % \begin{lstlisting}[style=mylst]
+\lstdefinestyle{mylst}{
+  numberstyle=\ttfamily\tiny\color{gray},  % Line number style
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  numbers=left,   % Line numbers
+  numbersep=1em,  % Distance from code
+  tabsize=4,
+  frame=single,
+}
+% \usepackage{seqsplit}  % \seqsplit{} Split long sequences of letters
+\usepackage{siunitx}  % \num % \begin{tabular}{S}
+% \usepackage{subcaption}  % \begin{subfigure}
+\sisetup{group-separator = {,}}
+\sisetup{add-integer-zero=false}
+% \usepackage{tabularx}  % \begin{tabularx}
+% \usepackage{ulem}  % \emph{}
+% \usepackage{xurl}  % Allow \url{} breaks at any alphanumerical character
 
 % Custom texttt command with hyphenation enabled
 % E.g., \texttth{requestLess}
 \makeatletter
 \DeclareRobustCommand\ttfamily{%
-    \not@math@alphabet
-    \ttfamily\mathtt
-    \fontfamily\ttdefault\selectfont
-    \hyphenchar\font=-1\relax}
+  \not@math@alphabet
+  \ttfamily\mathtt
+  \fontfamily\ttdefault\selectfont
+  \small
+  \hyphenchar\font=-1\relax}
 \makeatother
 \DeclareTextFontCommand{\texttth}{\ttfamily\hyphenchar\font=45\relax}
+
+\newcommand{\todo}[1]{{\color{orange} #1}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
 
-\title{Steering Algorithms With User Intent}
+\title{Auditing Social Media Algorithmic Feeds' Alignment with User Preferences}
 
 \author{Hsuan-Yu Chou}
 
@@ -31,6 +53,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\settopmatter{printfolios=true}  % Adds page numbers
 \maketitle
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
