@@ -1,0 +1,53 @@
+\section{Discussion}
+
+% \subsection{Comparison to Centralized Platforms}
+
+% Our results can be positioned against prior studies of centralized platform personalization:
+
+% \begin{itemize}
+%     \item \textbf{TikTok}: Vombatkere et al.~\cite{vombatkere_tiktok_2024} found 30-50\% exploitation rate after accounting for noise floor, with personalization stabilizing at 50-60\% after approximately 100 videos.
+
+%     \item \textbf{YouTube}: Haroon et al.~\cite{haroon_auditing_2023} reported 58-65.5\% congenial homepage recommendations for very-left/very-right users (versus 30.1\% for center users).
+
+%     \item \textbf{Bluesky}: [Our measured effectiveness with explicit signals - to be filled after Phase 1/2 analysis]
+% \end{itemize}
+
+% These comparisons illuminate the relative effectiveness of different recommendation system architectures.
+% Centralized platforms achieve moderate personalization (30-65\% alignment) through implicit signal inference, while Bluesky's explicit signal architecture offers [discuss your findings here].
+
+% \subsection{Implications for Decentralized Social Media}
+
+% [To be completed after experimental results are available]
+
+% \subsection{feedContext as Platform-Provided Ground Truth}
+
+% A methodological advantage of studying Bluesky's Discover feed is that
+% the platform surfaces \texttth{feedContext} metadata alongside each post,
+% labeling the recommendation reason the feed service provider assigned
+% (e.g., \texttt{t-pets-blip2}, \texttt{userAff}, \texttt{clusterv3:*}).
+% Prior algorithm auditing work on centralized platforms must rely on
+% client-side annotation---classifying posts by topic, ideology, or content type
+% after the fact---to measure whether feed composition changed in the expected direction.
+% This introduces annotation noise and subjectivity:
+% the judgment of whether a post is ``congenial'' or ``on-topic''
+% rests on the auditor's classifier, not on any ground truth internal to the platform.
+
+% \texttth{feedContext} provides a complementary, platform-internal signal:
+% it reflects how the recommendation system itself categorized the content it served,
+% making composition shifts legible without requiring post-hoc annotation.
+% When Phase 1 shows that \texttth{requestMore} introduces \texttt{clusterv3:*} and \texttt{userAff}
+% feedContexts while displacing \texttt{nettop},
+% that shift is measurable directly from the platform's own metadata---not inferred through
+% an external classifier that might disagree with the algorithm's internal representation.
+% Similarly, the partial-personalization finding in Phase 2
+% (best-of-feed alignment rises while full-feed feedContext distributions show only partial restructuring)
+% is verifiable against feedContext composition,
+% providing a structural account of \emph{where in the feed} personalization occurs.
+
+% This does not make feedContext a perfect ground truth---it reflects
+% the platform's categorization choices, which may not align with user-perceived topic similarity---but
+% it does provide an independent, platform-native signal that complements
+% LLM-based alignment scoring.
+% The combination of the two---feedContext composition for structural change,
+% LLM alignment scores for preference relevance---is stronger than either alone,
+% and is a design advantage specific to platforms with open metadata.
