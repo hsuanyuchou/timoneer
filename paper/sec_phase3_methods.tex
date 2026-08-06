@@ -8,6 +8,57 @@ increases the average preference-alignment of feeds (Phase~2),
 we wonder
 (1) whether there is an upper-bound to which we can improve the alignment of feeds
 and (2) whether the effect is truly universal to various user preferences.
+Addtionally,
+we made three major adjustments to the alignment evaluation process
+after the human annotation we performed at the end of Phase~2 to establish human--LLM agreement.
+First,
+for preference-alignment scores,
+we replaced the decimal scale that ranges from \num{0} to \num{1} with a 5-item rubric
+with a text-only 7-level Likert scale from \emph{Strongly Like} to \emph{Strongly Dislike}.
+Second,
+each post is individually scored,
+% [ ] TODO: write about caching
+as opposed to evaluating the whole feed at once.
+Third,
+we augmented the scoring prompts with image(s) embeded in the posts
+and leveraged the image understanding capability of the LLMs.
+
+\textbf{7-level Likert scale}.
+
+\textbf{Signaling strategies}.
+We came up with 20 strategies to send feedback signals.
+They can be separated into three groups:
+(1) \textbf{One-directional signaling}
+targets one post with a single signal type in an epoch,
+which is the same design as in Phases~1 and~2.
+% [ ] TODO: write about tie breaking
+(2) \textbf{Bi-directional signaling}
+targets two post per epoch,
+one is the post most aligned with the given preference among all the posts in the feed,
+and the other is the least-aligned one.
+The \texttth{rLrM} strategy sends \texttth{requestMore} (\texttth{rM}) targeting the former
+and \texttth{requestLess} (\texttth{rL}) the latter.
+The \texttth{all} strategy sends all 12 types of signals per epoch,
+that is,
+all types of signals except for \texttth{rL} are sent targeting the most-aligned post
+and \texttth{rL} is sent targeting the least-aligned one.
+(3) \textbf{Broad signaling}
+selects all the post with alignment ratings above (or below) a certain threshold,
+or falls back to picking the most- (or least-) aligned post.
+Hence,
+it targets at least one post per epoch
+(for one-directional strategies,
+at least two for bi-directional strategies).
+For example,
+the \texttth{rMN3} strategy sends \texttth{requestMore} for all the posts rated \emph{Strongly Like}
+(and if no such post exist in the feed,
+falls back to the \texttth{rM} strategy);
+and the \texttth{rLrMN1} strategy
+sends \texttth{requestLess}
+for all the posts rated \emph{Slightly Dislike}, \emph{Dislike}, or \emph{Strongly Dislike}
+and \texttth{requestMore}
+for all the posts rated \emph{Slightly Like}, \emph{Like}, or \emph{Strongly Like}
+(with the \texttth{rLrMN} fallback).
 
 \textbf{More user preferences}.
 In addition to the three preferences
@@ -57,9 +108,9 @@ All preferences are word-for-word copied from the source%
 % [ ] TODO: ethical consideration
 Note that the eight preferences from Popowski et al.'s paper
 are actually four pairs of preferences.
-Each pair has a naive preference
+Each pair has a naive \say{\underline{b}aseline} variant
 that a participant stated at the beginning of the interview process
-and a refined one
+and a refined \say{\underline{e}licited} one
 that is synthesized after the elicitation interview.
 Therefore,
 in terms of diversity of user intent,
