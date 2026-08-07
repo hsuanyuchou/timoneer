@@ -1,0 +1,18 @@
+\begin{lstlisting}[
+  style=mylst,
+  label={lst:phase2-PostSummary},
+  caption={The text-based post information included in the prompt used in Phase~2 experiments.},
+]
+interface PostSummary {
+  index: number
+  authorHandle: string
+  authorDisplayName: string
+  text: string
+  hasImage?: boolean
+  hasVideo?: boolean
+  hasExternal?: boolean
+  imageAlts?: string[]
+  externalTitle?: string
+  externalDescription?: string
+}
+\end{lstlisting}
