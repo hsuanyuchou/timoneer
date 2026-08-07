@@ -1,6 +1,6 @@
 \section{Phase 2: Preference-Aligned Feed Steering}
 
-We established through phase 1 experiments that
+We established through Phase~1 experiments that
 11 of the 12 user feedback signals
 lead to changes in the composition of post annotations
 tagged by Bluesky~PBC's Discover feed.
@@ -27,17 +27,17 @@ to test the idea of arbitrary preferences.
 The three preferences are as follows:
 
 \begin{itemize}
-    \item \texttt{E8}:
-          ``I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.''
-          \hfill ---E8
+      \item \texttt{E8}:
+            ``I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe.''
+            \hfill ---E8
 
-    \item \texttt{Ea}:
-          ``I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.''
-          \hfill ---Ea
+      \item \texttt{Ea}:
+            ``I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture.''
+            \hfill ---Ea
 
-    \item \texttt{Ef}:
-          ``I want a videogame development feed and to avoid posts containing news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content.''
-          \hfill ---Ef
+      \item \texttt{Ef}:
+            ``I want a videogame development feed and to avoid posts containing news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content.''
+            \hfill ---Ef
 \end{itemize}
 
 Although there were 15 participants in the Bonsai study,
@@ -86,16 +86,16 @@ but is assigned at most one single feedContext value from Discover.
 To select posts aligned with a given user preference,
 we leverage the text classification capability of large language models (LLMs)%
 \footnote{%
-    There has been extensive research
-    % [ ] \cite{}
-    into this topic
-    in the area of natural language processing (NLP).
-    Readers interested are encouraged to check the references.
-    In this work,
-    we also conducted a post-hoc empirical investigation to verify
-    whether the classification outputs from the models we chose
-    are consistent with those produced by human annotators.
-    Please see the Discussion section for the results.}.
+      There has been extensive research
+      % [ ] \cite{}
+      into this topic
+      in the area of natural language processing (NLP).
+      Readers interested are encouraged to check the references.
+      In this work,
+      we also conducted a post-hoc empirical investigation to verify
+      whether the classification outputs from the models we chose
+      are consistent with those produced by human annotators.
+      Please see the Discussion section for the results.}.
 For every feed received,
 we prompted an LLM with
 a user preference,
@@ -156,5 +156,49 @@ fetched \((1 + 100) \times (1 + 60 / 10 \times 24) =\)~\num{14645} feeds,
 and sent \((5 + 3 \times 6 \times 5) \times (60 / 10 \times 24) =\)~\num{13680} signals.
 % [ ] TODO: record the error rate.
 
-\subsection{Phase 2 results}
+\subsection{Phase~2 Results}
 
+\textbf{The feedContext values prove that out methodology works}.
+We observed \num{194} unique values in the feedContext field.
+Among them,
+\num{169} are numbered \textbf{cluster} tags
+(of the pattern \texttth{clusterv3:*})
+ranging from \texttth{0} to \texttth{645}.
+As for \textbf{BLIP\nobreakdash-2} tags
+(of the pattern \texttth{t-*-blip2}),
+in addition to the seven starter topics
+(namely \texttth{art},
+\texttth{books},
+\texttth{nature},
+\texttth{news},
+\texttth{pets},
+\texttth{photography},
+and \texttth{sports})
+that appear in feeds received by all new accounts,
+as well as unauthenticated clients (Public),
+we found eleven more topics not previously seen.
+We believe they are proof that
+our preference-steered signaling is an effective method
+to steer the feed towards preference-aligned recommendations,
+given that the distribution of tags
+that are keywords mentioned in a preference
+concentrated in the accounts assigned with that preference
+while they appeared less frequently or were not seen by other accounts.
+For example,
+all \num{30} accounts assigned with the E8 preference received at least one post with the \texttth{politics} tag;
+\num{16} out of the \num{30} E10 accounts the \texttth{music} tag;
+and all \num{30} E15 accounts the \texttth{gaming} tag.
+A new pattern \texttth{ner:*},
+which we believe stands for \textbf{named-entity recognition},
+a natural-language-processing task for text analysis,
+appeared in Phase~2.
+The NER tags includes names of cities
+(i.e., \texttth{los\_angeles} and \texttth{seattle}),
+sports leagues
+(i.e., \texttth{nba} and \texttth{nfl}),
+and \texttth{soccer}.
+% [ ] TODO: see if any of the tagged posts and the prior interacted posts has the matching string
+Lastly,
+consistent with observations in prior experiments,
+the \texttth{nettop} tag is seen in posts recommended to authenticated clients
+and the \texttth{userAff} tag is only seen by clients that sent feedback signals.
