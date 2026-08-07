@@ -72,6 +72,25 @@
   file      = {Full Text PDF:/Users/hsuanyuchou/Zotero/storage/RVVI4JL5/Boeker and Urman. 2022. An Empirical Investigation of Personalization Factors on TikTok.pdf:application/pdf;Submitted Version:/Users/hsuanyuchou/Zotero/storage/4KDK79C2/Boeker and Urman. 2022. An Empirical Investigation of Personalization Factors on TikTok.pdf:application/pdf},
 }
 
+@inproceedings{covington_deep_2016,
+  address   = {New York, NY, USA},
+  series    = {{RecSys} '16},
+  title     = {Deep {Neural} {Networks} for {YouTube} {Recommendations}},
+  isbn      = {978-1-4503-4035-9},
+  url       = {https://dl.acm.org/doi/10.1145/2959100.2959190},
+  doi       = {10.1145/2959100.2959190},
+  abstract  = {YouTube represents one of the largest scale and most sophisticated industrial recommendation systems in existence. In this paper, we describe the system at a high level and focus on the dramatic performance improvements brought by deep learning. The paper is split according to the classic two-stage information retrieval dichotomy: first, we detail a deep candidate generation model and then describe a separate deep ranking model. We also provide practical lessons and insights derived from designing, iterating and maintaining a massive recommendation system with enormous user-facing impact.},
+  urldate   = {2026-04-05},
+  booktitle = {Proceedings of the 10th {ACM} {Conference} on {Recommender} {Systems}},
+  publisher = {Association for Computing Machinery},
+  author    = {Covington, Paul and Adams, Jay and Sargin, Emre},
+  month     = sep,
+  year      = {2016},
+  keywords  = {hychou - pass all, object - candidate generation, object - deep learning, object - deep neural networks, object - machine learning, object - ranking, object - YouTube, people - Google, topic - content recommendation},
+  pages     = {191--198},
+  file      = {Full Text PDF:/Users/hsuanyuchou/Zotero/storage/BZSX9XVC/Covington et al. 2016. Deep Neural Networks for YouTube Recommendations.pdf:application/pdf},
+}
+
 @inproceedings{de_toni_you_2025,
   address    = {New York, NY, USA},
   series     = {{RecSys} '25},
@@ -431,6 +450,26 @@
   file      = {PDF:/Users/hsuanyuchou/Zotero/storage/N3WIYHTC/Liu et al. 2024. How to Train Your YouTube Recommender to Avoid Unwanted Videos.pdf:application/pdf},
 }
 
+@inproceedings{liu_multitask_2023,
+  address    = {New York, NY, USA},
+  series     = {{CIKM} '23},
+  title      = {Multitask {Ranking} {System} for {Immersive} {Feed} and {No} {More} {Clicks}: {A} {Case} {Study} of {Short}-{Form} {Video} {Recommendation}},
+  isbn       = {979-8-4007-0124-5},
+  shorttitle = {Multitask {Ranking} {System} for {Immersive} {Feed} and {No} {More} {Clicks}},
+  url        = {https://dl.acm.org/doi/10.1145/3583780.3615489},
+  doi        = {10.1145/3583780.3615489},
+  abstract   = {In recent years, social media users spend significant amount of time on Short-Form Video (SFV) platforms. Its success in creating an immersive viewership experience is not only from the content, but also due to its unique UI innovation: instead of providing choices for users to click, SFV platforms actively recommend content to users to watch one at a time. In this paper, we highlight unique challenges rooted from such UI changes for SFV recommendation system design. Firstly, there is yet much unexplored for sources of system biases under the new UI, as there are no clicks nor the common click-based position biases. Additionally, when training multiple types of user activities, positive labels for activities like sharing and commenting can be much sparser and more skewed than traditional click-based recommendation systems, as the latter can filter non-click impressions when generating "post-click" activities.To tackle these challenges, we introduce a unified multi-task ranking framework which puts two novel components all together into an overall system for SFV recommendation. First, we identify that there are position biases of SFVs in the recommendation sequence, namely "watch trail biases", and introduce biases correction using trail-related information. Second, to get the most benefits from multi-task learning, especially co-training tasks with extremely skewed and sparse labels, we adapt a disentangle regularization to mitigate task conflicts, introduce loss upweighting for sparse task co-training and adopt a meta-learning algorithm for efficient weight selection. We demonstrate the effectiveness and efficiency of the framework on one of today's largest SFV platforms. Our framework has been deployed to the production system for more than 6 months.},
+  urldate    = {2026-04-05},
+  booktitle  = {Proceedings of the 32nd {ACM} {International} {Conference} on {Information} and {Knowledge} {Management}},
+  publisher  = {Association for Computing Machinery},
+  author     = {Liu, Qingyun and Zhao, Zhe and Liu, Liang and Zhang, Zhen and Shan, Junjie and Li, Yuening and Bi, Shuchao and Hong, Lichan and Chi, Ed H.},
+  month      = oct,
+  year       = {2023},
+  keywords   = {hychou - pass abstract, hychou - pass all, object - machine learning, object - Multi-gate Mixture-of-Experts, object - Multi-Task Learning, object - short-form video, object - training data bias, object - watch trail bias, object - YouTube, object - YouTube Shorts, people - Google, topic - content recommendation},
+  pages      = {4709--4716},
+  file       = {Full Text PDF:/Users/hsuanyuchou/Zotero/storage/CNZAFN96/Liu et al. 2023. Multitask Ranking System for Immersive Feed and No More Clicks A Case Study of.pdf:application/pdf},
+}
+
 @article{liu_understanding_2025,
   title    = {Understanding {Decentralized} {Social} {Feed} {Curation} on {Mastodon}},
   volume   = {9},
@@ -446,6 +485,18 @@
   keywords = {topic - social media user preferences},
   pages    = {CSCW507:1--CSCW507:25},
   file     = {Full Text PDF:/Users/hsuanyuchou/Zotero/storage/63T2QFAD/Liu et al. 2025. Understanding Decentralized Social Feed Curation on Mastodon.pdf:application/pdf},
+}
+
+@misc{mosseri_instagram_2023,
+  title    = {Instagram {Ranking} {Explained} {\textbar} {How} {Our} {Algorithm} {Works} {\textbar} {About} {Instagram}},
+  url      = {https://about.instagram.com/blog/announcements/instagram-ranking-explained},
+  abstract = {Learn how ranking on Instagram works and how our algorithm determines what content you see in your feed.},
+  language = {en},
+  urldate  = {2026-06-18},
+  author   = {Mosseri, Adam},
+  month    = may,
+  year     = {2023},
+  file     = {Snapshot:/Users/hsuanyuchou/Zotero/storage/EYU3RKQZ/instagram-ranking-explained.html:text/html},
 }
 
 @techreport{narayanan_understanding_2023,
@@ -509,6 +560,16 @@
   file       = {Full Text PDF:/Users/hsuanyuchou/Zotero/storage/ZTKDTR2X/Tomlein et al. 2021. An Audit of Misinformation Filter Bubbles on YouTube Bubble Bursting and Recent.pdf:application/pdf},
 }
 
+@misc{twitter_twitters_2023,
+  title   = {Twitter's {Recommendation} {Algorithm}},
+  url     = {https://web.archive.org/web/20260310113313/https://blog.x.com/engineering/en_us/topics/open-source/2023/twitter-recommendation-algorithm},
+  urldate = {2026-03-10},
+  author  = {{Twitter}},
+  month   = mar,
+  year    = {2023},
+  file    = {Snapshot:/Users/hsuanyuchou/Zotero/storage/6IDGC7LU/twitter-recommendation-algorithm.html:text/html},
+}
+
 @inproceedings{vombatkere_tiktok_2024,
   address    = {New York, NY, USA},
   series     = {{WWW} '24},
@@ -568,4 +629,24 @@
   year       = {2025},
   pages      = {2349--2362},
   file       = {Full Text PDF:/Users/hsuanyuchou/Zotero/storage/DVUHB3KZ/Ye et al. 2025. Auditing Political Exposure Bias Algorithmic Amplification on TwitterX During.pdf:application/pdf},
+}
+
+@inproceedings{zhao_recommending_2019,
+  address    = {New York, NY, USA},
+  series     = {{RecSys} '19},
+  title      = {Recommending what video to watch next: a multitask ranking system},
+  isbn       = {978-1-4503-6243-6},
+  shorttitle = {Recommending what video to watch next},
+  url        = {https://dl.acm.org/doi/10.1145/3298689.3346997},
+  doi        = {10.1145/3298689.3346997},
+  abstract   = {In this paper, we introduce a large scale multi-objective ranking system for recommending what video to watch next on an industrial video sharing platform. The system faces many real-world challenges, including the presence of multiple competing ranking objectives, as well as implicit selection biases in user feedback. To tackle these challenges, we explored a variety of soft-parameter sharing techniques such as Multi-gate Mixture-of-Experts so as to efficiently optimize for multiple ranking objectives. Additionally, we mitigated the selection biases by adopting a Wide \&amp; Deep framework. We demonstrated that our proposed techniques can lead to substantial improvements on recommendation quality on one of the world's largest video sharing platforms.},
+  urldate    = {2026-04-04},
+  booktitle  = {Proceedings of the 13th {ACM} {Conference} on {Recommender} {Systems}},
+  publisher  = {Association for Computing Machinery},
+  author     = {Zhao, Zhe and Hong, Lichan and Wei, Li and Chen, Jilin and Nath, Aniruddh and Andrews, Shawn and Kumthekar, Aditee and Sathiamoorthy, Maheswaran and Yi, Xinyang and Chi, Ed},
+  month      = sep,
+  year       = {2019},
+  keywords   = {hychou - pass abstract, hychou - pass all, object - deep learning, object - deep neural networks, object - machine learning, object - Multi-gate Mixture-of-Experts, object - ranking, object - YouTube, object - YouTube Up Next, people - Google, topic - content recommendation, topic - machine learning},
+  pages      = {43--51},
+  file       = {Full Text PDF:/Users/hsuanyuchou/Zotero/storage/HBJJ4HQL/Zhao et al. 2019. Recommending what video to watch next a multitask ranking system.pdf:application/pdf},
 }
