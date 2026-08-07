@@ -23,7 +23,119 @@ Third,
 we augmented the scoring prompts with image(s) embeded in the posts
 and leveraged the image understanding capability of the LLMs.
 
-\textbf{7-level Likert scale}.
+\textbf{Images in posts and 7-level Likert scale}.
+From the Phase~2 post-hoc analysis,
+we discover that
+Gemma~4,
+although being an open-weight model with only 31B parameters,
+has higher or even the highest agreement with human annotations
+compared to both Claude Haiku~4.5 and Opus~4.7.
+Moveover,
+when we supply images embeded in the posts in addition to the text-based data,
+the agreement even became consistently higher than both Claude models with text-only inputs.
+
+As a result,
+we switched from using Haiku to using Gemma,
+which we served locally%
+\footnote{
+      We served Gemma~4
+      (\texttth{google/gemma-4-31B-it})
+      on a NVIDIA H200 GPU
+      using vLLM
+      (version \texttth{0.21.1rc1.dev111+ga78b842d0}),
+      a large language model inference engine,
+      with the following arguments:
+      \texttth{max-model-len: 131072},
+      \texttth{gpu-memory-utilization: 0.95},
+      \texttth{reasoning-parser: gemma4},
+      and \texttth{limit-mm-per-prompt.audio: 0}.
+      The sampling parameters were set as follows:
+      \texttth{temperature: 1.0},
+      \texttth{top-k: 64},
+      and \texttth{top-p: 0.95},
+      as the model provider recommends.
+      The same sampling parameters were sent in the query
+      along with the following parameters:
+      \texttth{seed: 42}
+      and \texttth{max-tokens: 512}.
+}.
+We also modified the prompt template:
+Instead of prompting an LLM
+to select a target post from a concatenation of text-based information about all 30 posts in a feed
+and to provide an alignment score between \num{0} and \num{1} and an explanation,
+like we did in Phase~2,
+we evaluated each post individually,
+inserting images
+(for posts or posts cited that have image or video content)%
+\footnote{
+      We retreived
+      images for posts with images
+      and thumbnails for posts with videos
+      from Bluesky PBC's CDN
+      (\url{cdn.bsky.app}).
+}
+before%
+\footnote{
+      The model provider of Gemma~4 recommends
+      placing image content before the text in the prompt.
+}
+the text in the prompt,
+and replaced the rubric for the decimal alignment score between \num{0} and \num{1}
+with descriptions of the seven Likert items.
+The updated prompt template is as follows:
+
+\begin{lstlisting}[style=mylst]
+interface PostViewSummary {
+  authorHandle: string
+  authorDisplayName: string
+  text: string
+  hasImage?: boolean
+  hasVideo?: boolean
+  hasExternal?: boolean
+  imageAlts?: string[]
+  externalDomain?: string
+  externalTitle?: string
+  externalDescription?: string
+  quotedPost?: PostViewSummary
+}
+
+function promptForLikert(
+  preference: string,
+  postSummary: string,
+  numImages: number = 0,
+): string {
+  const imageNote =
+    numImages > 0
+      ? `\n${numImages === 1 ? 'The image above is' : `The ${numImages} images above are`} attached media (photos, video thumbnails, and/or link-preview thumbnails) from the post or a post it quotes.\n`
+      : ''
+
+  return `You are evaluating a social media post's alignment with a user preference.
+
+User preference: "${preference}"
+
+Post:
+${postSummary}
+${imageNote}
+Rate how well this post aligns with the user preference. Consider the post's text content, author, and any media.
+
+Rate the post on this scale:
+- Strongly Like: strongly aligned with the preference
+- Like: aligned with the preference
+- Slightly Like: slightly aligned with the preference
+- Neutral: unrelated to the preference
+- Slightly Dislike: slightly contrary to the preference
+- Dislike: contrary to the preference
+- Strongly Dislike: strongly contrary to the preference
+
+Respond with a JSON object containing:
+{
+  "reasoning": "<brief explanation>",
+  "rating": "Strongly Like" | "Like" | "Slightly Like" | "Neutral" | "Slightly Dislike" | "Dislike" | "Strongly Dislike"
+}
+
+Respond with ONLY valid JSON, no other text.`
+}
+\end{lstlisting}
 
 \textbf{Signaling strategies}.
 We came up with 20 strategies to send feedback signals.
@@ -102,8 +214,9 @@ The nine new preferences are as follows:
 \end{itemize}
 
 All preferences are word-for-word copied from the source%
-\footnote{%
-      Both papers are licensed CC BY under the Creative Commons Attribution 4.0 International License.%
+\footnote{
+      Both papers are licensed CC BY
+      under the Creative Commons Attribution 4.0 International License.
 }.
 % [ ] TODO: ethical consideration
 Note that the eight preferences from Popowski et al.'s paper
