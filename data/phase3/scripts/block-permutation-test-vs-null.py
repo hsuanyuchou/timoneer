@@ -66,13 +66,9 @@ def block_values(
     return rows["S"].to_numpy()
 
 
-def observed_block_diffs(df: pd.DataFrame, strategy: str) -> np.ndarray:
+def block_means(df: pd.DataFrame, strategy: str) -> np.ndarray:
     return np.array(
-        [
-            block_values(df, strategy, pref).mean()
-            - block_values(df, "0-0", pref).mean()
-            for pref in sorted(KNOWN_PREF_CODES)
-        ]
+        [block_values(df, strategy, pref).mean() for pref in sorted(KNOWN_PREF_CODES)]
     )
 
 
@@ -99,8 +95,9 @@ def run_permutation_test(
         for pref in prefs
     ]
 
-    observed_diffs = observed_block_diffs(df, strategy)
-    D_obs = observed_diffs.mean()
+    S_strategy = block_means(df, strategy)
+    S_null = block_means(df, "0-0")
+    D_obs = (S_strategy - S_null).mean()
 
     D_perm = np.empty(N_PERMUTATIONS)
     for b in range(N_PERMUTATIONS):
@@ -114,6 +111,8 @@ def run_permutation_test(
 
     return {
         "strategy": strategy,
+        "S_strategy": S_strategy.mean(),
+        "S_null": S_null.mean(),
         "D": D_obs,
         "p_two_sided": p_two_sided,
         "p_one_sided": p_one_sided,
