@@ -88,36 +88,43 @@ The updated prompt template is shown in Listings~\ref{lst:phase3-PostViewSummary
 We came up with 20 strategies to send feedback signals.
 They can be separated into three groups:
 (1) \textbf{One-directional signaling}
-targets one post with a single signal type in an epoch,
+targets the most-aligned post of the feed with a single signal type in an epoch
+(or the least-aligned one for \emph{rL}),
 which is the same design as in Phases~1 and~2.
-% [ ] TODO: write about tie breaking
+In the case of multiple posts with the same rating,
+we target the post higher up in the feed
+(for positive signal types and vice versa)
+because we assumed
+the recommendation algorithm ranks more-aligned posts higher up in the feed than less-aligned ones.
 (2) \textbf{Bi-directional signaling}
 targets two post per epoch,
 one is the post most aligned with the given preference among all the posts in the feed,
 and the other is the least-aligned one.
-The \texttth{rLrM} strategy sends \texttth{requestMore} (\texttth{rM}) targeting the former
+The \emph{rLrM} strategy sends the \texttth{requestMore} (\texttth{rM}) signal targeting the former
 and \texttth{requestLess} (\texttth{rL}) the latter.
-The \texttth{all} strategy sends all 12 types of signals per epoch,
+The \emph{Cocktail} strategy sends all 12 types of signals per epoch,
 that is,
 all types of signals except for \texttth{rL} are sent targeting the most-aligned post
 and \texttth{rL} is sent targeting the least-aligned one.
-(3) \textbf{Broad signaling}
-selects all the post with alignment ratings above (or below) a certain threshold,
+(3) \textbf{Signaling width}.
+We are interested in knowing
+whether targeting more posts
+(which in effect widens the interpretation of prefereces),
+can lead to better-aligned feeds.
+We selects all the post with alignment ratings above (or below) a certain Likert threshold,
 or falls back to picking the most- (or least-) aligned post.
 Hence,
 it targets at least one post per epoch
 (for one-directional strategies,
 at least two for bi-directional strategies).
 For example,
-the \texttth{rMN3} strategy sends \texttth{requestMore} for all the posts rated \emph{Strongly Like}
+the \emph{rM (wide)} strategy sends \texttth{requestMore} for all the posts rated \emph{Strongly Like}
 (and if no such post exist in the feed,
-falls back to the \texttth{rM} strategy);
-and the \texttth{rLrMN1} strategy
-sends \texttth{requestLess}
-for all the posts rated \emph{Slightly Dislike}, \emph{Dislike}, or \emph{Strongly Dislike}
-and \texttth{requestMore}
+falls back to the standard \emph{rM} strategy);
+and the \emph{rM (wider)} strategy
+sends \texttth{requestMore}
 for all the posts rated \emph{Slightly Like}, \emph{Like}, or \emph{Strongly Like}
-(with the \texttth{rLrMN} fallback).
+(with the \emph{rM} fallback).
 
 \textbf{More user preferences}.
 In addition to the three preferences
