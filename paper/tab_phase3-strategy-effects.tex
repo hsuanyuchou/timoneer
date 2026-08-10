@@ -1,0 +1,44 @@
+\begin{table*}[t]
+    \caption{%
+        \(R_s\) is the mean positive-rating ratio of accounts of strategy \(s\).
+        Both two- and one-sided \(p\)-values are from blocked permutation tests
+        (\num{9999} permutations, blocked by preference).
+    }
+    \label{tab:phase3-strategy-effects}
+    \begin{tabular}{
+            @{}
+            l
+            S[table-format=1.4]
+            S[table-format=+1.4,retain-explicit-plus]
+            S[table-format=1.4,detect-weight]
+            S[table-format=1.4,detect-weight]
+            @{}
+        }
+        \toprule
+        strategy     & {\(R_s\)} & {\(R_s - R_\textit{Null}\)} & {two-sided \(p\)} & {one-sided \(p\)} \\
+        \midrule
+        rLrM (wide)  & 0.4911    & +0.4027                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        rLrM         & 0.4720    & +0.3837                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        Cocktail     & 0.4383    & +0.3500                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        rLrM (wider) & 0.4122    & +0.3238                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        iR           & 0.3581    & +0.2698                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        iX           & 0.3557    & +0.2674                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        iQ           & 0.3526    & +0.2643                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        iC           & 0.3505    & +0.2622                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        rM           & 0.3449    & +0.2566                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        rM (wide)    & 0.3331    & +0.2448                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        iL           & 0.3211    & +0.2327                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        rM (wider)   & 0.2855    & +0.1972                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        cA           & 0.1421    & +0.0538                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        cE           & 0.1332    & +0.0449                     & \bfseries 0.0001  & \bfseries 0.0001  \\
+        cI           & 0.1101    & +0.0218                     & 0.0010            & 0.0006            \\
+        rL (wider)   & 0.1069    & +0.0185                     & 0.0342            & 0.0173            \\
+        rL (wide)    & 0.1026    & +0.0142                     & 0.1354            & 0.0694            \\
+        rL           & 0.0957    & +0.0073                     & 0.3961            & 0.2000            \\
+        cR           & 0.0884    & +0.0001                     & 0.9007            & 0.4512            \\
+        Null         & 0.0883    &                             &                   &                   \\
+        rM (random)  & 0.0816    & -0.0067                     & 0.4107            & 0.7992            \\
+        iS           & 0.0691    & -0.0192                     & \bfseries 0.0001  & 1.0000            \\
+        \bottomrule
+    \end{tabular}
+\end{table*}

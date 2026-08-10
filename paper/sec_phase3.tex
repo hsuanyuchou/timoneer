@@ -235,6 +235,10 @@ here,
 we also silently ignore the missing epochs
 (e.g., failure to fetch feeds or send signals due to transient network errors)
 instead of interpolating.
+For this analysis,
+each account has \num{357}--\num{360} out of \num{360} possible epochs,
+and correspondingly \num{9253}--\num{10702} rated posts (out of at most \num{10800}),
+with \num{0}--\num{20} posts excluded per account as unrated.
 
 Since the baseline accounts were not assigned any preference,
 we use the same model (Gemma 4) and the same prompt template with images
@@ -243,14 +247,47 @@ so that we can also compute the positive-rating ratio for the baseline accounts.
 We then compute the mean of the ratios for each strategy \({\bar R}_c\),
 and its difference \(D\) from the mean of the ratios for the Null group
 (\({\bar R}_0 = 0.0883\)).
-
 Additionally,
 we perform blocked permutation test,
 which only permutes ratios of the same preference (block),
-and compute (with \num{9999} permutations) the two-sided p-value
-along with the one-sided p-value.
+and compute (with \num{9999} permutations) the two-sided \(p\)-value
+along with the one-sided \(p\)-value.
+Table~\ref{tab:phase3-strategy-effects} shows
+the positive-rated ratios, differences from \(R_0\), and \(p\)-values.
 
-For this analysis,
-each account has \num{357}--\num{360} out of \num{360} possible epochs,
-and correspondingly \num{9253}--\num{10702} rated posts (out of at most \num{10800}),
-with \num{0}--\num{20} posts excluded per account as unrated.
+\input{tab_phase3-strategy-effects}
+
+\textbf{Findings}.
+Among the twelve simple signaling strategies,
+\emph{requestMore} and all five engagement signal groups
+(namely \emph{interactionLike},
+\emph{interactionRepost},
+\emph{interactionReply},
+\emph{interactionQuote},
+and \emph{interactionShare})
+had the highest average positive-rating-ratio gains
+(between 23 and 27 percentage points)
+and the lowest possible \(p\)-values,
+all at \num{0.0001}.
+On the other hand,
+all four behaviroal signal groups
+(namely \emph{clickthroughItem},
+\emph{clickthroughAuthor},
+\emph{clickthroughReposter},
+and \emph{clickthroughEmbed})
+saw limited improvement
+(fewer than \num{6} percentage points).
+Interestingly,
+\emph{interactionSeen} saw a small but statistically significant decline relative to Null.
+As for the only negative signal type,
+the \emph{requestLess} group has high \(p\)-values,
+and so do the other two strategies that only sent \texttth{rL}.
+We cannot reject the null hypothesis.
+
+The four highest-\(D\) strategies,
+namely \emph{rLrM (wide)},
+\emph{rLrM},
+\emph{Cocktail},
+followed by \emph{rLrM (wider)},
+all of which combine multiple signal types,
+had gains ranging from 32 to 40 percentage points.
