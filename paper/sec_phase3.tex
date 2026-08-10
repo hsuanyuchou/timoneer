@@ -83,6 +83,36 @@ the text in the prompt,
 and replaced the rubric for the decimal alignment score between \num{0} and \num{1}
 with descriptions of the seven Likert items.
 The updated prompt template is shown in Listings~\ref{lst:phase3-PostViewSummary} and~\ref{lst:phase3-promptForLikert}.
+Note that
+although we did not configure the LLM to be deterministic
+(e.g., setting the temperature to \num{0}),
+our cache system
+(designed to reduce our impact on Bluesky PBC's infrastructure
+and to lower the cost of LLM inferencing)
+guarantees that
+given an LLM \(f\) and a user preference \(p\)
+each post \(x\) has only one rating:
+\[
+      y
+      = f(p, x)
+      \in \{\textit{Strongly Like}, ..., \textit{Strongly Dislike}\}
+\]
+That is,
+for any LLM \(f\) and any user preference \(p\),
+if two accounts \(a_1\) and \(a_2\),
+at epochs \(t_1\) and \(t_2\) respectively,
+receive the same post \(x\) with the URI \(u(x)\)
+ranked \(l_1\) and \(l_2\) in their feeds,
+they will have the same rating.
+\[
+      u(x_{a_1, t_1, l_1}) = u(x_{a_2, t_2, l_2})
+      \implies
+      f(p, x_{a_1, t_1, l_1}) = f(p, x_{a_2, t_2, l_2})
+\]
+We further assign \emph{Strongly Like} to \(3\),
+\emph{Like} to \(2\),
+...,
+and \emph{Strongly Dislike} to \(-3\).
 
 \textbf{Signaling strategies}.
 We came up with 20 strategies to send feedback signals.
@@ -182,3 +212,45 @@ that is synthesized after the elicitation interview.
 Therefore,
 in terms of diversity of user intent,
 we have at most eight.
+
+\subsection{Phase~3 Results}
+
+To evaluate the effect of the \num{21} signaling strategies,
+we treat the \emph{Null} group (no signal sent) as baseline
+and compare each strategy with it.
+For each account \(a\) of strategy \(s\),
+we compute the positive-rating ratio \(R_a\),
+namely the ratio of
+positively-rated posts in the feeds received by account \(a\)
+to all posts received by account \(a\)
+(we exclude the posts not rated,
+e.g., posts deleted by the author):
+\[
+      R_a
+      = \frac{\# (y_{a, t, l} > 0)}{\# (y_{a, t, l})}
+\]
+Since each account only sent the signals after receiving its first feed,
+we exclude all the first feeds;
+here,
+we also silently ignore the missing epochs
+(e.g., failure to fetch feeds or send signals due to transient network errors)
+instead of interpolating.
+
+Since the baseline accounts were not assigned any preference,
+we use the same model (Gemma 4) and the same prompt template with images
+to acquire the ratings of all posts received by the baseline accounts against all 12 preferences,
+so that we can also compute the positive-rating ratio for the baseline accounts.
+We then compute the mean of the ratios for each strategy \({\bar R}_c\),
+and its difference \(D\) from the mean of the ratios for the Null group
+(\({\bar R}_0 = 0.0883\)).
+
+Additionally,
+we perform blocked permutation test,
+which only permutes ratios of the same preference (block),
+and compute (with \num{9999} permutations) the two-sided p-value
+along with the one-sided p-value.
+
+For this analysis,
+each account has \num{357}--\num{360} out of \num{360} possible epochs,
+and correspondingly \num{9253}--\num{10702} rated posts (out of at most \num{10800}),
+with \num{0}--\num{20} posts excluded per account as unrated.
