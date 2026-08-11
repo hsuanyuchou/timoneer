@@ -240,6 +240,10 @@ each account has \num{357}--\num{360} out of \num{360} possible epochs,
 and correspondingly \num{9253}--\num{10702} rated posts (out of at most \num{10800}),
 with \num{0}--\num{20} posts excluded per account as unrated.
 
+\input{fig_phase3-rating-ratio-by-strategy}
+
+\input{tab_phase3-strategy-effects}
+
 Since the baseline accounts were not assigned any preference,
 we use the same model (Gemma 4) and the same prompt template with images
 to acquire the ratings of all posts received by the baseline accounts against all 12 preferences,
@@ -252,10 +256,9 @@ we perform blocked permutation test,
 which only permutes ratios of the same preference (block),
 and compute (with \num{9999} permutations) the two-sided \(p\)-value
 along with the one-sided \(p\)-value.
-Table~\ref{tab:phase3-strategy-effects} shows
-the positive-rated ratios, differences from \(R_0\), and \(p\)-values.
-
-\input{tab_phase3-strategy-effects}
+Figure~\ref{fig:phase3-rating-ratio-by-strategy}
+and Table~\ref{tab:phase3-strategy-effects} shows
+the positive-rated ratios, differences from \(R_\text{Null}^{>0}\), and \(p\)-values.
 
 \textbf{Findings}.
 Among the twelve simple signaling strategies,
