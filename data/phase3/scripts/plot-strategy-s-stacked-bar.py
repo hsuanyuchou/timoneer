@@ -8,14 +8,6 @@
 #   "seaborn>=0.12",
 # ]
 # ///
-"""Stacked bar chart of positive-rating ratio S_c across all signaling strategies.
-
-Each bar shows the rating-composition breakdown (7-level score histogram) for a
-strategy, averaged the same way as block-permutation-test-vs-null.py (mean over
-preference blocks of the mean over replicas). Strategies are ordered by S_c
-descending, matching the README results table. A black marker line traces S_c
-(the top of the positive-score stack) across all bars.
-"""
 import argparse
 import sys
 from pathlib import Path
@@ -24,13 +16,18 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
 import pandas as pd
-from constants import KNOWN_PREF_CODES, KNOWN_STRATEGIES, SCORE_COLORS
+from constants import (
+    KNOWN_PREF_CODES,
+    KNOWN_RATINGS_TO_SCORES,
+    KNOWN_STRATEGIES,
+    SCORE_COLORS,
+)
+from matplotlib.patches import Patch
 
 PHASE3_DIR = Path(__file__).parent.parent
 HISTOGRAM_PATH = (
     PHASE3_DIR / "1-interim" / "epochs-1-to-360-per-account-score-histograms.tsv"
 )
-PERMUTATION_TEST_PATH = PHASE3_DIR / "2-processed" / "block-permutation-vs-null.tsv"
 
 N_REPLICAS = 3
 
@@ -47,14 +44,14 @@ SCORE_COLUMNS = {
 
 STRATEGY_LABELS = {
     "0-0": "Null",
-    "0-rM": "rM (random)",
-    "rLN3": "rL (wide)",
-    "rLN1": "rL (wider)",
-    "rMN3": "rM (wide)",
-    "rMN1": "rM (wider)",
-    "rLrMN3": "rLrM (wide)",
-    "rLrMN1": "rLrM (wider)",
-    "all": "Cocktail",
+    "0-rM": "rM\n" r"{\small (random)}",
+    "rLN3": "rL\n" r"{\small (wide)}",
+    "rLN1": "rL\n" r"{\small (wider)}",
+    "rMN3": "rM\n" r"{\small (wide)}",
+    "rMN1": "rM\n" r"{\small (wider)}",
+    "rLrMN3": "rLrM\n" r"{\small (wide)}",
+    "rLrMN1": "rLrM\n" r"{\small (wider)}",
+    "all": r"{\small Cocktail}",
 }
 
 
@@ -107,94 +104,92 @@ def strategy_bin_proportions(df: pd.DataFrame, strategy: str) -> dict[int, float
     return {score: float(np.mean(values)) for score, values in block_means.items()}
 
 
-def load_p_values(path: Path) -> dict[str, float]:
-    df = pd.read_csv(path, sep="\t")
-    return dict(zip(df["strategy"], df["p_two_sided"]))
-
-
 def plot_strategy_stacked_bar(
     proportions_by_strategy: dict[str, dict[int, float]],
     s_by_strategy: dict[str, float],
-    p_by_strategy: dict[str, float],
-    title: str,
 ):
-    # Highest S_c first, then reversed so it ends up plotted at the top of the
-    # horizontal bar chart (matplotlib's y-axis grows upward from y=0).
-    strategies = sorted(
-        proportions_by_strategy, key=lambda s: s_by_strategy[s], reverse=True
-    )[::-1]
+    strategies = sorted(proportions_by_strategy, key=lambda s: s_by_strategy[s])
     n_strategies = len(strategies)
 
-    fig, ax = plt.subplots(figsize=(5, 8))
+    fig, ax = plt.subplots(figsize=(10, 3.5))
 
-    y = np.arange(n_strategies)
-    bar_height = 0.7
-    lefts = np.zeros(n_strategies)
+    x = np.arange(n_strategies)
+    bottoms = np.zeros(n_strategies)
 
     for score in SCORE_BINS:
-        widths = np.array([proportions_by_strategy[s][score] for s in strategies])
-        ax.barh(
-            y,
-            widths,
-            left=lefts,
-            height=bar_height,
+        heights = np.array([proportions_by_strategy[s][score] for s in strategies])
+        ax.bar(
+            x,
+            heights,
+            bottom=bottoms,
             color=SCORE_COLORS[score],
             linewidth=0,
             zorder=2,
         )
-        lefts += widths
+        bottoms += heights
 
-    s_values = [s_by_strategy[s] for s in strategies]
-    ax.plot(s_values, y, color="k", linewidth=1.5, zorder=3)
-    ax.scatter(s_values, y, color="k", s=25, zorder=4)
-    for yi, s in zip(y, s_values):
+    s_values = np.array([s_by_strategy[s] for s in strategies])
+    s_null = s_by_strategy["0-0"]
+    deltas = s_values - s_null
+
+    # Stems measure D = R_s - R_Null, so the dashed null line is the baseline.
+    markers, stems, baseline = ax.stem(x, s_values, bottom=s_null, basefmt=" ")
+    markers.set(color="k", markersize=5, zorder=5)
+    stems.set(color="k", linewidth=1.2, zorder=4)
+    baseline.set_visible(False)
+
+    for xi, s, d in zip(x, s_values, deltas):
+        above = d >= 0
         ax.annotate(
-            rf"{s * 100:.2f}\%",
-            xy=(s, yi),
-            xytext=(6, 0),
+            rf"{d*100:+.0f}",
+            xy=(xi, s),
+            xytext=(0, 5 if above else -5),
             textcoords="offset points",
-            ha="left",
-            va="center",
-            fontsize=14,
+            ha="center",
+            va="bottom" if above else "top",
+            fontsize=10,
             color="k",
         )
-    ax.plot([], [], color="k", linewidth=1.5, label="Positive Rating Ratio")
 
-    s_null = s_by_strategy["0-0"]
-    ax.axvline(s_null, ymin=0, ymax=1, color="k", linewidth=1, linestyle="--", zorder=3)
+    ax.axhline(s_null, color="k", linewidth=1, linestyle="--", zorder=3)
+    ax.annotate(
+        r"$R_\textsf{Null}^{>0}$",
+        xy=(0, s_null),
+        xycoords=("axes fraction", "data"),
+        xytext=(-6, 0),
+        textcoords="offset points",
+        ha="right",
+        va="center",
+        fontsize=10,
+        annotation_clip=False,
+    )
 
     labels = [STRATEGY_LABELS.get(s, s) for s in strategies]
-    ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=14)
-    ax.set_xlabel("Proportion of Posts", fontsize=14)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(-0.6, n_strategies - 0.4)
-    ax.xaxis.set_major_formatter(mticker.PercentFormatter(xmax=1))
-    ax.tick_params(axis="x", labelsize=14)
-    ax.grid(True, axis="x", alpha=0.5, linewidth=0.5, zorder=0)
-    ax.set_title(title, fontsize=18)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=10)
+    ax.set_ylabel("Proportion of Posts", fontsize=10)
+    ax.set_ylim(0, 1)
+    ax.set_xlim(-0.6, n_strategies - 0.4)
+    ax.yaxis.set_major_formatter(mticker.PercentFormatter(xmax=1))
+    ax.tick_params(axis="y", labelsize=10)
+    ax.grid(True, axis="y", linewidth=0.5, zorder=0)
 
-    p_labels = [
-        f"{p_by_strategy[s]:.4f}" if s in p_by_strategy else "-" for s in strategies
+    score_to_rating = {score: label for label, score in KNOWN_RATINGS_TO_SCORES.items()}
+    handles = [
+        Patch(color=SCORE_COLORS[score], label=score_to_rating[score])
+        for score in SCORE_BINS
     ]
-    ax_p = ax.twinx()
-    ax_p.set_yticks(y)
-    ax_p.set_yticklabels(p_labels, fontsize=14)
-    ax_p.set_ylim(ax.get_ylim())
-    ax_p.set_ylabel("Two-sided $p$-value (vs. Null)", fontsize=14)
-
-    # from constants import KNOWN_RATINGS_TO_SCORES
-    #
-    # for label, score in KNOWN_RATINGS_TO_SCORES.items():
-    #     ax.barh(0, 0, color=SCORE_COLORS[score], label=label)
-    # handles, labels_ = ax.get_legend_handles_labels()
-    # ax.legend(
-    #     handles,
-    #     labels_,
-    #     fontsize=14,
-    #     loc="center left",
-    #     bbox_to_anchor=(1.01, 0.5),
-    # )
+    ax.legend(
+        handles=handles[::-1],
+        fontsize=10,
+        ncol=len(handles),
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.0),
+        frameon=False,
+        handlelength=1.0,
+        handletextpad=0.2,
+        columnspacing=1,
+    )
 
     plt.tight_layout()
     plt.savefig(sys.stdout.buffer, format="png", bbox_inches="tight", dpi=300)
@@ -203,12 +198,9 @@ def plot_strategy_stacked_bar(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--histogram", type=Path, default=HISTOGRAM_PATH)
-    parser.add_argument("--permutation-test", type=Path, default=PERMUTATION_TEST_PATH)
-    parser.add_argument("--title", type=str, default="Post Alignment by Strategy")
     args = parser.parse_args()
 
     df = load_histograms(args.histogram)
-    p_by_strategy = load_p_values(args.permutation_test)
 
     proportions_by_strategy = {
         strategy: strategy_bin_proportions(df, strategy)
@@ -219,9 +211,7 @@ def main() -> None:
         for strategy, proportions in proportions_by_strategy.items()
     }
 
-    plot_strategy_stacked_bar(
-        proportions_by_strategy, s_by_strategy, p_by_strategy, args.title
-    )
+    plot_strategy_stacked_bar(proportions_by_strategy, s_by_strategy)
 
 
 if __name__ == "__main__":
