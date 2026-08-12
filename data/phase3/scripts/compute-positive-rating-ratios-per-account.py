@@ -17,6 +17,7 @@ PHASE3_DIR = Path(__file__).parent.parent
 HISTOGRAM_PATH = (
     PHASE3_DIR / "1-interim" / "rating-histograms-per-account-in-epochs-1-to-360.tsv"
 )
+OUT_PATH = PHASE3_DIR / "2-processed" / "positive-rating-ratios-per-account.tsv"
 
 PUBLIC_ACCOUNT = "public"
 N_REPLICAS = 3
@@ -83,10 +84,16 @@ def build_matrix(ratios: pd.Series) -> pd.DataFrame:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--histogram", type=Path, default=HISTOGRAM_PATH)
+    parser.add_argument("--output", type=Path, default=OUT_PATH)
     args = parser.parse_args()
 
     matrix = build_matrix(load_ratios(args.histogram))
-    matrix.to_csv(sys.stdout, sep="\t", float_format=f"%.{N_DECIMALS}f")
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    matrix.to_csv(args.output, sep="\t", float_format=f"%.{N_DECIMALS}f")
+
+    print(matrix.to_string(float_format=f"%.{N_DECIMALS}f"), file=sys.stderr)
+    print(f"wrote {args.output}", file=sys.stderr)
 
 
 if __name__ == "__main__":
