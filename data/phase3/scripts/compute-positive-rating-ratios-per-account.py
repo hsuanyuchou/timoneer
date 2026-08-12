@@ -15,7 +15,7 @@ from constants import KNOWN_BASELINE_PREFIXES, KNOWN_PREF_CODES, KNOWN_STRATEGIE
 
 PHASE3_DIR = Path(__file__).parent.parent
 HISTOGRAM_PATH = (
-    PHASE3_DIR / "1-interim" / "epochs-1-to-360-per-account-score-histograms.tsv"
+    PHASE3_DIR / "1-interim" / "rating-histograms-per-account-in-epochs-1-to-360.tsv"
 )
 
 PUBLIC_ACCOUNT = "public"
