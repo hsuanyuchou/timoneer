@@ -15,7 +15,7 @@ from util import parse_handle
 PHASE3_DIR = Path(__file__).parent.parent
 RAW_DIR = PHASE3_DIR / "0-raw"
 BASELINE_CACHE_DIR = PHASE3_DIR / "0-raw-baseline" / "cache-baseline"
-OUT_PATH = PHASE3_DIR / "1-interim" / "epochs-1-to-360-per-account-score-histograms.tsv"
+OUT_PATH = PHASE3_DIR / "1-interim" / "rating-histograms-per-account-in-epochs-1-to-360.tsv"
 
 WINDOW_START = datetime.fromisoformat("2026-07-03T09:50:00Z")  # epoch 1
 WINDOW_END = datetime.fromisoformat("2026-07-18T09:50:00Z")  # epoch 361

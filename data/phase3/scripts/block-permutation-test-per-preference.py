@@ -8,6 +8,7 @@
 # ]
 # ///
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,7 @@ from constants import KNOWN_PREF_CODES
 
 PHASE3_DIR = Path(__file__).parent.parent
 HISTOGRAM_PATH = (
-    PHASE3_DIR / "1-interim" / "epochs-1-to-360-per-account-score-histograms.tsv"
+    PHASE3_DIR / "1-interim" / "rating-histograms-per-account-in-epochs-1-to-360.tsv"
 )
 OUT_PATH = PHASE3_DIR / "2-processed" / "block-permutation-per-preference.tsv"
 
@@ -141,7 +142,9 @@ def main() -> None:
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     results_df.to_csv(args.output, sep="\t", index=False, float_format="%.4f")
-    print(results_df.to_string(index=False))
+
+    print(results_df.to_string(index=False), file=sys.stderr)
+    print(f"wrote {args.output}", file=sys.stderr)
 
 
 if __name__ == "__main__":
