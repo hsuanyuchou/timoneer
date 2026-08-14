@@ -21,7 +21,6 @@ OUT_PATH = PHASE3_DIR / "2-processed" / "positive-rating-ratios-per-account.tsv"
 
 PUBLIC_ACCOUNT = "public"
 N_REPLICAS = 3
-N_DECIMALS = 4
 
 PREF_CODES = sorted(KNOWN_PREF_CODES)
 STRATEGIES = [s for s in KNOWN_STRATEGIES if s not in KNOWN_BASELINE_PREFIXES]
@@ -82,7 +81,7 @@ def build_matrix(ratios: pd.Series) -> pd.DataFrame:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--histogram", type=Path, default=HISTOGRAM_PATH)
     parser.add_argument("--output", type=Path, default=OUT_PATH)
     args = parser.parse_args()
@@ -90,10 +89,9 @@ def main() -> None:
     matrix = build_matrix(load_ratios(args.histogram))
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    matrix.to_csv(args.output, sep="\t", float_format=f"%.{N_DECIMALS}f")
+    matrix.to_csv(args.output, sep="\t", float_format="%.4f")
 
-    print(matrix.to_string(float_format=f"%.{N_DECIMALS}f"), file=sys.stderr)
-    print(f"wrote {args.output}", file=sys.stderr)
+    print(f"Wrote {args.output}", file=sys.stderr)
 
 
 if __name__ == "__main__":
