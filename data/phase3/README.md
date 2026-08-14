@@ -82,47 +82,6 @@ The four highest-D strategies,
 all of which combine multiple signal types,
 had gains ranging from 32 to 40 percentage points.
 
-## Is the steering effect consistent across the 12 preferences?
-
-The analysis above pools all 12 preferences.
-To check whether the steering effect is consistent across the twelve preferences,
-we perform another blocked permutation test:
-we fix a preference
-(i.e., we now block on the signaling strategy)
-and test the 10 most effective strategies
-$S^\star = \{$ rM, iL, iR, iC, iQ, iX, rLrM, rLrM (wide), rLrM (wider), Cocktail $\}$
-against the Null group of the same preference.
-For each preference we report
-the Null-group positive-rating ratio $R_0$,
-the mean over the 10 strategies $\bar{R}_{S^\star}$,
-their difference,
-and the two-sided and one-sided p-values
-(9999 permutations, seed 42).
-
-| preference |  $R_0$ | $\bar{R}_{S^\star}$ | $\bar{R}_{S^\star} - R_0$ | two-sided $p$ | one-sided $p$ |
-| ---------- | -----: | ------------------: | ------------------------: | ------------: | ------------: |
-| E0         | 0.1104 |              0.6045 |                   +0.4942 |    **0.0001** |    **0.0001** |
-| E8         | 0.1111 |              0.4439 |                   +0.3328 |    **0.0001** |    **0.0001** |
-| Ea         | 0.0669 |              0.4950 |                   +0.4281 |    **0.0001** |    **0.0001** |
-| Ef         | 0.0171 |              0.4708 |                   +0.4538 |    **0.0001** |    **0.0001** |
-| P0b        | 0.1307 |              0.3883 |                   +0.2575 |    **0.0001** |    **0.0001** |
-| P0e        | 0.0942 |              0.2504 |                   +0.1563 |    **0.0001** |    **0.0001** |
-| P1b        | 0.0683 |              0.4835 |                   +0.4152 |    **0.0001** |    **0.0001** |
-| P1e        | 0.0092 |              0.3738 |                   +0.3646 |    **0.0001** |    **0.0001** |
-| P2b        | 0.3784 |              0.7357 |                   +0.3574 |    **0.0001** |    **0.0001** |
-| P2e        | 0.0037 |              0.0059 |                   +0.0021 |        0.3020 |        0.1479 |
-| P3b        | 0.0699 |              0.4235 |                   +0.3536 |    **0.0001** |    **0.0001** |
-| P3e        | 0.0001 |              0.0003 |                   +0.0002 |        0.4945 |        0.2413 |
-
-**Findings**.
-Steering is significant for 10 of the 12 preferences,
-with gains between 15 and 50 percentage points.
-The two exceptions,
-`P2e` and `P3e`,
-are the two preferences for which the feed contains almost no positively-rated posts at all,
-even under the best strategies
-($\bar{R}_{S^\star} \le 0.006$)
-
 ## Appendix
 
 ### Inter-rater agreement
@@ -218,6 +177,47 @@ even under the best strategies
 | H v Haiku           |   0.144 | 0.041 | 0.224 | 0.102 | 0.125 | 0.224 | 0.080 | 0.060 | 0.265 | 0.320 | 0.061 | 0.200 | 0.020 |
 | J v Haiku           |   0.126 | 0.061 | 0.265 | 0.143 | 0.204 | 0.120 | 0.060 | 0.060 | 0.020 | 0.360 | 0.061 | 0.140 | 0.020 |
 | Gemma v Haiku       |   0.065 | 0.041 | 0.102 | 0.060 | 0.082 | 0.080 | 0.000 | 0.040 | 0.020 | 0.160 | 0.040 | 0.160 | 0.000 |
+
+### Is the steering effect consistent across the 12 preferences?
+
+The analysis above pools all 12 preferences.
+To check whether the steering effect is consistent across the twelve preferences,
+we perform another blocked permutation test:
+we fix a preference
+(i.e., we now block on the signaling strategy)
+and test the 10 most effective strategies
+$S^\star = \{$ rM, iL, iR, iC, iQ, iX, rLrM, rLrM (wide), rLrM (wider), Cocktail $\}$
+against the Null group of the same preference.
+For each preference we report
+the Null-group positive-rating ratio $R_0$,
+the mean over the 10 strategies $\bar{R}_{S^\star}$,
+their difference,
+and the two-sided and one-sided p-values
+(9999 permutations, seed 42).
+
+| preference |  $R_0$ | $\bar{R}_{S^\star}$ | $\bar{R}_{S^\star} - R_0$ | two-sided $p$ | one-sided $p$ |
+| ---------- | -----: | ------------------: | ------------------------: | ------------: | ------------: |
+| E0         | 0.1104 |              0.6045 |                   +0.4942 |    **0.0001** |    **0.0001** |
+| E8         | 0.1111 |              0.4439 |                   +0.3328 |    **0.0001** |    **0.0001** |
+| Ea         | 0.0669 |              0.4950 |                   +0.4281 |    **0.0001** |    **0.0001** |
+| Ef         | 0.0171 |              0.4708 |                   +0.4538 |    **0.0001** |    **0.0001** |
+| P0b        | 0.1307 |              0.3883 |                   +0.2575 |    **0.0001** |    **0.0001** |
+| P0e        | 0.0942 |              0.2504 |                   +0.1563 |    **0.0001** |    **0.0001** |
+| P1b        | 0.0683 |              0.4835 |                   +0.4152 |    **0.0001** |    **0.0001** |
+| P1e        | 0.0092 |              0.3738 |                   +0.3646 |    **0.0001** |    **0.0001** |
+| P2b        | 0.3784 |              0.7357 |                   +0.3574 |    **0.0001** |    **0.0001** |
+| P2e        | 0.0037 |              0.0059 |                   +0.0021 |        0.3020 |        0.1479 |
+| P3b        | 0.0699 |              0.4235 |                   +0.3536 |    **0.0001** |    **0.0001** |
+| P3e        | 0.0001 |              0.0003 |                   +0.0002 |        0.4945 |        0.2413 |
+
+**Findings**.
+Steering is significant for 10 of the 12 preferences,
+with gains between 15 and 50 percentage points.
+The two exceptions,
+`P2e` and `P3e`,
+are the two preferences for which the feed contains almost no positively-rated posts at all,
+even under the best strategies
+($\bar{R}_{S^\star} \le 0.006$)
 
 ### Outage 2026-07-25 to 27
 
