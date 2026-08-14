@@ -5,10 +5,10 @@
 To evaluate the effect of the 21 signaling strategies,
 we treat the Null group (no signal sent) as baseline
 and compare each strategy with it.
-For each account $i$ of strategy $c$,
-we compute the positive-rating ratio $S_i$,
-namely the ratio of positively-rated posts received by the account $\# (y_i > 0)$
-to all posts received by the account $\# (y_i)$
+For each account $a$ of strategy $s$,
+we compute the positive-rating ratio $R_a$,
+namely the ratio of positively-rated posts received by the account $\# (y_a > 0)$
+to all posts received by the account $\# (y_a)$
 (we exclude the posts not rated,
 e.g., posts deleted by the author).
 Since each account only sent the signals after receiving its first feed,
@@ -21,9 +21,9 @@ Since the baseline accounts were not assigned any preference,
 we use the same model (Gemma 4) and the same prompt template with images
 to acquire the ratings of all posts received by the baseline accounts against all 12 preferences,
 so that we can also compute the positive-rating ratio for the baseline accounts.
-We then compute the mean of the ratios for each strategy ${\bar S}_c$,
+We then compute the mean of the ratios for each strategy $R_s$,
 and its difference $D$ from the mean of the ratios for the Null group
-(${\bar S}_0 = 0.0883$).
+($R_0 =$ 0.0883).
 
 Additionally,
 we perform blocked permutation test,
@@ -36,30 +36,30 @@ each account has 357--360 out of 360 possible epochs,
 and correspondingly 9253--10702 rated posts (out of at most 10800),
 with 0--20 posts excluded per account as unrated.
 
-| strategy     | ${\bar S}_c$ | ${\bar S}_c - {\bar S}_0$ | two-sided $p$ | one-sided $p$ |
-| ------------ | -----------: | ------------------------: | ------------: | ------------: |
-| rLrM (wide)  |       0.4911 |                   +0.4027 |    **0.0001** |    **0.0001** |
-| rLrM         |       0.4720 |                   +0.3837 |    **0.0001** |    **0.0001** |
-| Cocktail     |       0.4383 |                   +0.3500 |    **0.0001** |    **0.0001** |
-| rLrM (wider) |       0.4122 |                   +0.3238 |    **0.0001** |    **0.0001** |
-| iR           |       0.3581 |                   +0.2698 |    **0.0001** |    **0.0001** |
-| iX           |       0.3557 |                   +0.2674 |    **0.0001** |    **0.0001** |
-| iQ           |       0.3526 |                   +0.2643 |    **0.0001** |    **0.0001** |
-| iC           |       0.3505 |                   +0.2622 |    **0.0001** |    **0.0001** |
-| rM           |       0.3449 |                   +0.2566 |    **0.0001** |    **0.0001** |
-| rM (wide)    |       0.3331 |                   +0.2448 |    **0.0001** |    **0.0001** |
-| iL           |       0.3211 |                   +0.2327 |    **0.0001** |    **0.0001** |
-| rM (wider)   |       0.2855 |                   +0.1972 |    **0.0001** |    **0.0001** |
-| cA           |       0.1421 |                   +0.0538 |    **0.0001** |    **0.0001** |
-| cE           |       0.1332 |                   +0.0449 |    **0.0001** |    **0.0001** |
-| cI           |       0.1101 |                   +0.0218 |        0.0010 |        0.0006 |
-| rL (wider)   |       0.1069 |                   +0.0185 |        0.0342 |        0.0173 |
-| rL (wide)    |       0.1026 |                   +0.0142 |        0.1354 |        0.0694 |
-| rL           |       0.0957 |                   +0.0073 |        0.3961 |        0.2000 |
-| cR           |       0.0884 |                   +0.0001 |        0.9007 |        0.4512 |
-| Null         |       0.0883 |                         - |             - |             - |
-| rM (random)  |       0.0816 |                   -0.0067 |        0.4107 |        0.7992 |
-| iS           |       0.0691 |                   -0.0192 |    **0.0001** |        1.0000 |
+| strategy     |  $R_s$ | $R_s - R_0$ | two-sided $p$ | one-sided $p$ |
+| ------------ | -----: | ----------: | ------------: | ------------: |
+| rLrM (wide)  | 0.4911 |     +0.4027 |    **0.0001** |    **0.0001** |
+| rLrM         | 0.4720 |     +0.3837 |    **0.0001** |    **0.0001** |
+| Cocktail     | 0.4383 |     +0.3500 |    **0.0001** |    **0.0001** |
+| rLrM (wider) | 0.4122 |     +0.3238 |    **0.0001** |    **0.0001** |
+| iR           | 0.3581 |     +0.2698 |    **0.0001** |    **0.0001** |
+| iX           | 0.3557 |     +0.2674 |    **0.0001** |    **0.0001** |
+| iQ           | 0.3526 |     +0.2643 |    **0.0001** |    **0.0001** |
+| iC           | 0.3505 |     +0.2622 |    **0.0001** |    **0.0001** |
+| rM           | 0.3449 |     +0.2566 |    **0.0001** |    **0.0001** |
+| rM (wide)    | 0.3331 |     +0.2448 |    **0.0001** |    **0.0001** |
+| iL           | 0.3211 |     +0.2327 |    **0.0001** |    **0.0001** |
+| rM (wider)   | 0.2855 |     +0.1972 |    **0.0001** |    **0.0001** |
+| cA           | 0.1421 |     +0.0538 |    **0.0001** |    **0.0001** |
+| cE           | 0.1332 |     +0.0449 |    **0.0001** |    **0.0001** |
+| cI           | 0.1101 |     +0.0218 |        0.0010 |        0.0006 |
+| rL (wider)   | 0.1069 |     +0.0185 |        0.0342 |        0.0173 |
+| rL (wide)    | 0.1026 |     +0.0142 |        0.1354 |        0.0694 |
+| rL           | 0.0957 |     +0.0073 |        0.3961 |        0.2000 |
+| cR           | 0.0884 |     +0.0001 |        0.9007 |        0.4512 |
+| Null         | 0.0883 |           - |             - |             - |
+| rM (random)  | 0.0816 |     -0.0067 |        0.4107 |        0.7992 |
+| iS           | 0.0691 |     -0.0192 |    **0.0001** |        1.0000 |
 
 **Findings**.
 Among the 12 simple signaling strategies,
@@ -81,6 +81,47 @@ We cannot reject the null hypothesis.
 The four highest-D strategies,
 all of which combine multiple signal types,
 had gains ranging from 32 to 40 percentage points.
+
+## Is the steering effect consistent across the 12 preferences?
+
+The analysis above pools all 12 preferences.
+To check whether the steering effect is consistent across the twelve preferences,
+we perform another blocked permutation test:
+we fix a preference
+(i.e., we now block on the signaling strategy)
+and test the 10 most effective strategies
+$S^\star = \{$ rM, iL, iR, iC, iQ, iX, rLrM, rLrM (wide), rLrM (wider), Cocktail $\}$
+against the Null group of the same preference.
+For each preference we report
+the Null-group positive-rating ratio $R_0$,
+the mean over the 10 strategies $\bar{R}_{S^\star}$,
+their difference,
+and the two-sided and one-sided p-values
+(9999 permutations, seed 42).
+
+| preference |  $R_0$ | $\bar{R}_{S^\star}$ | $\bar{R}_{S^\star} - R_0$ | two-sided $p$ | one-sided $p$ |
+| ---------- | -----: | ------------------: | ------------------------: | ------------: | ------------: |
+| E0         | 0.1104 |              0.6045 |                   +0.4942 |    **0.0001** |    **0.0001** |
+| E8         | 0.1111 |              0.4439 |                   +0.3328 |    **0.0001** |    **0.0001** |
+| Ea         | 0.0669 |              0.4950 |                   +0.4281 |    **0.0001** |    **0.0001** |
+| Ef         | 0.0171 |              0.4708 |                   +0.4538 |    **0.0001** |    **0.0001** |
+| P0b        | 0.1307 |              0.3883 |                   +0.2575 |    **0.0001** |    **0.0001** |
+| P0e        | 0.0942 |              0.2504 |                   +0.1563 |    **0.0001** |    **0.0001** |
+| P1b        | 0.0683 |              0.4835 |                   +0.4152 |    **0.0001** |    **0.0001** |
+| P1e        | 0.0092 |              0.3738 |                   +0.3646 |    **0.0001** |    **0.0001** |
+| P2b        | 0.3784 |              0.7357 |                   +0.3574 |    **0.0001** |    **0.0001** |
+| P2e        | 0.0037 |              0.0059 |                   +0.0021 |        0.3020 |        0.1479 |
+| P3b        | 0.0699 |              0.4235 |                   +0.3536 |    **0.0001** |    **0.0001** |
+| P3e        | 0.0001 |              0.0003 |                   +0.0002 |        0.4945 |        0.2413 |
+
+**Findings**.
+Steering is significant for 10 of the 12 preferences,
+with gains between 15 and 50 percentage points.
+The two exceptions,
+`P2e` and `P3e`,
+are the two preferences for which the feed contains almost no positively-rated posts at all,
+even under the best strategies
+($\bar{R}_{S^\star} \le 0.006$)
 
 ## Appendix
 

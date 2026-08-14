@@ -18,7 +18,7 @@ PHASE3_DIR = Path(__file__).parent.parent
 HISTOGRAM_PATH = (
     PHASE3_DIR / "1-interim" / "rating-histograms-per-account-in-epochs-1-to-360.tsv"
 )
-OUT_PATH = PHASE3_DIR / "2-processed" / "block-permutation-vs-null.tsv"
+OUT_PATH = PHASE3_DIR / "2-processed" / f"{Path(__file__).stem}.tsv"
 
 TESTED_STRATEGIES = [s for s in KNOWN_STRATEGIES if s != "0-0"]
 N_PERMUTATIONS = 9999
@@ -32,7 +32,7 @@ def parse_account(account: str) -> tuple[str, str]:
     return assigned_prefcode, strategy
 
 
-def load_s_values(histogram_path: Path) -> pd.DataFrame:
+def load_ratios(histogram_path: Path) -> pd.DataFrame:
     df = pd.read_csv(histogram_path, sep="\t")
     df = df[df["account"] != "public"].copy()
 
@@ -42,7 +42,7 @@ def load_s_values(histogram_path: Path) -> pd.DataFrame:
 
     n_rated = df["n_total"] - df["n_missing_score"]
     n_pos = df["n_pos1"] + df["n_pos2"] + df["n_pos3"]
-    df["S"] = n_pos / n_rated
+    df["R"] = n_pos / n_rated
 
     return df
 
@@ -63,7 +63,7 @@ def block_values(
         f"Expected {N_REPLICAS} replicas for strategy={strategy!r} "
         f"prefcode_scored_against={prefcode_scored_against!r}, got {len(rows)}"
     )
-    return rows["S"].to_numpy()
+    return rows["R"].to_numpy()
 
 
 def block_means(df: pd.DataFrame, strategy: str) -> np.ndarray:
@@ -95,9 +95,9 @@ def run_permutation_test(
         for pref in prefs
     ]
 
-    S_strategy = block_means(df, strategy)
-    S_null = block_means(df, "0-0")
-    D_obs = (S_strategy - S_null).mean()
+    R_strategy = block_means(df, strategy)
+    R_null = block_means(df, "0-0")
+    D_obs = (R_strategy - R_null).mean()
 
     D_perm = np.empty(N_PERMUTATIONS)
     for b in range(N_PERMUTATIONS):
@@ -111,8 +111,8 @@ def run_permutation_test(
 
     return {
         "strategy": strategy,
-        "S_strategy": S_strategy.mean(),
-        "S_null": S_null.mean(),
+        "R_strategy": R_strategy.mean(),
+        "R_null": R_null.mean(),
         "D": D_obs,
         "p_two_sided": p_two_sided,
         "p_one_sided": p_one_sided,
@@ -127,7 +127,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=OUT_PATH)
     args = parser.parse_args()
 
-    df = load_s_values(args.histogram)
+    df = load_ratios(args.histogram)
     rng = np.random.default_rng(SEED)
 
     results = [

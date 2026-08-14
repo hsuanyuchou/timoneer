@@ -106,9 +106,9 @@ def strategy_bin_proportions(df: pd.DataFrame, strategy: str) -> dict[int, float
 
 def plot_strategy_stacked_bar(
     proportions_by_strategy: dict[str, dict[int, float]],
-    s_by_strategy: dict[str, float],
+    R_by_strategy: dict[str, float],
 ):
-    strategies = sorted(proportions_by_strategy, key=lambda s: s_by_strategy[s])
+    strategies = sorted(proportions_by_strategy, key=lambda s: R_by_strategy[s])
     n_strategies = len(strategies)
 
     fig, ax = plt.subplots(figsize=(10, 3.5))
@@ -128,21 +128,21 @@ def plot_strategy_stacked_bar(
         )
         bottoms += heights
 
-    s_values = np.array([s_by_strategy[s] for s in strategies])
-    s_null = s_by_strategy["0-0"]
-    deltas = s_values - s_null
+    R_strategies = np.array([R_by_strategy[s] for s in strategies])
+    R_null = R_by_strategy["0-0"]
+    deltas = R_strategies - R_null
 
     # Stems measure D = R_s - R_Null, so the dashed null line is the baseline.
-    markers, stems, baseline = ax.stem(x, s_values, bottom=s_null, basefmt=" ")
+    markers, stems, baseline = ax.stem(x, R_strategies, bottom=R_null, basefmt=" ")
     markers.set(color="k", markersize=5, zorder=5)
     stems.set(color="k", linewidth=1.2, zorder=4)
     baseline.set_visible(False)
 
-    for xi, s, d in zip(x, s_values, deltas):
+    for xi, R, d in zip(x, R_strategies, deltas):
         above = d >= 0
         ax.annotate(
             rf"{d*100:+.0f}",
-            xy=(xi, s),
+            xy=(xi, R),
             xytext=(0, 5 if above else -5),
             textcoords="offset points",
             ha="center",
@@ -151,10 +151,10 @@ def plot_strategy_stacked_bar(
             color="k",
         )
 
-    ax.axhline(s_null, color="k", linewidth=1, linestyle="--", zorder=3)
+    ax.axhline(R_null, color="k", linewidth=1, linestyle="--", zorder=3)
     ax.annotate(
         r"$R_\textsf{Null}^{>0}$",
-        xy=(0, s_null),
+        xy=(0, R_null),
         xycoords=("axes fraction", "data"),
         xytext=(-6, 0),
         textcoords="offset points",
@@ -206,12 +206,12 @@ def main() -> None:
         strategy: strategy_bin_proportions(df, strategy)
         for strategy in KNOWN_STRATEGIES
     }
-    s_by_strategy = {
+    R_by_strategy = {
         strategy: proportions[3] + proportions[2] + proportions[1]
         for strategy, proportions in proportions_by_strategy.items()
     }
 
-    plot_strategy_stacked_bar(proportions_by_strategy, s_by_strategy)
+    plot_strategy_stacked_bar(proportions_by_strategy, R_by_strategy)
 
 
 if __name__ == "__main__":

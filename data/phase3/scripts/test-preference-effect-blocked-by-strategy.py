@@ -19,7 +19,7 @@ PHASE3_DIR = Path(__file__).parent.parent
 HISTOGRAM_PATH = (
     PHASE3_DIR / "1-interim" / "rating-histograms-per-account-in-epochs-1-to-360.tsv"
 )
-OUT_PATH = PHASE3_DIR / "2-processed" / "block-permutation-per-preference.tsv"
+OUT_PATH = PHASE3_DIR / "2-processed" / f"{Path(__file__).stem}.tsv"
 
 NULL_STRATEGY = "0-0"
 
@@ -36,7 +36,7 @@ def parse_account(account: str) -> tuple[str, str]:
     return assigned_prefcode, strategy
 
 
-def load_s_values(histogram_path: Path) -> pd.DataFrame:
+def load_ratios(histogram_path: Path) -> pd.DataFrame:
     df = pd.read_csv(histogram_path, sep="\t")
     df = df[df["account"] != "public"].copy()
 
@@ -46,7 +46,7 @@ def load_s_values(histogram_path: Path) -> pd.DataFrame:
 
     n_rated = df["n_total"] - df["n_missing_score"]
     n_pos = df["n_pos1"] + df["n_pos2"] + df["n_pos3"]
-    df["S"] = n_pos / n_rated
+    df["R"] = n_pos / n_rated
 
     return df
 
@@ -65,7 +65,7 @@ def block_values(df: pd.DataFrame, strategy: str, prefcode: str) -> np.ndarray:
         f"Expected {N_REPLICAS} replicas for strategy={strategy!r} "
         f"prefcode={prefcode!r}, got {len(rows)}"
     )
-    return rows["S"].to_numpy()
+    return rows["R"].to_numpy()
 
 
 def permuted_block_diffs(
@@ -131,7 +131,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    df = load_s_values(args.histogram)
+    df = load_ratios(args.histogram)
     rng = np.random.default_rng(SEED)
 
     results = [
@@ -143,8 +143,7 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     results_df.to_csv(args.output, sep="\t", index=False, float_format="%.4f")
 
-    print(results_df.to_string(index=False), file=sys.stderr)
-    print(f"wrote {args.output}", file=sys.stderr)
+    print(f"Wrote {args.output}", file=sys.stderr)
 
 
 if __name__ == "__main__":
