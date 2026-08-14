@@ -36,6 +36,8 @@ each account has 357--360 out of 360 possible epochs,
 and correspondingly 9253--10702 rated posts (out of at most 10800),
 with 0--20 posts excluded per account as unrated.
 
+![](./3-figures/stacked-bars-of-R-and-stems-of-D-per-strategy.png)
+
 | strategy     |  $R_s$ | $R_s - R_0$ | two-sided $p$ | one-sided $p$ |
 | ------------ | -----: | ----------: | ------------: | ------------: |
 | rLrM (wide)  | 0.4911 |     +0.4027 |    **0.0001** |    **0.0001** |
@@ -180,7 +182,9 @@ had gains ranging from 32 to 40 percentage points.
 
 ### Is the steering effect consistent across the 12 preferences?
 
-The analysis above pools all 12 preferences.
+![](./3-figures/plot-positive-rating-ratios-heatmap-per-condition.png)
+
+The strategy effect analysis above pools all 12 preferences.
 To check whether the steering effect is consistent across the twelve preferences,
 we perform another blocked permutation test:
 we fix a preference
