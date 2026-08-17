@@ -84,6 +84,71 @@ The four highest-D strategies,
 all of which combine multiple signal types,
 had gains ranging from 32 to 40 percentage points.
 
+![](./3-figures/plot-unique-post-counts-heatmap-per-account.png)
+
+The figure above shows the number of unique posts each account received.
+While the number of posts each account requested and received were close,
+we can see that
+the strategies producing significant better-aligned feeds saw
+(significantly? needs a test)
+fewer unique posts comparing to the others.
+Notice how _rM (random)_ saw the same few number of unique posts.
+This might indicate that,
+similar to the successful strategies,
+accounts of strategy _rM (random)_ were profiled into a specific cluster of posts.
+
+![](3-figures/plot-heatmap-of-positively-rated-unique-post-ratios-per-account.png)
+
+While accounts of the unsuccessful strategies were exposed to more unique posts,
+the figure above shows that
+if considering only unique posts,
+successful strategies still saw a higher ratio of preference-aligned posts.
+
+![](3-figures/plot-positive-post-counts-heatmap-per-account.png)
+
+The figure above shows the number of positively-rated unique posts.
+From this figure,
+we can conclude that
+successful strategies have higher retreival rate.
+That is,
+consider there are $N^{>0}_\text{Discover}$ posts in Discover's ranking pool,
+strategies that have a higher positively-rated unique post count $N^{>0}_s$
+would have a higher retreival rate ${N^{>0}_s} / {N^{>0}_\text{Discover}}$
+
+## What were the effect of the 12 preferences?
+
+![](./3-figures/plot-rating-ratios-heatmap-per-account.png)
+
+The figure above shows the distribution of ratings of the feed each account received.
+(The rating distributions of the 7 baseline accounts are
+the same 7 list of posts rated with the 12 preferences respectively.)
+
+**Timoneer failed to steer Discover with P2e and P3e**.
+We can see that the ratios of positive ratings are extremely low for treatment accounts
+configured with preferences P2e or P3e.
+Note that the ratios are also extremely low for baseline accounts rated against P2e or P3e.
+
+One difference between the 12 preferences is the existence of avoidance clause.
+While the user of all preferences name the type of posts they wish to see in the feed,
+some also name what they do not wish to see.
+We mark the avoidance clause of the 12 preferences in **bold** as follows:
+
+- `E0`: "I want to see adorable pictures of pets, especially cats and dogs. Include pet care tips, funny pet videos, and heartwarming pet stories. **No sad or distressing animal content**."
+- `E8`: "I want to see new research on quantum computing, developments in Machine Learning research, and politics with a special focus on Europe."
+- `Ea`: "I want to improve my current feed by specifying interests not represented by my current feed like: music, biking, meditation, architecture."
+- `Ef`: "I want a videogame development feed and to **avoid posts containing news, sad, rude or controversial content, quote-dunking, politics, discussions, or polarizing content**."
+- `P0b`: "I would like to see unbiased news in my feed. I like reliable, well-sourced stories that I don't have to worry are fake or contain misrepresentations of real events."
+- `P0e`: "US-focused, unbiased news feed that reliably informs without partisanship. Aim: clear, factual updates with brief context/analysis and a source link; include major international developments when they clearly affect the US. Tone should be non-alarmist, allowing measured urgency and assertiveness only when evidence is strong."
+- `P1b`: "I want to see real-time game updates, scores and highlights. I am interested in injury reports, trade rumors, signings, and analysis from sports journalists. I would also like to see interesting stats and historical facts regarding different sports."
+- `P1e`: "A real-time, multi-league sports feed that prioritizes breaking updates for NFL, NBA, MLB, and UFC. **Avoid entirely: Posts not about sports or not about NFL, NBA, MLB, or UFC (unless clearly tied back to those leagues)**."
+- `P2b`: "I want to see posts that inform me. I want to learn about current events and what is happening in my community."
+- `P2e`: "A neutral, calmly-informing feed of Northeast Ohio current events. Prioritize useful local updates on weather, economy, new businesses/development and road work, and community events. Include Ohio/national items when the local impact on Northeast Ohio is clear."
+- `P3b`: "Sports. NFL-Buffalo Bills. MLB-Seattle Mariners"
+- `P3e`: "A fast, factual update feed focused on the Buffalo Bills (NFL) and Seattle Mariners (MLB). Make sure to **avoid opinion-only/hype/banter with no clear factual update**."
+
+We can see that
+preferences naming what to avoid have higher ratios of negative ratings.
+
 ## Appendix
 
 ### Inter-rater agreement
