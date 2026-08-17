@@ -32,6 +32,7 @@ OUTPUT_PATH = PHASE3_DIR / "3-figures" / f"{Path(__file__).stem}.png"
 
 POSITIVE_COLUMNS = ["n_pos1", "n_pos2", "n_pos3"]
 TOTAL_COLUMN = "n_total"
+MISSING_COLUMN = "n_missing_score"
 
 PUBLIC_ACCOUNT = "public"
 ACCOUNT_PREFIX = "bot3-"
@@ -60,12 +61,13 @@ CONDITION_LABELS = {
 
 def load_ratios(histograms_path: Path) -> pd.Series:
     df = pd.read_csv(histograms_path, sep="\t")
-    required = [*POSITIVE_COLUMNS, TOTAL_COLUMN]
+    required = [*POSITIVE_COLUMNS, TOTAL_COLUMN, MISSING_COLUMN]
     missing_cols = [c for c in required if c not in df.columns]
     assert not missing_cols, f"Missing columns in {histograms_path}: {missing_cols}"
-    assert (df[TOTAL_COLUMN] > 0).all(), f"Zero {TOTAL_COLUMN} in {histograms_path}"
     df["account"] = df["account"].str.removeprefix(ACCOUNT_PREFIX)
-    df["ratio"] = df[POSITIVE_COLUMNS].sum(axis=1) / df[TOTAL_COLUMN]
+    n_rated = df[TOTAL_COLUMN] - df[MISSING_COLUMN]
+    assert (n_rated > 0).all(), f"Account with no rated posts in {histograms_path}"
+    df["ratio"] = df[POSITIVE_COLUMNS].sum(axis=1) / n_rated
     ratios = df.set_index(["account", "prefcode"])["ratio"]
     assert ratios.index.is_unique, f"Duplicate (account, prefcode) in {histograms_path}"
     return ratios
