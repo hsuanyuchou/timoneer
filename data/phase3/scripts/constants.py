@@ -60,6 +60,7 @@ KNOWN_STRATEGIES = [
 
 SUPPORTED_STRATEGIES = set(KNOWN_STRATEGIES) - KNOWN_BASELINE_PREFIXES
 
+C_BLUE = sns.color_palette("colorblind").as_hex()[0]
 C_GREEN = sns.color_palette("colorblind").as_hex()[2]
 C_RED = sns.color_palette("colorblind").as_hex()[3]
 CP_NEG = sns.color_palette(f"light:{C_RED}", as_cmap=True)
