@@ -84,6 +84,8 @@ The four highest-D strategies,
 all of which combine multiple signal types,
 had gains ranging from 32 to 40 percentage points.
 
+## Unique Posts
+
 ![](./3-figures/plot-unique-post-counts-heatmap-per-account.png)
 
 The figure above shows the number of unique posts each account received.
@@ -97,14 +99,14 @@ This might indicate that,
 similar to the successful strategies,
 accounts of strategy _rM (random)_ were profiled into a specific cluster of posts.
 
-![](3-figures/plot-heatmap-of-positively-rated-unique-post-ratios-per-account.png)
+![](./3-figures/plot-heatmap-of-positively-rated-unique-post-ratios-per-account.png)
 
 While accounts of the unsuccessful strategies were exposed to more unique posts,
 the figure above shows that
 if considering only unique posts,
 successful strategies still saw a higher ratio of preference-aligned posts.
 
-![](3-figures/plot-positive-post-counts-heatmap-per-account.png)
+![](./3-figures/plot-positive-post-counts-heatmap-per-account.png)
 
 The figure above shows the number of positively-rated unique posts.
 From this figure,
@@ -114,6 +116,29 @@ That is,
 consider there are $N^{>0}_\text{Discover}$ posts in Discover's ranking pool,
 strategies that have a higher positively-rated unique post count $N^{>0}_s$
 would have a higher retreival rate ${N^{>0}_s} / {N^{>0}_\text{Discover}}$
+
+![](./3-figures/plot-stacked-bars-of-unique-R-and-stems-of-D-per-strategy.png)
+
+The figure above shows the average ratio of positively-rated unique posts to unique posts
+for accounts in each strategy.
+Comparing to the Null strategy,
+the ratio of Cocktail is +29 percentage points higher,
+followed by rLrM (wide)'s +27 percentage points.
+Noticed that
+while the order is different
+from that of the average ratio of positive-rated posts in feeds for accounts in each strategy,
+the overall trend persists:
+Bi-directional signaling strategies have higher ratio than uni-directinoal strategies.
+The strategies rM, iL, iR, iC, iQ, and iX saw strong improvement
+while the rest saw limited change.
+Interestingly,
+while the post-level positively rated ratio is lower than the feed-level postive-rating ratio
+for most strategies,
+the opposite holds for iS and cI.
+It is likely that their effect on signaled posts,
+i.e., suppressing them from reappearing in future feeds,
+effectively lowers their feed-level postive-rating ratio
+in comparison to other signal types that do not prevent signaled posts from reappearing.
 
 ## What were the effect of the 12 preferences?
 
