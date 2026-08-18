@@ -53,13 +53,13 @@ CONDITIONS = [PUBLIC_ACCOUNT, *sorted(KNOWN_BASELINE_PREFIXES), *STRATEGIES]
 CONDITION_LABELS = {
     PUBLIC_ACCOUNT: "Public",
     "0-0": "Null",
-    "0-rM": r"rM {\small (random)}",
-    "rLN3": r"rL {\small (wide)}",
-    "rLN1": r"rL {\small (wider)}",
-    "rMN3": r"rM {\small (wide)}",
-    "rMN1": r"rM {\small (wider)}",
-    "rLrMN3": r"rLrM {\small (wide)}",
-    "rLrMN1": r"rLrM {\small (wider)}",
+    "0-rM": "rM\n" r"{\small (random)}",
+    "rLN3": "rL\n" r"{\small (wide)}",
+    "rLN1": "rL\n" r"{\small (wider)}",
+    "rMN3": "rM\n" r"{\small (wide)}",
+    "rMN1": "rM\n" r"{\small (wider)}",
+    "rLrMN3": "rLrM\n" r"{\small (wide)}",
+    "rLrMN1": "rLrM\n" r"{\small (wider)}",
     "all": r"{\small Cocktail}",
 }
 
@@ -136,11 +136,11 @@ def plot_heatmap(ratios: pd.DataFrame, output: Path) -> None:
         for prefcode in PREF_CODES
         for replica in range(N_REPLICAS)
     ]
-    ax.set_xticks(range(n_cols), xticklabels, fontsize=9)
+    ax.set_xticks(range(n_cols), xticklabels, fontsize=10)
     ax.set_yticks(
         range(len(CONDITIONS)),
         [CONDITION_LABELS.get(c, c) for c in CONDITIONS],
-        fontsize=9,
+        fontsize=10,
     )
     ax.set_xlim(-0.5, n_cols - 0.5)
     ax.set_ylim(-0.5, len(CONDITIONS) - 0.5)
@@ -157,7 +157,7 @@ def plot_heatmap(ratios: pd.DataFrame, output: Path) -> None:
     ]
     ax.legend(
         handles=handles,
-        fontsize=9,
+        fontsize=10,
         ncol=len(handles),
         loc="lower center",
         bbox_to_anchor=(0.5, 1.0),
