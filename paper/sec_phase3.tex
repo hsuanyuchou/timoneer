@@ -213,7 +213,7 @@ Therefore,
 in terms of diversity of user intent,
 we have at most eight.
 
-\subsection{Phase~3 Results}
+\subsection{Identifying 14 signaling strategies that better align feeds with preference}
 
 To evaluate the effect of the \num{21} signaling strategies,
 we treat the \emph{Null} group (no signal sent) as baseline
@@ -292,3 +292,48 @@ namely \emph{rLrM (wide)},
 followed by \emph{rLrM (wider)},
 all of which combine multiple signal types,
 had gains ranging from 32 to 40 percentage points.
+
+\subsection{Discover preference-aligned posts}
+
+New users are asked to provide their birthdays
+when they sign up for new accounts via the client by Bluesky PBC,
+which we believe is required per age-related regulations.
+Additionally,
+users can optionally specify interests,
+follow suggested users,
+and pin suggested feeds.
+We recognize the first two as common methods to solve the cold start problem for recommender systems.
+With the collected information,
+initial user profiles can be built to give better recommendations to new users
+before recommender systems can make decisions based on user history.
+Note that we created experiment accounts on our own PDS.
+Therefore,
+none of the accounts specified interests or followed other accounts.
+This was intentional as our goal is to solely rely on feedback signals to steer recommendations.
+
+Some recommender systems are known to have explorational content as part of the recommendations
+so as to explore user's attitude toward some category that is not part of the user's profile%
+~\cite{vombatkere_tiktok_2024}.
+By counting the number of posts each account received,
+\[
+      \#\left(
+      u(x_a)
+      \right)
+      = \left|
+      \left\{
+      u(x_{p(a), s(a), t, l})
+      \right\}
+      \right|
+\]
+we can evaluate whether Discover does this.
+
+\[
+      \#\left(
+      u(x_a) \mid y_a > 0
+      \right)
+      = \left|
+      \left\{
+      u(x_{p(a), s(a), t, l}) \mid y_{p(a), s(a), t, l} > 0
+      \right\}
+      \right|
+\]

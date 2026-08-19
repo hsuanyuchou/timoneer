@@ -1,1 +1,31 @@
-Hi
+Algorithmic recommendations have gradually become the centrepiece of social networking services.
+While service providers are known to collect user data in the name of enhancing user experience,
+their recommender systems remain as black boxes to users who wish to influence their feeds.
+Bluesky,
+as a Twitter-like microblogging social media service
+built on the open AT Protocol,
+publishes a lexicon of 12 user--feed interaction signals.
+The complete list of feedback signals presents an opportunity to audit its recommendation algorithm.
+We ran controlled experiments to first detect whether the algorithm responds to any of the signals,
+and then we further examined how the recommendations shift as we send signals targeting preference-aligned posts.
+We found that
+(1) The feed does respond to signals.
+For 11 out of the 12 signals,
+the recommendations significantly differed,
+compared to control group which did not send any signal.
+(2) Users may be able to steer the feed to see more preference-aligned content.
+Engagement signals,
+namely \emph{Likes}, \emph{Reposts}, \emph{Replies}, \emph{Quotes}, and \emph{Shares},
+steered as well as \emph{Show More Like This},
+the positive preference signal dedicated to express interest in similar content.
+On the other hand,
+steering results were inconclusive
+for the negative preference signal \emph{Show Less Like This} and the behavioral signals,
+e.g., \emph{Clicks}.
+Moreover,
+(3) we achieve better steering results combining both positive and negative signals.
+Our best steering strategy,
+on average increased the share of preference-aligned posts from 9\% to 49\%.
+However,
+(4) while steering was possible for 10 out of the 12 preferences,
+all of our steering strategies failed for two preferences.
