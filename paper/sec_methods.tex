@@ -1,32 +1,42 @@
 \section{Methodology}
+\label{sec:methods}
 
-We investigate feed personalization on Bluesky through a two-phase experimental study.
-Phase 1 characterizes how Bluesky's Discover feed responds to the individual interaction signals defined in the AT Protocol.
-Phase 2 evaluates whether automated systems can steer feeds toward user preferences by strategically selecting and sending signals.
-We developed Timoneer%
-\footnote{\url{https://gitlab.oit.duke.edu/hychou/timoneer}},
-a system to orchestrate bot accounts for systematic feed auditing.
+Discover,
+the algorithmic feed operated by Bluesky~PBC,
+% and that accounts created through its client subscribe to by default,
+is the second-most used feed on the network%
+\footnote{%
+	According to Alex Benzer,
+	Head of Product at Bluesky PBC,
+	\say{about 31\% of post views in feeds happen in Discover,}
+	second to the chronological feed \emph{Following} at 60\%.
+	\url{https://bsky.app/profile/alexbenzer.com/post/3msiv5h6bf22j}%
+},
+following the reverse-chronological feed.
+Although Bluesky PBC publishes the lexicon defining user--feed interaction signals
+% [ ] cite the lexicon
+and releases the source code of its client application,
+% [ ] cite the client
+the inner workings of Discover,
+e.g., what it does with signals once they arrive,
+remain unknown to the public.
 
-% \subsection{Infrastructure: Timoneer}
+Taking the black box approach to analyze Discover,
+we create bot accounts that request feeds and send signals back.
+This way,
+we can observe how its outputs (i.e., the feeds) change
+as we manipulate the inputs (i.e., the signals).
+We description our methodology in this section.
+% ...
+% we provide an overview of the black box,
+% its inputs and outputs,
+% and describe the tool kit that we used to conducted the two experiments.
 
-% Timoneer orchestrates multiple bot accounts to observe and interact with Bluesky feeds.
-% The system performs two core functions:
-% (1) fetching personalized feed data from authenticated accounts and
-% (2) transmitting AT Protocol interaction signals to feed service providers.
-% The 12 interaction signals supported by the AT Protocol include:
-% requestLess,
-% requestMore,
-% clickthroughItem,
-% clickthroughAuthor,
-% clickthroughReposter,
-% clickthroughEmbed,
-% interactionSeen,
-% interactionLike,
-% interactionRepost,
-% interactionReply,
-% interactionQuote,
-% and interactionShare.
-% Each bot account operates on a scheduled interval (configurable per experiment),
-% logging all feed snapshots and interactions as JSONL for downstream analysis.
-% The system is available as open-source software%
-% \footnote{\url{https://gitlab.oit.duke.edu/hychou/timoneer}}.
+% We introduce our experimental setup (\S\ref{sec:methods-timoneer}),
+% the input that we manipulate
+% the 12 signal types it writes to (\S\ref{sec:methods-channel}),
+% the instrument we use to decide whether a post matches a user preference
+% (\S\ref{sec:methods-rating}),
+% the evidence that this instrument approximates human judgment
+% (\S\ref{sec:methods-validation}),
+% and the preferences we steer toward (\S\ref{sec:methods-preferences}).
