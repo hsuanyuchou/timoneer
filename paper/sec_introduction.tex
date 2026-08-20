@@ -1,6 +1,147 @@
 \section{Introduction}
 
+Algorithmic content recommendation has become
+the dominant paradigm for social networking services%
+~\cite{narayanan_understanding_2023}.
+Platforms have been well-known to leverage
+engagement signals
+(such as \emph{Likes}, \emph{Comments}, \emph{Quotes} and \emph{Reposts})
+and behavioral signals
+(such as \emph{Clicks}, \emph{Time spent}, and \emph{Watch-through rate})
+to improve the quality of their recommender systems%
+~\cite{li_beyond_2025,narayanan_understanding_2023}.
+Increasingly,
+preference signals have also been adopted
+to allow users to influence the recommendations
+by expressing their approval or disapproval of a recommendation
+or even directly specifying their preferences in natural language.
+For example,
+% [ ] TODO: check if twitter has any as Bluesky is closer to twitter
+the \emph{Interested} and \emph{Not interested} buttons on Facebook%
+\footnote{\url{https://www.facebook.com/help/231515559920930/}}
+and Instagram%
+\footnote{\url{https://about.instagram.com/blog/tips-and-tricks/control-your-instagram-feed}},
+the \emph{Not interested} and \emph{Don't recommend channel} buttons on YouTube%
+\footnote{\url{https://support.google.com/youtube/answer/6342839}},
+and the \emph{Dear Algo} feature on Threads%
+\footnote{\url{https://about.fb.com/news/2026/02/threads-dear-algo/}}.
+
+Prior auditing work studing these signals on centralized platforms%
+~\cite{liu_how_2024,vombatkere_tiktok_2024,haroon_auditing_2023}
+has been limited to the set of known signals.
+Bluesky~\cite{kleppmann_bluesky_2024} is unique
+in making its entire signal vocabulary explicit and public,
+defining 12 signals spanning preference signals
+(i.e., \texttth{requestMore} and \texttth{requestLess}),
+behavioral signals,
+(e.g., \texttth{interactionSeen}, \texttth{clickthroughItem}, \texttth{clickthroughAuthor}, ...),
+and engagement signals
+(e.g., \texttth{interactionLike}, \texttth{interactionReply}, ...)
+in an open protocol specification.
+% [ ] TODO: verify no prior work has audited a platform with a fully open, enumerated signal vocabulary
+Yet it remains unknown
+if and which of these signals actually affect the algorithmic feed,
+or whether users can steer their feeds toward only including content aligned with their preferences.
+
+Prior studies have approached user control from two directions.
+\emph{Auditing studies} reverse-engineer implicit signals on centralized platforms,
+but they cannot enumerate the full signal space because the vocabulary is proprietary.
+\emph{Client-side tools}
+such as Bonsai~\cite{el_malki_bonsai_2026}
+and Alexandria~\cite{kolluri_alexandria_2026}
+patch the user's view by re-ranking or replacing content in a local layer,
+but do not alter what the recommendation system itself produces.
+% [ ] TODO: This only describes Alexandria and not Bonsai.
+Neither approach closes the loop:
+auditing observes the system without steering it;
+client-side tools manipulate the view without changing the source.
+% We take a third approach%
+% ---\emph{closed-loop signal steering}---%
+% sending the platform's own interaction signals%
+% to drive the recommendation engine directly toward a user preference.
+% This is possible on Bluesky because its signal vocabulary is open and enumerated;
+% on platforms where signals are undocumented,
+% the same approach in principle applies to any interaction signal
+% the platform accepts
+% (e.g., likes, skips, explicit ``not interested''),
+% but the audit would be inherently incomplete.
+
+We ask two empirical questions in this work:
+\textbf{(1)
+      Which of the 12 signals change the feeds served by Discover,
+      the algorithmic feed on Bluesky,
+      and by what mechanism?}
+\textbf{(2)
+      Given a natural-language preference,
+      which signaling strategy best aligns the feed?}
+We designed two controlled experiments to investigate these questions.
+First,
+we created 65 bot accounts to characterize the effect of the 12 signal types.
+Specifically,
+we configured five accounts to establish the baseline by periodically fetching feeds.
+At the same time,
+we orchestrated five accounts for each signal types to periodically send the assigned signal type
+in addition to fetching feeds.
+We then compared the feeds received by the treatment groups against the baseline feeds.
+Second,
+once we confirmed that Discover reacted to signals,
+we created another 726 bot accounts to audit the effect of preference-guided signaling.
+Particularly,
+we devised 20 signaling strategies
+and guided the signals with 12 feed preferences.
+We constructed two control groups%
+---%
+accounts in the \emph{Null} group passively fetch feeds
+while accounts in the \emph{Random} group randomly select posts to signal.
+Each treatment account fetched feeds,
+selected target posts according to the assigned preference,
+and sends signals following the designated strategy.
+
+% % and built Timoneer%
+% % \footnote{\url{https://gitlab.oit.duke.edu/hychou/timoneer}},
+% % a toolkit to orchestrate bot accounts that
+% % read personalized feeds,
+% % identify the most preference-aligned post using a large language model (LLM),
+% % and send targeted interaction signals.
+% We treat the recommendation system as a black box
+% and characterize its response as a function of signal type and targeting strategy.
+% In Phase 1,
+% we characterize how Bluesky's Discover feed responds to each of the 12 signals,
+% establishing causal relationships between signals and feed personalization.
+% In Phase 2,
+% we test whether LLM-guided signaling can steer feeds toward natural-language preferences,
+% and characterize the structure of the resulting personalization.
+
+Our work makes the following contributions:
+\begin{itemize}[leftmargin=*]
+      \item To the best of our knowledge,
+            we are the first to audit an algorithmic feed
+            with a full user--feed interaction signal lexicon published,
+            enabling complete characterization of the signal space.
+      \item We characterize the causal effect of 11 out of 12 signals.
+            While one of the signal simply acts as a read receipt to prevent duplicated serving,
+            the rest triggers changes the composition of post annotations tagged by Discover.
+      \item We discover that engagement signals steer as well as the dedicated positive preference signal,
+            and that the best strategies are those that combines both positive and negative preference signals.
+      \item We show that preference-guided signaling can drive feeds to contain higher ratios of aligned content.
+            In our experiment,
+            our best signaling strategy on average increased the share of preference-aligned content up to 49\%,
+            compared to the 8.8\% baseline with no signal sent.
+            % \item We establish a baseline for platform-native explicit signal steering,
+            %       showing both the extent of algorithmic agency Bluesky users have
+            %       and where the ceiling lies,
+            %       enabling principled comparison across recommendation system architectures.
+\end{itemize}
+
+The remainder of this paper is organized as follows.
+Section~2 reviews related work on algorithm auditing and user-controlled content curation.
+Section~3 describes our experimental methodology and the Timoneer infrastructure.
+Sections~4 and~5 present experiments designed to answer our two research questions, respectively.
+Section~6 is discussions and ethical considerations,
+and Section~7 concludes.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 % OLD OPENING (algorithm auditing framing):
 % Algorithmic content recommendation has become the dominant paradigm for social media platforms~\cite{narayanan_understanding_2023}.
 % Prior research has extensively studied how centralized platforms
@@ -48,117 +189,3 @@
 % This design raises an empirical question that remains unexplored:
 % \emph{Using standardized interaction signals from subscribers,
 %     can feeds in the decentralized marketplace match the personalization effectiveness of centralized platform feeds?}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-Algorithmic content recommendation has become
-the dominant paradigm for social media platforms%
-~\cite{narayanan_understanding_2023}.
-Platforms have been well-known to leverage
-engagement signals
-(such as \emph{Likes}, \emph{Comments}, \emph{Quotes} and \emph{Reposts})
-and implicit behavioral signals
-(such as \emph{Clicks}, \emph{Time spent}, and \emph{Watch-through rate})
-to improve the quality of their recommendation systems%
-~\cite{li_beyond_2025,narayanan_understanding_2023}.
-Increasingly,
-explicit preference signals have also been adopted
-to allow users to influence the recommendations.
-For example,
-% [ ] TODO: check if twitter has any
-the \emph{Interested} and \emph{Not interested} buttons on Facebook%
-\footnote{\url{https://www.facebook.com/help/231515559920930/}}
-and Instagram%
-\footnote{\url{https://about.instagram.com/blog/tips-and-tricks/control-your-instagram-feed}},
-the \emph{Not interested} and \emph{Don't recommend channel} buttons on YouTube%
-\footnote{\url{https://support.google.com/youtube/answer/6342839}},
-and the \emph{Dear Algo} feature on Threads%
-\footnote{\url{https://about.fb.com/news/2026/02/threads-dear-algo/}}.
-
-Prior auditing work studing these signals on centralized platforms%
-~\cite{liu_how_2024,vombatkere_tiktok_2024,haroon_auditing_2023}
-has been limited to the set of known signals.
-Bluesky~\cite{kleppmann_bluesky_2024} is unique
-in making its entire signal vocabulary explicit and public,
-defining 12 signals spanning preference signals
-(e.g., \texttth{requestMore} and \texttth{requestLess}),
-behavioral signals,
-(\texttth{interactionSeen}, \texttth{clickthroughItem}, \texttth{clickthroughAuthor}, ...),
-and engagement signals
-(\texttth{interactionLike}, \texttth{interactionReply}, ...)
-in an open protocol specification.
-% [ ] TODO: verify no prior work has audited a platform with a fully open, enumerated signal vocabulary
-Yet it remains unknown
-which of these signals actually affect the recommendation systems,
-and how effectively a user can steer their feed toward their preferences.
-
-% (In this paper,
-% we use \emph{feed service provider} to refer to services implementing recommendation algorithms,
-% and \emph{feed} to refer to the personalized content stream they produce.)
-Prior studies have approached user control from two directions.
-\emph{Auditing studies} reverse-engineer implicit signals on centralized platforms,
-but they cannot enumerate the full signal space because the vocabulary is proprietary.
-\emph{Client-side tools}
-such as Bonsai~\cite{el_malki_bonsai_2026}
-and Alexandria~\cite{kolluri_alexandria_2026}
-patch the user's view by re-ranking or replacing content in a local layer,
-but do not alter what the recommendation system itself produces.
-% [ ] TODO: This only describes Alexandria and not Bonsai.
-Neither approach closes the loop:
-auditing observes the system without steering it;
-client-side tools manipulate the view without changing the source.
-% We take a third approach%
-% ---\emph{closed-loop signal steering}---%
-% sending the platform's own interaction signals%
-% to drive the recommendation engine directly toward a user preference.
-% This is possible on Bluesky because its signal vocabulary is open and enumerated;
-% on platforms where signals are undocumented,
-% the same approach in principle applies to any interaction signal
-% the platform accepts
-% (e.g., likes, skips, explicit ``not interested''),
-% but the audit would be inherently incomplete.
-
-We ask two empirical questions in this work:
-\textbf{(1)
-      Which of the 12 publicly defined Bluesky signals affect the algorithmic feed, and by how much?}
-\textbf{(2)
-      Can users steer their feeds toward stated natural-language preferences using these signals?}
-We investigate these questions through a two-phase experimental study using Timoneer%
-\footnote{\url{https://gitlab.oit.duke.edu/hychou/timoneer}},
-a system that orchestrates bot accounts to
-read personalized feeds,
-identify the most preference-aligned post using a large language model (LLM),
-and send targeted interaction signals.
-We treat the recommendation system as a black box
-and characterize its response as a function of signal type and targeting strategy.
-In Phase 1,
-we characterize how Bluesky's Discover feed responds to each of the 12 signals,
-establishing causal relationships between signals and feed personalization.
-In Phase 2,
-we test whether LLM-guided signaling can steer feeds toward natural-language preferences,
-and characterize the structure of the resulting personalization.
-
-Our work makes the following contributions:
-\begin{itemize}[leftmargin=*]
-      \item We provide the first audit of a platform with a fully public, enumerated interaction signal vocabulary,
-            enabling complete characterization of the signal space rather than partial inference.
-            % [ ] TODO: verify no prior work has audited a platform with a fully open signal vocabulary
-      \item We characterize the causal effect of all 12 Bluesky signals:
-            11 of 12 produce statistically significant feed composition changes (\(p \le 0.01\)),
-            with five signal families distinguishable by mechanism and effect magnitude.
-      \item We show that LLM-guided closed-loop steering drives best-of-feed alignment
-            to 0.65--0.95 across three diverse preferences,
-            while full-feed alignment remains at 0.2--0.55---revealing that
-            explicit signal steering personalizes \emph{part} of the feed rather than the feed as a whole.
-      \item We establish a baseline for platform-native explicit signal steering,
-            showing both the extent of algorithmic agency Bluesky users have
-            and where the ceiling lies,
-            enabling principled comparison across recommendation system architectures.
-\end{itemize}
-
-The remainder of this paper is organized as follows.
-Section~2 reviews related work on algorithm auditing and user-controlled content curation.
-Section~3 describes our experimental methodology and the Timoneer infrastructure.
-Sections~4 and~5 present results from Phase 1 and Phase 2 experiments, respectively.
-Section~6 discusses implications for decentralized social media and compares our findings to centralized platform baselines.
-Section~7 addresses ethical considerations,
-and Section~8 concludes.
