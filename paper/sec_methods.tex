@@ -12,7 +12,10 @@ is the second-most used feed on the network%
 	second to the chronological feed \emph{Following} at 60\%.
 	\url{https://bsky.app/profile/alexbenzer.com/post/3msiv5h6bf22j}%
 },
-following the reverse-chronological feed.
+following the reverse-chronological feed%
+\footnote{%
+	Users signed up through Bluesky~PBC's client subscribe to this two feeds by default.%
+}.
 Although Bluesky PBC publishes the lexicon defining user--feed interaction signals
 % [ ] cite the lexicon
 and releases the source code of its client application,
@@ -21,22 +24,9 @@ the inner workings of Discover,
 e.g., what it does with signals once they arrive,
 remain unknown to the public.
 
-Taking the black box approach to analyze Discover,
+Taking the black-box approach to analyze Discover,
 we create bot accounts that request feeds and send signals back.
 This way,
 we can observe how its outputs (i.e., the feeds) change
 as we manipulate the inputs (i.e., the signals).
-We description our methodology in this section.
-% ...
-% we provide an overview of the black box,
-% its inputs and outputs,
-% and describe the tool kit that we used to conducted the two experiments.
-
-% We introduce our experimental setup (\S\ref{sec:methods-timoneer}),
-% the input that we manipulate
-% the 12 signal types it writes to (\S\ref{sec:methods-channel}),
-% the instrument we use to decide whether a post matches a user preference
-% (\S\ref{sec:methods-rating}),
-% the evidence that this instrument approximates human judgment
-% (\S\ref{sec:methods-validation}),
-% and the preferences we steer toward (\S\ref{sec:methods-preferences}).
+We describe our methodology in this section.
