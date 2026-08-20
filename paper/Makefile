@@ -22,10 +22,10 @@ sync_relabel = sed \
 all: $(target)
 
 $(target): $(srcs)
-	pdflatex $(srcs)
+	pdflatex main.tex
 	bibtex main
-	pdflatex $(srcs)
-	pdflatex $(srcs)
+	pdflatex main.tex
+	pdflatex main.tex
 
 sync:
 	rsync $(rsync_flags) $(source_dir)/ $(target_dir)/
