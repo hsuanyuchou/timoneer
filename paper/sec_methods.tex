@@ -120,3 +120,9 @@ and \texttth{interactionShare} reach Discover only.
 \texttth{interactionSeen} is the exception,
 forwarded to third-party feeds as well
 because a feed can already infer it from pagination requests.
+
+Despite none of these restrictions bind us due to the interoperable ecosystem design,
+Discover is the one feed that receives all \num{12} signal types on a regular basis.
+We therefore settle on Discover as our audit target,
+so that every signal we send
+is one that an ordinary user could have produced.
