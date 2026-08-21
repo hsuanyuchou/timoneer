@@ -6,15 +6,15 @@ the algorithmic feed operated by Bluesky~PBC,
 % and that accounts created through its client subscribe to by default,
 is the second-most used feed on the network%
 \footnote{%
-	According to Alex Benzer,
-	Head of Product at Bluesky PBC,
-	\say{about 31\% of post views in feeds happen in Discover,}
-	second to the chronological feed \emph{Following} at 60\%.
-	\url{https://bsky.app/profile/alexbenzer.com/post/3msiv5h6bf22j}%
+  According to Alex Benzer,
+  Head of Product at Bluesky PBC,
+  \say{about 31\% of post views in feeds happen in Discover,}
+  second to the chronological feed \emph{Following} at 60\%.
+  \url{https://bsky.app/profile/alexbenzer.com/post/3msiv5h6bf22j}%
 },
 following the reverse-chronological feed%
 \footnote{%
-	Users signed up through Bluesky~PBC's client subscribe to this two feeds by default.%
+  Users signed up through Bluesky~PBC's client subscribe to this two feeds by default.%
 }.
 Although Bluesky PBC publishes the lexicon defining user--feed interaction signals
 % [ ] cite the lexicon
@@ -48,7 +48,7 @@ and users lack a direct channel to convey their content preference to feed servi
 The client became the only party that sees
 what a user scrolls past, clicks through, or dwells on.
 
-The \texttth{app.bsky.feed.sendInteractions} endpoint design closes the gap.
+The design of the \texttth{app.bsky.feed.sendInteractions} endpoint closes the gap.
 When a user clicks the \say{Show more like this} button
 targeting a post served by a feed,
 the client knows to send this feedback to the feed operator on the user's behalf.
@@ -62,12 +62,44 @@ so that the feed can attribute the feedback to its own stated reason for the rec
 \input{tab_signals}
 
 The \texttth{app.bsky.feed.defs} lexicon defines \num{12} event types.
-We list their full name and descriptions in Table~\ref{tab:signals}.
-They fall into three families:
-two \texttth{request*} signals
-that a user raises deliberately
-via the \say{show more/less like this} menu items,
-four \texttth{clickthrough*} signals
-that report where in a post the user navigated,
-and six \texttth{interaction*} signals
-that report a post being seen, liked, reposted, replied to, quoted, or shared.
+We list their full name and descriptions%
+\footnote{%
+  The descriptions are quoted from the \texttth{app.bsky.feed.defs} lexicon.
+  We did not take them at face value.
+  Instead,
+  we traced the source code
+  (\url{https://github.com/bluesky-social/social-app/blob/main/src/state/feed-feedback.tsx}
+  last accessed at commit \texttth{34f38c8})
+  % but I see 9fe0084 ?
+  of Bluesky PBC's client
+  and set up our own test feed
+  to confirm what actually triggers each signal.
+  We also confirmed that
+  the \texttth{feedContext} and \texttth{reqId} values
+  we attached to posts come back unmodified.
+}
+in Table~\ref{tab:signals}.
+Based on the intended audience of the user's action,
+we can classify the signals into three categories:
+Two \emph{preference signals}
+\texttth{requestMore} and \texttth{requestLess}
+are directed at the feed operators.
+Four \emph{engagement signals},
+\texttth{interactionLike},
+\texttth{interactionRepost},
+\texttth{interactionReply},
+and \texttth{interactionQuote},
+are intended for other users.
+The rest six are \emph{behavioral signals} with no intended audience:
+\texttth{interactionSeen},
+the four \texttth{clickthrough*} events,
+and \texttth{interactionShare}.
+Scrolling a post into view,
+tapping into its author, its reposter, or its embedded media,
+opening the client's share menu,
+or copying the link to a post,
+although happens to be in a position that the client can observe,
+is not an act of communication,
+but merely a byproduct of reading and navigating.
+
+Who the intended audience is entails the privacy expectation.
