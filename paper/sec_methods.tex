@@ -30,3 +30,44 @@ This way,
 we can observe how its outputs (i.e., the feeds) change
 as we manipulate the inputs (i.e., the signals).
 We describe our methodology in this section.
+
+\subsection{Inputs: The 12 Interaction Signals}
+\label{sec:methods-signals}
+
+Designed to be decentralized,
+Bluesky decouples the core functions of a social networking service
+into interoperable parts.~\cite{kleppmann_bluesky_2024}
+Not only can users read content via any front-end client of their choice,
+in addition to the feeds operated by Bluesky PBC,
+users can also operate their own feeds
+or subscribe to third-party feeds.
+However,
+this decoupling means that
+feed service providers do not have direct access to users' interaction data
+and users lack a direct channel to convey their content preference to feed service providers.
+The client became the only party that sees
+what a user scrolls past, clicks through, or dwells on.
+
+The \texttth{app.bsky.feed.sendInteractions} endpoint design closes the gap.
+When a user clicks the \say{Show more like this} button
+targeting a post served by a feed,
+the client knows to send this feedback to the feed operator on the user's behalf.
+In addition to the type of event
+(in this case, \texttth{requestMore})
+and the URI of the post,
+the client also passes on the \texttth{feedContext} and \texttth{reqId} of the post,
+which are part of the meta data the feed serves along with each post,
+so that the feed can attribute the feedback to its own stated reason for the recommendation.
+
+\input{tab_signals}
+
+The \texttth{app.bsky.feed.defs} lexicon defines \num{12} event types.
+We list their full name and descriptions in Table~\ref{tab:signals}.
+They fall into three families:
+two \texttth{request*} signals
+that a user raises deliberately
+via the \say{show more/less like this} menu items,
+four \texttth{clickthrough*} signals
+that report where in a post the user navigated,
+and six \texttth{interaction*} signals
+that report a post being seen, liked, reposted, replied to, quoted, or shared.
