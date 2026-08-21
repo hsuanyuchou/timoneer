@@ -102,4 +102,21 @@ although happens to be in a position that the client can observe,
 is not an act of communication,
 but merely a byproduct of reading and navigating.
 
-Who the intended audience is entails the privacy expectation.
+The intended audience entails the privacy expectation of each action,
+and therefore the signals that are triggered.
+We briefly share the set of signals Bluesky PBC's client shares or does not share with third-party feeds
+and their reasoning as follows:
+Preference signals,
+as the only kind the user knowingly emits,
+are forwarded to both Bluesky PBC's Discover and third-party feeds.
+Engagement signals are already public records
+that any feed operator can read without being told;
+forwarding them adds only the fact
+that the engagement happened while the user was reading that feed.
+Behavioral signals have no such public counterpart,
+and hence the client withholds most of them from feeds it does not operate:
+the four \texttth{clickthrough*} events
+and \texttth{interactionShare} reach Discover only.
+\texttth{interactionSeen} is the exception,
+forwarded to third-party feeds as well
+because a feed can already infer it from pagination requests.
