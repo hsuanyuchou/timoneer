@@ -40,10 +40,13 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\usepackage{amsmath}  % \implies
+\usepackage{amssymb}  % \checkmark
+\usepackage{booktabs}  % \toprule \midrule \bottomrule
 % \usepackage{csquotes}  % \textquote, \begin{displayquote}
 \usepackage{dirtytalk}  % \say
 \usepackage{enumitem}  % \begin{itemize}
-\setlist{leftmargin=*}
+% \setlist{leftmargin=*}
 % \usepackage{graphicx}
 % \usepackage{listings}  % \begin{lstlisting}[style=mylst]
 % \lstdefinestyle{mylst}{
@@ -62,7 +65,7 @@
 % \usepackage{tabularx}  % \begin{tabularx}
 % \usepackage{xurl}  % Allow \url{} breaks at any alphanumerical character
 
-% Custom texttt command with hyphenation enabled
+% Custom texttt command with a small fontsize and hyphenation enabled
 % E.g., \texttth{requestLess}
 \makeatletter
 \DeclareRobustCommand\ttfamily{%
@@ -163,15 +166,15 @@
 
 \input{sec_introduction}
 % \input{sec_background}
-% \input{sec_methods}
-% \input{sec_response}
-% \input{sec_steering}
+\input{sec_methods}
+\input{sec_response}
+\input{sec_steering}
 % \input{sec_discussion}
 % \input{sec_ethics}
 % \input{sec_conclusion}
 
-% \appendix
-% \input{sec_appendix}
+\appendix
+\input{sec_appendix}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
