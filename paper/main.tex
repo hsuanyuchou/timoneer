@@ -38,6 +38,46 @@
 /TemplateVersion (2026.1)
 }
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \usepackage{csquotes}  % \textquote, \begin{displayquote}
+\usepackage{dirtytalk}  % \say
+\usepackage{enumitem}  % \begin{itemize}
+\setlist{leftmargin=*}
+% \usepackage{graphicx}
+% \usepackage{listings}  % \begin{lstlisting}[style=mylst]
+% \lstdefinestyle{mylst}{
+%   numberstyle=\ttfamily\tiny\color{gray},  % Line number style
+%   basicstyle=\ttfamily\footnotesize,
+%   breaklines=true,
+%   numbers=left,   % Line numbers
+%   numbersep=1em,  % Distance from code
+%   tabsize=4,
+%   frame=single,
+% }
+% \usepackage{seqsplit}  % \seqsplit{} Split long sequences of letters
+\usepackage{siunitx}  % \num % \begin{tabular}{S}
+\sisetup{group-separator = {,}}
+% \usepackage{subcaption}  % \begin{subfigure}
+% \usepackage{tabularx}  % \begin{tabularx}
+% \usepackage{xurl}  % Allow \url{} breaks at any alphanumerical character
+
+% Custom texttt command with hyphenation enabled
+% E.g., \texttth{requestLess}
+\makeatletter
+\DeclareRobustCommand\ttfamily{%
+  \not@math@alphabet
+  \ttfamily\mathtt
+  \fontfamily\ttdefault\selectfont
+  \small
+  \hyphenchar\font=-1\relax}
+\makeatother
+\DeclareTextFontCommand{\texttth}{\ttfamily\hyphenchar\font=45\relax}
+
+\newcommand{\todo}[1]{{\color{orange} #1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 % DISALLOWED PACKAGES
 % \usepackage{authblk} -- This package is specifically forbidden
 % \usepackage{balance} -- This package is specifically forbidden
@@ -121,7 +161,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% \input{sec_introduction}
+\input{sec_introduction}
 % \input{sec_background}
 % \input{sec_methods}
 % \input{sec_response}
@@ -135,7 +175,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% \bibliography{zotero}
+\bibliography{zotero}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

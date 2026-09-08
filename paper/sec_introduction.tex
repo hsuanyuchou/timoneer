@@ -26,7 +26,7 @@ the \emph{Not interested} and \emph{Don't recommend channel} buttons on YouTube%
 and the \emph{Dear Algo} feature on Threads%
 \footnote{\url{https://about.fb.com/news/2026/02/threads-dear-algo/}}.
 
-Prior auditing work studing these signals on centralized platforms%
+Prior auditing work studying these signals on centralized platforms%
 ~\cite{liu_how_2024,vombatkere_tiktok_2024,haroon_auditing_2023}
 has been limited to the set of known signals.
 Bluesky~\cite{kleppmann_bluesky_2024} is unique
@@ -68,19 +68,19 @@ client-side tools manipulate the view without changing the source.
 
 We ask two empirical questions in this work:
 \textbf{(1)
-      Which of the 12 signals change the feeds served by Discover,
-      the algorithmic feed on Bluesky,
-      and by what mechanism?}
+  Which of the 12 signals change the feeds served by Discover,
+  the algorithmic feed on Bluesky,
+  and by what mechanism?}
 \textbf{(2)
-      Given a natural-language preference,
-      which signaling strategy best aligns the feed?}
+  Given a natural-language preference,
+  which signaling strategy best aligns the feed?}
 We designed two controlled experiments to investigate these questions.
 First,
 we created 65 bot accounts to characterize the effect of the 12 signal types.
 Specifically,
 we configured five accounts to establish the baseline by periodically fetching feeds.
 At the same time,
-we orchestrated five accounts for each signal types to periodically send the assigned signal type
+we orchestrated five accounts for each signal type to periodically send the assigned signal type
 in addition to fetching feeds.
 We then compared the feeds received by the treatment groups against the baseline feeds.
 Second,
@@ -114,31 +114,32 @@ and sends signals following the designated strategy.
 
 Our work makes the following contributions:
 \begin{itemize}[leftmargin=*]
-      \item To the best of our knowledge,
-            we are the first to audit an algorithmic feed
-            with a full user--feed interaction signal lexicon published,
-            enabling complete characterization of the signal space.
-      \item We characterize the causal effect of 11 out of 12 signals.
-            While one of the signal simply acts as a read receipt to prevent duplicated serving,
-            the rest triggers changes the composition of post annotations tagged by Discover.
-      \item We discover that engagement signals steer as well as the dedicated positive preference signal,
-            and that the best strategies are those that combines both positive and negative preference signals.
-      \item We show that preference-guided signaling can drive feeds to contain higher ratios of aligned content.
-            In our experiment,
-            our best signaling strategy on average increased the share of preference-aligned content up to 49\%,
-            compared to the 8.8\% baseline with no signal sent.
-            % \item We establish a baseline for platform-native explicit signal steering,
-            %       showing both the extent of algorithmic agency Bluesky users have
-            %       and where the ceiling lies,
-            %       enabling principled comparison across recommendation system architectures.
+  \item To the best of our knowledge,
+        we are the first to audit an algorithmic feed
+        with a full user--feed interaction signal lexicon published,
+        enabling complete characterization of the signal space.
+  \item We characterize the causal effect of 11 out of 12 signals.
+        While one of the signals simply acts as a read receipt to prevent duplicated serving,
+        the rest triggers changes the composition of post annotations tagged by Discover.
+  \item We discover that engagement signals steer as well as the dedicated positive preference signal,
+        and that the best strategies are those that combine both positive and negative preference signals.
+  \item We show that preference-guided signaling can drive feeds to contain higher ratios of aligned content.
+        In our experiment,
+        our best signaling strategy on average increased the share of preference-aligned content up to 49\%,
+        compared to the 8.8\% baseline with no signal sent.
+        % \item We establish a baseline for platform-native explicit signal steering,
+        %       showing both the extent of algorithmic agency Bluesky users have
+        %       and where the ceiling lies,
+        %       enabling principled comparison across recommendation system architectures.
 \end{itemize}
 
-The remainder of this paper is organized as follows.
-Section~2 reviews related work on algorithm auditing and user-controlled content curation.
-Section~3 describes our experimental methodology and the Timoneer infrastructure.
-Sections~4 and~5 present experiments designed to answer our two research questions, respectively.
-Section~6 is discussions and ethical considerations,
-and Section~7 concludes.
+The remainder of this paper is organized as follows:
+% Section~\ref{sec:background} reviews related work on algorithm auditing and user-controlled content curation.
+Section~\ref{sec:methods} describes our experimental methodology
+and the Timoneer infrastructure.
+Section~\ref{sec:response} and Section~\ref{sec:steering}
+present experiments designed to answer our two research questions, respectively,
+followed by discussion, ethical considerations, and a conclusion.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
