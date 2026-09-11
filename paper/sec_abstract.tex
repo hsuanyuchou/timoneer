@@ -1,35 +1,42 @@
 Algorithmic recommendations have gradually become the centerpiece of social networking services.
-While service providers are known to collect user data in the name of enhancing user experience,
-their recommender systems remain as black boxes to users who wish to influence their feeds.
-Bluesky,
-as a Twitter-like microblogging social media service
-built on the open AT Protocol,
-publishes a lexicon of twelve user--feed interaction signals.
-The complete list of feedback signals presents an opportunity to audit its recommendation algorithm.
-We ran controlled experiments to first detect whether the algorithm responds to any of the signals,
-and then we further examined how the recommendations shift as we send signals targeting preference-aligned posts.
-We found that
-(1) The feed does respond to signals.
-Ten of the twelve signals shifted the composition of the annotation tags
-Discover attaches to recommended posts.
-Another one,
-although it did not change the annotation makeup,
-acted as a read receipt
-that keeps signaled posts from being served again.
-The last one had no measurable effect whatsoever.
-(2) Users may be able to steer the feed to see more preference-aligned content.
-Engagement signals,
-namely \emph{Likes}, \emph{Reposts}, \emph{Replies}, \emph{Quotes}, and \emph{Shares},
-steered as well as \emph{Show More Like This},
-the positive preference signal dedicated to expressing interest in similar content.
-On the other hand,
-steering results were inconclusive
-for the negative preference signal \emph{Show Less Like This} and the behavioral signals,
-e.g., \emph{Clicks}.
-Moreover,
-(3) we achieve better steering results combining both positive and negative signals.
-Our best steering strategy,
-on average increased the share of preference-aligned posts from 8.8\% to 49\%.
+While levers
+such as the ``Interested'' and ``Not Interested'' buttons
+have increasingly been offered to users,
+little is known about
+whether and how effectively users can steer the recommender systems toward their preference
+using the levers at hand.
+We propose an audit framework:
+first confirm that the recommender causally responds to user feedback,
+and then measure how well the recommendations align with user preferences after steering.
+We validate the framework on Bluesky's Discover feed.
+We picked Bluesky because of its open-sourced lexicon of twelve user--feed interaction signals,
+unlike the opaque proprietary feedback space on most centralized platforms.
+We confirmed that
+Discover reacts to eleven of the twelve signals,
+some of which shift the feed composition while some act as a read receipt.
+Next,
+we utilized a large language model
+to rate posts against twelve feed preferences
+(drawn verbatim from two peer-reviewed user studies on feed personalization)
+for selecting signaling targets.
+At the end,
+we aggregated the ratings
+to compare the feed--preference alignment with and without steering.
+We find that
+although \emph{Show More Like This} is the signal
+Bluesky designates for expressing users' explicit positive interest,
+it steers only as well as the engagement signals
+(i.e., \emph{Likes}, \emph{Reposts}, \emph{Replies}, \emph{Quotes}, and \emph{Shares}),
+which do not necessarily carry the same intent.
+Additionally,
+we observe no measurable steering effect
+from sending \emph{Show Less Like This} alone to the least-aligned post of a feed.
 However,
-(4) while steering was possible for ten out of the twelve preferences,
-all of our steering strategies failed for two preferences.
+combining it with sending \emph{Show More Like This} to the most-aligned post
+outperforms \emph{Show More Like This} alone.
+Most importantly,
+we successfully demonstrate our audit framework,
+showing that
+Bluesky's Discover feed can be steered toward user preferences using the signals it provides:
+compared to an unsteered baseline of 8.8\%,
+our best strategy raised the average share of preference-aligned posts to 49\%.
