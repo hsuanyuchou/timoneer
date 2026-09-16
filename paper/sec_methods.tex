@@ -1,6 +1,8 @@
 \section{Methodology}
 \label{sec:methods}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{Audit Framework}
 \label{sec:methods-framework}
 
@@ -16,14 +18,14 @@ each observed over \(T\) discrete rounds.
 At round \(t\),
 account \(a\) requests its feed and receives an ordered list of \(m\) posts:
 \[
-  F_{a, t} = (x_{a, t, 1}, \cdots, x_{a, t, m}) \in \mathcal{X}^m
+	F_{a, t} = (x_{a, t, 1}, \cdots, x_{a, t, m}) \in \mathcal{X}^m
 \]
 Immediately after observing \(F_{a, t}\),
 the account \(a\),
 following its configured steering strategy \(\pi_a\),
 sends feedback consisting of \(k_{a,t}\) (signal, post) pairs:
 \[
-  H_{a, t} \in (\mathcal{C} \times F_{a, t})^{k_{a,t}}
+	H_{a, t} \in (\mathcal{C} \times F_{a, t})^{k_{a,t}}
 \]
 We denote \( H_{a, t} = \varnothing \) when \( k_{a,t} = 0 \).
 Using the notations above,
@@ -82,131 +84,84 @@ significantly above that of accounts run under \(\pi_0\).
 % how we measure alignment (\S\ref{sec:methods-rating}),
 % and the infrastructure that ties these together (\S\ref{sec:methods-timoneer}).
 
-\subsection{Bluesky's Discover Feed}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Audit Target: Bluesky's Discover Feed}
 \label{sec:methods-bluesky}
 
-Discover,
-the algorithmic feed operated by Bluesky~PBC,
-% and that accounts created through its client subscribe to by default,
-is the second-most used feed on the network%
+Bluesky is a microblogging social networking service
+built on the AT Protocol~\cite{kleppmann_bluesky_2024}.
+Its decentralized design decouples core platform functions
+into interoperable components.
+For example,
+in addition to the first-party application developed by Bluesky Social PBC
+(a public benefit corporation),
+users may access the same underlying content through third-party clients
+(such as Blacksky\footnote{\url{https://blacksky.community/}}).
+Likewise,
+users are not limited to the official built-in feeds.
+they may operate their own feeds or subscribe to feeds provided by third parties
+(such as For You\footnote{\url{at://did:plc:3guzzweuqraryl3rdkimjamk/app.bsky.feed.generator/for-you}}).
+
+Our audit focuses on \emph{Discover},
+an algorithmic feed operated by Bluesky Social PBC.
+Among all the feeds on Bluesky,
+Discover is the second most widely used,
+behind the reverse-chronological \emph{Following} feed.%
 \footnote{%
-  According to Alex Benzer,
-  Head of Product at Bluesky PBC,
-  \say{about 31\% of post views in feeds happen in Discover,}
-  second to the chronological feed \emph{Following} at 60\%.
-  \url{https://bsky.app/profile/alexbenzer.com/post/3msiv5h6bf22j}%
-},
-following the reverse-chronological feed%
-\footnote{%
-  Users signed up through Bluesky~PBC's client subscribe to this two feeds by default.%
+	According to Alex Benzer,
+	Head of Product at Bluesky PBC,
+	\say{about 31\% of post views in feeds happen in Discover,}
+	second to the chronological feed \emph{Following} at 60\%.
+	\url{https://bsky.app/profile/alexbenzer.com/post/3msiv5h6bf22j}%
 }.
-Although Bluesky PBC publishes the lexicon defining user--feed interaction signals
-% [ ] cite the lexicon
-and releases the source code of its client application,
-% [ ] cite the client
-the inner workings of Discover,
-e.g., what it does with signals once they arrive,
-remain unknown to the public.
 
-Taking the black-box approach to analyze Discover,
-we create bot accounts that request feeds and send signals back.
-This way,
-we can observe how its outputs (i.e., the feeds) change
-as we manipulate the inputs (i.e., the signals).
-We describe our methodology in this section.
+Bluesky is particularly well suited to our audit
+because it publicly documents a lexicon of 12 user--feed interaction signals.
+Larger platforms rarely disclose a comparably comprehensive set of feedback signals.
+Moreover,
+these signals are exposed through a shared interface,
+which helps reduce potential confounding that could otherwise arise
+if signals were collected through distinct interaction surfaces or system components.
+We focus on Discover
+because the first-party client transmits the full set of documented signals only to this feed,
+whereas third-party feeds receive a subset.
+Discover therefore provides the broadest available setting
+for evaluating the steerability of Bluesky's documented feedback channel.
 
-\subsection{Inputs: The 12 Interaction Signals}
-\label{sec:methods-signals}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-Designed to be decentralized,
-Bluesky decouples the core functions of a social networking service
-into interoperable parts.~\cite{kleppmann_bluesky_2024}
-Not only can users read content via any front-end client of their choice,
-in addition to the feeds operated by Bluesky PBC,
-users can also operate their own feeds
-or subscribe to third-party feeds.
-However,
-this decoupling means that
-feed service providers do not have direct access to users' interaction data
-and users lack a direct channel to convey their content preference to feed service providers.
-The client became the only party that sees
-what a user scrolls past, clicks through, or dwells on.
+\subsection{Audit Infrastructure: Timoneer}
+\label{sec:methods-timoneer}
 
-The design of the \texttth{app.bsky.feed.sendInteractions} endpoint closes the gap.
-When a user clicks the \say{Show more like this} button
-targeting a post served by a feed,
-the client knows to send this feedback to the feed operator on the user's behalf.
-In addition to the type of event
-(in this case, \texttth{requestMore})
-and the URI of the post,
-the client also passes on the \texttth{feedContext} and \texttth{reqId} of the post,
-which are part of the meta data the feed serves along with each post,
-so that the feed can attribute the feedback to its own stated reason for the recommendation.
+We built Timoneer,
+an open-source toolkit that orchestrates bot accounts against a feed service.
+For each account on each scheduled run,
+Timoneer authenticates against the account's Personal Data Server (PDS),
+requests a feed,
+optionally rates the posts in that feed against an assigned user preference,
+selects target posts according to an assigned signaling strategy,
+and sends the corresponding interaction signals.
+Every feed snapshot,
+every rating,
+and every signal sent is appended to a JSONL log for offline analysis.
 
-\input{tab_signals}
+Target selection is deterministic client-side logic over the ratings,
+which keeps the policy identical across arms
+and makes each arm pre-registerable:
+one rating call per post,
+and arms differ only in the rule applied to the resulting scores.
 
-The \texttth{app.bsky.feed.defs} lexicon defines \num{12} event types.
-We list their full name and descriptions%
-\footnote{%
-  The descriptions are quoted from the \texttth{app.bsky.feed.defs} lexicon.
-  We did not take them at face value.
-  Instead,
-  we traced the source code
-  (\url{https://github.com/bluesky-social/social-app/blob/main/src/state/feed-feedback.tsx}
-  last accessed at commit \texttth{34f38c8})
-  % but I see 9fe0084 ?
-  of Bluesky PBC's client
-  and set up our own test feed
-  to confirm what actually triggers each signal.
-  We also confirmed that
-  the \texttth{feedContext} and \texttth{reqId} values
-  we attached to posts come back unmodified.
-}
-in Table~\ref{tab:signals}.
-Based on the intended audience of the user's action,
-we can classify the signals into three categories:
-Two \emph{preference signals}
-\texttth{requestMore} and \texttth{requestLess}
-are directed at the feed operators.
-Four \emph{engagement signals},
-\texttth{interactionLike},
-\texttth{interactionRepost},
-\texttth{interactionReply},
-and \texttth{interactionQuote},
-are intended for other users.
-The rest six are \emph{behavioral signals} with no intended audience:
-\texttth{interactionSeen},
-the four \texttth{clickthrough*} events,
-and \texttth{interactionShare}.
-Scrolling a post into view,
-tapping into its author, its reposter, or its embedded media,
-opening the client's share menu,
-or copying the link to a post,
-although happens to be in a position that the client can observe,
-is not an act of communication,
-but merely a byproduct of reading and navigating.
-
-The intended audience entails the privacy expectation of each action,
-and therefore the signals that are triggered.
-We briefly share the set of signals Bluesky PBC's client shares or does not share with third-party feeds
-and their reasoning as follows:
-Preference signals,
-as the only kind the user knowingly emits,
-are forwarded to both Bluesky PBC's Discover and third-party feeds.
-Engagement signals are already public records
-that any feed operator can read without being told;
-forwarding them adds only the fact
-that the engagement happened while the user was reading that feed.
-Behavioral signals have no such public counterpart,
-and hence the client withholds most of them from feeds it does not operate:
-the four \texttth{clickthrough*} events
-and \texttth{interactionShare} reach Discover only.
-\texttth{interactionSeen} is the exception,
-forwarded to third-party feeds as well
-because a feed can already infer it from pagination requests.
-
-Despite none of these restrictions bind us due to the interoperable ecosystem design,
-Discover is the one feed that receives all \num{12} signal types on a regular basis.
-We therefore settle on Discover as our audit target,
-so that every signal we send
-is one that an ordinary user could have produced.
+All of our bot accounts are hosted on a PDS we operate ourselves,
+not on the servers operated by Bluesky~PBC.
+None of them followed any account,
+specified any interest during sign-up,
+or pinned any feed.
+This is deliberate:
+it isolates the interaction-signal channel
+from the follow-graph and cold-start-questionnaire channels,
+so that any change we observe is attributable to the signals we send.
+It also means our results say nothing
+about preferences that are inherently relational
+(\say{posts from my friends}),
+which we note as a scope limit.
+% in \S\ref{sec:discussion}.
