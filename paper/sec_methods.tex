@@ -1,6 +1,90 @@
 \section{Methodology}
 \label{sec:methods}
 
+\subsection{Audit Framework}
+\label{sec:methods-framework}
+
+Given a black box algorithmic feed and a set of feedback controls,
+we propose an audit framework to answer the question:
+Can users steer the feed using the available controls?
+
+\textbf{Key notations}.
+Let \(\mathcal{X}\) denote the universe of posts
+and let \(\mathcal{C}\) denote the set of feedback controls.
+We model the audit as a set of \(n\) independent sock-puppet accounts,
+each observed over \(T\) discrete rounds.
+At round \(t\),
+account \(a\) requests its feed and receives an ordered list of \(m\) posts:
+\[
+  F_{a, t} = (x_{a, t, 1}, \cdots, x_{a, t, m}) \in \mathcal{X}^m
+\]
+Immediately after observing \(F_{a, t}\),
+the account \(a\),
+following its configured steering strategy \(\pi_a\),
+sends feedback consisting of \(k_{a,t}\) (signal, post) pairs:
+\[
+  H_{a, t} \in (\mathcal{C} \times F_{a, t})^{k_{a,t}}
+\]
+We denote \( H_{a, t} = \varnothing \) when \( k_{a,t} = 0 \).
+Using the notations above,
+we describe the two stages of this framework as follows:
+
+\textbf{Stage 1: causal responsiveness}.
+We test if a recommender causally responds to any feedback control.
+For a control \(c \in \mathcal{C}\),
+we define policy \(\pi_c\)
+that sends \(c\) to posts selected by a fixed rule
+(across all \(c\),
+e.g. uniformly at random from \(F_t\))
+every round;
+we define the baseline Null policy \(\pi_0\)
+that sends nothing.
+Let \(\phi(a)\) be a statistic summarizing the composition
+(such as the distribution of authors, topics, languages, etc.)
+of the feeds account \(a\) received across all rounds.
+Signal \(c\) is responsive
+if \(\phi(a)\) for accounts run under \(\pi_c\)
+differs significantly from \(\phi(a)\) for accounts run under \(\pi_0\).
+
+\textbf{Stage 2: preference alignment}.
+We measure how well recommendations align with user preferences after steering.
+Let \(\mathcal{P}\) be a set of preferences,
+and let \( f : \mathcal{P} \times \mathcal{X} \to \mathbb{R} \)
+be the rating function that scores how well a post matches a preference
+(\S\ref{sec:methods-rating}).
+We rate each post \(x\) received by account \(a\) against its assigned preference \(p_a\),
+and, based on the ratings, follow the policy \(\pi_a\)
+to choose which post(s) to target
+and which control(s) in \(\mathcal{C}\) to send as \(H_{a,t}\).
+Let \(\psi(a)\) be a statistic summarizing,
+over all rounds,
+the ratings \(f(p_a, x)\) that the posts account \(a\) received got,
+into a single alignment score
+(\S\ref{sec:steering-measure} defines the \emph{positive-rating ratio} we use).
+A preference \(p\) is steerable
+if some available policy achieves a \(\psi(a)\)
+significantly above that of accounts run under \(\pi_0\).
+
+% This audit framework is platform-agnostic.
+% It is generalizable to any recommender system that exposes a channel for users feedback.
+
+% We instantiate both stages on Bluesky's Discover feed
+% because Bluesky is, to our knowledge,
+% the only major platform that publishes its entire signal vocabulary,
+% letting us enumerate the channel completely
+% rather than reverse-engineer a subset of it.
+% For the remainder of this section,
+% we describe how we applied this framework to Bluesky's Discover feed:
+% the platform and feed we audit (\S\ref{sec:methods-target}),
+% the signals that constitute the channel (\S\ref{sec:methods-signals}),
+% the outputs we observe (\S\ref{sec:methods-outputs}),
+% the preferences we steer toward (\S\ref{sec:methods-preferences}),
+% how we measure alignment (\S\ref{sec:methods-rating}),
+% and the infrastructure that ties these together (\S\ref{sec:methods-timoneer}).
+
+\subsection{Bluesky's Discover Feed}
+\label{sec:methods-bluesky}
+
 Discover,
 the algorithmic feed operated by Bluesky~PBC,
 % and that accounts created through its client subscribe to by default,
